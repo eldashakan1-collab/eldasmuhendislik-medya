@@ -94,7 +94,8 @@ header p{margin:6px 0 0;opacity:.8;max-width:56ch}
 .hist{font-size:13px;color:var(--mute)}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn{font-weight:700;font-size:15px;border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid transparent}
-.ok{background:var(--green);color:#fff}.dark{background:var(--ink);color:var(--bg)}
+.ok{background:var(--green);color:#fff}.wa{background:#128C7E;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.wa-chip{text-decoration:none;display:inline-flex;align-items:center;border-color:#128C7E;color:light-dark(#0b6b5f,#6ee0c4)}.dark{background:var(--ink);color:var(--bg)}
 .rev{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .revbox{display:none;gap:10px}.revbox.on{display:grid}
@@ -115,6 +116,7 @@ textarea{min-height:96px;line-height:1.4}
         <button class="chip" id="fNext" aria-pressed="true">Yaklaşanlar</button>
         <button class="chip" id="fWait" aria-pressed="false">Onay bekleyenler</button>
         <button class="chip" id="fAll" aria-pressed="false">Hepsi</button>
+        <a class="chip wa-chip" id="waListe" href="https://wa.me/" target="_blank" rel="noopener">Listeyi WhatsApp'ta gönder</a>
       </div>
       <span class="fresh" id="fresh">Yükleniyor…</span>
     </div>
@@ -246,6 +248,26 @@ async function revise(it,note,btn,msg){
     msg.textContent="Revize notunuz kaydedildi. Düzeltilmiş hâli bir sonraki çalışma penceresinde buraya gelecek.";
   }catch(e){btn.disabled=false;msg.textContent="Kaydedilemedi: "+errText(e)+"."}
 }
+function izle(x){const m=/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/main\/(.+)$/.exec(x.raw||"");return x.tip==="video"&&m?"https://cdn.jsdelivr.net/gh/"+m[1]+"/"+m[2]+"@main/"+m[3]:(x.raw||"")}
+function gunYazi(t){const[y,m,d]=t.split("-").map(Number);return d+" "+MON[m-1]+" "+DAYS[new Date(y,m-1,d).getDay()]}
+const waLink=t=>"https://wa.me/?text="+encodeURIComponent(t);
+function waMetin(it){
+  const s=["*eldaş mühendislik · onay için içerik*",gunYazi(it.tarih)+" "+(it.saat||"")+" · "+kindOf(it)[1],it.baslik||""];
+  const md=(it.medya||[]).filter(x=>x&&x.raw);
+  if(md.length){s.push("");md.forEach((x,i)=>s.push((md.length>1?(i+1)+". ":"")+(x.tip==="video"?"Video: ":"Görsel: ")+izle(x)))}
+  if(it.aciklama)s.push("","Açıklama:",it.aciklama);
+  if(it.durum==="yayinlandi"&&typeof it.link==="string"&&it.link.startsWith("https://"))s.push("","Instagram: "+it.link);
+  else s.push("","Görüşünüzü bu mesaja yanıt olarak yazabilirsiniz.");
+  return s.join("\n");
+}
+function listeMetni(){
+  const today=iso(new Date()),ik={bekliyor:"⏳ bekliyor",revize:"✏️ revize",onaylandi:"✅ onaylandı",yayinlandi:"📢 yayınlandı"};
+  const l=items.filter(p=>p.tarih>=today).sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
+  const s=["*eldaş mühendislik · paylaşım takvimi*"];
+  l.forEach(p=>s.push(gunYazi(p.tarih)+" "+(p.saat||"")+" · "+kindOf(p)[1]+" · "+(p.baslik||"")+" · "+(ik[p.durum]||p.durum)));
+  if(!l.length)s.push("Yaklaşan içerik yok.");
+  return s.join("\n");
+}
 function card(it){
   const [k,kname,ksub]=kindOf(it);
   const c=el("article","post t-"+k);
@@ -283,6 +305,7 @@ function card(it){
     act.append(rv);tx.append(act,box,msg);
   }
   if(it.durum==="yayinlandi"&&typeof it.link==="string"&&it.link.startsWith("https://")){const a=el("a","golink","Instagram'da gör ↗");a.href=it.link;a.target="_blank";a.rel="noopener";tx.append(a)}
+  {const pay=el("div","actions"),wa=el("a","btn wa","WhatsApp'ta gönder");wa.href=waLink(waMetin(it));wa.target="_blank";wa.rel="noopener";pay.append(wa);tx.append(pay)}
   if((it.gecmis||[]).length){const h=it.gecmis[it.gecmis.length-1];const d=new Date(h.t);if(!isNaN(d))tx.append(el("div","hist","Son işlem: "+(h.olay||"")+" · "+pad(d.getDate())+"."+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes())))}
   body.append(tx);c.append(body);
   return c;
@@ -296,6 +319,7 @@ function render(){
   const uy=[];if(!CHANNEL)uy.push("Buffer'da Instagram kanalı henüz bağlanmadı: onay düğmesi kanal bağlanınca çalışacak. Revize şimdiden istenebilir.");
   if(list.some(p=>p.durum==="bekliyor"&&!hazir(p)))uy.push("Bazı içeriklerin yayın dosyaları henüz GitHub'a yüklenmedi.");
   $("uyari").textContent=uy.join(" ");$("uyari").classList.toggle("on",uy.length>0);
+  $("waListe").href=waLink(listeMetni());
   if(filter==="wait")list=list.filter(p=>p.durum==="bekliyor"||p.durum==="revize");
   if(filter==="next")list=list.filter(p=>p.tarih>=today);
   const box=$("list");box.textContent="";
