@@ -7,7 +7,7 @@ Her cumartesi 10:00, ~30 sn, düz vektör animasyon, seslendirmeli. Amaç: izley
 2. Döngü sırası: kullanıcı serileri eklendikçe sıraya araya girer; aksi halde **Duvarın Arkası → Usta Sözlüğü → Duvarın Arkası → Mevsim Ayarı** ve başa dön. Aynı seri art arda iki hafta gelmez (kullanıcı aksini yazmadıysa). Pasif (`aktif: false`) seriler döngüden çıkar.
 3. Özel gün/sezon önceliği: soğuk hava dalgası, bayram, yılbaşı, yaz başı gibi dönemlerde döngüdeki sıradaki seri o döneme uygun bir bölümle yapılır.
 4. Her seri ayrı numaralanır (ör. "DUVARIN ARKASI · BÖLÜM 2", "USTA SÖZLÜĞÜ · NO 1"). Açılış kartı ve kapanış sorusu her bölümde var.
-5. Dört haftada bir Metricool Reels verisine bak (izlenme, ortalama izlenme süresi, kaydetme, paylaşım); en zayıf seriyi kullanıcıya rapor et, kendiliğinden silme.
+5. Dört haftada bir Buffer'daki Reels verisine bak (get_aggregated_post_metrics ya da list_posts includeMetrics: izlenme, kaydetme, paylaşım, yorum); en zayıf seriyi kullanıcıya rapor et, kendiliğinden silme.
 
 ## Sabitler (tüm seriler)
 - Çizim dili: düz vektör, siyah dış hat (4–6 px), kâğıt zemin #F3F0EA + ızgara, tuğla dokulu kesit duvar #E6E0D4; termal renkler yalnızca ısıyı anlatırken (sıcak #E8590C, soğuk #1C7ED6).

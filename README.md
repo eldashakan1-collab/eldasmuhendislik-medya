@@ -1,6 +1,6 @@
 # eldaş mühendislik — Instagram medya ve kurallar
 
-@eldasmuhendislikk hesabının içerik deposu. Görseller ve videolar buradan (raw adresleriyle) Metricool'a verilir; kurallar ve akış bu dosyalarda durur.
+@eldasmuhendislikk hesabının içerik deposu. Görseller ve videolar buradan (raw adresleriyle) Buffer'a verilir; kurallar ve akış bu dosyalarda durur.
 
 - `OGRENILENLER.md` — revizelerden çıkan kalıcı kurallar (önce bu okunur, çelişkide bu geçerlidir)
 - `STRATEJI.md` — marka, doğrulanmış iddialar, metafor kütüphanesi, görsel dil, ritim

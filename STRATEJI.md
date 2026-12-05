@@ -32,7 +32,7 @@ Teknik bilgi: yalnızca genel kabul görmüş, doğrulanabilir bilgi. Rakam, ora
 - Türkçe. Açıklama **kanca cümleyle** başlar (ilk satır tek başına okunduğunda merak uyandırır).
 - Her gönderide **yorum sorusu** (Story'de "mesajla yazın" çağrısı).
 - **En fazla 5 hashtag**, açıklamanın sonunda.
-- Çağrı: "link profilde". Story'de çıkartma yok (Metricool desteklemiyor), çağrı metinle yapılır.
+- Çağrı: "link profilde". Story'de çıkartma yok (Buffer'ın otomatik yayınında anket/soru çıkartması yok), çağrı metinle yapılır.
 - **Görsel dil ve metafor dönüşümlü**: aynı haftada aynı görsel dil yok, art arda aynı zemin yok; kullanılan metafor 6 hafta tekrar edilmez.
 - `isAiGenerated: false` (çizim/tipografi; gerçekçi fotoğraf, video ya da gerçek kişiyi taklit eden ses yok). Gerçekçi yapay zekâ görseli kullanılırsa `true`.
 - Gerçekçi fotoğraf üretilmez; gerçek proje fotoğrafı gerekiyorsa kullanıcıdan istenir.
@@ -86,4 +86,4 @@ Yeni içerikten önce `gorseller/` ve `tasarim/` arşivine bak; benzer kalıp va
 ## Teknik
 - Gönderi 1080×1350 (karusel 5–8 kare), Story/Reels 1080×1920 (Story: üst 200 px, alt 260 px boş).
 - Tasarım: `tasarim/<YYYY-MM-DD>-<ad>/<n>.html` (`<meta name="boyut" content="1080x1350">`) → `python3 araclar/render.py tasarim/<klasör>/*.html` → `gorseller/<klasör>-<n>.png`. Her PNG Read ile açılır: taşma, kesilme, Türkçe karakter, yazım, kontrast, logo boyutu.
-- Barındırma: depo herkese açık; Metricool'a `https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/<yol>` verilir. Değişen dosyaya yeni ad (`-r2`) ver.
+- Barındırma: depo herkese açık; Buffer'a `https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/<yol>` verilir. Değişen dosyaya yeni ad (`-r2`) ver.

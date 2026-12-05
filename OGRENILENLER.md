@@ -19,3 +19,8 @@ Nasıl çalışır:
 - Tarih: 5 Aralık 2026 · Kaynak: kullanıcının mesajı
 - Kullanıcının sözü: "içerik reels serisi yapılması için alanlar olsun ben buraya yazdığıma göre reels serileri çıkarasın birden fazla alan ekleyebileyim"
 - Kural: Her pencerede `reels_seri` koleksiyonu okunur. `durum: "yeni"` ya da `"guncellendi"` olan (ve `aktif: false` olmayan) her kayıt reels/BOLUMLER.md'ye seri olarak işlenir, döngüye eklenir; kayıt `durum: "islendi"` ve `claude_notu` ile güncellenir. Kullanıcı serileri döngüde önceliklidir.
+
+### 3. Yayın aracı Metricool değil Buffer
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının kararı
+- Kullanıcının sözü: "Önce github linkini ver onu kurayım sonra buffer link ver onu kurayım"
+- Kural: Eldaş içerikleri onaydan sonra Buffer'a gider (organizasyon `601afc83b22b7749ceb7dedb`, Instagram kanalı @eldasmuhendislikk). Metricool yalnızca Nöbetik içindir; Eldaş için Metricool aracı çağrılmaz. Buffer ücretsiz planında aynı anda 10 zamanlanmış gönderi sınırı olduğundan bu sınıra yaklaşınca kullanıcıya hatırlat.
