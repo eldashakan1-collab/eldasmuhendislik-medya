@@ -1,4 +1,4 @@
-"""GitHub raw URL'lerinin 200 döndüğünü doğrular (Metricool bu adresleri kullanır).
+"""GitHub raw URL'lerinin 200 döndüğünü doğrular (Buffer bu adresleri kullanır).
 
 Kullanım: python3 araclar/raw_kontrol.py gorseller/a.png reels/b.mp4 ...
 Push'tan sonra çalıştır; 200 olmayan varsa birkaç saniye bekleyip yeniden dene.
