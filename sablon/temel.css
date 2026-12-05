@@ -1,0 +1,37 @@
+/* Eldaş Mühendislik — ortak tasarım temeli (gönderi 1080×1350, Story/Reels 1080×1920)
+   Renkler logodan: siyah + beyaz. Termal vurgu (sıcak/soğuk) yalnızca ısı yönünü gösteren
+   küçük öğelerde kullanılır (ok, boru çizgisi, ince şerit); zemin rengi olarak asla. */
+:root {
+  --siyah: #111111;
+  --grafit: #2A2A2A;
+  --koyu-gri: #55524D;
+  --gri: #8C8A86;
+  --cizgi: #D9D5CC;
+  --kagit: #F3F0EA;
+  --beyaz: #FFFFFF;
+  --sicak: #E8590C;
+  --soguk: #1C7ED6;
+  --baslik: 'Outfit', sans-serif;
+  --govde: 'Inter', sans-serif;
+  --teknik: 'JetBrains Mono', monospace;
+  --el: 'Caveat', cursive;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; }
+body { position: relative; overflow: hidden; font-family: var(--govde); color: var(--siyah);
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.kagit { background: var(--kagit); }
+.koyu { background: var(--siyah); color: var(--beyaz); }
+.izgara { position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(17,17,17,.055) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(17,17,17,.055) 1px, transparent 1px);
+  background-size: 54px 54px; }
+.koyu .izgara { background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); }
+.teknik { font-family: var(--teknik); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.baslik { font-family: var(--baslik); font-weight: 800; letter-spacing: -.025em; line-height: 1.02; }
+/* Logo: küçük kullanılır. Tam logo (işaret + yazı) ~180 px genişlik; yalnız işaret ~56 px. */
+.logo-tam { position: absolute; width: 180px; height: auto; display: block; }
+.isaret { position: absolute; width: 56px; height: auto; display: block; }
+.sicak { color: var(--sicak); }
+.soguk { color: var(--soguk); }

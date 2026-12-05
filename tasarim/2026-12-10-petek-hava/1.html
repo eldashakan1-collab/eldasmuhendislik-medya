@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="boyut" content="1080x1920">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<link rel="stylesheet" href="../../sablon/temel.css">
+<link rel="stylesheet" href="_ortak.css">
+<style>
+  h1 { top: 300px; font-size: 118px; }
+  svg { position: absolute; left: 0; top: 700px; width: 1080px; height: 820px; }
+  .alt { top: 1540px; font-size: 40px; line-height: 1.3; color: rgba(255,255,255,.86); }
+  .alt .teknik { display: block; margin-top: 22px; font-size: 24px; color: rgba(255,255,255,.6); }
+</style>
+</head>
+<body class="koyu">
+<div class="izgara"></div>
+<div class="etiket teknik"><img src="../../marka/isaret-beyaz.svg" alt="">Petek kontrolü · 1/2</div>
+<h1 class="baslik">Peteğin üstü<br>soğuk, altı<br>sıcak mı?</h1>
+<svg viewBox="0 0 1080 820" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="termal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C7ED6"/>
+      <stop offset=".34" stop-color="#5B8FC7"/>
+      <stop offset=".55" stop-color="#C8743E"/>
+      <stop offset="1" stop-color="#E8590C"/>
+    </linearGradient>
+  </defs>
+  <g id="petek"></g>
+  <!-- notlar -->
+  <path d="M902 92 C 960 110, 975 160, 905 196" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M922 186 l-20 12 l22 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="not" x="820" y="74" font-size="58">buz gibi</text>
+  <path d="M170 690 C 110 660, 100 610, 160 572" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M142 572 l20 -2 l-6 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="not" x="70" y="752" font-size="58">sıcacık</text>
+</svg>
+<div class="alt">Bu tanıdık geliyorsa, nedeni çoğu zaman basit.<span class="teknik">Cevap bir sonraki karede →</span></div>
+<script>
+  let s = '';
+  const x0 = 180, w = 90, gap = 18, n = 7, y0 = 150, h = 470;
+  s += `<rect x="${x0 - 22}" y="${y0 + 18}" width="${n * w + (n - 1) * gap + 44}" height="34" rx="17" fill="#2A2A2A" stroke="#fff" stroke-width="6"/>`;
+  s += `<rect x="${x0 - 22}" y="${y0 + h - 52}" width="${n * w + (n - 1) * gap + 44}" height="34" rx="17" fill="#2A2A2A" stroke="#fff" stroke-width="6"/>`;
+  for (let i = 0; i < n; i++) {
+    const x = x0 + i * (w + gap);
+    s += `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="44" fill="url(#termal)" stroke="#fff" stroke-width="6"/>`;
+    s += `<circle cx="${x + 30}" cy="${y0 + 52}" r="13" fill="#fff" opacity=".9"/>`;
+    s += `<circle cx="${x + 60}" cy="${y0 + 86}" r="9" fill="#fff" opacity=".75"/>`;
+    s += `<circle cx="${x + 40}" cy="${y0 + 118}" r="6" fill="#fff" opacity=".6"/>`;
+  }
+  const xr = x0 + n * (w + gap) - gap;
+  s += `<rect x="${xr + 22}" y="${y0 + 60}" width="44" height="30" rx="8" fill="#2A2A2A" stroke="#fff" stroke-width="5"/>`;
+  s += `<rect x="${x0 + 40}" y="${y0 + h}" width="26" height="60" rx="8" fill="#2A2A2A" stroke="#fff" stroke-width="5"/>`;
+  s += `<rect x="${xr - 66}" y="${y0 + h}" width="26" height="60" rx="8" fill="#2A2A2A" stroke="#fff" stroke-width="5"/>`;
+  document.getElementById('petek').innerHTML = s;
+</script>
+</body>
+</html>

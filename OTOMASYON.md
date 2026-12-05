@@ -1,0 +1,76 @@
+# Eldaş Mühendislik — Otomasyon akışı (5 Aralık 2026'dan itibaren)
+
+Kullanıcı kararı: Hazırlanan içerik önce **onay takvimimizde** durur. Kullanıcı orada onaylar ya da revize ister. **Onaylandığı anda sayfa içeriği Metricool'a kendisi gönderir** (zamanlanmış, otomatik yayın). **Claude Metricool'a ASLA kendiliğinden içerik göndermez**; yayına giden her şey kullanıcının onayından geçer. İçerikler bugünden en fazla **30 gün ilerisine** kadar üretilir ve takvimde "bekliyor" durumunda onay bekler. OpusClip'ten asla paylaşım/zamanlama yapılmaz.
+
+Okuma sırası her pencerede: **OGRENILENLER.md (önce, en öncelikli)** → STRATEJI.md → reels/BOLUMLER.md → bu dosya.
+
+## Bağlantılar
+- Onay takvimi: https://claude.ai/artifact/SNMGUj4rrdLn2r7L9ovS7T — artifact slug `cd6f9358-640a-4406-8468-fbfb486d66e2`
+- GitHub deposu: `eldashakan1-collab/eldasmuhendislik-medya` (herkese açık). Raw önek: `https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/`
+  - KURULUM DURUMU (5 Ara 23:50): depo henüz açılmadı. Kullanıcı açınca (list_repos'ta görünür) → add_repo (access "push") → klonla → yerel dosyaları kopyala → commit/push → raw 200 doğrula → takvimdeki `medya[].raw` alanlarını doldur. Push izni yoksa kullanıcıdan Claude GitHub uygulamasına bu depoyu eklemesini iste (github.com/settings/installations → Claude → Configure → Repository access).
+- Metricool brandId (blogId): **HENÜZ YOK.** Her pencerede getBrandSettings çağır; `networksData.instagramData` değeri `eldasmuhendislikk` olan markayı bul. Bulunca: (1) id'yi buraya yaz, (2) onay takvimi sayfasında `const BRAND=""` satırını edit_version ile `const BRAND="<id>"` yap (sayfanın canlı sürümünü get_artifact ile al), (3) markanın saat dilimi Europe/Istanbul değilse kullanıcıya bildir, (4) rapor gönder. "nobetik" markasına (8333739) ASLA Eldaş içeriği koyma.
+
+## Onay takvimi veritabanı
+### `icerik` koleksiyonu — belge kimliği `YYYY-MM-DD-HHMM` (ör. `2026-12-08-1000`)
+- `tarih` "YYYY-MM-DD", `saat` "HH:MM"
+- `tur` "POST" | "STORY" | "REEL" (karusel = POST ve birden çok medya; sayfa CAROUSEL damgası gösterir)
+- `baslik` kısa konsept · `aciklama` Instagram açıklaması (STORY'de "")
+- `medya`: [{`id` takvime yüklenen dosyanın opaque_id'si, `tip` "image"|"video", `raw` GitHub raw URL (Metricool bunu kullanır; henüz doğrulanmadıysa ""), `alt` alt metin}]. STORY'de her kare bir medya.
+- `durum` "bekliyor" | "revize" | "onaylandi" | "yayinlandi"
+- `not` notlar: kullanıcının revize notu (sayfa yazar) ya da Claude'un notu (ör. "OpusClip altyazılı sürüm: <url>")
+- `gecmis` [{t, olay, not}] · `metricool` [{uuid}] (sayfa onayda yazar) · `link` yayınlanınca Instagram bağlantısı
+- Ek: REEL'de `kapakMs` (kapak karesi, ms) ve `altyazili` (OpusClip bağlantısı)
+### `kampanya` koleksiyonu — kullanıcının kampanya cümleleri
+- `metin`, `baslangic` "YYYY-MM-DD"|"", `bitis` "YYYY-MM-DD"|"", `aktif` bool, `kullanim` [icerik kimlikleri], `olusturma`, `guncelleme`
+- Kullanım: STRATEJI.md "Doğrulanmış iddialar" 4. madde. Kullanınca `kullanim` dizisine içerik kimliğini ekle (db_write update, ifVersion ile).
+### `reels_seri` koleksiyonu — kullanıcının seri fikirleri
+- `baslik`, `aciklama`, `durum` "yeni"|"guncellendi"|"islendi", `aktif` bool, `kaynak` "kullanici"|"claude", `claude_notu`, `olusturma`, `guncelleme`
+- İşleme: reels/BOLUMLER.md "Seri planı" 1. madde.
+
+### Sayfanın yaptıkları (Claude yapmaz)
+- **Onayla**: her medyanın `raw` adresi https ise ve BRAND doluysa Metricool `createScheduledPost` (daha önce gönderilmişse `updateScheduledPost` ile draft:false). Story'de `text: ""`, her kare ayrı Story, 5'er dakika arayla (19:00, 19:05). Reels: `instagramData.type "REEL"`, `videoCoverMilliseconds = kapakMs`. Sonra `durum:"onaylandi"` + `metricool` uuid'leri.
+- **Revize iste**: `durum:"revize"`, `not` = kullanıcının notu. İçerik onaylıysa Metricool'daki kayıt(lar) `draft:true` yapılır. Yayınlanana kadar her durumda revize istenebilir.
+- Yayınlanan içerikte "Instagram'da gör" bağlantısı (`link`).
+
+## Haftalık ritim (Europe/Istanbul)
+| Gün | İçerik | Saat | Belge kimliği |
+| --- | --- | --- | --- |
+| Salı | Gönderi | 10:00 | YYYY-MM-DD-1000 |
+| Perşembe | Story, 1–2 kare (2. kare 19:05) | 19:00 | YYYY-MM-DD-1900 |
+| Cuma | Kaydırmalı gönderi (karusel 5–8 kare) | 10:00 | YYYY-MM-DD-1000 |
+| Cumartesi | Seslendirmeli Reels | 10:00 | YYYY-MM-DD-1000 |
+
+## Çalışma pencereleri (kullanıcı kararı, 5 Aralık)
+Claude bu hesap için içerik işini YALNIZCA şu saatlerde yapar (Europe/Istanbul): **Cuma 04:00–05:00 · Cumartesi 02:00–06:00 · Pazar 02:00–07:00.** (Nöbetik hesabının pencereleri de aynı saatlerde; kota ortak.)
+Şu durumlardan biri olunca DUR:
+- Pencere bitti ya da bugün bu üç günden biri değil.
+- 30 günlük içerik tamam: bugünden itibaren 30 gün içindeki her ritim slotu takvimde dolu, bekleyen revize ve işlenmemiş seri isteği yok.
+- Kullanım kotası doldu (oturum kendiliğinden kesilir; yarım iş kalmasın diye her içerik bitince hemen kaydet).
+Her yeni işe başlamadan önce `TZ=Europe/Istanbul date` ile saati kontrol et. Kalan süre gönderi/Story için 15 dakikadan, Reels için 40 dakikadan azsa yeni işe başlama, dur.
+
+## Pencere içindeki adımlar
+0. Saat kontrolü (yukarıdaki kurallar).
+1. **Depo**: list_repos → depo varsa add_repo (owner "eldashakan1-collab", repo "eldasmuhendislik-medya", access "push") ve /home/claude/eldasmuhendislik-medya'ya `git clone`; git user.name "Claude", user.email "noreply@anthropic.com". Depo yoksa ya da klonlanamıyorsa kurallar, fontlar ve araçlar elde olmadığı için içerik ÜRETME: kullanıcıya tek kısa mesajla depoyu açmasını hatırlat (link: https://github.com/new?name=eldasmuhendislik-medya&visibility=public) ve dur.
+2. **OGRENILENLER.md**'yi oku (önce), sonra STRATEJI.md, reels/BOLUMLER.md, bu dosya. Fontlar depoda (`fontlar/`), Playwright Chrome: /usr/bin/google-chrome.
+3. **Takvimi oku**: `icerik`, `kampanya`, `reels_seri` koleksiyonlarının tamamı (db_list ya da db_query, slug yukarıda).
+4. **Metricool markası** yoksa bul (Bağlantılar bölümü). Bulunca sayfayı güncelle ve rapor gönder.
+5. **YAYIN DURUMU**: `durum == "onaylandi"` ve tarihi/saati geçmiş belgeler için getScheduledPosts (brandId, o günün aralığı, timezone "Europe/Istanbul", extendedRange true) ile `metricool` uuid'lerini bul. Yayınlandıysa `durum:"yayinlandi"`, varsa `link` (Instagram gönderi/Reels adresi; Story'de link yok) yaz. **Bunun için mesaj gönderme** (kullanıcı yayın bildirimi istemiyor).
+6. **REVİZELER** (`durum == "revize"`, tarih sırasıyla): `not`u uygula (görsel/video/metin); yeni dosyaları yeni adla (`-r2`, `-r3`) üret, kontrol et, push et, raw 200 doğrula, takvime asset olarak yükle; belgeyi güncelle: yeni `medya` (yeni id + raw), gerekirse `aciklama`, `durum:"bekliyor"`, `not:""` (Reels'te yeni OpusClip bağlantısı), `gecmis`e {t, olay:"revize uygulandı", not:<kullanıcının notu>}. `metricool` alanına dokunma (sayfa yeniden onayda günceller). **ÖĞRENME**: notu genelleştirip OGRENILENLER.md'ye kalıcı kural olarak ekle (dosyadaki biçimle), yayınlanmamış diğer içerikleri bu kurala göre tara. Commit/push. Ardından RAPOR (📚 satırıyla).
+7. **SERİ İSTEKLERİ**: `reels_seri`'de `durum` "yeni"/"guncellendi" ve `aktif` false olmayan her kayıt için BOLUMLER.md'ye seri yaz (ad, kullanıcının açıklaması aynen, biçim, karakterler, 4–6 bölüm fikri, döngüdeki yeri), kaydı `durum:"islendi"`, `claude_notu:"<seri adı · biçim · N bölüm fikri · ilk bölüm <tarih>>"` ile güncelle. Pasif yapılanı döngüden çıkar. Commit/push. RAPOR.
+8. **YENİ İÇERİK**: bugünden +30 güne kadar ritim slotlarını tarih sırasıyla dolaş; takvimde belgesi olmayan ilk boş slottan başlayarak birer birer üret. Her biri:
+   - Gündem: pencere başına bir kez web araması (Türkiye'de o haftanın hava durumu/soğuk dalga, doğalgaz ve enerji gündemi, özel günler; güncel Instagram Reels akımları). Uygun olanı sade bir dille kullan; siyaset, fiyat tahmini, korkutma yok.
+   - Kampanya: geçerli kampanya cümlesi varsa STRATEJI.md'deki sıklıkla kelimesi kelimesine kullan.
+   - Gönderi/Story/karusel: STRATEJI.md görsel dil rotasyonu ve metafor kütüphanesi; `tasarim/<tarih>-<ad>/<n>.html` → `python3 araclar/render.py ...` → her PNG'yi Read ile aç (taşma, kesilme, Türkçe karakter, yazım, kontrast, logo küçük mü). Kullanılan metaforu STRATEJI.md tablosuna tarihle işle.
+   - Reels: BOLUMLER.md döngüsü ve sabitleri; şablon `reels/duvarin-arkasi-bolum-1.html`. Önce seslendirme metnini yaz (kanca ilk cümle, ~60–70 kelime, son cümle yorum sorusu), sesi üret (BOLUMLER.md "Seslendirme" sırası), klip sürelerini ölç, sahne zamanlarını sese göre kur; `python3 araclar/reel_build.py <html> onizleme <t1,t2,…>` ile 8–12 kareyi Read ile kontrol et; `... video /tmp/<ad>-sessiz.mp4`; `<ad>.cue.json` + `python3 araclar/sfx.py`; miks (BOLUMLER.md); `ebur128` ile ≈ -17 LUFS; 5–6 kare çıkarıp kontrol. BOLUMLER.md "Yayınlanan bölümler" tablosuna ekle, kullanılan fikri listeden düş.
+   - **Yükleme**: dosyaları benzersiz adla `gorseller/`, `reels/` altına koy; commit (mesaj sonunda "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"), `git push origin main`; `python3 araclar/raw_kontrol.py <yollar>` ile her raw URL 200 mü doğrula. Sonra takvime asset olarak yükle (upload_asset, en fazla 10 dosya/çağrı) ve `icerik/<YYYY-MM-DD-HHMM>` belgesini `durum:"bekliyor"` ile yaz (db_write op "set"; alanlar yukarıda; `gecmis`: [{t, olay:"eklendi", not:""}], `metricool`: [], `link`: "").
+   - **OpusClip (Reels)**: raw URL 200 olduktan sonra, OpusClip araçları varsa ve opusclip_get_usage'ta en az 2 dakika kredi kaldıysa: opusclip_submit_project (videoUrl = raw mp4, skipCurate:true, enableCaption:true, aspectRatio:"portrait", sourceLang:"tr", title = bölüm adı). opusclip_list_clips ile `stage` bitene kadar bekle (en fazla ~10 dk; bitmezse proje kimliğini `not`a yazıp sonraki pencerede tamamla). opusclip_describe_clip transkriptini senaryoyla karşılaştır; yanlış kelimeyi opusclip_edit_clip_captions replace_phrase ile düzelt (renk: metin #FFFFFF, vurgu #E8590C). Altyazılı sürümün web bağlantısını (imzalı CDN linki değil, OpusClip proje/klip sayfası) takvim belgesinin `not` alanına "OpusClip altyazılı sürüm: <url>" ve `altyazili` alanına yaz. OpusClip CDN kabuktan indirilemez; Metricool'a giden medya altyazısız videodur. **OpusClip ile ASLA paylaşım/zamanlama yapma** (create_post_task, schedule_publish yok).
+   - Yalnızca doğrulanmış iddialar; en fazla 5 hashtag; kanca + yorum sorusu.
+   - **Metricool'a hiçbir şey gönderme**; onayda sayfa gönderir.
+   - Her içerik bitince RAPOR.
+9. **RAPOR (kullanıcı kararı: HER değişiklikten sonra)** — yeni içerik, uygulanan revize, işlenen seri isteği, bağlanan Metricool markası/depo. Yayın durumu güncellemesi için mesaj YOK. SendUserMessage ile, biçim:
+   - "✅ Şu yapıldı: <gg Ay Gün · TÜR · başlık> — <yeni içerik eklendi | revize uygulandı: ne değişti | seri isteği işlendi: …>"
+   - Revizeyse: "📚 Öğrenilen kural: <OGRENILENLER.md'ye eklenen kural, tek cümle>"; kurala takılan başka içerik varsa listele.
+   - "📅 Paylaşım takvimi" başlığıyla bugünden itibaren takvimdeki TÜM içerikler, tarih sırasıyla, her satır: "<gg Ay Gün ss:dd> · <POST|KARUSEL|STORY|REELS> · <başlık> · <⏳ bekliyor | ✏️ revize | ✅ onaylandı | 📢 yayınlandı>"
+   - Son satır: "Onay takvimi: https://claude.ai/artifact/SNMGUj4rrdLn2r7L9ovS7T"
+   Hiçbir değişiklik olmadıysa mesaj gönderme.
+10. **Yedek yol**: Takvime yazılamazsa (araç yok/hata) dosyaları yine repoya koy, kullanıcıya görselleri SendUserFile ile ve açıklamayı mesajla gönder, sorunu kısaca bildir. Asla onaysız içeriği Metricool'a gönderme.

@@ -1,0 +1,21 @@
+# Öğrenilenler (revizelerden çıkan kalıcı kurallar)
+
+Kullanıcı kararı (5 Aralık 2026): her revize notu yalnızca o içerik için değil, bundan sonraki BÜTÜN içerikler için bir ders olarak kaydedilir.
+
+Nasıl çalışır:
+- Her çalışma penceresinin başında İLK bu dosya okunur. Yeni içerik üretirken ve revize uygularken buradaki her kurala uyulur. Bir kural STRATEJI.md, reels/BOLUMLER.md ya da OTOMASYON.md ile çelişirse **bu dosya geçerlidir** (en yeni kullanıcı kararı).
+- Her revize uygulanırken not genelleştirilir: "Bu not başka içeriklerde hangi kuralı gerektirir?" Kural aşağıya eklenir (numara, başlık, tarih, içerik, kullanıcının notu aynen, çıkan kural). Gerekirse diğer dosyadaki çelişen satır da düzeltilir.
+- Kural eklenince takvimde henüz yayınlanmamış diğer içerikler bu kurala göre taranır. Çelişen "bekliyor" içerik düzeltilir ve raporda belirtilir; "onaylandi" içerik kendiliğinden değiştirilmez, kullanıcıya raporlanır.
+- Kullanıcının sohbetteki doğrudan kararları da buraya kural olarak yazılır.
+
+## Kurallar
+
+### 1. Kampanya örnekleri iddia değildir
+- Tarih: 5 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "reklam için kampanya da kullanılacaklar yazacağım bir yer … örnek: 12 taksit 10 yıl işçilik garantisi vs yazmak için sistem oradaki cümledeki kullanabilir"
+- Kural: Kampanya, taksit, garanti, indirim gibi bilgiler YALNIZCA onay takvimindeki "Kampanya bilgileri" panelinden (`kampanya` koleksiyonu, `aktif: true`, tarih aralığı yayın gününü kapsıyor) alınır ve kelimesi kelimesine kullanılır. Mesajdaki "12 taksit" ve "10 yıl işçilik garantisi" yalnızca örnektir; panelde yazmıyorsa kullanılmaz.
+
+### 2. Reels serileri kullanıcının panelinden de gelir
+- Tarih: 5 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "içerik reels serisi yapılması için alanlar olsun ben buraya yazdığıma göre reels serileri çıkarasın birden fazla alan ekleyebileyim"
+- Kural: Her pencerede `reels_seri` koleksiyonu okunur. `durum: "yeni"` ya da `"guncellendi"` olan (ve `aktif: false` olmayan) her kayıt reels/BOLUMLER.md'ye seri olarak işlenir, döngüye eklenir; kayıt `durum: "islendi"` ve `claude_notu` ile güncellenir. Kullanıcı serileri döngüde önceliklidir.

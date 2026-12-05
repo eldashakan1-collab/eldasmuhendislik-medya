@@ -1,0 +1,11 @@
+{"duration": 30,
+ "ambient": [[0, 27.2]],
+ "events": [
+  {"t": 0.6, "type": "whoosh"}, {"t": 2.5, "type": "pop"},
+  {"t": 4.95, "type": "click"}, {"t": 5.25, "type": "tick"}, {"t": 5.45, "type": "tick"}, {"t": 5.8, "type": "pop", "gain": 0.7},
+  {"t": 7.0, "type": "ignite"}, {"t": 8.8, "type": "whoosh", "gain": 0.7},
+  {"t": 9.8, "type": "flow"}, {"t": 10.9, "type": "flow"}, {"t": 11.9, "type": "hum"},
+  {"t": 13.5, "type": "flow"}, {"t": 14.6, "type": "flow"}, {"t": 15.8, "type": "ding"}, {"t": 16.6, "type": "flow", "gain": 0.8},
+  {"t": 18.4, "type": "flow"}, {"t": 19.6, "type": "flow"}, {"t": 21.2, "type": "drip"},
+  {"t": 22.1, "type": "whoosh", "gain": 0.7}, {"t": 22.5, "type": "chime"}, {"t": 27.3, "type": "pop"}
+ ]}

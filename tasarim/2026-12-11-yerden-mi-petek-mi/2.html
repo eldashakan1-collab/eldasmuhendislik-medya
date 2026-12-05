@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="boyut" content="1080x1350">
+<link rel="stylesheet" href="../../fontlar/fontlar.css"><link rel="stylesheet" href="../../sablon/temel.css"><link rel="stylesheet" href="_ortak.css">
+<style> svg.cizim { top: 420px; height: 470px; } .metin { top: 960px; } </style></head>
+<body>
+<div class="ust teknik"><span>Yerden ısıtma</span><span>02 / 06</span></div>
+<h2 class="baslik">Yerden ısıtma:<br><em>güneşte ısınmış kum gibi.</em></h2>
+<svg class="cizim" viewBox="0 0 936 470" xmlns="http://www.w3.org/2000/svg">
+  <defs><pattern id="t" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#111" stroke-width="2"/></pattern></defs>
+  <!-- metafor: güneş ve kum -->
+  <circle cx="830" cy="70" r="46" fill="none" stroke="#111" stroke-width="5"/>
+  <g stroke="#111" stroke-width="5" stroke-linecap="round"><line x1="830" y1="0" x2="830" y2="10"/><line x1="760" y1="70" x2="770" y2="70"/><line x1="781" y1="21" x2="788" y2="28"/><line x1="879" y1="21" x2="872" y2="28"/></g>
+  <!-- yükselen düzgün ısı -->
+  <g id="dalga" fill="none" stroke="#E8590C" stroke-width="6" stroke-linecap="round"></g>
+  <!-- zemin kesiti (katman açıklamaları sağda) -->
+  <rect x="0" y="290" width="690" height="26" fill="#fff" stroke="#111" stroke-width="4"/>
+  <rect x="0" y="316" width="690" height="86" fill="#EEEAE2" stroke="#111" stroke-width="4"/>
+  <g id="borular"></g>
+  <rect x="0" y="402" width="690" height="40" fill="url(#t)" stroke="#111" stroke-width="4" opacity=".55"/>
+  <g stroke="#111" stroke-width="3"><line x1="694" y1="303" x2="716" y2="303"/><line x1="694" y1="359" x2="716" y2="359"/><line x1="694" y1="422" x2="716" y2="422"/></g>
+  <g font-family="JetBrains Mono" font-weight="500" font-size="19" letter-spacing="1.5" fill="#111">
+    <text x="726" y="310">KAPLAMA</text><text x="726" y="352">ŞAP +</text><text x="726" y="376">ISITMA BORUSU</text><text x="726" y="429">YALITIM</text>
+  </g>
+</svg>
+<div class="metin"><b>Isı zeminin tamamından yükselir.</b> Oda daha dengeli ısınır, ayaklar sıcak kalır.</div>
+<div class="ilerleme"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<script>
+  let d = '', b = '';
+  for (let k = 0; k < 9; k++) { const x = 34 + k * 78; d += `<path d="M${x} 250 c-14 -24 14 -40 0 -64 c-12 -20 10 -36 2 -54"/>`; }
+  for (let k = 0; k < 12; k++) { const x = 30 + k * 57.5; b += `<circle cx="${x}" cy="350" r="16" fill="#E8590C" stroke="#111" stroke-width="3"/>`; }
+  document.getElementById('dalga').innerHTML = d; document.getElementById('borular').innerHTML = b;
+</script>
+</body></html>

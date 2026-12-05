@@ -1,0 +1,17 @@
+/* Görsel dil: karşılaştırma + metafor kartları (düz vektör ikonlar). Kapak ve kapanış siyah, iç kareler beyaz.
+   Metaforlar: yerden ısıtma = güneşte ısınmış kum, petek = şömine başı. */
+body { background: #FFFFFF; }
+body.koyu { background: var(--siyah); }
+.ust { position: absolute; left: 72px; right: 72px; top: 64px; display: flex; justify-content: space-between; align-items: center; font-size: 19px; color: var(--koyu-gri); }
+.koyu .ust { color: rgba(255,255,255,.66); }
+.ilerleme { position: absolute; left: 72px; right: 72px; bottom: 64px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.ilerleme i { height: 6px; border-radius: 3px; background: var(--cizgi); }
+.koyu .ilerleme i { background: rgba(255,255,255,.22); }
+.ilerleme i.on { background: var(--siyah); }
+.koyu .ilerleme i.on { background: #fff; }
+h2 { position: absolute; left: 70px; width: 940px; top: 130px; font-size: 76px; }
+h2 em { font-style: normal; color: var(--koyu-gri); }
+.metin { position: absolute; left: 72px; width: 900px; font-size: 38px; line-height: 1.32; color: var(--grafit); }
+.metin b { color: var(--siyah); }
+svg.cizim { position: absolute; left: 72px; width: 936px; overflow: visible; }
+.logo-k { position: absolute; right: 72px; bottom: 96px; width: 150px; }

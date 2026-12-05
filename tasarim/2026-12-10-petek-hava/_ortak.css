@@ -1,0 +1,7 @@
+/* Görsel dil: termal çizim (koyu zemin, ısı gradyanlı nesne) + el yazısı notlar. Story 1080×1920:
+   üst 200 px ve alt 260 px güvenli alan (Instagram arayüzü) boş kalır. Çıkartma yok. */
+.etiket { position: absolute; left: 72px; top: 212px; display: flex; align-items: center; gap: 18px; font-size: 22px; color: rgba(255,255,255,.72); }
+.etiket img { width: 52px; height: auto; }
+h1 { position: absolute; left: 70px; width: 940px; color: #fff; }
+.not { font-family: var(--el); font-weight: 700; fill: #fff; }
+.alt { position: absolute; left: 72px; width: 936px; }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="boyut" content="1080x1920">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<link rel="stylesheet" href="../../sablon/temel.css">
+<link rel="stylesheet" href="_ortak.css">
+<style>
+  h1 { top: 300px; font-size: 104px; }
+  svg { position: absolute; left: 72px; top: 650px; width: 936px; height: 470px; }
+  .maddeler { position: absolute; left: 72px; width: 936px; top: 1150px; display: grid; gap: 26px; }
+  .madde { display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: start; font-size: 37px; line-height: 1.3; color: rgba(255,255,255,.9); }
+  .madde i { font-style: normal; font-family: var(--teknik); font-weight: 700; font-size: 26px; color: #111; background: #fff; border-radius: 50%; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .cta { position: absolute; left: 72px; width: 936px; top: 1500px; background: #fff; color: #111; border-radius: 26px; padding: 30px 36px; }
+  .cta b { display: block; font-family: var(--baslik); font-weight: 800; font-size: 46px; letter-spacing: -.01em; line-height: 1.1; }
+  .cta span { display: block; margin-top: 10px; font-size: 24px; color: #55524D; }
+</style>
+</head>
+<body class="koyu">
+<div class="izgara"></div>
+<div class="etiket teknik"><img src="../../marka/isaret-beyaz.svg" alt="">Petek kontrolü · 2/2</div>
+<h1 class="baslik">Büyük ihtimalle<br>içinde hava<br>kalmış.</h1>
+<svg viewBox="0 0 936 470" xmlns="http://www.w3.org/2000/svg">
+  <!-- tek petek diliminin kesiti: üstte hava cebi, altta sıcak su -->
+  <rect x="300" y="20" width="336" height="430" rx="80" fill="#E8590C"/>
+  <path d="M300 100 a80 80 0 0 1 80 -80 h176 a80 80 0 0 1 80 80 v70 h-336 z" fill="#3A3A3A"/>
+  <path d="M300 170 h336" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>
+  <rect x="300" y="20" width="336" height="430" rx="80" fill="none" stroke="#fff" stroke-width="7"/>
+  <g fill="#fff"><circle cx="380" cy="80" r="16"/><circle cx="450" cy="118" r="11"/><circle cx="540" cy="70" r="20"/><circle cx="585" cy="132" r="9"/><circle cx="410" cy="140" r="7"/></g>
+  <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M468 410 V230"/><path d="M444 254 l24 -26 l24 26"/>
+  </g>
+  <path d="M468 210 h0" stroke="#fff"/>
+  <g font-family="JetBrains Mono" font-weight="700" font-size="24" letter-spacing="2" fill="#fff">
+    <text x="676" y="106">HAVA</text>
+    <text x="676" y="330">SICAK SU</text>
+  </g>
+  <g stroke="#fff" stroke-width="3"><line x1="640" y1="98" x2="666" y2="98"/><line x1="640" y1="322" x2="666" y2="322"/></g>
+  <text x="34" y="240" font-family="Caveat" font-weight="700" font-size="50" fill="#fff">su buraya</text>
+  <text x="34" y="292" font-family="Caveat" font-weight="700" font-size="50" fill="#fff">çıkamıyor</text>
+  <path d="M232 262 C 262 250, 282 230, 300 205" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div class="maddeler">
+  <div class="madde"><i>1</i><div>Hava peteğin üst kısmında toplanır; sıcak su oraya ulaşamaz, petek tam ısınmaz.</div></div>
+  <div class="madde"><i>2</i><div>Hava alındıktan sonra kombinin su basıncı da kontrol edilmeli.</div></div>
+</div>
+<div class="cta"><b>Sizde de oluyor mu? Bize mesajla yazın.</b><span>Kontrol ve servis için · link profilde</span></div>
+</body>
+</html>
