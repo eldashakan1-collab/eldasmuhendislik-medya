@@ -95,7 +95,9 @@ header p{margin:6px 0 0;opacity:.8;max-width:56ch}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn{font-weight:700;font-size:15px;border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid transparent}
 .ok{background:var(--green);color:#fff}.wa{background:#128C7E;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
-.wa-chip{text-decoration:none;display:inline-flex;align-items:center;border-color:#128C7E;color:light-dark(#0b6b5f,#6ee0c4)}.dark{background:var(--ink);color:var(--bg)}
+.wa-chip{text-decoration:none;display:inline-flex;align-items:center;border-color:#128C7E;color:light-dark(#0b6b5f,#6ee0c4)}.wa-chip:disabled{opacity:.45;cursor:not-allowed}
+.wabar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.walabel{font-size:13px;font-weight:700;color:var(--mute);margin-right:2px}
+.waparca{display:grid;gap:10px;border:1px solid #128C7E;border-radius:14px;padding:12px 14px;margin:0 0 16px}.dark{background:var(--ink);color:var(--bg)}
 .rev{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .revbox{display:none;gap:10px}.revbox.on{display:grid}
@@ -116,10 +118,11 @@ textarea{min-height:96px;line-height:1.4}
         <button class="chip" id="fNext" aria-pressed="true">Yaklaşanlar</button>
         <button class="chip" id="fWait" aria-pressed="false">Onay bekleyenler</button>
         <button class="chip" id="fAll" aria-pressed="false">Hepsi</button>
-        <a class="chip wa-chip" id="waListe" href="https://wa.me/" target="_blank" rel="noopener">Listeyi WhatsApp'ta gönder</a>
       </div>
       <span class="fresh" id="fresh">Yükleniyor…</span>
     </div>
+    <div class="wabar" id="waBar" role="group" aria-label="WhatsApp'ta gönder"></div>
+    <div class="waparca" id="waParca" hidden></div>
     <div id="list"><div class="empty">İçerikler yükleniyor…</div></div>
     <p class="howto">Onayla: içerik Buffer'a gönderilir ve saatinde otomatik yayınlanır. Revize iste: içerik bizde kalır (sıradaysa Buffer'da taslağa alınır); Claude bir sonraki çalışma penceresinde (Cuma 04:00, Cumartesi 02:00, Pazar 02:00) düzeltir ve yeni hâli buraya yeniden onaya gelir. Yayınlanana kadar her içerik için revize isteyebilirsiniz.</p>
   </section>
@@ -260,13 +263,49 @@ function waMetin(it){
   else s.push("","Görüşünüzü bu mesaja yanıt olarak yazabilirsiniz.");
   return s.join("\n");
 }
-function listeMetni(){
-  const today=iso(new Date()),ik={bekliyor:"⏳ bekliyor",revize:"✏️ revize",onaylandi:"✅ onaylandı",yayinlandi:"📢 yayınlandı"};
-  const l=items.filter(p=>p.tarih>=today).sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
-  const s=["*eldaş mühendislik · paylaşım takvimi*"];
-  l.forEach(p=>s.push(gunYazi(p.tarih)+" "+(p.saat||"")+" · "+kindOf(p)[1]+" · "+(p.baslik||"")+" · "+(ik[p.durum]||p.durum)));
-  if(!l.length)s.push("Yaklaşan içerik yok.");
+const DURUM_WA={bekliyor:"⏳ onay bekliyor",revize:"✏️ revize isteniyor",onaylandi:"✅ onaylandı",yayinlandi:"📢 yayınlandı"};
+const WA_SINIR=6000;let waAcik="";
+function waBlok(it,no,durumla){
+  const [,kname,ksub]=kindOf(it);
+  const s=["*"+no+") "+gunYazi(it.tarih)+" "+(it.saat||"")+" · "+kname+(ksub?" · "+ksub:"")+"*"];
+  if(it.baslik)s.push(it.baslik);
+  if(durumla||it.durum==="revize")s.push("Durum: "+(DURUM_WA[it.durum]||it.durum));
+  const md=(it.medya||[]).filter(x=>x&&x.raw);
+  md.forEach((x,i)=>s.push((md.length>1?(i+1)+". ":"")+(x.tip==="video"?"Video: ":"Görsel: ")+izle(x)));
+  if(it.aciklama)s.push("Açıklama:",it.aciklama);
+  if(it.durum==="yayinlandi"&&typeof it.link==="string"&&it.link.startsWith("https://"))s.push("Instagram: "+it.link);
   return s.join("\n");
+}
+function waParcalar(list,baslik,durumla){
+  const son="Görüşünüzü bu mesaja yanıt olarak yazabilirsiniz; içeriğin numarasını belirtmeniz yeterli.";
+  const kur=(g,k,n)=>{const s=["*eldaş mühendislik · "+baslik+"*"+(n>1?" · mesaj "+k+"/"+n:""),"",g.map(b=>b.metin).join("\n\n———\n\n")];if(k===n)s.push("",son);return s.join("\n")};
+  const gruplar=[];
+  list.forEach((p,i)=>{const b={no:i+1,metin:waBlok(p,i+1,durumla)},g=gruplar[gruplar.length-1];
+    if(g&&waLink(kur([...g,b],99,100)+"\n\n"+son).length<=WA_SINIR)g.push(b);else gruplar.push([b])});
+  return gruplar.map((g,i)=>({metin:kur(g,i+1,gruplar.length),ilk:g[0].no,son:g[g.length-1].no}));
+}
+function renderWa(today){
+  const yak=items.filter(p=>p.tarih>=today).sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
+  const ons=yak.filter(p=>p.durum==="bekliyor"||p.durum==="revize");
+  const bar=$("waBar"),pan=$("waParca");bar.textContent="";pan.textContent="";
+  bar.append(el("span","walabel","WhatsApp:"));
+  let acik=null;
+  [["tum","Tümünü gönder",yak,"paylaşım takvimi · "+yak.length+" içerik",true],["onaysiz","Tüm onaysızları gönder",ons,"onay bekleyen "+ons.length+" içerik",false]].forEach(([key,etiket,list,baslik,durumla])=>{
+    const yazi=etiket+" · "+list.length;
+    if(!list.length){const b=el("button","chip wa-chip",yazi);b.type="button";b.disabled=true;bar.append(b);return}
+    const parcalar=waParcalar(list,baslik,durumla);
+    if(parcalar.length===1){const a=el("a","chip wa-chip",yazi);a.href=waLink(parcalar[0].metin);a.target="_blank";a.rel="noopener";bar.append(a);return}
+    const b=el("button","chip wa-chip",yazi+" ▾");b.type="button";b.setAttribute("aria-expanded",String(waAcik===key));b.setAttribute("aria-controls","waParca");
+    b.onclick=()=>{waAcik=waAcik===key?"":key;renderWa(iso(new Date()))};bar.append(b);
+    if(waAcik===key)acik={parcalar,n:list.length};
+  });
+  pan.hidden=!acik;
+  if(acik){
+    pan.append(el("div","msg",acik.n+" içerik, bağlantı fazla uzamasın diye "+acik.parcalar.length+" mesaja bölündü. Mesajları sırayla aynı kişiye gönderin:"));
+    const act=el("div","actions");
+    acik.parcalar.forEach((p,i)=>{const a=el("a","btn wa",(i+1)+". mesaj · "+(p.ilk===p.son?p.ilk+". içerik":p.ilk+"–"+p.son+". içerikler"));a.href=waLink(p.metin);a.target="_blank";a.rel="noopener";act.append(a)});
+    pan.append(act);
+  }
 }
 function card(it){
   const [k,kname,ksub]=kindOf(it);
@@ -319,7 +358,7 @@ function render(){
   const uy=[];if(!CHANNEL)uy.push("Buffer'da Instagram kanalı henüz bağlanmadı: onay düğmesi kanal bağlanınca çalışacak. Revize şimdiden istenebilir.");
   if(list.some(p=>p.durum==="bekliyor"&&!hazir(p)))uy.push("Bazı içeriklerin yayın dosyaları henüz GitHub'a yüklenmedi.");
   $("uyari").textContent=uy.join(" ");$("uyari").classList.toggle("on",uy.length>0);
-  $("waListe").href=waLink(listeMetni());
+  renderWa(today);
   if(filter==="wait")list=list.filter(p=>p.durum==="bekliyor"||p.durum==="revize");
   if(filter==="next")list=list.filter(p=>p.tarih>=today);
   const box=$("list");box.textContent="";
