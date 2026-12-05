@@ -57,6 +57,17 @@ Teknik bilgi: yalnızca genel kabul görmüş, doğrulanabilir bilgi. Rakam, ora
 | Gardırop değişimi | mevsim geçişi: ısıtma ↔ soğutma | |
 | Nefes alan ev | havalandırma, klima | |
 
+## Gönderi serileri (Salı gönderi · Perşembe Story · Cuma karusel)
+Takvimin "Gönderi serileri" panelindeki (`gonderi_seri`) kayıtlar burada yaşar; kullanıcı serileri önce gelir, Claude serileri boşlukları doldurur. Aynı seri art arda iki slotta kullanılmaz (kullanıcı aksini yazmadıysa).
+| Seri | Kaynak | Biçim / gün | Fikirler (kullanıldıkça işaretle) |
+| --- | --- | --- | --- |
+| Konforun Anatomisi | Claude | Tek görsel, teknik çizim · Salı | ~~Duvarın arkası (8 Ara)~~ · Kombinin içi · Yerden ısıtmanın katmanları · Isı pompasının döngüsü · Klima iç/dış ünite |
+| Belirti → Neden | Claude | Story 1–2 kare · Perşembe | ~~Peteğin üstü soğuk (10 Ara)~~ · Kombi basıncı sık düşüyor · Klima su damlatıyor · Bir oda hep soğuk · Kombiden ses geliyor |
+| Karar Rehberi | Claude | Karusel 5–8 kare · Cuma | ~~Yerden ısıtma mı petek mi (11 Ara)~~ · Isı pompası mı kombi mi · Tadilatta tesisat ne zaman yenilenir · Klima seçerken nelere bakılır |
+
+### Kullanıcı serileri (takvim panelinden)
+Henüz yok. Eklendikçe: panel kaydı kimliği · seri adı · kullanıcının açıklaması (aynen) · tür ve günler · görsel dil · 4–6 fikir.
+
 ## Görsel dil rotasyonu
 1. Teknik çizim (blueprint): kâğıt zemin, ince siyah çizgi, etiket, kesikli gizli hat — 8 Ara
 2. Termal çizim: siyah zemin, ısı gradyanlı nesne, el yazısı notlar — 10 Ara

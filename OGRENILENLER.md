@@ -24,3 +24,13 @@ Nasıl çalışır:
 - Tarih: 6 Aralık 2026 · Kaynak: kullanıcının kararı
 - Kullanıcının sözü: "Önce github linkini ver onu kurayım sonra buffer link ver onu kurayım"
 - Kural: Eldaş içerikleri onaydan sonra Buffer'a gider (organizasyon `601afc83b22b7749ceb7dedb`, Instagram kanalı @eldasmuhendislikk). Metricool yalnızca Nöbetik içindir; Eldaş için Metricool aracı çağrılmaz. Buffer ücretsiz planında aynı anda 10 zamanlanmış gönderi sınırı olduğundan bu sınıra yaklaşınca kullanıcıya hatırlat.
+
+### 4. Onay almayan hiçbir şey paylaşılmaz
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının kararı
+- Kullanıcının sözü: "onay almayan hiç bir şeyi paylaşmasın"
+- Kural: Claude hiçbir koşulda Buffer'a (ya da Metricool'a) gönderi açmaz, zamanlamaz, taslak bile koymaz; test için de göndermez. Yayına giden tek yol, onay takvimindeki "Onayla" düğmesine iki kez dokunulmasıdır. Revize istenen içerik Buffer'da taslağa alınır. Pencerelerde yalnızca okuma (get_post, list_posts, list_channels) yapılır.
+
+### 5. Gönderi serileri de kullanıcının panelinden gelir
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "reels serilerinde olduğu gibi gönderi için de olsun, ne tür paylaşım yapacağını bilmesi için"
+- Kural: Her pencerede `gonderi_seri` koleksiyonu okunur; yeni/güncellenen kayıtlar STRATEJI.md "Gönderi serileri" bölümüne işlenir, `tur` alanına göre Salı/Perşembe/Cuma slotlarına dağıtılır ve kayıt `islendi` + `claude_notu` ile güncellenir. Kullanıcı serileri Claude'un serilerinden önce gelir.
