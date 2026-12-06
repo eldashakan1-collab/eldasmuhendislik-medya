@@ -49,7 +49,22 @@ Mevsim geçişlerinde animasyonlu kontrol listesi (en fazla 4 madde, rakam yok):
 Kampanya sekmesindeki geçerli cümleden ~15–20 sn kinetik tipografi Reels: cümle ya da maddeleri kelimesi kelimesine ekranda yazar ve seslendirme aynen okur; başka iddia yok; kapanışta küçük logo ve "link profilde". Panelde ayrı kart (6 Ara: pasif). Kurallar: STRATEJI.md "Kampanya serisi".
 
 ## Kullanıcı serileri (takvim panelinden)
-Henüz yok. Eklendikçe her biri için: panel kaydının kimliği · seri adı · kullanıcının açıklaması (aynen) · bizim biçim kararımız (görsel dil, karakter, açılış/kapanış) · 4–6 bölüm fikri · döngüdeki yeri.
+Eklendikçe her biri için: panel kaydının kimliği · seri adı · kullanıcının açıklaması (aynen) · bizim biçim kararımız (görsel dil, karakter, açılış/kapanış) · 4–6 bölüm fikri · döngüdeki yeri.
+
+### 5. "Hikaye" (panel: Hikaye format · `s-mxavzczmwnsq` · işlendi 7 Aralık 2026)
+- Kullanıcının açıklaması (aynen): "Bir hikaye oluştur bu diğer firmalar ile kıyas ya da eldaş mühendislik müşterilerini ile ilgili gibi bir hikaye gibi bir seri Sahada sık görünen hatalar vs de olabilir"
+- Biçim: ~30 sn, seslendirmeli **"iki daire, iki yol"** hikâyesi. Aynı gün taşınan iki komşu, aynı ihtiyaç; birinde sık yapılan bir hata, ötekinde doğrusu. Sonda tek cümlelik ders ve yorum sorusu.
+- Sınırlar (STRATEJI.md): kıyas firma adı, logo ya da "diğer firmalar" imasıyla yapılmaz; "acele/plansız iş" ile "planlı iş" karşılaştırılır, rakip kötülenmez. Daireler kurgusal örnektir (A dairesi / B dairesi), gerçek müşteri ya da Eldaş projesi gibi sunulmaz; müşteri adı, yorum, rakam yok. Gerçek müşteri hikâyesi yalnızca kullanıcı izinli olarak verirse kullanılır.
+- Görsel dil: **bölünmüş ekran ev kesiti** — çizim kartında yan yana iki daire (sol A, sağ B), üstte küçük daire etiketleri, odalarda sıcak/soğuk renk tonu (soğuk oda açık mavi, ılık oda açık turuncu). Kahraman **Termo** (oda termostatı): her dairede bir Termo; üşüyen/terleyen/gülümseyen yüz. Damla gerekirse yan karakter. Başlık sekmesi: "HİKAYE · BÖLÜM N".
+- Fikirler: ~~Termostat nereye takılır? (16 Ara)~~ · Petek önüne kanepe/perde · Tadilatta tesisatı en sona bırakmak · Bakımı ilk soğuğa bırakmak · Bir oda hep soğuk: balans ayarı (DA'daki fikirle çakışırsa yalnız birinde) · Tatile çıkarken ısıtmayı tamamen kapatmak mı, düşürmek mi?
+- Döngüdeki yeri: haftada 1, **Çarşamba 19:00** (Cumartesi slotunu Duvarın Arkası ve Teknik dönüşümlü kullanır).
+
+### 6. "Teknik" (panel: Teknik · `s-mxaw1nu0e4gh` · işlendi 7 Aralık 2026)
+- Kullanıcının açıklaması (aynen): "Teknik bilgi veren damlanın yolculuğunda olduğu gibi animasyonla anlatan bir seri olsun örnek ; yoğuşmalı kombi ve yoğuşmasız kombi arasındaki fark animasyonu ya da yerden ısıtma nedir ya da kombi bakımı nasıl yapılır ne ile yarar vs"
+- Biçim: ~30 sn, seslendirmeli, Damla ve Termo'lu düz vektör animasyon; Duvarın Arkası'ndan farkı: evin içinde yolculuk değil, **cihazın ya da katmanın içine yakın plan** ("nasıl çalışır / farkı ne"). Parçalar küçük JetBrains Mono etiketlerle adlandırılır (rakam, derece, yüzde yok).
+- Görsel dil: **etiketli kesit yakın plan** — çizim kartında tek cihaz büyük, gövdesi açılır, iç parçalar sırayla belirir; gerekirse kart ikiye bölünüp iki seçenek yan yana karşılaştırılır. Başlık sekmesi: "TEKNİK · BÖLÜM N". Yeni yan karakter **Buhar** (baca gazındaki su buharı): yarı saydam beyaz bulut, iki nokta göz; soğuk yüzeye değince Damla'ya dönüşür.
+- Fikirler: ~~Yoğuşmalı mı, yoğuşmasız mı? (19 Ara)~~ · Yerden ısıtma nedir: katmanlar ve düşük sıcaklık · Kombi bakımında neler yapılır, ne işe yarar · Genleşme tankı ne işe yarar · Termostatik vana nasıl çalışır · Isı pompası havadan ısıyı nasıl alır (DA'daki "kurye" fikriyle çakışırsa yalnız birinde)
+- Döngüdeki yeri: 2 haftada 1 (Reels 0.5'likleri arasında `olusturma` sırasıyla 2. → **tek ISO haftaları**), **Cumartesi 10:00**. Çift haftalarda Cumartesi'yi Duvarın Arkası alır.
 
 ## Seslendirme
 - Sıra (kullanıcı kuralı): **önce ElevenLabs, olmazsa Speko, o da olmazsa yalnızca efekt sesi.** Bir bölümde tek sağlayıcı.

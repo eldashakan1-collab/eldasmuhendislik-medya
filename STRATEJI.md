@@ -37,7 +37,7 @@ Her gönderinin ve karusel karesinin (reklam dahil) en altında 112 px beyaz şe
 - **En fazla 5 hashtag**, açıklamanın sonunda.
 - Çağrı: "link profilde". Story'de çıkartma yok (Buffer'ın otomatik yayınında anket/soru çıkartması yok), çağrı metinle yapılır.
 - **Görsel dil ve metafor dönüşümlü**: aynı haftada aynı görsel dil yok, art arda aynı zemin yok; kullanılan metafor 6 hafta tekrar edilmez.
-- **Higgsfield desteği (kullanıcı kararı, 6 Aralık 2026):** higgsfield.ai bağlıysa ve kredi varsa her içerikte destek olarak kullanılır: sahne ve arka plan görselleri, mekân/ürün görüntüleri, Reels için kısa video plakaları. Yazı, logo, rakam ve kampanya cümlesi görüntüye ürettirilmez; tasarımın HTML katmanında eklenir (Türkçe karakter bozulmasın). Üretilen görüntü gerçek bir Eldaş projesi, müşterisi ya da çalışanı gibi sunulmaz; tanınabilir gerçek kişi, başka firmanın logosu ya da ürün markası yok. Aynı üretim çağrısı tekrarlanmaz (kredi). Higgsfield bağlı değilse ya da kredi yoksa içerik çizim/tipografiyle üretilir ve raporda bir kez belirtilir.
+- **Higgsfield desteği (kullanıcı kararı, 6 Aralık 2026):** higgsfield.ai bağlıysa ve kredi varsa her içerikte destek olarak kullanılır: sahne ve arka plan görselleri, mekân/ürün görüntüleri, Reels için kısa video plakaları. Yazı, logo, rakam ve kampanya cümlesi görüntüye ürettirilmez; tasarımın HTML katmanında eklenir (Türkçe karakter bozulmasın). Üretilen görüntü gerçek bir Eldaş projesi, müşterisi ya da çalışanı gibi sunulmaz; tanınabilir gerçek kişi, başka firmanın logosu ya da ürün markası yok. Aynı üretim çağrısı tekrarlanmaz (kredi). Higgsfield bağlı değilse ya da kredi yoksa içerik çizim/tipografiyle üretilir ve raporda bir kez belirtilir. **Durum (7 Aralık 2026):** hesap ücretsiz planda; 9,88 kredi olsa da görsel üretimi "Requires basic plan or higher" hatası veriyor (gpt_image_2_6 ve recraft_v4_1 denendi, ücret kesilmedi). Plan yükseltilene kadar üretim denenmez; `balance` sonucunda "Plan: free" görünüyorsa Higgsfield atlanır.
 - Yapay zekâ görseli ya da videosu kullanılan içeriğin takvim belgesine `yapayZeka: true` yazılır; sayfa Buffer'a `isAiGenerated: true` gönderir ve Instagram etiketler. Yalnızca çizim/tipografi ise alan yazılmaz (`false`).
 - Gerçek proje fotoğrafı gerekiyorsa kullanıcıdan istenir; yapay zekâ görseli gerçek proje diye sunulmaz.
 
@@ -49,7 +49,7 @@ Her gönderinin ve karusel karesinin (reklam dahil) en altında 112 px beyaz şe
 | Güneşte ısınmış kum | yerden ısıtma: ısı tabandan, eşit | 11 Ara 2026 karusel |
 | Şömine başı | petek: noktasal ısı, hızlı tepki | 11 Ara 2026 karusel |
 | Damla'nın yolculuğu | kapalı devre ısıtma döngüsü | 12 Ara 2026 Reels |
-| Kampanya maddeleri (büyük tipografi, onay işaretli liste) | Kampanya serisi | 10 Ara 2026 gönderi (Karta 12 taksit) |
+| Kampanya maddeleri (büyük tipografi, onay işaretli liste) | Kampanya serisi | 10 Ara 2026 gönderi (Karta 12 taksit) · 15 Ara 2026 gönderi (Ücretsiz keşif; mavi-beyaz reklam tarzı, Canva DAHc_Xiogp8) |
 | Kalp ve damarlar | kombi / merkezi sistem ve borular | |
 | Orkestra şefi | termostat, merkezi ısıtma kontrolü | |
 | Terazi | balans ayarı, ısının odalara eşit dağılması | |
