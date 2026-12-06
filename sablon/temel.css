@@ -37,9 +37,11 @@ body { position: relative; overflow: hidden; font-family: var(--govde); color: v
 .soguk { color: var(--soguk); }
 
 /* Marka şeridi (kullanıcı kararı, 6 Aralık 2026): her gönderinin (reklam dahil) en altında beyaz şerit,
-   solda logo işareti + "eldaş mühendislik", sağda web adresi. Yükseklik 112 px; içerik bu alana girmez. */
+   solda logo işareti + "eldaş mühendislik", sağda web adresi ve altında telefon (0507 670 14 07). Yükseklik 112 px; içerik bu alana girmez. */
 .marka-serit { position: absolute; left: 0; right: 0; bottom: 0; height: 112px; background: #FFFFFF; display: flex; align-items: center;
   gap: 18px; padding: 0 64px; border-top: 1px solid #E6E2DA; z-index: 5; }
 .marka-serit img { width: 58px; height: auto; display: block; }
 .marka-serit span { font-family: var(--baslik); font-weight: 700; font-size: 32px; letter-spacing: -.01em; color: #111111; }
-.marka-serit em { margin-left: auto; font-style: normal; font-family: var(--govde); font-weight: 600; font-size: 24px; color: #55524D; }
+.marka-serit .iletisim { margin-left: auto; display: grid; justify-items: end; gap: 4px; line-height: 1.1; }
+.marka-serit em { font-style: normal; font-family: var(--govde); font-weight: 600; font-size: 24px; color: #55524D; }
+.marka-serit b { font-family: var(--baslik); font-weight: 700; font-size: 28px; letter-spacing: .01em; color: #111111; }
