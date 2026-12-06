@@ -66,6 +66,7 @@ Nasıl çalışır:
 - Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
 - Kullanıcının sözü: "Reelste başlık kısmını değiştir kendimize özgü olsun"
 - Kural: Reels başlığında referanstaki lacivert bant/amber satır ve üstteki marka hapı kullanılmaz. Bizim başlığımız: siyah dosya sekmeli kart, sekmede mono yazıyla seri adı ve bölüm, Outfit 900 cümle düzeninde iki satır (2. satır sıcaktan soğuğa renk geçişli), kartın içinde "eldaş mühendislik" imzası (reels/BOLUMLER.md "Sabitler"). Referanstan yalnızca krem zemin, çerçeveli çizim kartı ve alt hap kalır.
+- Güncelleme (7 Aralık 2026) · Kullanıcının sözü: "Yolculuğu kısmındaki renkleri kullanma tek renk kullan kurumsal olsun görüntü" → başlığın 2. satırı tek renk turuncu #EE7B30; renk geçişi (gradyan) yazılarda kullanılmaz.
 
 ### 12. Reklam gönderileri Canva'da, gönderilen reklam örnekleri tarzında
 - Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajları
@@ -75,4 +76,5 @@ Nasıl çalışır:
 ### 13. Her gönderide altta marka şeridi
 - Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
 - Kullanıcının sözü: "paylaşılan postlarda alt kısımda reklam dahil bir şerit üstünde eldaş mühendislik ve logosu olsun"
-- Kural: Her gönderi ve karusel karesinin (reklam dahil) en altında beyaz marka şeridi: logo işareti + "eldaş mühendislik" + eldasmuhendislik.com.tr (STRATEJI.md "Marka şeridi"). Story ve Reels'te yok. Telefon/adres kullanıcı isterse eklenir.
+- Kural: Her gönderi ve karusel karesinin (reklam dahil) en altında beyaz marka şeridi: logo işareti + "eldaş mühendislik" + eldasmuhendislik.com.tr (STRATEJI.md "Marka şeridi"). Story ve Reels'te yok.
+- Güncelleme (7 Aralık 2026) · Kullanıcının sözü: "Web adresinin altına şu telefon numarası ekli olsun her zaman 05076701407" → şeritte web adresinin altında HER ZAMAN **0507 670 14 07** yazar (Canva reklamları dahil). Adres eklenmez.
