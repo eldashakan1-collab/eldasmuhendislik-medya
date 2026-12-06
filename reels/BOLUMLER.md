@@ -10,6 +10,9 @@ Haftalık bölüm sayısı, Reels serileri panelindeki açık serilerin sıklık
 5. Reels görsel dilleri (hepsi düz vektör animasyon; aynı haftanın iki Reels'i farklı dilde): Duvarın Arkası = karakterli kesit (Damla, açılan duvar) · Usta Sözlüğü = kinetik tipografi + mini sahne · Mevsim Ayarı = animasyonlu kontrol listesi · Kampanya = büyük tipografi + ikon (kampanya cümlesi). Yeni seri bunlardan farklı bir dil alır: izometrik ev kesiti ya da teknik çizim (blueprint) çizgi animasyonu.
 6. Dört haftada bir Buffer'daki Reels verisine bak (get_aggregated_post_metrics ya da list_posts includeMetrics: izlenme, kaydetme, paylaşım, yorum); en zayıf seriyi kullanıcıya rapor et, kendiliğinden silme. Çarşamba 19:00 ile Cumartesi 10:00'ın sonuçlarını da karşılaştır ve saat önerisini rapora ekle.
 
+## Reels tarzı: kullanıcının referans fotoğrafı (kullanıcı kararı, 6 Aralık 2026)
+Kullanıcı "reelsler fotoğrafta attığım tarzda olsun" dedi; fotoğraf bu konuşmaya ulaşmadı, yeniden istendi. Fotoğraf gelince tarz tarifi (renk, çizim/çekim dili, yazı yerleşimi, kurgu temposu) buraya yazılır ve aşağıdaki sabitler ona göre güncellenir. O zamana kadar aşağıdaki sabitler geçerli. Higgsfield bağlı ve kredi varsa Reels'te sahne/video plakası olarak kullanılır (STRATEJI.md "Higgsfield desteği").
+
 ## Sabitler (tüm seriler)
 - Çizim dili: düz vektör, siyah dış hat (4–6 px), kâğıt zemin #F3F0EA + ızgara, tuğla dokulu kesit duvar #E6E0D4; termal renkler yalnızca ısıyı anlatırken (sıcak #E8590C, soğuk #1C7ED6).
 - Açılış (0–4,5 sn): üstte mono etiket "SERİ · BÖLÜM N", altında Outfit 800 başlık (2 satır); Duvarın Arkası'nda imza hareketi: duvar iki kanat gibi açılır, tesisat görünür.

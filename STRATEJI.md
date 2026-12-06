@@ -34,8 +34,9 @@ Teknik bilgi: yalnızca genel kabul görmüş, doğrulanabilir bilgi. Rakam, ora
 - **En fazla 5 hashtag**, açıklamanın sonunda.
 - Çağrı: "link profilde". Story'de çıkartma yok (Buffer'ın otomatik yayınında anket/soru çıkartması yok), çağrı metinle yapılır.
 - **Görsel dil ve metafor dönüşümlü**: aynı haftada aynı görsel dil yok, art arda aynı zemin yok; kullanılan metafor 6 hafta tekrar edilmez.
-- `isAiGenerated: false` (çizim/tipografi; gerçekçi fotoğraf, video ya da gerçek kişiyi taklit eden ses yok). Gerçekçi yapay zekâ görseli kullanılırsa `true`.
-- Gerçekçi fotoğraf üretilmez; gerçek proje fotoğrafı gerekiyorsa kullanıcıdan istenir.
+- **Higgsfield desteği (kullanıcı kararı, 6 Aralık 2026):** higgsfield.ai bağlıysa ve kredi varsa her içerikte destek olarak kullanılır: sahne ve arka plan görselleri, mekân/ürün görüntüleri, Reels için kısa video plakaları. Yazı, logo, rakam ve kampanya cümlesi görüntüye ürettirilmez; tasarımın HTML katmanında eklenir (Türkçe karakter bozulmasın). Üretilen görüntü gerçek bir Eldaş projesi, müşterisi ya da çalışanı gibi sunulmaz; tanınabilir gerçek kişi, başka firmanın logosu ya da ürün markası yok. Aynı üretim çağrısı tekrarlanmaz (kredi). Higgsfield bağlı değilse ya da kredi yoksa içerik çizim/tipografiyle üretilir ve raporda bir kez belirtilir.
+- Yapay zekâ görseli ya da videosu kullanılan içeriğin takvim belgesine `yapayZeka: true` yazılır; sayfa Buffer'a `isAiGenerated: true` gönderir ve Instagram etiketler. Yalnızca çizim/tipografi ise alan yazılmaz (`false`).
+- Gerçek proje fotoğrafı gerekiyorsa kullanıcıdan istenir; yapay zekâ görseli gerçek proje diye sunulmaz.
 
 ## Metafor kütüphanesi (yenilerini ekle; kullanılanı tarihle işaretle)
 | Metafor | Ne anlatır | Kullanıldı |

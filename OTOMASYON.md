@@ -68,7 +68,8 @@ Her yeni işe başlamadan önce `TZ=Europe/Istanbul date` ile saati kontrol et. 
 ## Pencere içindeki adımlar
 0. Saat kontrolü (yukarıdaki kurallar).
 1. **Depo**: list_repos → depo varsa add_repo (owner "eldashakan1-collab", repo "eldasmuhendislik-medya", access "push") ve /home/claude/eldasmuhendislik-medya'ya `git clone`; git user.name "Claude", user.email "noreply@anthropic.com". Depo yoksa ya da klonlanamıyorsa kurallar, fontlar ve araçlar elde olmadığı için içerik ÜRETME: kullanıcıya tek kısa mesajla depoyu açmasını hatırlat (link: https://github.com/new?name=eldasmuhendislik-medya&visibility=public) ve dur.
-2. **OGRENILENLER.md**'yi oku (önce), sonra STRATEJI.md, reels/BOLUMLER.md, bu dosya. Fontlar depoda (`fontlar/`), Playwright Chrome: /usr/bin/google-chrome.
+2. **Higgsfield**: ToolSearch ile "higgsfield" ara; araçlar geliyorsa kalan krediyi kontrol et ve bu pencerede STRATEJI.md "Higgsfield desteği"ne göre kullan. Bağlantı oturum istiyorsa ya da kredi yoksa Higgsfield'siz devam et, raporda bir kez "Higgsfield kullanılamadı: <neden>" yaz.
+   **OGRENILENLER.md**'yi oku (önce), sonra STRATEJI.md, reels/BOLUMLER.md, bu dosya. Fontlar depoda (`fontlar/`), Playwright Chrome: /usr/bin/google-chrome.
 3. **Takvimi oku**: `icerik`, `kampanya`, `reels_seri`, `gonderi_seri` koleksiyonlarının tamamı (db_list ya da db_query, slug yukarıda).
 4. **Buffer kanalı** yoksa bul (Bağlantılar bölümü). Bulunca sayfayı güncelle ve rapor gönder.
 5. **YAYIN DURUMU**: `durum == "onaylandi"` ve tarihi/saati geçmiş belgelerin `buffer` kimliklerini get_post ile oku. status "sent" ise `durum:"yayinlandi"` yaz; sonuçta instagram.com bağlantısı varsa `link` alanına koy (Story'de link olmaz). **Başarılı yayın için mesaj gönderme** (kullanıcı yayın bildirimi istemiyor). status "error" ise belgeyi `durum:"bekliyor"`a çevirme, `not`a hatayı yaz ve kullanıcıya kısa bir hata mesajı gönder (bu bir hata bildirimidir).

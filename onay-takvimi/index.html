@@ -212,7 +212,7 @@ function assetsFor(it,i){
 function postFor(it,i){
   const story=it.tur==="STORY",time=story?addMin(it.saat,5*i):it.saat;
   const type=story?"story":(it.tur==="REEL"?"reel":"post");
-  const p={channelId:CHANNEL,schedulingType:"automatic",mode:"customScheduled",dueAt:it.tarih+"T"+time+":00+03:00",assets:assetsFor(it,i),metadata:{instagram:{type,shouldShareToFeed:true,isAiGenerated:false}}};
+  const p={channelId:CHANNEL,schedulingType:"automatic",mode:"customScheduled",dueAt:it.tarih+"T"+time+":00+03:00",assets:assetsFor(it,i),metadata:{instagram:{type,shouldShareToFeed:true,isAiGenerated:it.yapayZeka===true}}};
   if(!story)p.text=it.aciklama||"";
   return p;
 }
@@ -334,6 +334,7 @@ function card(it){
   });
   body.append(strip);
   const tx=el("div","text");
+  if(it.yapayZeka===true)tx.append(el("div","kucuk","Yapay zekâ destekli görsel/video: Instagram'da \"Yapay zekâ bilgisi\" etiketiyle yayınlanır."));
   if(it.not){const n=linkified((it.durum==="revize"?"Revize notunuz: ":"Not: ")+it.not,"note"+(it.durum==="revize"?" rev":""));tx.append(n)}
   if(typeof it.altyazili==="string"&&it.altyazili.startsWith("https://")&&!(it.not||"").includes(it.altyazili)){const a=el("a","golink","Altyazılı sürüm (OpusClip) ↗");a.href=it.altyazili;a.target="_blank";a.rel="noopener";tx.append(a)}
   if(it.aciklama){const cap=el("div","cap",it.aciklama);tx.append(cap);if(it.aciklama.length>300){const m=el("button","more","Tamamını göster");m.type="button";m.onclick=()=>{cap.classList.toggle("open");m.textContent=cap.classList.contains("open")?"Kısalt":"Tamamını göster"};tx.append(m)}}

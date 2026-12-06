@@ -50,3 +50,13 @@ Nasıl çalışır:
 - Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
 - Kullanıcının sözü: "Reklam kısmındaki bilgiler ile bir seri de o gelsin sadece kampanya içerikli olsun"
 - Kural: Kampanya sekmesindeki geçerli cümleler YALNIZCA "Kampanya" serisinde, kelimesi kelimesine kullanılır (STRATEJI.md "Kampanya serisi"); diğer seriler öğretici kalır. Seri iki panelde de kart olarak durur (gönderi: haftada 1 tek görsel, açık; Reels: kapalı). Geçerli kampanya yoksa seri o hafta üretilmez. Yazım hatası şüphesi olan madde ("%10 A varan indirim") kullanıcı yanıtlayana kadar kullanılmaz.
+
+### 9. Higgsfield'den destek alınır (hak varsa)
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Her içerik üretilen higgsfield.ai de hakkım varsa ordan destek olarak yap"
+- Kural: Her içerikte higgsfield.ai bağlıysa ve kredi varsa sahne/arka plan görseli, mekân/ürün görüntüsü ya da Reels video plakası için kullanılır (STRATEJI.md "Higgsfield desteği"). Yazı, logo, rakam ve kampanya cümlesi HTML katmanında eklenir. Yapay zekâ görseli kullanılan içerikte takvim belgesine `yapayZeka: true` yazılır (Instagram'da etiketlenir); görüntü gerçek Eldaş projesi gibi sunulmaz. 6 Aralık'ta bağlantı oturum istedi; kullanıcı giriş yapana kadar Higgsfield'siz üretilir.
+
+### 10. Reels, kullanıcının gönderdiği fotoğraftaki tarzda olur
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "reelsler fotoğrafta attığım tarzda olsun"
+- Kural: Reels'in görsel tarzı kullanıcının referans fotoğrafından alınır (reels/BOLUMLER.md "Reels tarzı"). Fotoğraf henüz ulaşmadı; gelince tarz tarifi yazılır, mevcut Reels bu tarzda yenilenir ve sonraki bütün Reels buna uyar.
