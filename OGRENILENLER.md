@@ -39,3 +39,14 @@ Nasıl çalışır:
 - Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
 - Kullanıcının sözü: "Reels sayısını haftada 2 ye çıkar"
 - Kural: Her hafta iki Reels üretilir: **Çarşamba 19:00** (belge `YYYY-MM-DD-1900`) ve **Cumartesi 10:00** (`YYYY-MM-DD-1000`). Gün ve saat kullanıcı söylemediği için Claude'un seçimidir (Reels'ler 3–4 gün arayla, iki farklı saat); kullanıcı değiştirirse bu madde güncellenir. İkisi de seslendirmeli, ~30 sn, düz vektör animasyon. Aynı haftanın iki Reels'i farklı seriden ve farklı Reels görsel dilinden olur; art arda iki bölüm aynı seriden gelmez. Haftalık Buffer gönderisi 6'ya çıktı (Story'nin iki karesi ayrı sayılır): ücretsiz plandaki 10 zamanlanmış gönderi sınırı yaklaşık 1,5 haftalık onaya denk gelir; sınıra yaklaşınca kullanıcıya hatırlat.
+- Güncelleme (6 Aralık 2026 akşamı): haftalık Reels sayısı artık Reels serilerinin sıklıklarından çıkar (kural 7). Ayar: Hikaye format haftada 1 + Duvarın Arkası 2 haftada 1 + Teknik 2 haftada 1 = haftada 2 (Cumartesi 10:00, Çarşamba 19:00).
+
+### 7. Her serinin haftalık sayısı panelden seçilir
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Her reels ve post için haftada kaç tane paylaşacağını da seçebileyim seri kısmından"
+- Kural: Haftalık plan sabit ritimden değil, takvimin seri panellerindeki açık serilerin `haftalik` değerlerinden çıkar (0.5 = 2 haftada 1, 1–7). Gün ve saatler OTOMASYON.md "Haftalık plan" slot tablosundan. Claude sıklığı ve aktifliği asla kendisi değiştirmez. Sıklık düşerse plan dışı kalan, yarından sonraki `bekliyor` içerikler takvimden çıkarılır ve raporlanır; onaylı ya da yayınlanmış içeriğe dokunulmaz. Toplam Buffer gönderisi 10 sınırına yaklaşınca kullanıcıya hatırlatılır.
+
+### 8. Kampanya bilgileriyle ayrı bir seri: yalnızca kampanya içeriği
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Reklam kısmındaki bilgiler ile bir seri de o gelsin sadece kampanya içerikli olsun"
+- Kural: Kampanya sekmesindeki geçerli cümleler YALNIZCA "Kampanya" serisinde, kelimesi kelimesine kullanılır (STRATEJI.md "Kampanya serisi"); diğer seriler öğretici kalır. Seri iki panelde de kart olarak durur (gönderi: haftada 1 tek görsel, açık; Reels: kapalı). Geçerli kampanya yoksa seri o hafta üretilmez. Yazım hatası şüphesi olan madde ("%10 A varan indirim") kullanıcı yanıtlayana kadar kullanılmaz.

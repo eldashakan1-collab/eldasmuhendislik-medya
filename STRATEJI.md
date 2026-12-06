@@ -12,7 +12,7 @@ Kaynak: kullanıcının brief'i (5 Aralık 2026). Bu dosya ile çelişen bir kur
 1. Yaklaşık 20 yıllık tecrübe
 2. 1000'den fazla mutlu müşteri (görselde "1000+")
 3. 10'dan fazla marka ve ürün seçeneği (görselde "10+")
-4. Onay takvimindeki **Kampanya bilgileri** panelinde (`kampanya` koleksiyonu) yazan cümleler: yalnızca `aktif: true` olanlar ve yayın günü `baslangic`–`bitis` aralığındaysa; **kelimesi kelimesine**. Kullanıldığı içeriğin kimliği o kampanya belgesinin `kullanim` dizisine eklenir.
+4. Onay takvimindeki **Kampanya bilgileri** panelinde (`kampanya` koleksiyonu) yazan cümleler: yalnızca `aktif: true` olanlar ve yayın günü `baslangic`–`bitis` aralığındaysa; **kelimesi kelimesine**, YALNIZCA Kampanya serisinde (aşağıda). Kullanıldığı içeriğin kimliği o kampanya belgesinin `kullanim` dizisine eklenir.
 
 Bunların dışında hiçbir iddia, rakam, yüzde, süre, fiyat, taksit, garanti, indirim, müşteri yorumu, referans/proje adı, sertifika, yetki belgesi, marka bayiliği uydurulmaz. Kullanıcının mesajındaki "12 taksit, 10 yıl işçilik garantisi" yalnızca bir ÖRNEKTİR; panelde yazmıyorsa kullanılmaz.
 
@@ -57,16 +57,28 @@ Teknik bilgi: yalnızca genel kabul görmüş, doğrulanabilir bilgi. Rakam, ora
 | Gardırop değişimi | mevsim geçişi: ısıtma ↔ soğutma | |
 | Nefes alan ev | havalandırma, klima | |
 
-## Gönderi serileri (Salı gönderi · Perşembe Story · Cuma karusel)
-Takvimin "Gönderi serileri" panelindeki (`gonderi_seri`) kayıtlar burada yaşar; kullanıcı serileri önce gelir, Claude serileri boşlukları doldurur. Aynı seri art arda iki slotta kullanılmaz (kullanıcı aksini yazmadıysa).
+## Gönderi serileri (sıklık, tür ve aç/kapa takvimin panelinden)
+Takvimin "Gönderi serileri" panelindeki (`gonderi_seri`) kayıtlar burada yaşar; her serinin haftalık sayısı paneldeki sıklıktır (`haftalik`), pasif seri üretilmez, günler OTOMASYON.md "Haftalık plan" tablosundan gelir. Aynı seri art arda iki slotta kullanılmaz (kullanıcı aksini yazmadıysa).
 | Seri | Kaynak | Biçim / gün | Fikirler (kullanıldıkça işaretle) |
 | --- | --- | --- | --- |
-| Konforun Anatomisi | Claude | Tek görsel, teknik çizim · Salı | ~~Duvarın arkası (8 Ara)~~ · Kombinin içi · Yerden ısıtmanın katmanları · Isı pompasının döngüsü · Klima iç/dış ünite |
-| Belirti → Neden | Claude | Story 1–2 kare · Perşembe | ~~Peteğin üstü soğuk (10 Ara)~~ · Kombi basıncı sık düşüyor · Klima su damlatıyor · Bir oda hep soğuk · Kombiden ses geliyor |
+| Kampanya | Kampanya sekmesi | Paneldeki tür (6 Ara: tek görsel) · haftada 1 | Kampanya maddeleri dönüşümlü (aşağıda "Kampanya serisi") |
+| Konforun Anatomisi (6 Ara: kullanıcı pasif yaptı) | Claude | Tek görsel, teknik çizim · Salı | ~~Duvarın arkası (8 Ara)~~ · Kombinin içi · Yerden ısıtmanın katmanları · Isı pompasının döngüsü · Klima iç/dış ünite |
+| Belirti → Neden (6 Ara: kullanıcı pasif yaptı) | Claude | Story 1–2 kare · Perşembe | ~~Peteğin üstü soğuk (10 Ara)~~ · Kombi basıncı sık düşüyor · Klima su damlatıyor · Bir oda hep soğuk · Kombiden ses geliyor |
 | Karar Rehberi | Claude | Karusel 5–8 kare · Cuma | ~~Yerden ısıtma mı petek mi (11 Ara)~~ · Isı pompası mı kombi mi · Tadilatta tesisat ne zaman yenilenir · Klima seçerken nelere bakılır |
 
 ### Kullanıcı serileri (takvim panelinden)
 Henüz yok. Eklendikçe: panel kaydı kimliği · seri adı · kullanıcının açıklaması (aynen) · tür ve günler · görsel dil · 4–6 fikir.
+
+## Kampanya serisi (kullanıcı kararı, 6 Aralık 2026)
+Takvimin Kampanya sekmesindeki cümlelerle, YALNIZCA kampanya içeriği üreten seri. Sıklığı ve türü seri panellerindeki "Kampanya" kartlarından seçilir (gönderi panelinde tür, Reels panelinde ayrı kart).
+- Kaynak: o tarihte geçerli `kampanya` kayıtları (`aktif`, `baslangic` ≤ yayın günü ≤ `bitis`). Geçerli kayıt yoksa o hafta üretilmez.
+- Ana mesaj: kampanya cümlesi ya da cümlenin virgülle ayrılmış maddelerinden biri/birkaçı, **kelimesi kelimesine** (kelime eklenmez, çıkarılmaz, rakam değiştirilmez; yalnızca büyük/küçük harf ve satır bölme serbest). Maddeler dönüşümlü: aynı madde art arda iki kampanya içeriğinde ana mesaj olmaz.
+- Destek olarak yalnızca "Doğrulanmış iddialar" 1–3 kullanılabilir; başka iddia, rakam, süre, yorum yok.
+- Yazım hatası şüphesi olan madde (ör. "nakit ödemede %10 A varan indirim") kullanıcı düzeltene ya da yanıtlayana kadar kullanılmaz; kullanıcıya bir kez sorulur.
+- Görsel: büyük tipografi (görsel dil 5) ağırlıklı; marka renkleri, küçük logo, termal vurgu yalnızca küçük öğede. Aynı hafta başka bir içerikte büyük tipografi kullanılmaz.
+- Açıklama: kanca cümle, kampanya cümlesi aynen, çağrı ("Keşif ve bilgi için: link profilde" ya da "mesajla yazın"), iddiasız yorum sorusu (ör. "Aklınıza takılan bir şey varsa yorumlara yazın 👇"), en fazla 5 hashtag.
+- Reels: ~15–20 sn kinetik tipografi; seslendirme cümleyi aynen okur; kapanışta logo ve çağrı.
+- Kullanılan içeriğin kimliği kampanya kaydının `kullanim` dizisine eklenir.
 
 ## Görsel dil rotasyonu
 1. Teknik çizim (blueprint): kâğıt zemin, ince siyah çizgi, etiket, kesikli gizli hat — 8 Ara
@@ -81,20 +93,12 @@ Henüz yok. Eklendikçe: panel kaydı kimliği · seri adı · kullanıcının a
 10. Önce/sonra şeması: eski sistem → yeni sistem (şematik)
 Yeni içerikten önce `gorseller/` ve `tasarim/` arşivine bak; benzer kalıp varsa değiştir.
 
-## Haftalık ritim (Europe/Istanbul)
-| Gün | İçerik | Saat |
-| --- | --- | --- |
-| Salı | Gönderi (tek görsel; gerekirse kısa karusel) | 10:00 |
-| Çarşamba | Seslendirmeli Reels (~30 sn, düz vektör animasyon) | 19:00 |
-| Perşembe | Story, 1–2 kare | 19:00 (2. kare 19:05) |
-| Cuma | Kaydırmalı gönderi (karusel, 5–8 kare) | 10:00 |
-| Cumartesi | Seslendirmeli Reels (~30 sn, düz vektör animasyon) | 10:00 |
-
-Reels haftada 2 (kullanıcı kararı, 6 Aralık 2026; gün ve saat Claude'un önerisi). Aynı haftanın iki Reels'i farklı seriden ve farklı Reels görsel dilinden olur (reels/BOLUMLER.md). Haftada 6 Buffer gönderisi var (Story'nin her karesi ayrı sayılır).
+## Haftalık plan
+Haftalık içerik sayısı ve türleri seri panellerindeki sıklıklardan çıkar; gün ve saatler OTOMASYON.md "Haftalık plan" tablosunda (kullanıcı kararı, 6 Aralık 2026). 6 Aralık ayarı: haftada 2 Reels (Cumartesi 10:00, Çarşamba 19:00), 1 kampanya gönderisi (Salı 10:00), 1 karusel (Cuma 10:00); Story ve kampanya dışı tek görsel gönderi yok (seriler pasif). Story'nin her karesi Buffer'da ayrı gönderi sayılır.
 
 ## İçerik karışımı
 - Yaklaşık %40 öğretici (nasıl çalışır, belirti → neden), %25 karar rehberi (yeni yapı / yenileme seçimi), %20 marka ve hizmet (projelendirme, montaj, teknik hizmet; yalnızca doğrulanmış iddialarla), %15 mevsimsel.
-- Kampanya bilgisi varsa geçerlilik aralığında en az 2 içerikte (biri tercihen Salı gönderisi) kelimesi kelimesine kullan.
+- Kampanya cümleleri yalnızca Kampanya serisinde kullanılır; diğer seriler öğretici kalır, kampanya cümlesi taşımaz.
 - Mevsim: Aralık–Şubat ısıtma (kombi, petek, yerden ısıtma, doğalgaz güvenliği); Mart–Mayıs geçiş (ısı pompası, klima bakımı); Haziran–Ağustos soğutma; Eylül–Kasım kış hazırlığı.
 
 ## Teknik

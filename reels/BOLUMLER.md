@@ -1,13 +1,13 @@
 # Reels serileri — rehber
 
-Haftada 2 bölüm: **Çarşamba 19:00** ve **Cumartesi 10:00** (kullanıcı kararı, 6 Aralık 2026). Her biri ~30 sn, düz vektör animasyon, seslendirmeli. Amaç: izleyenin "duvarın arkasında ne oluyor" sorusunu sade bir hikâyeyle cevaplamak. Tanıtım dili yok; marka yalnızca kapanış kartında küçük logo ve açıklamada.
+Haftalık bölüm sayısı, Reels serileri panelindeki açık serilerin sıklıklarının toplamıdır (kullanıcı kararı, 6 Aralık 2026); günler OTOMASYON.md "Haftalık plan" tablosundan (2 Reels → Cumartesi 10:00 ve Çarşamba 19:00). Her biri ~30 sn, düz vektör animasyon, seslendirmeli. Amaç: izleyenin "duvarın arkasında ne oluyor" sorusunu sade bir hikâyeyle cevaplamak. Tanıtım dili yok; marka yalnızca kapanış kartında küçük logo ve açıklamada.
 
 ## Seri planı ve döngü
 1. **Kullanıcı serileri önce.** Onay takvimindeki "Reels serileri" panelinden (`reels_seri` koleksiyonu) gelen her `durum: "yeni"` ya da `"guncellendi"` (ve `aktif` değil `false`) kayıt, bir sonraki çalışma penceresinde bu dosyaya seri olarak yazılır (aşağıdaki "Kullanıcı serileri" bölümü) ve döngüye girer. Kayıt `durum: "islendi"` olur, `claude_notu` alanına kısa özet yazılır: seri adı, biçim, kaç bölüm fikri, ilk bölümün tarihi.
-2. Döngü sırası: kullanıcı serileri eklendikçe sıraya araya girer; aksi halde **Duvarın Arkası → Usta Sözlüğü → Duvarın Arkası → Mevsim Ayarı** ve başa dön. Döngü her Reels slotunda bir adım ilerler (haftada iki adım). Aynı seri art arda iki bölümde gelmez ve aynı haftanın iki Reels'i farklı seriden olur (kullanıcı aksini yazmadıysa). Pasif (`aktif: false`) seriler döngüden çıkar.
+2. Sıklık: her serinin haftalık bölüm sayısı paneldeki `haftalik` değeridir (0.5 = 2 haftada 1; OTOMASYON.md "Haftalık plan"). Eski sabit döngü kalktı; Usta Sözlüğü ve Mevsim Ayarı panelde pasif kart olarak durur. Aynı haftanın Reels'leri mümkünse farklı seriden olur ve art arda iki bölüm aynı seriden gelmez (sıklık izin vermiyorsa kullanıcının sıklığı geçerlidir). Pasif (`aktif: false`) seriler üretilmez.
 3. Özel gün/sezon önceliği: soğuk hava dalgası, bayram, yılbaşı, yaz başı gibi dönemlerde döngüdeki sıradaki seri o döneme uygun bir bölümle yapılır.
 4. Her seri ayrı numaralanır (ör. "DUVARIN ARKASI · BÖLÜM 2", "USTA SÖZLÜĞÜ · NO 1"). Açılış kartı ve kapanış sorusu her bölümde var.
-5. Reels görsel dilleri (hepsi düz vektör animasyon; aynı haftanın iki Reels'i farklı dilde): Duvarın Arkası = karakterli kesit (Damla, açılan duvar) · Usta Sözlüğü = kinetik tipografi + mini sahne · Mevsim Ayarı = animasyonlu kontrol listesi. Yeni seri bunlardan farklı bir dil alır: izometrik ev kesiti ya da teknik çizim (blueprint) çizgi animasyonu.
+5. Reels görsel dilleri (hepsi düz vektör animasyon; aynı haftanın iki Reels'i farklı dilde): Duvarın Arkası = karakterli kesit (Damla, açılan duvar) · Usta Sözlüğü = kinetik tipografi + mini sahne · Mevsim Ayarı = animasyonlu kontrol listesi · Kampanya = büyük tipografi + ikon (kampanya cümlesi). Yeni seri bunlardan farklı bir dil alır: izometrik ev kesiti ya da teknik çizim (blueprint) çizgi animasyonu.
 6. Dört haftada bir Buffer'daki Reels verisine bak (get_aggregated_post_metrics ya da list_posts includeMetrics: izlenme, kaydetme, paylaşım, yorum); en zayıf seriyi kullanıcıya rapor et, kendiliğinden silme. Çarşamba 19:00 ile Cumartesi 10:00'ın sonuçlarını da karşılaştır ve saat önerisini rapora ekle.
 
 ## Sabitler (tüm seriler)
@@ -38,6 +38,9 @@ Kinetik tipografi sözlük maddesi + Damla/Termo ile 3–5 sn mini sahne: kelime
 
 ## 3. "Mevsim Ayarı"
 Mevsim geçişlerinde animasyonlu kontrol listesi (en fazla 4 madde, rakam yok): kış öncesi kombi bakımı, klimayı ısıtmaya alırken, tatile çıkarken ısıtma, yaz başında klima. Son madde her zaman "emin değilseniz yetkili servis".
+
+## 4. "Kampanya" (Reels)
+Kampanya sekmesindeki geçerli cümleden ~15–20 sn kinetik tipografi Reels: cümle ya da maddeleri kelimesi kelimesine ekranda yazar ve seslendirme aynen okur; başka iddia yok; kapanışta küçük logo ve "link profilde". Panelde ayrı kart (6 Ara: pasif). Kurallar: STRATEJI.md "Kampanya serisi".
 
 ## Kullanıcı serileri (takvim panelinden)
 Henüz yok. Eklendikçe her biri için: panel kaydının kimliği · seri adı · kullanıcının açıklaması (aynen) · bizim biçim kararımız (görsel dil, karakter, açılış/kapanış) · 4–6 bölüm fikri · döngüdeki yeri.
