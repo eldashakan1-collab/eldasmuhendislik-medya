@@ -46,6 +46,7 @@ Teknik bilgi: yalnızca genel kabul görmüş, doğrulanabilir bilgi. Rakam, ora
 | Güneşte ısınmış kum | yerden ısıtma: ısı tabandan, eşit | 11 Ara 2026 karusel |
 | Şömine başı | petek: noktasal ısı, hızlı tepki | 11 Ara 2026 karusel |
 | Damla'nın yolculuğu | kapalı devre ısıtma döngüsü | 12 Ara 2026 Reels |
+| Kampanya maddeleri (büyük tipografi, onay işaretli liste) | Kampanya serisi | 10 Ara 2026 gönderi (Karta 12 taksit) |
 | Kalp ve damarlar | kombi / merkezi sistem ve borular | |
 | Orkestra şefi | termostat, merkezi ısıtma kontrolü | |
 | Terazi | balans ayarı, ısının odalara eşit dağılması | |
@@ -85,7 +86,7 @@ Takvimin Kampanya sekmesindeki cümlelerle, YALNIZCA kampanya içeriği üreten 
 1. Teknik çizim (blueprint): kâğıt zemin, ince siyah çizgi, etiket, kesikli gizli hat — 8 Ara
 2. Termal çizim: siyah zemin, ısı gradyanlı nesne, el yazısı notlar — 10 Ara
 3. Karşılaştırma + metafor kartları: siyah kapak, beyaz iç kare, düz ikonlar, ilerleme çubuğu — 11 Ara
-4. Düz vektör karakter animasyonu (Reels) — 12 Ara
+4. Reels referans tarzı: krem kâğıt, lacivert başlık bandı (beyaz + amber), çizgisiz düz vektör kart, alt hap (reels/BOLUMLER.md "Sabitler") — 12 Ara (DA-1 r2)
 5. Büyük tipografi: tek cümle, dev harf, en az görsel
 6. İzometrik ev kesiti: odalar ve sistemler
 7. İş emri / kontrol listesi kâğıdı: usta notu, el yazısı işaretler

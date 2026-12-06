@@ -59,4 +59,5 @@ Nasıl çalışır:
 ### 10. Reels, kullanıcının gönderdiği fotoğraftaki tarzda olur
 - Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
 - Kullanıcının sözü: "reelsler fotoğrafta attığım tarzda olsun"
-- Kural: Reels'in görsel tarzı kullanıcının referans fotoğrafından alınır (reels/BOLUMLER.md "Reels tarzı"). Fotoğraf henüz ulaşmadı; gelince tarz tarifi yazılır, mevcut Reels bu tarzda yenilenir ve sonraki bütün Reels buna uyar.
+- Kural: Reels'in görsel tarzı kullanıcının referansından alınır (reels/BOLUMLER.md "Reels tarzı" ve "Sabitler"): krem kâğıt zemin, üstte küçük marka hapı, lacivert başlık bandı (1. satır beyaz, 2. satır amber), çizgisiz düz vektör çizim çerçeveli kartta, altta renkli hap yazı. Yalnızca görsel değişir; içerik, seslendirme ve süre aynı kalır. Referansın sahibi olan hesabın adı, logosu ve metinleri kullanılmaz.
+- Uygulama (6 Aralık 2026, gece): fotoğraf geldi; DA-1 bu tarzda yenilendi (`reels/duvarin-arkasi-bolum-1-r2.mp4`), içerik ve ses aynı kaldı.

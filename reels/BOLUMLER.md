@@ -10,20 +10,24 @@ Haftalık bölüm sayısı, Reels serileri panelindeki açık serilerin sıklık
 5. Reels görsel dilleri (hepsi düz vektör animasyon; aynı haftanın iki Reels'i farklı dilde): Duvarın Arkası = karakterli kesit (Damla, açılan duvar) · Usta Sözlüğü = kinetik tipografi + mini sahne · Mevsim Ayarı = animasyonlu kontrol listesi · Kampanya = büyük tipografi + ikon (kampanya cümlesi). Yeni seri bunlardan farklı bir dil alır: izometrik ev kesiti ya da teknik çizim (blueprint) çizgi animasyonu.
 6. Dört haftada bir Buffer'daki Reels verisine bak (get_aggregated_post_metrics ya da list_posts includeMetrics: izlenme, kaydetme, paylaşım, yorum); en zayıf seriyi kullanıcıya rapor et, kendiliğinden silme. Çarşamba 19:00 ile Cumartesi 10:00'ın sonuçlarını da karşılaştır ve saat önerisini rapora ekle.
 
-## Reels tarzı: kullanıcının referans fotoğrafı (kullanıcı kararı, 6 Aralık 2026)
-Kullanıcı "reelsler fotoğrafta attığım tarzda olsun" dedi; fotoğraf bu konuşmaya ulaşmadı, yeniden istendi. Fotoğraf gelince tarz tarifi (renk, çizim/çekim dili, yazı yerleşimi, kurgu temposu) buraya yazılır ve aşağıdaki sabitler ona göre güncellenir. O zamana kadar aşağıdaki sabitler geçerli. Higgsfield bağlı ve kredi varsa Reels'te sahne/video plakası olarak kullanılır (STRATEJI.md "Higgsfield desteği").
+## Reels tarzı: kullanıcının referansı (kullanıcı kararı, 6 Aralık 2026)
+Kullanıcı başka bir hesabın Reels ızgarasının ekran görüntüsünü örnek gönderdi: "reelsler tarz olarak attığım tarzda olsun … içerik değil görsel olarak bu tarz olsun". Örnekten yalnızca görsel dil alınır; o hesabın adı, logosu, metinleri ve kompozisyonları kopyalanmaz, ekran görüntüsü depoya konmaz. Higgsfield bağlı ve kredi varsa sahne/video plakası olarak kullanılır (STRATEJI.md "Higgsfield desteği").
 
-## Sabitler (tüm seriler)
-- Çizim dili: düz vektör, siyah dış hat (4–6 px), kâğıt zemin #F3F0EA + ızgara, tuğla dokulu kesit duvar #E6E0D4; termal renkler yalnızca ısıyı anlatırken (sıcak #E8590C, soğuk #1C7ED6).
-- Açılış (0–4,5 sn): üstte mono etiket "SERİ · BÖLÜM N", altında Outfit 800 başlık (2 satır); Duvarın Arkası'nda imza hareketi: duvar iki kanat gibi açılır, tesisat görünür.
-- Etiket hapı: sahnenin ana kavramı üstte (y≈230–300) siyah/turuncu/mavi hap içinde mono yazı (ör. "EŞANJÖR"). Altyazı OpusClip'ten gelir, videoya altyazı gömülmez.
-- Kapanış (son 2,5–3 sn): siyah kart, seri etiketi, büyük soru (yorum çağrısı), Damla el sallar, küçük beyaz logo.
-- Güvenli alan: üst 200 px ve alt 300 px'te önemli öğe yok; sağ kenarda (x>960) Instagram düğmeleri.
-- Şablon: `reels/duvarin-arkasi-bolum-1.html` (setT(t) ile kare kare çizim, kamera = dünya grubuna ölçek/öteleme). Önizleme ve video: `araclar/reel_build.py`. Efekt: `araclar/sfx.py` + `<ad>.cue.json`.
+## Sabitler (tüm seriler, r2 tarzı)
+- Zemin: `reels/zemin-krem.png` (krem kâğıt #ECE4D6, ince gren, kenarlarda hafif koyulaşma, seyrek açık benekler).
+- Üstte marka hapı: lacivert #1D2B3E, beyaz işaret + "eldaş mühendislik" (Nunito 800, 25 px), y 128–178, ortalı.
+- Başlık bandı: x 60–1020, y 216–452, köşe 38, lacivert #1D2B3E, yumuşak gölge. İki satır büyük harf, Nunito 900 ~86 px: 1. satır beyaz, 2. satır amber #F7B32B. Bandın üst kenarına binen turuncu seri hapı (#EE7B30, "SERİ · BÖLÜM N", Nunito 900 24 px).
+- Çizim kartı: x 44–1036, y 478–1478, köşe 36, #F4ECDE, yumuşak gölge; sahne kartın içinde kırpılır. Kamera merkezi y 978, görünür yarı yükseklik 500 (dünya birimi = 500/ölçek).
+- Alt hap (kartın altında, merkez y≈1562, yükseklik 92, köşe 46, Nunito 900 44 px): sahnenin ana kavramı ya da kapak sorusu. Renkler: turuncu = genel/sıcak, lacivert = bilgi, kırmızı #E35D3B = petek/sıcak uç, mavi #3C8BD9 = soğuk/dönüş, yeşil #3E9B57 = olumlu sonuç, amber + lacivert yazı = çağrı/kapanış.
+- Çizim dili: çizgisiz düz vektör (siyah dış hat YOK), yuvarlak köşeler, yumuşak gölge, borularda koyu tonlu yön okları. Sıcak boru #EE7B30, soğuk #3C8BD9, petek soğukken #DDE4EA → ısınınca #E35D3B, çatı #D9604A, duvar kesiti #EADBC2 ve hafif tuğla çizgisi, ahşap döşeme #C8935F, şap #E4D5B8. Kombi beyaz gövde, lacivert ekran, yeşil gösterge, koyu karo içinde turuncu alev; rakam/derece yazılmaz.
+- Kapak: ilk kare kapak gibi kurulur (bant + çizim + alt hapta merak sorusu); Buffer'da kapak seçimi olmadığı için Instagram ızgarada ilk kareyi gösterir.
+- Kapanış (son ~3 sn): bant metni soruya döner (2. satır amber), kartta büyük Damla + sarı "?" rozeti + küçük siyah logo, alt hap "Yorumlara yazın" (amber).
+- Güvenli alan: kritik öğeler y 128–1610 arasında; alt 300 px boş, sağ kenarda (x>960) önemli öğe yok.
+- Yazı tipi: Nunito 800/900 (`fontlar/`, OFL). Şablon: `reels/duvarin-arkasi-bolum-1-r2.html` (setT(t) ile kare kare çizim). Önizleme ve video: `araclar/reel_build.py`; ses miksi değişmedi.
 
 ## Karakterler (görünüşleri sabit)
-- **Damla** — su damlası; ısıyı taşır. Damla biçimi, siyah 5 px hat, beyaz göz + siyah göz bebeği (hareket yönüne bakar), küçük gülümseme, sol üstte parlama. Renk ısıya göre: soğuk #1C7ED6 → açık mavi (120,170,222) → açık turuncu (246,162,108) → sıcak #E8590C (çamur kahvesi ara ton YOK).
-- **Termo** — yuvarlak oda termostatı; beyaz gövde, siyah hat, iki oval göz, turuncu ibre. Üşüyünce başında mavi kar tanesi ve titreme; ısı gelince gülümser.
+- **Damla** — su damlası; ısıyı taşır. Damla biçimi, çizgisiz (r2), alt yarıda hafif koyu gölge, beyaz göz + lacivert göz bebeği (hareket yönüne bakar), küçük gülümseme, sol üstte parlama. Renk ısıya göre: soğuk #3C8BD9 → açık mavi (132,181,229) → açık turuncu (247,170,110) → sıcak #EE6E28 (çamur kahvesi ara ton YOK).
+- **Termo** — yuvarlak oda termostatı; beyaz disk ve yumuşak gölge (hat yok), açık gri halka, iki lacivert oval göz, turuncu ibre. Üşüyünce başında mavi kar tanesi ve titreme; ısı gelince gülümser.
 - Gerektiğinde yeni yan karakter aynı çizim dilinde eklenir ve buraya yazılır (ör. **Hava**: petekte yol kesen gri kabarcık; **Pervane**: ısı pompası dış ünitesinin pervanesi).
 
 ## 1. "Duvarın Arkası" (ana seri)
@@ -59,4 +63,4 @@ Henüz yok. Eklendikçe her biri için: panel kaydının kimliği · seri adı �
 KURAL: Tabloda tarihi bir Reels slotuna (Çarşamba ya da Cumartesi) denk gelen bölüm varsa o slot için yeni Reels ÜRETME. Sıradaki numara = o serinin en büyük numarası + 1.
 | No | Tarih | Seri · Ad | Konu | Kapanış sorusu | Ses | Dosya |
 | --- | --- | --- | --- | --- | --- | --- |
-| DA-1 | 12 Ara 2026 | Duvarın Arkası · Bir damlanın yolculuğu | Kombi döngüsü: termostat → kombi → eşanjör → pompa → gidiş → petek / yerden ısıtma → dönüş | Siz en çok hangi odada üşüyorsunuz? | Speko · Emre | reels/duvarin-arkasi-bolum-1.mp4 |
+| DA-1 | 12 Ara 2026 | Duvarın Arkası · Bir damlanın yolculuğu | Kombi döngüsü: termostat → kombi → eşanjör → pompa → gidiş → petek / yerden ısıtma → dönüş | Siz en çok hangi odada üşüyorsunuz? | Speko · Emre | reels/duvarin-arkasi-bolum-1-r2.mp4 (r2: referans tarzı; r1 eski çizim) |
