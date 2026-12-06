@@ -35,3 +35,11 @@ body { position: relative; overflow: hidden; font-family: var(--govde); color: v
 .isaret { position: absolute; width: 56px; height: auto; display: block; }
 .sicak { color: var(--sicak); }
 .soguk { color: var(--soguk); }
+
+/* Marka şeridi (kullanıcı kararı, 6 Aralık 2026): her gönderinin (reklam dahil) en altında beyaz şerit,
+   solda logo işareti + "eldaş mühendislik", sağda web adresi. Yükseklik 112 px; içerik bu alana girmez. */
+.marka-serit { position: absolute; left: 0; right: 0; bottom: 0; height: 112px; background: #FFFFFF; display: flex; align-items: center;
+  gap: 18px; padding: 0 64px; border-top: 1px solid #E6E2DA; z-index: 5; }
+.marka-serit img { width: 58px; height: auto; display: block; }
+.marka-serit span { font-family: var(--baslik); font-weight: 700; font-size: 32px; letter-spacing: -.01em; color: #111111; }
+.marka-serit em { margin-left: auto; font-style: normal; font-family: var(--govde); font-weight: 600; font-size: 24px; color: #55524D; }
