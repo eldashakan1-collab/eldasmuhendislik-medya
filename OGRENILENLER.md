@@ -34,3 +34,8 @@ Nasıl çalışır:
 - Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
 - Kullanıcının sözü: "reels serilerinde olduğu gibi gönderi için de olsun, ne tür paylaşım yapacağını bilmesi için"
 - Kural: Her pencerede `gonderi_seri` koleksiyonu okunur; yeni/güncellenen kayıtlar STRATEJI.md "Gönderi serileri" bölümüne işlenir, `tur` alanına göre Salı/Perşembe/Cuma slotlarına dağıtılır ve kayıt `islendi` + `claude_notu` ile güncellenir. Kullanıcı serileri Claude'un serilerinden önce gelir.
+
+### 6. Reels haftada 2
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Reels sayısını haftada 2 ye çıkar"
+- Kural: Her hafta iki Reels üretilir: **Çarşamba 19:00** (belge `YYYY-MM-DD-1900`) ve **Cumartesi 10:00** (`YYYY-MM-DD-1000`). Gün ve saat kullanıcı söylemediği için Claude'un seçimidir (Reels'ler 3–4 gün arayla, iki farklı saat); kullanıcı değiştirirse bu madde güncellenir. İkisi de seslendirmeli, ~30 sn, düz vektör animasyon. Aynı haftanın iki Reels'i farklı seriden ve farklı Reels görsel dilinden olur; art arda iki bölüm aynı seriden gelmez. Haftalık Buffer gönderisi 6'ya çıktı (Story'nin iki karesi ayrı sayılır): ücretsiz plandaki 10 zamanlanmış gönderi sınırı yaklaşık 1,5 haftalık onaya denk gelir; sınıra yaklaşınca kullanıcıya hatırlat.

@@ -85,9 +85,12 @@ Yeni içerikten önce `gorseller/` ve `tasarim/` arşivine bak; benzer kalıp va
 | Gün | İçerik | Saat |
 | --- | --- | --- |
 | Salı | Gönderi (tek görsel; gerekirse kısa karusel) | 10:00 |
+| Çarşamba | Seslendirmeli Reels (~30 sn, düz vektör animasyon) | 19:00 |
 | Perşembe | Story, 1–2 kare | 19:00 (2. kare 19:05) |
 | Cuma | Kaydırmalı gönderi (karusel, 5–8 kare) | 10:00 |
 | Cumartesi | Seslendirmeli Reels (~30 sn, düz vektör animasyon) | 10:00 |
+
+Reels haftada 2 (kullanıcı kararı, 6 Aralık 2026; gün ve saat Claude'un önerisi). Aynı haftanın iki Reels'i farklı seriden ve farklı Reels görsel dilinden olur (reels/BOLUMLER.md). Haftada 6 Buffer gönderisi var (Story'nin her karesi ayrı sayılır).
 
 ## İçerik karışımı
 - Yaklaşık %40 öğretici (nasıl çalışır, belirti → neden), %25 karar rehberi (yeni yapı / yenileme seçimi), %20 marka ve hizmet (projelendirme, montaj, teknik hizmet; yalnızca doğrulanmış iddialarla), %15 mevsimsel.

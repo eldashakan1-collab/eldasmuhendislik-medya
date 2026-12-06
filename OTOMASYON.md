@@ -40,9 +40,10 @@ Okuma sırası her pencerede: **OGRENILENLER.md (önce, en öncelikli)** → STR
 | Gün | İçerik | Saat | Belge kimliği |
 | --- | --- | --- | --- |
 | Salı | Gönderi | 10:00 | YYYY-MM-DD-1000 |
+| Çarşamba | Seslendirmeli Reels (haftanın 1. Reels'i) | 19:00 | YYYY-MM-DD-1900 |
 | Perşembe | Story, 1–2 kare (2. kare 19:05) | 19:00 | YYYY-MM-DD-1900 |
 | Cuma | Kaydırmalı gönderi (karusel 5–8 kare) | 10:00 | YYYY-MM-DD-1000 |
-| Cumartesi | Seslendirmeli Reels | 10:00 | YYYY-MM-DD-1000 |
+| Cumartesi | Seslendirmeli Reels (haftanın 2. Reels'i) | 10:00 | YYYY-MM-DD-1000 |
 
 ## Çalışma pencereleri (kullanıcı kararı, 5 Aralık)
 Claude bu hesap için içerik işini YALNIZCA şu saatlerde yapar (Europe/Istanbul): **Cuma 04:00–05:00 · Cumartesi 02:00–06:00 · Pazar 02:00–07:00.** (Nöbetik hesabının pencereleri de aynı saatlerde; kota ortak.)

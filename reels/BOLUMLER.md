@@ -1,13 +1,14 @@
 # Reels serileri — rehber
 
-Her cumartesi 10:00, ~30 sn, düz vektör animasyon, seslendirmeli. Amaç: izleyenin "duvarın arkasında ne oluyor" sorusunu sade bir hikâyeyle cevaplamak. Tanıtım dili yok; marka yalnızca kapanış kartında küçük logo ve açıklamada.
+Haftada 2 bölüm: **Çarşamba 19:00** ve **Cumartesi 10:00** (kullanıcı kararı, 6 Aralık 2026). Her biri ~30 sn, düz vektör animasyon, seslendirmeli. Amaç: izleyenin "duvarın arkasında ne oluyor" sorusunu sade bir hikâyeyle cevaplamak. Tanıtım dili yok; marka yalnızca kapanış kartında küçük logo ve açıklamada.
 
 ## Seri planı ve döngü
 1. **Kullanıcı serileri önce.** Onay takvimindeki "Reels serileri" panelinden (`reels_seri` koleksiyonu) gelen her `durum: "yeni"` ya da `"guncellendi"` (ve `aktif` değil `false`) kayıt, bir sonraki çalışma penceresinde bu dosyaya seri olarak yazılır (aşağıdaki "Kullanıcı serileri" bölümü) ve döngüye girer. Kayıt `durum: "islendi"` olur, `claude_notu` alanına kısa özet yazılır: seri adı, biçim, kaç bölüm fikri, ilk bölümün tarihi.
-2. Döngü sırası: kullanıcı serileri eklendikçe sıraya araya girer; aksi halde **Duvarın Arkası → Usta Sözlüğü → Duvarın Arkası → Mevsim Ayarı** ve başa dön. Aynı seri art arda iki hafta gelmez (kullanıcı aksini yazmadıysa). Pasif (`aktif: false`) seriler döngüden çıkar.
+2. Döngü sırası: kullanıcı serileri eklendikçe sıraya araya girer; aksi halde **Duvarın Arkası → Usta Sözlüğü → Duvarın Arkası → Mevsim Ayarı** ve başa dön. Döngü her Reels slotunda bir adım ilerler (haftada iki adım). Aynı seri art arda iki bölümde gelmez ve aynı haftanın iki Reels'i farklı seriden olur (kullanıcı aksini yazmadıysa). Pasif (`aktif: false`) seriler döngüden çıkar.
 3. Özel gün/sezon önceliği: soğuk hava dalgası, bayram, yılbaşı, yaz başı gibi dönemlerde döngüdeki sıradaki seri o döneme uygun bir bölümle yapılır.
 4. Her seri ayrı numaralanır (ör. "DUVARIN ARKASI · BÖLÜM 2", "USTA SÖZLÜĞÜ · NO 1"). Açılış kartı ve kapanış sorusu her bölümde var.
-5. Dört haftada bir Buffer'daki Reels verisine bak (get_aggregated_post_metrics ya da list_posts includeMetrics: izlenme, kaydetme, paylaşım, yorum); en zayıf seriyi kullanıcıya rapor et, kendiliğinden silme.
+5. Reels görsel dilleri (hepsi düz vektör animasyon; aynı haftanın iki Reels'i farklı dilde): Duvarın Arkası = karakterli kesit (Damla, açılan duvar) · Usta Sözlüğü = kinetik tipografi + mini sahne · Mevsim Ayarı = animasyonlu kontrol listesi. Yeni seri bunlardan farklı bir dil alır: izometrik ev kesiti ya da teknik çizim (blueprint) çizgi animasyonu.
+6. Dört haftada bir Buffer'daki Reels verisine bak (get_aggregated_post_metrics ya da list_posts includeMetrics: izlenme, kaydetme, paylaşım, yorum); en zayıf seriyi kullanıcıya rapor et, kendiliğinden silme. Çarşamba 19:00 ile Cumartesi 10:00'ın sonuçlarını da karşılaştır ve saat önerisini rapora ekle.
 
 ## Sabitler (tüm seriler)
 - Çizim dili: düz vektör, siyah dış hat (4–6 px), kâğıt zemin #F3F0EA + ızgara, tuğla dokulu kesit duvar #E6E0D4; termal renkler yalnızca ısıyı anlatırken (sıcak #E8590C, soğuk #1C7ED6).
@@ -49,7 +50,7 @@ Henüz yok. Eklendikçe her biri için: panel kaydının kimliği · seri adı �
 - Miks: sesler adelay ile sahne başlarına, `loudnorm=I=-17:TP=-2` (ses yolu), efekt `volume=0.6` + `sidechaincompress` (konuşma altında kısılır), toplam `loudnorm=I=-17:TP=-1.5` + `alimiter=limit=0.95`, AAC 160k. Kontrol: `ebur128` ile I ≈ -17 LUFS (±1), 5–6 kare çıkarıp Read ile bak.
 
 ## Yayınlanan bölümler
-KURAL: Tabloda tarihi o haftanın cumartesisine denk gelen bölüm varsa o hafta yeni Reels ÜRETME. Sıradaki numara = o serinin en büyük numarası + 1.
+KURAL: Tabloda tarihi bir Reels slotuna (Çarşamba ya da Cumartesi) denk gelen bölüm varsa o slot için yeni Reels ÜRETME. Sıradaki numara = o serinin en büyük numarası + 1.
 | No | Tarih | Seri · Ad | Konu | Kapanış sorusu | Ses | Dosya |
 | --- | --- | --- | --- | --- | --- | --- |
 | DA-1 | 12 Ara 2026 | Duvarın Arkası · Bir damlanın yolculuğu | Kombi döngüsü: termostat → kombi → eşanjör → pompa → gidiş → petek / yerden ısıtma → dönüş | Siz en çok hangi odada üşüyorsunuz? | Speko · Emre | reels/duvarin-arkasi-bolum-1.mp4 |
