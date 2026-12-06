@@ -15,15 +15,14 @@ Kullanıcı başka bir hesabın Reels ızgarasının ekran görüntüsünü örn
 
 ## Sabitler (tüm seriler, r2 tarzı)
 - Zemin: `reels/zemin-krem.png` (krem kâğıt #ECE4D6, ince gren, kenarlarda hafif koyulaşma, seyrek açık benekler).
-- Üstte marka hapı: lacivert #1D2B3E, beyaz işaret + "eldaş mühendislik" (Nunito 800, 25 px), y 128–178, ortalı.
-- Başlık bandı: x 60–1020, y 216–452, köşe 38, lacivert #1D2B3E, yumuşak gölge. İki satır büyük harf, Nunito 900 ~86 px: 1. satır beyaz, 2. satır amber #F7B32B. Bandın üst kenarına binen turuncu seri hapı (#EE7B30, "SERİ · BÖLÜM N", Nunito 900 24 px).
+- **Başlık bize özgü (r3, kullanıcı kararı 6 Aralık 2026):** siyah #141414 kart (x 60–1020, y 200–470, köşe 30, yumuşak gölge) ve sol üstünde dosya sekmesi (y 146–222); sekmede JetBrains Mono 24 px beyaz "SERİ ADI · BÖLÜM N". Kartta iki satır, Outfit 900 ~98 px, cümle düzeninde, sola dayalı: 1. satır beyaz, 2. satır sıcaktan soğuğa renk geçişli (#FF7A2F → #FFB37A → #9CC8F2 → #4A9BEB). Kartın sağ altında beyaz işaret + "eldaş mühendislik" (Outfit 700 25 px). Ayrı marka hapı ve referanstaki lacivert/amber bant KULLANILMAZ.
 - Çizim kartı: x 44–1036, y 478–1478, köşe 36, #F4ECDE, yumuşak gölge; sahne kartın içinde kırpılır. Kamera merkezi y 978, görünür yarı yükseklik 500 (dünya birimi = 500/ölçek).
-- Alt hap (kartın altında, merkez y≈1562, yükseklik 92, köşe 46, Nunito 900 44 px): sahnenin ana kavramı ya da kapak sorusu. Renkler: turuncu = genel/sıcak, lacivert = bilgi, kırmızı #E35D3B = petek/sıcak uç, mavi #3C8BD9 = soğuk/dönüş, yeşil #3E9B57 = olumlu sonuç, amber + lacivert yazı = çağrı/kapanış.
+- Alt hap (kartın altında, merkez y≈1562, yükseklik 92, köşe 46, Nunito 900 44 px): sahnenin ana kavramı ya da kapak sorusu. Renkler: turuncu #EE7B30 = genel/sıcak ve kapanış çağrısı, siyah #141414 = bilgi, kırmızı #E35D3B = petek/sıcak uç, mavi #3C8BD9 = soğuk/dönüş, yeşil #3E9B57 = olumlu sonuç.
 - Çizim dili: çizgisiz düz vektör (siyah dış hat YOK), yuvarlak köşeler, yumuşak gölge, borularda koyu tonlu yön okları. Sıcak boru #EE7B30, soğuk #3C8BD9, petek soğukken #DDE4EA → ısınınca #E35D3B, çatı #D9604A, duvar kesiti #EADBC2 ve hafif tuğla çizgisi, ahşap döşeme #C8935F, şap #E4D5B8. Kombi beyaz gövde, lacivert ekran, yeşil gösterge, koyu karo içinde turuncu alev; rakam/derece yazılmaz.
 - Kapak: ilk kare kapak gibi kurulur (bant + çizim + alt hapta merak sorusu); Buffer'da kapak seçimi olmadığı için Instagram ızgarada ilk kareyi gösterir.
-- Kapanış (son ~3 sn): bant metni soruya döner (2. satır amber), kartta büyük Damla + sarı "?" rozeti + küçük siyah logo, alt hap "Yorumlara yazın" (amber).
+- Kapanış (son ~3 sn): başlık kartının metni soruya döner (2. satır renk geçişli), çizim kartında büyük Damla + sarı "?" rozeti + küçük siyah logo, alt hap "Yorumlara yazın" (turuncu).
 - Güvenli alan: kritik öğeler y 128–1610 arasında; alt 300 px boş, sağ kenarda (x>960) önemli öğe yok.
-- Yazı tipi: Nunito 800/900 (`fontlar/`, OFL). Şablon: `reels/duvarin-arkasi-bolum-1-r2.html` (setT(t) ile kare kare çizim). Önizleme ve video: `araclar/reel_build.py`; ses miksi değişmedi.
+- Yazı tipi: Nunito 800/900 (`fontlar/`, OFL). Şablon: `reels/duvarin-arkasi-bolum-1-r3.html` (setT(t) ile kare kare çizim). Önizleme ve video: `araclar/reel_build.py`; ses miksi değişmedi.
 
 ## Karakterler (görünüşleri sabit)
 - **Damla** — su damlası; ısıyı taşır. Damla biçimi, çizgisiz (r2), alt yarıda hafif koyu gölge, beyaz göz + lacivert göz bebeği (hareket yönüne bakar), küçük gülümseme, sol üstte parlama. Renk ısıya göre: soğuk #3C8BD9 → açık mavi (132,181,229) → açık turuncu (247,170,110) → sıcak #EE6E28 (çamur kahvesi ara ton YOK).
@@ -63,4 +62,4 @@ Henüz yok. Eklendikçe her biri için: panel kaydının kimliği · seri adı �
 KURAL: Tabloda tarihi bir Reels slotuna (Çarşamba ya da Cumartesi) denk gelen bölüm varsa o slot için yeni Reels ÜRETME. Sıradaki numara = o serinin en büyük numarası + 1.
 | No | Tarih | Seri · Ad | Konu | Kapanış sorusu | Ses | Dosya |
 | --- | --- | --- | --- | --- | --- | --- |
-| DA-1 | 12 Ara 2026 | Duvarın Arkası · Bir damlanın yolculuğu | Kombi döngüsü: termostat → kombi → eşanjör → pompa → gidiş → petek / yerden ısıtma → dönüş | Siz en çok hangi odada üşüyorsunuz? | Speko · Emre | reels/duvarin-arkasi-bolum-1-r2.mp4 (r2: referans tarzı; r1 eski çizim) |
+| DA-1 | 12 Ara 2026 | Duvarın Arkası · Bir damlanın yolculuğu | Kombi döngüsü: termostat → kombi → eşanjör → pompa → gidiş → petek / yerden ısıtma → dönüş | Siz en çok hangi odada üşüyorsunuz? | Speko · Emre | reels/duvarin-arkasi-bolum-1-r3.mp4 (r3: kendi başlığımız; r2 referans bandı, r1 eski çizim) |

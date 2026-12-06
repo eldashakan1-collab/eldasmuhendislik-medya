@@ -61,3 +61,18 @@ Nasıl çalışır:
 - Kullanıcının sözü: "reelsler fotoğrafta attığım tarzda olsun"
 - Kural: Reels'in görsel tarzı kullanıcının referansından alınır (reels/BOLUMLER.md "Reels tarzı" ve "Sabitler"): krem kâğıt zemin, üstte küçük marka hapı, lacivert başlık bandı (1. satır beyaz, 2. satır amber), çizgisiz düz vektör çizim çerçeveli kartta, altta renkli hap yazı. Yalnızca görsel değişir; içerik, seslendirme ve süre aynı kalır. Referansın sahibi olan hesabın adı, logosu ve metinleri kullanılmaz.
 - Uygulama (6 Aralık 2026, gece): fotoğraf geldi; DA-1 bu tarzda yenilendi (`reels/duvarin-arkasi-bolum-1-r2.mp4`), içerik ve ses aynı kaldı.
+
+### 11. Reels başlığı bize özgü olur
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Reelste başlık kısmını değiştir kendimize özgü olsun"
+- Kural: Reels başlığında referanstaki lacivert bant/amber satır ve üstteki marka hapı kullanılmaz. Bizim başlığımız: siyah dosya sekmeli kart, sekmede mono yazıyla seri adı ve bölüm, Outfit 900 cümle düzeninde iki satır (2. satır sıcaktan soğuğa renk geçişli), kartın içinde "eldaş mühendislik" imzası (reels/BOLUMLER.md "Sabitler"). Referanstan yalnızca krem zemin, çerçeveli çizim kartı ve alt hap kalır.
+
+### 12. Reklam gönderileri Canva'da, gönderilen reklam örnekleri tarzında
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajları
+- Kullanıcının sözü: "reklam için sana ekran görüntüsü atıyorum tarz olarak ve renk vs olarak bu tarz olsun reklam postları da" · "Reklamlar için canva kullansın ordan kombi resmi yazı yazma vs daha kolay afiş broşür reklam kısmı için kullanılabilir"
+- Kural: Kampanya (reklam) gönderileri, afiş ve broşürler Canva'da yapılır: mavi-beyaz, büyük sıkışık başlık, el yazısı vurgu, onay ikonlu liste, kırmızı "KAMPANYA" rozeti, markasız ürün görseli, altta marka şeridi. Metin yalnızca kampanya maddeleri (aynen) ve marka; fiyat, telefon, adres, başka marka yok. Canva'nın yapay zekâ görseli kullanıldıysa `yapayZeka: true`. Canva PNG'si bu ortamdan indirilemiyor; kullanıcı PNG'yi gönderene ya da ağ izni verilene kadar takvimde aynı içerikli HTML sürüm durur.
+
+### 13. Her gönderide altta marka şeridi
+- Tarih: 6 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "paylaşılan postlarda alt kısımda reklam dahil bir şerit üstünde eldaş mühendislik ve logosu olsun"
+- Kural: Her gönderi ve karusel karesinin (reklam dahil) en altında beyaz marka şeridi: logo işareti + "eldaş mühendislik" + eldasmuhendislik.com.tr (STRATEJI.md "Marka şeridi"). Story ve Reels'te yok. Telefon/adres kullanıcı isterse eklenir.

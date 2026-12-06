@@ -24,6 +24,9 @@ Teknik bilgi: yalnızca genel kabul görmüş, doğrulanabilir bilgi. Rakam, ora
 - Logo: `marka/logo-siyah.svg`, `marka/logo-beyaz.svg` (işaret + yazı), `marka/isaret-siyah.svg`, `marka/isaret-beyaz.svg` (yalnız işaret), `marka/yazi-*.svg`. Kullanıcının yüklediği logodan vektörleştirildi. **Küçük kullanılır**: 1080 px görselde tam logo 150–180 px genişlik, yalnız işaret 52–56 px. Bozulmaz, renkleri değiştirilmez, yeniden çizilmez.
 - Yazı tipleri (depoda `fontlar/`, OFL): **Outfit** 800–900 başlık, **Inter** gövde, **JetBrains Mono** teknik etiket, **Caveat** el yazısı not. Ortak stil: `sablon/temel.css`.
 
+## Marka şeridi (kullanıcı kararı, 6 Aralık 2026)
+Her gönderinin ve karusel karesinin (reklam dahil) en altında 112 px beyaz şerit: solda logo işareti + "eldaş mühendislik", sağda eldasmuhendislik.com.tr (`sablon/temel.css` `.marka-serit`). İçerik ve ilerleme çubuğu şeridin üstünde biter; gönderide ayrıca köşe logosu kullanılmaz. Story ve Reels'te şerit yok (Instagram arayüzü kaplar); Reels başlık kartında imza var.
+
 ## Ses tonu
 - "Ustanın sakinliği, mühendisin netliği." Sade, güven veren, öğretici. Korkutma, abartı, rakip kötüleme, "en iyi / tek / 1 numara" gibi üstünlük iddiası yok.
 - Siz dili, resmî ama sıcak: "Evinizi…", "Bize yazın".
@@ -77,7 +80,7 @@ Takvimin Kampanya sekmesindeki cümlelerle, YALNIZCA kampanya içeriği üreten 
 - Ana mesaj: kampanya cümlesi ya da cümlenin virgülle ayrılmış maddelerinden biri/birkaçı, **kelimesi kelimesine** (kelime eklenmez, çıkarılmaz, rakam değiştirilmez; yalnızca büyük/küçük harf ve satır bölme serbest). Maddeler dönüşümlü: aynı madde art arda iki kampanya içeriğinde ana mesaj olmaz.
 - Destek olarak yalnızca "Doğrulanmış iddialar" 1–3 kullanılabilir; başka iddia, rakam, süre, yorum yok.
 - Yazım hatası şüphesi olan madde (ör. "nakit ödemede %10 A varan indirim") kullanıcı düzeltene ya da yanıtlayana kadar kullanılmaz; kullanıcıya bir kez sorulur.
-- Görsel: büyük tipografi (görsel dil 5) ağırlıklı; marka renkleri, küçük logo, termal vurgu yalnızca küçük öğede. Aynı hafta başka bir içerikte büyük tipografi kullanılmaz.
+- Görsel (kullanıcı kararı, 6 Aralık 2026): **Canva'da**, kullanıcının gönderdiği reklam örnekleri tarzında — mavi-beyaz renkler, büyük sıkışık (condensed) başlık, el yazısı vurgu satırı, mavi onay ikonlu liste, köşede kırmızı "KAMPANYA" rozeti, net bir ürün görseli (markasız kombi/klima; başka firma logosu yok), en altta marka şeridi. Fiyat yalnızca Kampanya sekmesinde yazıyorsa ve aynen kullanılır; telefon/adres kullanıcı onaylamadan eklenmez. Bu tarz yalnızca reklam (kampanya) gönderileri içindir; diğer gönderiler marka görünümünde kalır. Canva'dan indirilemezse aynı içerik HTML'de bu tarza yakın üretilir (OTOMASYON.md).
 - Açıklama: kanca cümle, kampanya cümlesi aynen, çağrı ("Keşif ve bilgi için: link profilde" ya da "mesajla yazın"), iddiasız yorum sorusu (ör. "Aklınıza takılan bir şey varsa yorumlara yazın 👇"), en fazla 5 hashtag.
 - Reels: ~15–20 sn kinetik tipografi; seslendirme cümleyi aynen okur; kapanışta logo ve çağrı.
 - Kullanılan içeriğin kimliği kampanya kaydının `kullanim` dizisine eklenir.
