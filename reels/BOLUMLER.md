@@ -27,6 +27,7 @@ Kullanıcı başka bir hesabın Reels ızgarasının ekran görüntüsünü örn
 ## Karakterler (görünüşleri sabit)
 - **Damla** — su damlası; ısıyı taşır. Damla biçimi, çizgisiz (r2), alt yarıda hafif koyu gölge, beyaz göz + lacivert göz bebeği (hareket yönüne bakar), küçük gülümseme, sol üstte parlama. Renk ısıya göre: soğuk #3C8BD9 → açık mavi (132,181,229) → açık turuncu (247,170,110) → sıcak #EE6E28 (çamur kahvesi ara ton YOK).
 - **Termo** — yuvarlak oda termostatı; beyaz disk ve yumuşak gölge (hat yok), açık gri halka, iki lacivert oval göz, turuncu ibre. Üşüyünce başında mavi kar tanesi ve titreme; ısı gelince gülümser.
+- **Buhar** — baca gazındaki su buharı (Teknik serisi, 19 Ara 2026): üç daireli beyaz bulut, çizgisiz, iki lacivert oval göz ve küçük gülümseme; sıcakken arkasında turuncu hale, soğurken mavi hale; serin yüzeye değince küçülüp Damla'ya dönüşür.
 - Gerektiğinde yeni yan karakter aynı çizim dilinde eklenir ve buraya yazılır (ör. **Hava**: petekte yol kesen gri kabarcık; **Pervane**: ısı pompası dış ünitesinin pervanesi).
 
 ## 1. "Duvarın Arkası" (ana seri)
@@ -78,5 +79,6 @@ Eklendikçe her biri için: panel kaydının kimliği · seri adı · kullanıc�
 KURAL: Tabloda tarihi bir Reels slotuna (Çarşamba ya da Cumartesi) denk gelen bölüm varsa o slot için yeni Reels ÜRETME. Sıradaki numara = o serinin en büyük numarası + 1.
 | No | Tarih | Seri · Ad | Konu | Kapanış sorusu | Ses | Dosya |
 | --- | --- | --- | --- | --- | --- | --- |
+| TK-1 | 19 Ara 2026 | Teknik · Yoğuşmalı mı, yoğuşmasız mı? | İki kombi kesiti: yoğuşmasızda sıcak gaz ve buhar bacadan gider; yoğuşmalıda serin dönüş suyuyla soğuyan buhar damlaya döner, ısısını suya bırakır, yoğuşma suyu gidere akar; düşük sıcaklıklı sistemlerle iyi anlaşır | Sizin kombiniz yoğuşmalı mı? | Speko · Emre | reels/teknik-bolum-1.mp4 |
 | HK-1 | 16 Ara 2026 | Hikâye · Biri neden hep üşüyor? | Termostatın yeri: üst katta mutfak kapısının yanında (ocak ısıtınca kombiyi erken durdurur, salon soğuk), alt katta salonda iç duvarda | Sizin termostatınız nerede? | Speko · Emre | reels/hikaye-bolum-1.mp4 |
 | DA-1 | 12 Ara 2026 | Duvarın Arkası · Bir damlanın yolculuğu | Kombi döngüsü: termostat → kombi → eşanjör → pompa → gidiş → petek / yerden ısıtma → dönüş | Siz en çok hangi odada üşüyorsunuz? | Speko · Emre | reels/duvarin-arkasi-bolum-1-r4.mp4 (r4: kendi başlığımız, tek renk; r3 renk geçişli, r2 referans bandı, r1 eski çizim) |
