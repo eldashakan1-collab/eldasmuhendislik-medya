@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="boyut" content="1080x1350">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<link rel="stylesheet" href="../../sablon/temel.css">
+<style>
+  /* Görsel dil: teknik çizim (blueprint) + büyük tipografi. Metafor: kesit — görünen duvar / görünmeyen tesisat. */
+  .ust { position: absolute; left: 72px; top: 78px; font-size: 19px; color: var(--koyu-gri); }
+  .ust b { color: var(--siyah); font-weight: 700; }
+  .logo-tam { right: 72px; top: 56px; width: 168px; }
+  h1 { position: absolute; left: 70px; top: 178px; width: 940px; font-size: 88px; }
+  h1 .alt { position: relative; display: inline-block; }
+  h1 .alt::after { content: ""; position: absolute; left: 4px; right: 6px; bottom: -6px; height: 7px;
+    background: linear-gradient(90deg, var(--sicak) 0 50%, var(--soguk) 50% 100%); border-radius: 4px; }
+  svg.kesit { position: absolute; left: 72px; top: 462px; width: 936px; height: 560px; overflow: visible; }
+  .tablo { position: absolute; left: 72px; top: 1046px; width: 936px; display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr; border-top: 4px solid var(--siyah); border-bottom: 1.5px solid var(--siyah); }
+  .tablo > div { padding: 20px 22px 22px; border-left: 1.5px solid var(--siyah); }
+  .tablo > div:first-child { border-left: 0; padding-left: 0; }
+  .tablo .k { font-size: 17px; color: var(--koyu-gri); }
+  .tablo .d { font-family: var(--baslik); font-weight: 800; font-size: 60px; letter-spacing: -.02em; line-height: 1.05; margin-top: 8px; white-space: nowrap; }
+  .tablo .d small { font-family: var(--govde); font-weight: 500; font-size: 22px; letter-spacing: 0; margin-right: 8px; vertical-align: 6px; }
+  .alt-satir { position: absolute; left: 72px; right: 72px; top: 1290px; display: flex; justify-content: space-between; font-size: 18px; color: var(--koyu-gri); }
+</style>
+</head>
+<body class="kagit">
+<div class="izgara"></div>
+<div class="ust teknik">Konforun anatomisi · teknik çizim</div>
+<h1 class="baslik">Evinizin konforu,<br><span class="alt">duvarın arkasında</span><br>başlar.</h1>
+
+<svg class="kesit" viewBox="0 0 936 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="tarama" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <!-- duvarın içi (kesit) -->
+  <rect x="0" y="30" width="936" height="530" fill="#E6E0D4" stroke="#111" stroke-width="3"/>
+  <g id="tugla" stroke="#CDC5B6" stroke-width="2"></g>
+  <!-- bitmiş duvar (yırtık kenarlı) -->
+  <path id="duvar" fill="#FFFFFF" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+  <!-- zemin -->
+  <rect x="-20" y="560" width="976" height="40" fill="url(#tarama)" opacity=".35"/>
+  <line x1="-20" y1="560" x2="956" y2="560" stroke="#111" stroke-width="5"/>
+
+  <!-- borular: kesitte görünür (dolu), duvar arkasında gizli (kesikli) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M750 252 V470 H540" stroke="#E8590C" stroke-width="13"/>
+    <path d="M800 252 V500 H540" stroke="#1C7ED6" stroke-width="13"/>
+    <path d="M520 470 H392 V440" stroke="#E8590C" stroke-width="6" stroke-dasharray="16 11"/>
+    <path d="M520 500 H128 V440" stroke="#1C7ED6" stroke-width="6" stroke-dasharray="16 11"/>
+    <path d="M392 440 V428" stroke="#E8590C" stroke-width="10"/>
+    <path d="M128 440 V428" stroke="#1C7ED6" stroke-width="10"/>
+  </g>
+  <!-- akış okları -->
+  <path d="M640 456 l-16 14 l16 14" fill="none" stroke="#E8590C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M676 486 l16 14 l-16 14" fill="none" stroke="#1C7ED6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- kombi -->
+  <rect x="698" y="70" width="154" height="184" rx="16" fill="#FFFFFF" stroke="#111" stroke-width="4"/>
+  <rect x="728" y="98" width="94" height="34" rx="6" fill="#111"/>
+  <circle cx="745" cy="115" r="5" fill="#E8590C"/>
+  <rect x="758" y="111" width="50" height="8" rx="4" fill="#555"/>
+  <path d="M775 222 c-22 -10 -24 -34 -6 -52 c0 14 8 18 12 20 c2 -12 10 -20 18 -24 c-6 16 6 26 2 40 c-3 10 -14 18 -26 16 z" fill="#E8590C" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- petek -->
+  <g id="petek"></g>
+  <!-- sıcak hava dalgaları -->
+  <g fill="none" stroke="#E8590C" stroke-width="5" stroke-linecap="round" opacity=".9">
+    <path d="M170 262 c-14 -16 14 -28 0 -44 c-12 -14 10 -24 2 -36"/>
+    <path d="M260 262 c-14 -16 14 -28 0 -44 c-12 -14 10 -24 2 -36"/>
+    <path d="M350 262 c-14 -16 14 -28 0 -44 c-12 -14 10 -24 2 -36"/>
+  </g>
+  <!-- termostat -->
+  <circle cx="64" cy="150" r="27" fill="#fff" stroke="#111" stroke-width="4"/>
+  <circle cx="64" cy="150" r="11" fill="none" stroke="#111" stroke-width="3"/>
+  <line x1="64" y1="150" x2="72" y2="142" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- etiketler -->
+  <g fill="#F3F0EA" stroke="#111" stroke-width="1.5">
+    <rect x="858" y="146" width="72" height="28" rx="4"/>
+    <rect x="540" y="432" width="70" height="28" rx="4"/>
+    <rect x="540" y="512" width="80" height="28" rx="4"/>
+  </g>
+  <g font-family="JetBrains Mono" font-weight="500" font-size="18" letter-spacing="1.4" fill="#111">
+    <text x="64" y="208" text-anchor="middle">TERMOSTAT</text>
+    <text x="430" y="372">PETEK</text>
+    <text x="866" y="166">KOMBİ</text>
+    <text x="548" y="452" fill="#C2410C">GİDİŞ</text>
+    <text x="548" y="532" fill="#1864AB">DÖNÜŞ</text>
+  </g>
+  <text x="22" y="546" font-family="Caveat" font-weight="700" font-size="29" fill="#55524D">kesikli çizgi = duvar içindeki boru</text>
+</svg>
+
+<div class="tablo">
+  <div><div class="k teknik">Tecrübe</div><div class="d">+15 yıl</div></div>
+  <div><div class="k teknik">Mutlu müşteri</div><div class="d">1000+</div></div>
+  <div><div class="k teknik">Marka ve ürün seçeneği</div><div class="d">10+</div></div>
+</div>
+
+<script>
+  // yırtık kenarlı bitmiş duvar
+  const pts = ['0,30', '520,30'];
+  let y = 30, i = 0;
+  while (y < 560) { y = Math.min(560, y + 34); pts.push(`${i % 2 ? 520 : 502},${y}`); i++; }
+  pts.push('0,560');
+  document.getElementById('duvar').setAttribute('d', 'M' + pts.join(' L') + ' Z');
+  // kesitte tuğla örgüsü
+  const tg = document.getElementById('tugla'); let s = '';
+  for (let r = 0, yy = 30; yy < 560; r++, yy += 34) {
+    s += `<line x1="500" y1="${yy}" x2="936" y2="${yy}"/>`;
+    for (let xx = 520 + (r % 2 ? 45 : 0); xx < 936; xx += 90) s += `<line x1="${xx}" y1="${yy}" x2="${xx}" y2="${Math.min(560, yy + 34)}"/>`;
+  }
+  tg.innerHTML = s;
+  // petek dilimleri
+  let p = '<rect x="104" y="282" width="312" height="148" rx="12" fill="#fff" stroke="#111" stroke-width="3"/>';
+  for (let k = 0; k < 9; k++) {
+    const x = 114 + k * 33.5;
+    p += `<rect x="${x}" y="290" width="26" height="132" rx="12" fill="#fff" stroke="#111" stroke-width="3"/>`;
+  }
+  document.getElementById('petek').innerHTML = p;
+</script>
+<div class="marka-serit"><img src="../../marka/isaret-siyah.svg" alt=""><span>eldaş mühendislik</span><div class="iletisim"><em>eldasmuhendislik.com.tr</em><b>0507 670 14 07</b></div></div>
+</body>
+</html>
