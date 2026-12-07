@@ -219,3 +219,8 @@ Nasıl çalışır:
 - Kural: Performans'ta üç rapor düğmesi alt alta: "Rapor oluştur (PDF)" (hizmet önce/sonra), "<geçen ay> raporu (<önceki ay> ile)", "<yıl> yıllık rapor (<geçen yıl> ile)" — yıllık, 1 Ocak'tan bugüne ve geçen yılın aynı dönemiyle. Raporların renkleri marka renklerinden gelir (başlık bandı Primary, çizgi/vurgu Accent, başlıklar Neutral).
 - Marka renkleri: Primary #0A2F6B, Secondary #E30613, Accent #F97316, Background #F8FAFC, Neutral #1E293B (Ayarlar'dan değişebilir, her başlıkta en çok 2 renk). Yeni tasarımlar bu paleti kullanır; 7 Aralık öncesi içerikler kullanıcı istemedikçe yeniden çizilmez.
 - Logo: kullanıcının gönderdiği logo panele yüklendi, başlıkta ve PDF raporların kapağında görünür.
+
+43. Reels marka renkleriyle + Ayarlar düzeni (07.12 akşam)
+- Kullanıcının sözü: "Reelsleri de renklere göre güncelledin mi eğer güncellemediysen güncelle · başlıklar ayrıştırıcı görünsün ve standart olsun · ayarlar ikonuna tıklayınca firma kısmına tıklanmış olarak geliyor"
+- Kural: Reels şablonu marka renkleriyle: açık zemin #F8FAFC (`reels/zemin-acik.png`), başlık kartı ve etiketler Primary #0A2F6B, 2. satır ve hap vurgusu Accent #F97316, uyarı/sıcak Secondary #E30613, karakter çizgileri Neutral #1E293B, çizim kartı beyaz. Soğuk su mavisi (#3C8BD9) işlevsel renk olarak kalır. Yeni Reels bu `-r2` dosyalarını şablon alır.
+- Ayarlar: her bölüm aynı başlık stiliyle (üst çizgi + sol işaret): Firma bilgileri, Marka renkleri, Sistem çalışma günleri ve saatleri, Kampanya bilgileri, Kampanya serileri. Ayarlar açılınca hiçbir kutu seçili gelmez (klavye açılmaz).
