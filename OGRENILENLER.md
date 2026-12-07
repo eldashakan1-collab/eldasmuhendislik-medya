@@ -200,3 +200,8 @@ Nasıl çalışır:
 
 
 38. Ayarlar 2 (07.12): Kaydet'e basınca yeşil "✓ Ayarlar kaydedildi" yazısı çıkar, düğme kısa süre "✓ Kaydedildi" olur. Ayarlarda firma logosu (256 px'e küçültülüp ayar/sistem.logo'da data URL olarak saklanır, başlıktaki işaretin yerine geçer) ve telefon numarası (ayar/sistem.telefon) var. Telefon girilirse tüm "Gönder" WhatsApp bağlantıları bu numarayla açılır (0 ile başlayan Türkiye numarası 90'lı biçime çevrilir). Kampanya bilgileri sekmesi kaldırıldı; kampanya havuzu ve kampanya serileri artık Ayarlar penceresinin altında (#kampanya bağlantısı Ayarlar'ı açar).
+
+39. Tecrübe +15 yıl (07.12 akşam)
+- Kullanıcının sözü: "+10 yıllık tecrübeyi 15 olarak değiştirdim revizeleri yap ona göre şimdi" (kampanya bilgilerinde "+15 yıllık tecrübe").
+- Kural: Tecrübe her yerde "+15 yıllık tecrübe" (görselde "+15 yıl"). "+10 yıllık" ve "yaklaşık 20 yıllık" yazılmaz. Kural 22'nin yerine geçer.
+- Uygulandı: 8 Ara (görsel r6 + metin), 11 Ara 6. kare (r5), 15 Ara Canva görseli (el yazısı, r2) + metin.

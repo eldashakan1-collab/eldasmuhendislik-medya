@@ -9,7 +9,7 @@ Kaynak: kullanıcının brief'i (5 Aralık 2026). Bu dosya ile çelişen bir kur
 - Hedef kitle: yeni konut ya da iş yeri yaptıranlar; mevcut binasının ısıtma/soğutma sistemini yenilemek isteyen mülk sahipleri; mekanik tesisat hizmetine ihtiyaç duyan bireysel müşteriler.
 
 ## Doğrulanmış iddialar (YALNIZCA bunlar)
-1. +10 yıllık tecrübe (görselde "+10 yıl"). 7 Aralık 2026 kullanıcı revizesi: "yaklaşık 20 yıllık tecrübe" artık yazılmaz (OGRENILENLER.md 22)
+1. +15 yıllık tecrübe (görselde "+15 yıl"). 7 Aralık 2026 akşamı kullanıcı kampanya bilgilerinde +15 olarak değiştirdi (OGRENILENLER.md 39); "+10 yıllık" ve "yaklaşık 20 yıllık" artık yazılmaz
 2. 1000'den fazla mutlu müşteri (görselde "1000+")
 3. 10'dan fazla marka ve ürün seçeneği (görselde "10+")
 4. Onay takvimindeki **Kampanya bilgileri** panelinde (`kampanya` koleksiyonu) yazan cümleler: yalnızca `aktif: true` olanlar ve yayın günü `baslangic`–`bitis` aralığındaysa; **kelimesi kelimesine**, YALNIZCA Kampanya serisinde (aşağıda). Kullanıldığı içeriğin kimliği o kampanya belgesinin `kullanim` dizisine eklenir.
