@@ -131,6 +131,7 @@ textarea{min-height:96px;line-height:1.4}
 
 <style>
 .panel{display:grid;gap:18px}
+.kbaslik{font:800 24px/1.1 Outfit,sans-serif;margin:26px 0 0}.kicerik{display:grid;gap:8px}.ksatir{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--ink);cursor:pointer;min-height:56px}.ksatir img,.ksatir .kvid{width:44px;height:55px;border-radius:6px;object-fit:cover;flex:none;background:var(--line)}.ksatir .kvid{display:grid;place-items:center;font-size:18px;color:var(--mute)}.ksatir b{display:block;font-size:15px}.ksatir span{font-size:13px;color:var(--mute)}
 .intro{max-width:70ch;color:var(--mute);margin:0}
 .form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:12px}
 .form label{font-weight:600;font-size:14px;display:grid;gap:6px}
@@ -166,6 +167,8 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
       <div class="actions"><button class="btn dark" type="submit">Ekle</button><span class="msg" id="kMsg"></span></div>
     </form>
     <div class="items" id="kList"><div class="kucuk">Henüz kampanya bilgisi yok.</div></div>
+    <h2 class="kbaslik">Kampanya serileri</h2>
+    <div class="items" id="kSeri"><div class="kucuk">Henüz kampanya serisi yok.</div></div>
   </section>
 
   <section id="v-reels" class="panel" aria-labelledby="t-reels" hidden>
@@ -355,7 +358,7 @@ function renderWa(today){
 }
 function card(it){
   const [k,kname,ksub]=kindOf(it);
-  const c=el("article","post t-"+k);
+  const c=el("article","post t-"+k);c.id="c-"+it._id;
   const head=el("div","head"),kind=el("div","kind k-"+k,kname);
   if(ksub)kind.append(el("small","",ksub));
   const meta=el("div","meta");
@@ -406,6 +409,7 @@ function render(){
   if(list.some(p=>p.durum==="bekliyor"&&!hazir(p)))uy.push("Bazı içeriklerin yayın dosyaları henüz GitHub'a yüklenmedi.");
   $("uyari").textContent=uy.join(" ");$("uyari").classList.toggle("on",uy.length>0);
   renderWa(today);
+  renderKampSeri();
   if(filter==="wait")list=list.filter(p=>p.durum==="bekliyor"||p.durum==="revize");
   if(filter==="next")list=list.filter(p=>p.tarih>=today);
   const box=$("list");box.textContent="";
@@ -479,7 +483,37 @@ function sDurum(s){if(s.aktif===false)return["Pasif","d-pasif"];if(s.kaynak==="k
 function turSecici(deger){const se=document.createElement("select");se.setAttribute("aria-label","Nerede kullanılsın");Object.entries(TUR_ADI).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v;if(k===(deger||"hepsi"))o.selected=true;se.append(o)});return se}
 const SERI={reels:{col:"reels_seri",kutu:"sList",bos:"Henüz seri fikri yok.",sik:"Haftada kaç bölüm?"},gonderi:{col:"gonderi_seri",kutu:"gList",bos:"Henüz gönderi serisi yok.",sik:"Haftada kaç paylaşım?"},story:{col:"story_seri",kutu:"yList",bos:"Henüz Story serisi yok.",sik:"Haftada kaç paylaşım?"}};
 const seriListe=kind=>kind==="reels"?seri:kind==="gonderi"?gseri:yseri;
+function kampSeriIcerik(kind,s){
+  const tur=it=>kind==="reels"?it.tur==="REEL":kind==="story"?it.tur==="STORY":it.tur==="POST";
+  return items.filter(it=>tur(it)&&(it.seri===s._id||(s.kaynak==="kampanya"&&it.seri==="kampanya"))).sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
+}
+function icerigeGit(id){
+  location.hash="";show("icerikler");
+  let c=$("c-"+id);if(!c&&$("fAll")){$("fAll").click();c=$("c-"+id)}
+  if(c)setTimeout(()=>c.scrollIntoView({behavior:"smooth",block:"start"}),60);
+}
+function renderKampSeri(){
+  const box=$("kSeri");if(!box)return;box.textContent="";
+  const ad={reels:"Reels",gonderi:"Gönderi",story:"Story"},lst=[];
+  ["reels","gonderi","story"].forEach(kind=>seriListe(kind).filter(kampanyaMi).forEach(s=>lst.push([kind,s])));
+  if(!lst.length){box.append(el("div","kucuk","Henüz kampanya serisi yok. Reels, Gönderi ya da Story serilerinde \"Kampanya\" kutucuğunu işaretleyin."));return}
+  lst.forEach(([kind,s])=>{
+    const c=el("div","item"),ust=el("div","ust"),[dl,dc]=sDurum(s),sk=(SIKLIK.find(x=>x[0]===hf(s))||[0,""])[1];
+    ust.append(el("h3","",s.baslik||"Adsız seri"),el("span","durum "+dc,dl));
+    c.append(ust,el("div","kucuk",ad[kind]+" serisi · "+sk+(s.kaynak==="kampanya"?" · Kampanya sekmesinden":"")));
+    const ic=kampSeriIcerik(kind,s),kl=el("div","kicerik");
+    if(!ic.length)kl.append(el("div","kucuk","Henüz hazırlanan içerik yok."));
+    ic.forEach(it=>{
+      const b=el("button","ksatir");b.type="button";const m=(it.medya||[])[0],u=blobUrl(m);
+      if(m&&m.tip!=="video"&&u){const im=document.createElement("img");im.src=u;im.alt="";im.loading="lazy";b.append(im)}else b.append(el("span","kvid",m&&m.tip==="video"?"▶":"·"));
+      const tx=el("div","");tx.append(el("b","",it.baslik||""),el("span","",gunYazi(it.tarih)+" "+(it.saat||"")+" · "+kindOf(it)[1]+" · "+(DURUM_WA[it.durum]||it.durum||"")));
+      b.append(tx);b.onclick=()=>icerigeGit(it._id);kl.append(b);
+    });
+    c.append(kl);box.append(c);
+  });
+}
 function renderSeri(kind){
+  renderKampSeri();
   const {col,kutu,bos,sik}=SERI[kind],list=seriListe(kind),box=$(kutu);
   box.textContent="";
   renderOzet();

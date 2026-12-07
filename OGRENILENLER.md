@@ -149,3 +149,8 @@ Nasıl çalışır:
 - Kullanıcının sözü: "sonrası için şunu yap bilgisayara oturuğumda açtığında ilk yazdığında bana yapama gerekeni söyle bunu yapacaktık diye"
 - Kural: Kullanıcı bilgisayardan ilk yazdığında Claude ilk iş "Bunu yapacaktık" diye ağ ayarını (claude.ai → Ayarlar → Yetenekler → "Allow network egress"; alan adı eklenebiliyorsa export-download.canva.com) hatırlatır. Takvim de bilgisayarda açılınca aynı hatırlatmayı "Yaptım" düğmesiyle gösterir; yapılınca hatırlatma kalkar.
 
+### 28. Kampanya sekmesinde kampanya serileri ve içerikleri
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Kampanya bilgileri kısmının altında kampnaya ile ilgili olan serileri görebileyim onların altında da hazırlanan içerikleri görebileyim"
+- Kural: Kampanya bilgileri sekmesinde kampanya cümlelerinin altında "Kampanya serileri" bölümü vardır: Reels, Gönderi ve Story panellerindeki kampanya serileri (Kampanya kartları ve "Kampanya" kutucuğu işaretli seriler) durum ve sıklıklarıyla listelenir; her serinin altında o seriye ait hazırlanan içerikler (küçük görsel, tarih, tür, başlık, durum) durur, dokununca İçerikler sekmesinde o içeriğe gider. Bunun için Claude her kampanya içeriğinin `seri` alanına serinin kimliğini yazar (Kampanya kartı için "kampanya").
+
