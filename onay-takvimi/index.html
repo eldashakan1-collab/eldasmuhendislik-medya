@@ -37,6 +37,7 @@ header p{margin:6px 0 0;opacity:.8;max-width:56ch}
 .tab[aria-selected=true]{background:#fff;color:#111;border-color:#fff}
 .uyari{display:none;background:color-mix(in srgb,var(--amber) 16%,transparent);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:15px}
 .uyari.on{display:block}
+.hatir{background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.hatir>div{flex:1 1 420px}.hatir b{display:block;margin-bottom:2px}
 </style>
 <header class="band"><div class="wrap">
   <div>
@@ -111,6 +112,7 @@ textarea{min-height:96px;line-height:1.4}
 </style>
 <main class="band"><div class="wrap">
   <div class="uyari" id="uyari"></div>
+  <div class="hatir" id="hatir" role="status" hidden></div>
 
   <section id="v-icerikler" aria-labelledby="t-icerikler">
     <div class="bar">
@@ -278,6 +280,18 @@ function izle(x){const m=/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]
 function gunYazi(t){const[y,m,d]=t.split("-").map(Number);return d+" "+MON[m-1]+" "+DAYS[new Date(y,m-1,d).getDay()]}
 const waLink=t=>"https://wa.me/?text="+encodeURIComponent(t);
 let musteri=null;
+let hatir=null;
+const MASAUSTU=window.matchMedia?window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)"):null;
+function renderHatir(){
+  const k=$("hatir");if(!k)return;k.textContent="";
+  const goster=!!(hatir&&hatir.durum!=="tamam"&&typeof hatir.metin==="string"&&MASAUSTU&&MASAUSTU.matches);
+  k.hidden=!goster;if(!goster)return;
+  const sol=el("div","");sol.append(el("b","",typeof hatir.baslik==="string"&&hatir.baslik?hatir.baslik:"Bilgisayardayken yapılacak"),el("div","",hatir.metin));
+  const bt=el("button","btn dark","Yaptım");bt.type="button";
+  bt.onclick=async()=>{bt.disabled=true;try{await db.collection("ayar").doc("hatirlatma").update({durum:"tamam",tamam:nowIso()})}catch(e){bt.disabled=false}};
+  k.append(sol,bt);
+}
+if(MASAUSTU&&MASAUSTU.addEventListener)MASAUSTU.addEventListener("change",renderHatir);
 const mUrl=()=>musteri&&typeof musteri.url==="string"&&musteri.url.startsWith("https://")?musteri.url:"";
 function waLinkli(list,baslik){
   const s=["*eldaş mühendislik · "+baslik+"*",""];
@@ -594,7 +608,7 @@ use("db").then(d=>{
   d.collection("reels_seri").onSnapshot(snap=>{seri=docs(snap);renderSeri("reels")},()=>{});
   d.collection("gonderi_seri").onSnapshot(snap=>{gseri=docs(snap);renderSeri("gonderi")},()=>{});
   d.collection("story_seri").onSnapshot(snap=>{yseri=docs(snap);renderSeri("story")},()=>{});
-  d.collection("ayar").onSnapshot(snap=>{const ds=docs(snap);trend=ds.find(x=>x._id==="trendler")||null;musteri=ds.find(x=>x._id==="musteri")||null;renderWa(iso(new Date()))},()=>{});
+  d.collection("ayar").onSnapshot(snap=>{const ds=docs(snap);trend=ds.find(x=>x._id==="trendler")||null;musteri=ds.find(x=>x._id==="musteri")||null;hatir=ds.find(x=>x._id==="hatirlatma")||null;renderHatir();renderWa(iso(new Date()))},()=>{});
 });
 }
 </script>

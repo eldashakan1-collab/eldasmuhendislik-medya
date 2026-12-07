@@ -139,3 +139,13 @@ Nasıl çalışır:
 - Kullanıcının sözü: "Müşterideki onaylıyorum kaldır onun yerine revize kalsın sadece"
 - Kural: Müşteri onay sayfasında "Onaylıyorum" ve "Hepsini onaylıyorum" düğmeleri yoktur; her içeriğin altında yalnızca tam genişlikte **Revize iste** durur. Sayfanın giriş satırı ve takvimden giden "Onaysızları gönder" mesajı da yalnızca revize düğmesinden söz eder. Onay kararını kullanıcı kendisi takvimdeki Onayla ile verir.
 
+### 26. Canva PNG'si gelince: 4:5, doğrulanmış iddialara göre düzeltme, yapay zekâ etiketi
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı ve gönderdiği iki Canva PNG'si
+- Kullanıcının sözü: "Şimdilik indirip sana gönderiyorum öyle ekle"
+- Kural: Kullanıcının Canva'dan indirip gönderdiği PNG takvimdeki HTML sürümün yerine konur: 1080×1440 ise kesilmeden 1080×1350'ye getirilir (yanlara 34 px kenar uzatma). Görselde güncel kurallara uymayan yazı varsa (ör. "yaklaşık 20 yıllık tecrübe") görsel üzerinde aynı tarzla düzeltilir ve kullanıcıya söylenir. Canva'nın yapay zekâ aracıyla yapılan tasarımlarda `yapayZeka: true` (Instagram'da "Yapay zekâ bilgisi" etiketi). Müşteri sayfası da yenilenir.
+
+### 27. Bilgisayara geçince ağ ayarını hatırlat
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "sonrası için şunu yap bilgisayara oturuğumda açtığında ilk yazdığında bana yapama gerekeni söyle bunu yapacaktık diye"
+- Kural: Kullanıcı bilgisayardan ilk yazdığında Claude ilk iş "Bunu yapacaktık" diye ağ ayarını (claude.ai → Ayarlar → Yetenekler → "Allow network egress"; alan adı eklenebiliyorsa export-download.canva.com) hatırlatır. Takvim de bilgisayarda açılınca aynı hatırlatmayı "Yaptım" düğmesiyle gösterir; yapılınca hatırlatma kalkar.
+
