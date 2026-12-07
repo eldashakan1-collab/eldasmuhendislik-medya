@@ -224,3 +224,8 @@ Nasıl çalışır:
 - Kullanıcının sözü: "Reelsleri de renklere göre güncelledin mi eğer güncellemediysen güncelle · başlıklar ayrıştırıcı görünsün ve standart olsun · ayarlar ikonuna tıklayınca firma kısmına tıklanmış olarak geliyor"
 - Kural: Reels şablonu marka renkleriyle: açık zemin #F8FAFC (`reels/zemin-acik.png`), başlık kartı ve etiketler Primary #0A2F6B, 2. satır ve hap vurgusu Accent #F97316, uyarı/sıcak Secondary #E30613, karakter çizgileri Neutral #1E293B, çizim kartı beyaz. Soğuk su mavisi (#3C8BD9) işlevsel renk olarak kalır. Yeni Reels bu `-r2` dosyalarını şablon alır.
 - Ayarlar: her bölüm aynı başlık stiliyle (üst çizgi + sol işaret): Firma bilgileri, Marka renkleri, Sistem çalışma günleri ve saatleri, Kampanya bilgileri, Kampanya serileri. Ayarlar açılınca hiçbir kutu seçili gelmez (klavye açılmaz).
+
+44. Ayarlar otomatik kayıt, açılış filtresi (08.12)
+- Kullanıcının sözü: "Ayarlarda kaydet yapmaya gerek kalmasın, çıkış yapınca kaydedilsin · açılışta içerikler>onay bekleyenler tıklanmış olarak gelsin"
+- Kural: Ayarlar'da Kaydet düğmesi yok; pencere ×, dışarıya dokunma ya da Esc ile kapanırken değişiklik varsa kaydedilir ve altta yeşil "✓ Ayarlar kaydedildi" çıkar. Hatalı alan varsa (çakışan saat, hatalı renk kodu/telefon) pencere kapanmaz, hata üstte yazar. Panel açılışta İçerikler > "Onay bekleyenler" filtresiyle gelir.
+- ElevenLabs: hesap ücretsiz planda (ayda 10.000 kredi, 25 Ara 08:54'te yenilenir); ücretsiz planın ticari lisansı yok, bu yüzden firma Reels seslendirmeleri Speko'da kalır. ElevenLabs ancak ücretli planla (Starter) kullanılabilir.
