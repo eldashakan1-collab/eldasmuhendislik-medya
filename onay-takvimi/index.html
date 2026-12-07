@@ -486,7 +486,7 @@ function renderSeri(kind){
         try{await db.collection(col).doc(s._id).update(veri)}catch(e){kay.disabled=false;alertMsg(f,e)}};
       vaz.onclick=()=>renderSeri(kind);const a2=el("div","actions");a2.append(kay,vaz);f.append(i1,ta);
       if(sample){const bs=el("div","bul-satir"),bb=el("button","btn rev bul-btn","Bul"),bm=el("span","msg");bb.type="button";bs.append(bb,bm);f.append(bs);
-        bb.onclick=()=>bulCalistir(kind,{baslik:i1,aciklama:ta,kampanya:{checked:s.kampanya===true||s.kaynak==="kampanya"},tur:se,kaydet:"Kaydet"},bb,bm)}
+        bb.onclick=()=>bulCalistir(kind,{baslik:i1,aciklama:ta,kampanya:{checked:s.kampanya===true||s.kaynak==="kampanya"},tur:se,kaydet:"Kaydet"},bb,bm,"kart-"+s._id)}
       if(se)f.append(se);f.append(a2);c.append(f)};
     const tg=el("button","btn rev",s.aktif===false?"Aktif yap":"Pasif yap");tg.type="button";
     tg.onclick=async()=>{tg.disabled=true;try{await db.collection(col).doc(s._id).update({aktif:s.aktif===false,guncelleme:nowIso()})}catch(e){tg.disabled=false;msg.textContent=errText(e)}};
@@ -503,7 +503,7 @@ function seriForm(kind){
     const veri={baslik:b,aciklama:$(p+"Aciklama").value.trim(),durum:"yeni",aktif:true,kaynak:"kullanici",kampanya:$(p+"Kampanya").checked,claude_notu:"",olusturma:nowIso(),guncelleme:nowIso()};
     if(kind==="gonderi")veri.tur=$("gTur").value;
     veri.haftalik=Number($(p+"Siklik").value)||1;
-    try{await db.collection(col).doc(newId(p)).set(veri);$(p+"Baslik").value="";$(p+"Aciklama").value="";$(p+"Kampanya").checked=false;siklikSecici(1,$(p+"Siklik"));$(p+"Msg").textContent="Eklendi. Claude bir sonraki çalışma penceresinde seriye çevirecek."}catch(err){$(p+"Msg").textContent="Eklenemedi: "+errText(err)}});
+    try{await db.collection(col).doc(newId(p)).set(veri);$(p+"Baslik").value="";$(p+"Aciklama").value="";$(p+"Kampanya").checked=false;siklikSecici(1,$(p+"Siklik"));bulSifirla(p);$(p+"Aciklama").style.height="";$(p+"Msg").textContent="Eklendi. Claude bir sonraki çalışma penceresinde seriye çevirecek."}catch(err){$(p+"Msg").textContent="Eklenemedi: "+errText(err)}});
 }
 siklikSecici(1,$("sSiklik"));siklikSecici(1,$("gSiklik"));siklikSecici(1,$("ySiklik"));seriForm("reels");seriForm("gonderi");seriForm("story");
 function setFilter(f){filter=f;[["fAll","all"],["fWait","wait"],["fNext","next"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",String(v===f)));render()}
@@ -517,45 +517,62 @@ const timer=setTimeout(()=>{$("fresh").textContent="Takvim yüklenemedi. Claude 
 use("mcp").then(m=>{mcp=m});
 let sample=null;
 use("sample").then(sm=>{sample=sm;if(sm)document.querySelectorAll(".bul-satir").forEach(x=>x.hidden=false)});
-const TUR_TARIF={reels:"Instagram Reels serisi: her bölüm yaklaşık 30 saniye, seslendirmeli, çizgisiz düz vektör animasyon (krem zemin, siyah başlık kartı); Damla (su damlası) ve Termo (oda termostatı) karakterleri kullanılabilir",
-  gonderi:{hepsi:"Instagram gönderi serisi: tek görsel ya da 5–8 karelik karusel",gonderi:"Instagram tek görsel gönderi serisi (1080×1350, altta marka şeridi)",karusel:"Instagram karusel serisi: 5–8 kare, her karede tek fikir"},
-  story:"Instagram Story serisi: her paylaşım 1–2 kare, metin karede, çağrı \"mesajla yazın\", çıkartma yok"};
+const TUR_TARIF={reels:"Instagram Reels serisi: her bölüm yaklaşık 30 saniye, seslendirmeli; ekibin üretimi çizgisiz düz vektör animasyon ve kinetik tipografi (krem zemin, siyah başlık kartı); Damla (su damlası) ve Termo (oda termostatı) karakterleri kullanılabilir",
+  gonderi:{hepsi:"Instagram gönderi serisi: tek görsel ya da 5–10 karelik karusel",gonderi:"Instagram tek görsel gönderi serisi (1080×1350, altta marka şeridi)",karusel:"Instagram karusel serisi: 5–10 kare, her karede tek fikir"},
+  story:"Instagram Story serisi: her paylaşım 1–2 kare, metin karede; anket/soru çıkartması kullanılamaz, etkileşim \"mesajla yazın\" gibi metin çağrısıyla"};
+let trend=null;
+const BUL_DURUM=new Map();
 async function seriOner(kind,girdi){
   const tarif=kind==="gonderi"?(TUR_TARIF.gonderi[girdi.tur]||TUR_TARIF.gonderi.hepsi):TUR_TARIF[kind];
-  const mevcut=seriListe(kind).map(x=>x.baslik).filter(Boolean).slice(0,30);
+  const ozet=x=>String(x||"").replace(/\s+/g," ").trim().slice(0,170);
+  const mevcut=[...seri.map(x=>["Reels",x]),...gseri.map(x=>["Gönderi",x]),...yseri.map(x=>["Story",x])].filter(([,x])=>x&&x.baslik).slice(0,40)
+    .map(([t,x])=>"- ["+t+"] "+ozet(x.baslik)+(x.aciklama?": "+ozet(x.aciklama):""));
   const havuz=gecerliKamp().map(k=>k.metin).filter(Boolean).slice(0,10);
   const s=[
-    "Sen eldaş mühendislik'in Instagram içerik planlayıcısısın. eldaş mühendislik ısıtma, soğutma ve mekanik tesisat alanında çalışır: doğalgaz tesisatı, kombi, yerden ısıtma, klima, ısı pompası ve merkezi ısıtma sistemlerinin projelendirmesi, montajı ve teknik hizmetleri. Hedef kitle: yeni konut ya da iş yeri yaptıranlar, ısıtma/soğutma sistemini yenilemek isteyenler, mekanik tesisat hizmetine ihtiyaç duyan bireysel müşteriler.",
-    "Görev: şu biçimde bir içerik serisi öner: "+tarif+".",
-    "Kurallar: Türkçe; sade, güven veren, öğretici ton (ustanın sakinliği, mühendisin netliği). Uydurma iddia, rakam, yüzde, fiyat, süre, garanti, müşteri adı ya da yorumu, proje adı yok. Kullanılabilecek iddialar yalnızca: yaklaşık 20 yıllık tecrübe; 1000'den fazla mutlu müşteri; 10'dan fazla marka ve ürün seçeneği. Rakip kötüleme ve 'en iyi' gibi üstünlük iddiası yok. Gaz kaçağı gibi güvenlik konularında 'kendiniz müdahale etmeyin, yetkili servise başvurun' çizgisi korunur. Hikâye kurulursa kişiler kurgusal ve genel olur, gerçek müşteri gibi sunulmaz.",
-    mevcut.length?"Var olan seriler (bunlarla çakışma): "+mevcut.join(" | "):"",
-    girdi.kampanya?("Bu bir KAMPANYA serisi. Yalnızca şu kampanya havuzundaki maddeler kelimesi kelimesine kullanılabilir, hepsi zorunlu değil: "+(havuz.length?havuz.join(" | "):"(şu an geçerli kampanya kaydı yok; maddeleri yazmadan genel kurgu öner)")+". Bir reklam ajansının kreatif direktörü gibi düşün: amaç, hedef kitle, ana mesaj, yaratıcı fikir ve iddiasız bir slogan öner."):"Bu öğretici bir seri; kampanya, indirim ya da taksit cümlesi kullanma.",
-    girdi.baslik?"Kullanıcının verdiği seri adı ya da konusu: "+JSON.stringify(girdi.baslik)+". Bu adı koru.":"Kullanıcı seri adı vermedi: kısa, akılda kalan bir seri adı öner.",
-    girdi.notlar?"Kullanıcının notları (bunlardan yola çık, koru ve geliştir): "+JSON.stringify(girdi.notlar.slice(0,2000)):"",
-    "Yanıt biçimi: yalnızca bir JSON nesnesi: {\"baslik\": \"…\", \"aciklama\": \"…\"}. \"aciklama\" en fazla 900 karakter, düz metin, şu sırayla: 1) serinin konusu ve amacı (1–2 cümle); 2) biçim ve ton (görsel dil, uzunluk, açılış ve kapanış); 3) \"Bölüm fikirleri:\" satırı ve altında 4–6 madde, her biri tek satır ve \"• \" ile başlar. Markdown kullanma."
+    "Sen 2026'nın en başarılı sosyal medya stratejistlerinden, trend araştırmacılarından ve yaratıcı içerik direktörlerinden birisin. Görevin: eldaş mühendislik'in Instagram hesabı için erişimi, etkileşimi, paylaşım ve kaydetme oranlarını artıracak, yaratıcı, özgün ve viral olma potansiyeli yüksek BİR İÇERİK SERİSİ önermek. Sektör bağımsız düşün: dünyadaki başarılı içerik üreticilerinin ve başka sektörlerin yaratıcı yaklaşımlarından ilham al ama özgün bir fikir geliştir; konuyu eldaş mühendislik'in alanına bağla. Sıradan, klişe ve birbirini tekrar eden fikirlerden kaçın. Uygulanabilir, profesyonel ve dikkat çekici ol.",
+    "Marka: eldaş mühendislik ısıtma, soğutma ve mekanik tesisat alanında çalışır: doğalgaz tesisatı, kombi, yerden ısıtma, klima, ısı pompası ve merkezi ısıtma sistemlerinin projelendirmesi, montajı ve teknik hizmetleri. Hedef kitle: yeni konut ya da iş yeri yaptıranlar, ısıtma/soğutma sistemini yenilemek isteyenler, mekanik tesisat hizmetine ihtiyaç duyan bireysel müşteriler. Dil Türkçe; ses tonu sakin, güven veren, net.",
+    "Kesin kurallar: Uydurma iddia, rakam, yüzde, fiyat, süre, garanti, müşteri adı ya da yorumu, proje adı yok. Kullanılabilecek iddialar yalnızca: yaklaşık 20 yıllık tecrübe; 1000'den fazla mutlu müşteri; 10'dan fazla marka ve ürün seçeneği. Teknik bilgi genel kabul görmüş olmalı. Rakip kötüleme ve 'en iyi' gibi üstünlük iddiası yok. Gaz kaçağı gibi güvenlik konularında 'kendiniz müdahale etmeyin, yetkili servise başvurun' çizgisi korunur. Hikâyedeki kişiler kurgusal ve genel olur, gerçek müşteri gibi sunulmaz. Yapay zekâ görseli önerirsen gerçek proje gibi sunma.",
+    "Bu serinin biçimi: "+tarif+". Ekip düz vektör animasyon, tipografi, Canva ve gerekirse yapay zekâ görseliyle üretir; gerçek çekim gerekiyorsa belirt.",
+    "Fikir kategorileri (bu biçime en uygun olanı seç; yenilenen öneride farklı bir kategori dene): 1) Viral Reels fikirleri 2) Yaratıcı ve estetik post tasarımları 3) Etkileşim artıran Story fikirleri 4) İnsanların arkadaşlarına göndermek isteyeceği içerikler 5) Merak uyandıran ve izleyiciyi videoda tutan içerikler 6) Eğlenceli, mizahi ve düşündürücü içerikler 7) Trend olan video ve animasyon konseptleri 8) Yapay zekâ ile üretilebilecek yaratıcı içerikler 9) Alışılmışın dışında görsel tasarım fikirleri 10) Takipçi kazandırabilecek seri içerik konseptleri.",
+    trend&&trend.metin?("Güncel sosyal medya trend notları (Claude'un web araştırması, "+(trend.guncelleme||"")+"): "+String(trend.metin).slice(0,2500)+"\nBu notları ve bildiğin güncel trendleri kullan; web'de arama yapamıyorsun, trend ya da veri uydurma."):"Bildiğin güncel sosyal medya trendlerini kullan; web'de arama yapamıyorsun, trend ya da veri uydurma.",
+    mevcut.length?"Hesabın mevcut serileri — bunlara BENZEMEYEN, konusu ve kurgusu farklı bir seri öner:\n"+mevcut.join("\n"):"",
+    girdi.onceki&&girdi.onceki.length?"Bu oturumda daha önce önerdiklerin — bunlardan tamamen farklı bir fikir ve yeni bir ad ver:\n"+girdi.onceki.map(x=>"- "+x).join("\n"):"",
+    girdi.kampanya?("Bu bir KAMPANYA serisi: yalnızca şu kampanya havuzundaki maddeler kelimesi kelimesine kullanılabilir, hepsi zorunlu değil: "+(havuz.length?havuz.join(" | "):"(şu an geçerli kampanya kaydı yok; maddeleri yazmadan genel kurgu öner)")+". Bir reklam ajansının kreatif direktörü gibi düşün: amaç, hedef kitle, ana mesaj, yaratıcı fikir ve iddiasız bir slogan."):"Bu öğretici/marka serisi; kampanya, indirim ya da taksit cümlesi kullanma.",
+    girdi.baslik?("Kullanıcının verdiği seri adı ya da konusu: "+JSON.stringify(girdi.baslik)+(girdi.yenile?". Konuyu koru ama yeni bir ad ve yepyeni bir kurgu öner.":". Bu adı koru.")):"Kullanıcı seri adı vermedi: kısa, akılda kalan bir seri adı öner.",
+    girdi.notlar?"Kullanıcının notları (bunlardan yola çık): "+JSON.stringify(girdi.notlar.slice(0,2000)):"",
+    "Yanıt biçimi: yalnızca bir JSON nesnesi: {\"baslik\": \"…\", \"aciklama\": \"…\"}. \"aciklama\" en fazla 1500 karakter, düz metin (Markdown yok), şu satırlarla ve bu sırayla:\nKategori: …\nYaratıcı konsept: …\nGörsel tasarım / video senaryosu: …\nİlk 3 saniye: …\nKullanılacak metin: …\nAçıklama ve etkileşim çağrısı: …\nBölüm fikirleri:\n• … (4–6 madde, her biri tek satır)"
   ].filter(Boolean).join("\n\n");
   return sample.json(s,{cache:false});
 }
 const BUL_HATA={rate_limited:"Şu an çok fazla istek var; biraz sonra yeniden deneyin.",invalid_json:"Öneri okunamadı; yeniden deneyin.",refused:"Claude bu isteğe öneri vermedi; konuyu değiştirip deneyin.",session_expired:"Oturum kapanmış; yeniden giriş yapın.",empty_completion:"Öneri boş geldi; yeniden deneyin."};
 const BUL_KAPAT=["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"];
-async function bulCalistir(kind,alanlar,dugme,mesaj){
+const boyla=ta=>{ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight+4,560)+"px"};
+async function bulCalistir(kind,alanlar,dugme,mesaj,anahtar){
   if(!sample){mesaj.textContent="Claude'a şu an ulaşılamıyor.";return}
-  dugme.disabled=true;mesaj.textContent="Claude öneri hazırlıyor…";
+  let st=BUL_DURUM.get(anahtar);
+  const yenile=!!(st&&st.onceki.length);
+  if(!yenile){st={ilkBaslik:alanlar.baslik.value.trim(),ilkNotlar:alanlar.aciklama.value.trim(),onceki:[]};BUL_DURUM.set(anahtar,st)}
+  dugme.disabled=true;mesaj.textContent=(yenile?"Claude yeni bir öneri hazırlıyor…":"Claude öneri hazırlıyor…")+" (yarım dakika kadar sürebilir)";
   try{
-    const r=await seriOner(kind,{baslik:alanlar.baslik.value.trim(),notlar:alanlar.aciklama.value.trim(),kampanya:!!(alanlar.kampanya&&alanlar.kampanya.checked),tur:alanlar.tur?alanlar.tur.value:"hepsi"});
+    const r=await seriOner(kind,{baslik:st.ilkBaslik,notlar:st.ilkNotlar,kampanya:!!(alanlar.kampanya&&alanlar.kampanya.checked),tur:alanlar.tur?alanlar.tur.value:"hepsi",onceki:st.onceki,yenile});
     const b=r&&typeof r.baslik==="string"?r.baslik.trim():"",a=r&&typeof r.aciklama==="string"?r.aciklama.trim():"";
     if(!a){mesaj.textContent="Öneri okunamadı; yeniden deneyin.";return}
-    if(!alanlar.baslik.value.trim()&&b)alanlar.baslik.value=b.slice(0,120);
-    alanlar.aciklama.value=a.slice(0,2000);
-    mesaj.textContent="Claude önerdi. İsterseniz düzenleyin, sonra "+(alanlar.kaydet||"Ekle")+"'ye basın.";
+    if(b&&(yenile||!alanlar.baslik.value.trim()))alanlar.baslik.value=b.slice(0,120);
+    alanlar.aciklama.value=a.slice(0,2500);boyla(alanlar.aciklama);
+    st.onceki.push((b||alanlar.baslik.value)+" — "+(a.split("\n").find(x=>x.startsWith("Yaratıcı konsept"))||a).slice(0,160));
+    dugme.textContent="Yenile";
+    mesaj.textContent="Claude önerdi. Beğenmezseniz Yenile'ye basın; beğenirseniz düzenleyip "+(alanlar.kaydet||"Ekle")+"'ye basın.";
   }catch(e){
     const kod=e&&e.code;
     if(BUL_KAPAT.includes(kod)){document.querySelectorAll(".bul-satir").forEach(x=>x.hidden=true);sample=null;return}
     mesaj.textContent=BUL_HATA[kod]||"Öneri alınamadı; yeniden deneyin.";
   }finally{dugme.disabled=false}
 }
+function bulSifirla(p){BUL_DURUM.delete(p);$(p+"Bul").textContent="Bul";$(p+"BulMsg").textContent=""}
 [["reels","s"],["gonderi","g"],["story","y"]].forEach(([kind,p])=>{
-  $(p+"Bul").onclick=()=>bulCalistir(kind,{baslik:$(p+"Baslik"),aciklama:$(p+"Aciklama"),kampanya:$(p+"Kampanya"),tur:kind==="gonderi"?$("gTur"):null},$(p+"Bul"),$(p+"BulMsg"));
+  $(p+"Bul").onclick=()=>bulCalistir(kind,{baslik:$(p+"Baslik"),aciklama:$(p+"Aciklama"),kampanya:$(p+"Kampanya"),tur:kind==="gonderi"?$("gTur"):null},$(p+"Bul"),$(p+"BulMsg"),p);
+  const bosMu=()=>{if(!$(p+"Baslik").value.trim()&&!$(p+"Aciklama").value.trim())bulSifirla(p)};
+  $(p+"Baslik").addEventListener("input",bosMu);$(p+"Aciklama").addEventListener("input",bosMu);
 });
 const docs=snap=>(snap&&snap.docs?snap.docs:[]).map(x=>Object.assign({_id:x.id},typeof x.data==="function"?x.data():x.data));
 use("db").then(d=>{
@@ -567,6 +584,7 @@ use("db").then(d=>{
   d.collection("reels_seri").onSnapshot(snap=>{seri=docs(snap);renderSeri("reels")},()=>{});
   d.collection("gonderi_seri").onSnapshot(snap=>{gseri=docs(snap);renderSeri("gonderi")},()=>{});
   d.collection("story_seri").onSnapshot(snap=>{yseri=docs(snap);renderSeri("story")},()=>{});
+  d.collection("ayar").onSnapshot(snap=>{trend=docs(snap).find(x=>x._id==="trendler")||null},()=>{});
 });
 }
 </script>
