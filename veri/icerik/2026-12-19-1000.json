@@ -3,15 +3,15 @@
  "tarih": "2026-12-19",
  "saat": "10:00",
  "tur": "REEL",
- "baslik": "Yoğuşmalı mı, yoğuşmasız mı?",
+ "baslik": "Kombi açık mı kalsın, kapatılsın mı?",
  "durum": "bekliyor",
  "seri": "s-mxaw1nu0e4gh",
- "aciklama": "Kombiniz ısıyı bacadan mı atıyor? 🔥💧\n\nYoğuşmalı ve yoğuşmasız kombinin farkını Damla ve Buhar'la anlatıyoruz. Doğalgaz yanınca oluşan sıcak gazın içinde su buharı da vardır. Yoğuşmasız kombide bu gaz, ısısıyla birlikte bacadan gider. Yoğuşmalı kombide ise gaz, serin dönüş suyuyla iyice soğutulur; buhar damlaya dönüşüp sakladığı ısıyı suya bırakır. Böylece aynı yakıttan daha çok ısı alınır; oluşan yoğuşma suyu gidere akar.\n\nYoğuşmalı kombi, yerden ısıtma gibi düşük sıcaklıklı sistemlerle iyi anlaşır.\n\nSizin kombiniz yoğuşmalı mı? Yorumlara yazın 👇\n\n#kombi #yoğuşmalıkombi #doğalgaz #yerdenısıtma #eldaşmühendislik",
+ "aciklama": "Kombiyi gün boyu açık mı bırakmalı, çıkarken kapatmalı mı? 🔥❄️\n\nTamamen kapattığınızda ev soğur; duvarlar ve döşeme de ısısını kaybeder. Akşam açtığınızda kombi, soğuyan evi yeniden ısıtmak için uzun süre tam güçte çalışır. Kısık bıraktığınızda ise ev tam soğumaz, kombi küçük alevle sakin sakin çalışır.\n\nKısa çıkışlarda kapatmak yerine termostatı biraz kısın; uzun süre evde yoksanız ekonomi ya da donma koruma konumunu kullanın. En doğru ayar, evinizin yalıtımına ve tesisatınıza göre değişir; emin değilseniz birlikte bakalım.\n\nSiz kombinizi nasıl kullanıyorsunuz: açık mı, kısık mı, kapalı mı? Yorumlara yazın 👇\n\n#kombi #doğalgaz #termostat #ısıtma #eldaşmühendislik",
  "medya": [
   {
-   "alt": "Animasyon: açık zeminde lacivert (marka rengi) sekmeli başlık kartı \"Yoğuşmalı mı, yoğuşmasız mı?\". Yan yana iki kombi kesiti. Yoğuşmasızda alevin üstündeki sıcak gaz ve Buhar karakterleri bacadan çıkıp gidiyor. Yoğuşmalıda Buhar'lar serin dönüş suyunun geçtiği yüzeyde soğuyup damlaya dönüşüyor, ısıları boruya geçiyor, damlalar gidere akıyor; altta yerden ısıtma beliriyor. Kapanışta \"Kombiniz yoğuşmalı mı?\" sorusu ve eldaş mühendislik logosu.",
-   "id": "150d42111282a2fb7a7cceac9d0981bd",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-yogusmali-r2.mp4",
+   "alt": "Animasyon: lacivert sekmeli başlık kartı \"Kombi açık mı kalsın, kapatılsın mı?\". Yan yana iki oda: \"Tamamen kapat\" odasında kombi söner, duvar soğuk maviye döner, termometre düşer, kar taneleri belirir; akşam kombi büyük alevle ve kırmızı tam güç göstergesiyle uzun süre çalışır. \"Kısık bırak\" odasında kombi küçük alevle çalışır, termometre sabit, yeşil onay işareti. Sonra iki ipucu kartı: \"Kısa çıkışta kapatmayın, biraz kısın\" (termostat kadranı kısılıyor) ve \"Uzun süre yoksanız ekonomi ya da donma koruma konumu\"; altta \"Doğru ayar: yalıtıma ve tesisata göre\". Kapanışta \"Kombinizi nasıl kullanıyorsunuz?\" sorusu ve eldaş mühendislik logosu.",
+   "id": "48051c4f2f10b7561eabc7a76a7088f5",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-kombi-ayar.mp4",
    "tip": "video"
   }
  ]

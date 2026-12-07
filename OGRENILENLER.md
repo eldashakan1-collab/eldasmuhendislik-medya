@@ -229,3 +229,7 @@ Nasıl çalışır:
 - Kullanıcının sözü: "Ayarlarda kaydet yapmaya gerek kalmasın, çıkış yapınca kaydedilsin · açılışta içerikler>onay bekleyenler tıklanmış olarak gelsin"
 - Kural: Ayarlar'da Kaydet düğmesi yok; pencere ×, dışarıya dokunma ya da Esc ile kapanırken değişiklik varsa kaydedilir ve altta yeşil "✓ Ayarlar kaydedildi" çıkar. Hatalı alan varsa (çakışan saat, hatalı renk kodu/telefon) pencere kapanmaz, hata üstte yazar. Panel açılışta İçerikler > "Onay bekleyenler" filtresiyle gelir.
 - ElevenLabs: hesap ücretsiz planda (ayda 10.000 kredi, 25 Ara 08:54'te yenilenir); ücretsiz planın ticari lisansı yok, bu yüzden firma Reels seslendirmeleri Speko'da kalır. ElevenLabs ancak ücretli planla (Starter) kullanılabilir.
+
+45. Yoğuşmasız kombi konusu yok (08.12)
+- Kullanıcının revizesi (19 Ara Reels): "Yoğuşmasız kombi artık satılmıyor, hepsi yoğuşmalı; o yüzden içerik çok iyi değil. Şunu yap: evde kombiyi açık bırakmak mı yoksa kısık bırakmak mı daha az fatura getirir?"
+- Kural: Yoğuşmalı/yoğuşmasız karşılaştırması gibi piyasada artık seçenek olmayan konular işlenmez; içerik, müşterinin bugün verdiği kararlara (kullanım, ayar, bakım, seçim) odaklanır. Tasarruf konusu rakamsız anlatılır: "kısa çıkışta kapatmak yerine biraz kıs, uzun süre yoksan ekonomi/donma koruma, doğru ayar yalıtım ve tesisata göre değişir".
