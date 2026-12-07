@@ -164,3 +164,7 @@ Nasıl çalışır:
 - Kullanıcının sözü: "Son işlem: revize uygulandı · 07.12 10:44 bunun yanında hangi seriden çıktığında yazsın" / "içerik için yazdığında bu kadar uzun yazmasın sadece iki satır gözüksün sonrası tıklayınca açılsın"
 - Kural: İçerik kartındaki "Son işlem" satırının sonunda "· Seri: <seri adı>" yazar (her içeriğin `seri` alanı dolu olmalı). İçerik açıklamaları, seri açıklamaları ve Claude'un notları iki satır görünür; metne ya da "Devamı"na dokununca açılır.
 
+### 31. Takvim düzeni (7 Aralık 2026, öğleden sonra)
+- Kaynak: kullanıcının mesajı ("Seriler kısmından bu yazıyı sil … 4 buton yan yana", "Onayla Revize iste gönder", "Yaklaşanlar kaldır … hepsi", "müşteriye gönder butonu yap … direkt linkle beraber whatsapp açılsın", "serileri yerine akış yaz", "Haftalık ortalama gönderi … Reels haftalık=3-4 Gönderi=3 Story=1 gibi")
+- Kural: Seri kartında "Haftada kaç bölüm/paylaşım?" yazısı yok; sıklık seçicisi Düzenle · Pasif yap · Sil ile aynı satırda, küçük düğmeler olarak (4'ü yan yana). İçerik kartında düğmeler tek satırda: Onayla · Revize iste · Gönder. Filtrede "Yaklaşanlar" yok; açılışta "Hepsi" seçili. WhatsApp çubuğunda yalnızca **Müşteriye gönder**: sayfa açmadan WhatsApp'ı onay bekleyenlerin kısa listesi ve müşteri sayfası bağlantısıyla açar. Sekmeler: İçerikler · Kampanya bilgileri · Reels akış · Gönderi akış · Story akış (akışlar geniş ekranda sağda, telefonda tek satırda). Akış sekmelerinin üstündeki plan özeti sade tablo: Haftalık ortalama gönderi, Reels, Gönderi, Story (gün ve saat yazılmaz; Buffer 10 sınırı aşılırsa uyarı).
+
