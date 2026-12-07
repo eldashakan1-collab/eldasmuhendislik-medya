@@ -154,3 +154,13 @@ Nasıl çalışır:
 - Kullanıcının sözü: "Kampanya bilgileri kısmının altında kampnaya ile ilgili olan serileri görebileyim onların altında da hazırlanan içerikleri görebileyim"
 - Kural: Kampanya bilgileri sekmesinde kampanya cümlelerinin altında "Kampanya serileri" bölümü vardır: Reels, Gönderi ve Story panellerindeki kampanya serileri (Kampanya kartları ve "Kampanya" kutucuğu işaretli seriler) durum ve sıklıklarıyla listelenir; her serinin altında o seriye ait hazırlanan içerikler (küçük görsel, tarih, tür, başlık, durum) durur, dokununca İçerikler sekmesinde o içeriğe gider. Bunun için Claude her kampanya içeriğinin `seri` alanına serinin kimliğini yazar (Kampanya kartı için "kampanya").
 
+### 29. İçerikte "Bölüm 1" gibi devamlılık yazılmaz
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Teknik bölüm 1 vs tarzında devamlık içeren bölüm vs gibi bir şey yazmasın"
+- Kural: Başlıkta, açıklamada, videodaki başlık kartında ve kapakta "Bölüm 1", "Seri · Bölüm N", "serinin ilk bölümünde" gibi devamlılık ifadesi olmaz; her içerik kendi başlığıyla tek başına durur (ör. "Yoğuşmalı mı, yoğuşmasız mı?"). Videodaki sekmede yalnızca seri adı (ör. "TEKNİK") kalabilir. Seri bağlantısı takvimde "Seri:" satırında görünür.
+
+### 30. Takvimde seri adı ve iki satırlık açıklama
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Son işlem: revize uygulandı · 07.12 10:44 bunun yanında hangi seriden çıktığında yazsın" / "içerik için yazdığında bu kadar uzun yazmasın sadece iki satır gözüksün sonrası tıklayınca açılsın"
+- Kural: İçerik kartındaki "Son işlem" satırının sonunda "· Seri: <seri adı>" yazar (her içeriğin `seri` alanı dolu olmalı). İçerik açıklamaları, seri açıklamaları ve Claude'un notları iki satır görünür; metne ya da "Devamı"na dokununca açılır.
+
