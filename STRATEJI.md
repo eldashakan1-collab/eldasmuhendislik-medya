@@ -53,7 +53,8 @@ Her gönderinin ve karusel karesinin (reklam dahil) en altında 112 px beyaz şe
 | Kalp ve damarlar | kombi / merkezi sistem ve borular | |
 | Orkestra şefi | termostat, merkezi ısıtma kontrolü | |
 | Terazi | balans ayarı, ısının odalara eşit dağılması | |
-| Kurye | ısı pompası: havadaki ısıyı taşır | |
+| Kurye | ısı pompası: havadaki ısıyı taşır | 18 Ara 2026 karusel |
+| Fırın | kombi: ısıyı ateşle kendisi üretir | 18 Ara 2026 karusel |
 | Mont ve fermuar | yalıtım, ısı kaybı | |
 | Araç muayenesi | periyodik bakım | |
 | Röntgen / iskelet | projelendirme, tesisat planı | |
@@ -69,7 +70,7 @@ Takvimin "Gönderi serileri" panelindeki (`gonderi_seri`) kayıtlar burada yaşa
 | Kampanya | Kampanya sekmesi | Paneldeki tür (6 Ara: tek görsel) · haftada 1 | Kampanya maddeleri dönüşümlü (aşağıda "Kampanya serisi") |
 | Konforun Anatomisi (6 Ara: kullanıcı pasif yaptı) | Claude | Tek görsel, teknik çizim · Salı | ~~Duvarın arkası (8 Ara)~~ · Kombinin içi · Yerden ısıtmanın katmanları · Isı pompasının döngüsü · Klima iç/dış ünite |
 | Belirti → Neden (6 Ara: kullanıcı pasif yaptı) | Claude | Story 1–2 kare · Perşembe | ~~Peteğin üstü soğuk (10 Ara)~~ · Kombi basıncı sık düşüyor · Klima su damlatıyor · Bir oda hep soğuk · Kombiden ses geliyor |
-| Karar Rehberi | Claude | Karusel 5–8 kare · Cuma | ~~Yerden ısıtma mı petek mi (11 Ara)~~ · Isı pompası mı kombi mi · Tadilatta tesisat ne zaman yenilenir · Klima seçerken nelere bakılır |
+| Karar Rehberi | Claude | Karusel 5–8 kare · Cuma | ~~Yerden ısıtma mı petek mi (11 Ara)~~ · ~~Isı pompası mı kombi mi (18 Ara)~~ · Tadilatta tesisat ne zaman yenilenir · Klima seçerken nelere bakılır |
 
 ### Kullanıcı serileri (takvim panelinden)
 Henüz yok. Eklendikçe: panel kaydı kimliği · seri adı · kullanıcının açıklaması (aynen) · tür ve günler · görsel dil · 4–6 fikir.
@@ -92,7 +93,7 @@ Takvimin Kampanya sekmesindeki cümlelerle, YALNIZCA kampanya içeriği üreten 
 4. Reels referans tarzı: krem kâğıt, lacivert başlık bandı (beyaz + amber), çizgisiz düz vektör kart, alt hap (reels/BOLUMLER.md "Sabitler") — 12 Ara (DA-1 r2)
 5. Büyük tipografi: tek cümle, dev harf, en az görsel
 6. İzometrik ev kesiti: odalar ve sistemler
-7. İş emri / kontrol listesi kâğıdı: usta notu, el yazısı işaretler
+7. İş emri / kontrol listesi kâğıdı: usta notu, el yazısı işaretler — 18 Ara (kraft pano + mandal, çizgili kâğıt, mavi mürekkep el yazısı, kurşun kalem çizimler)
 8. Sözlük kartı: "Eşanjör (isim): …"
 9. Soru–cevap balonu: genel bir soru, ustanın cevabı (uydurma müşteri adı ya da yorumu YOK)
 10. Önce/sonra şeması: eski sistem → yeni sistem (şematik)

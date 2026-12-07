@@ -1,0 +1,28 @@
+/* Karar Rehberi · görsel dil 7: iş emri panosu / usta defteri (kraft pano, mandal, çizgili kâğıt, mavi mürekkep el yazısı,
+   kurşun kalem çizimler). Metaforlar: kombi = fırın (ısıyı ateşle üretir), ısı pompası = kurye (ısıyı dışarıdan taşır). */
+body { background: linear-gradient(165deg, #CB9C68 0%, #B98652 55%, #AE7A47 100%); }
+.lif { position: absolute; inset: 0; opacity: .22;
+  background-image: repeating-linear-gradient(98deg, rgba(90,55,20,.25) 0 2px, transparent 2px 23px),
+                    repeating-linear-gradient(8deg, rgba(255,240,215,.18) 0 1px, transparent 1px 31px); }
+.kagit { position: absolute; left: 58px; top: 96px; width: 964px; height: 1104px; background: #FBF8F1; border-radius: 10px;
+  box-shadow: 0 20px 44px rgba(60, 35, 10, .32), 0 2px 0 rgba(0,0,0,.05); overflow: hidden; }
+.cizgiler { position: absolute; left: 0; right: 0; top: 128px; bottom: 0;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 52px, #DCE6F0 52px 54px); }
+.marj { position: absolute; top: 0; bottom: 0; left: 74px; width: 3px; background: #EDB7AE; }
+.ust { position: absolute; left: 104px; right: 56px; top: 44px; display: flex; justify-content: space-between; font-size: 19px; color: #8C8A86; }
+svg.mandal { position: absolute; left: 380px; top: 36px; width: 320px; height: 120px; z-index: 3; }
+h1, h2 { position: absolute; left: 104px; width: 820px; color: #111; }
+h1 { top: 120px; font-size: 92px; }
+h2 { top: 122px; font-size: 64px; letter-spacing: -.02em; }
+h2 em, h1 em { font-style: normal; color: #55524D; }
+.el { font-family: var(--el); font-weight: 700; color: #1F4FA3; }
+.kirmizi { color: #C9442F; }
+.not { position: absolute; left: 104px; width: 800px; font-family: var(--el); font-weight: 700; color: #1F4FA3; font-size: 46px; line-height: 1.12; }
+ul.maddeler { position: absolute; left: 104px; width: 812px; list-style: none; display: grid; gap: 14px; }
+ul.maddeler li { position: relative; padding-left: 46px; font-family: var(--el); font-weight: 700; color: #1F4FA3; font-size: 47px; line-height: 1.06; }
+ul.maddeler li::before { content: ''; position: absolute; left: 6px; top: 22px; width: 18px; height: 18px; border-radius: 50%; background: #1F4FA3; transform: scale(.8, .7) rotate(-12deg); }
+svg.cizim { position: absolute; overflow: visible; }
+.ilerleme { position: absolute; left: 104px; right: 56px; bottom: 40px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.ilerleme i { height: 6px; border-radius: 3px; background: #E3DDD1; }
+.ilerleme i.on { background: #111111; }
+.kaydir { position: absolute; right: 60px; bottom: 74px; font-family: var(--el); font-weight: 700; font-size: 46px; color: #1F4FA3; }
