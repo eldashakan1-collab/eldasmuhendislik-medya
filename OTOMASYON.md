@@ -56,7 +56,13 @@ Okuma sırası her pencerede: **OGRENILENLER.md (önce, en öncelikli)** → STR
 ## Özel günler sıklığı (7 Aralık 2026)
 - `haftalik: -1` = "Özel günler": plana girmez; 30 günlük ufukta kalan özel günler (bayramlar, millî bayramlar, yılbaşı, anneler/babalar/öğretmenler günü vb.; tarihleri web'den doğrula) için o gün 10:00'a içerik üret, seri türüne göre (Reels/gönderi/Story). OGRENILENLER.md 32.
 
-## Haftalık plan (seri sıklıkları) — kullanıcı kararı, 6 Aralık 2026
+## Akıllı dağıtım (kullanıcı kararı, 7 Aralık 2026 — aşağıdaki eski ISO-hafta / ayın-haftası kurallarının YERİNE geçer)
+- Kullanıcının sözü: "Kaç seri var bunlar zaman aralığı ne en son hangisi paylaşıldı sıradaki paylaşılacak seri en son ne zaman paylaşıldı … iki tane ayda 1 seçilmiş ise bunları ortalama 10-15 gün aralıkla paylaşmalı … Yeni bir seri eklendiğinde bu sıralama gözden geçirilmeli"
+- Her pencerede ve her seri değişikliğinde: `veri/seriler.json`'u DB'den güncelle (id, baslik, akis reels|gonderi|story, haftalik, aktif, olusturma, tur, kampanya) → `python3 araclar/plan.py veri/seriler.json` → çıkan tarih/saat/seri listesine göre üret (30 gün ufuk).
+- Kural: aralık = 7/haftalık gün (Ayda 1 = 30). Seri son içeriğinden aralık kadar sonra gelir. Yeni seri, aynı akıştaki benzer sıklıklı serilerin tarihlerinden en uzak güne başlar (en erken bugün+3). Hedef gün akışın slot gününe oturur, aynı akışta aynı gün ikinci içerik olmaz. Kampanya serileri yine yalnızca geçerli kampanya varken üretilir. Özel günler (−1) ve pasif seriler plana girmez.
+- Takvim seri kartında "Son: … · Sıradaki: ~… · aralık N gün" satırı gösterir.
+
+## Haftalık plan (seri sıklıkları) — kullanıcı kararı, 6 Aralık 2026 (slot tablosu geçerli; dağıtım için yukarıdaki akıllı dağıtım kullanılır)
 Sabit ritim yok. Her hafta, takvimin Reels serileri ve Gönderi serileri panellerinde **açık** (`aktif` false değil) her serinin `haftalik` değeri kadar içerik üretilir. Bu dosyada ve pencere adımlarında geçen "ritim slotu" = bu plandan çıkan gün-saat.
 - `haftalik`: 0.25 (ayda 1), 0.5 (2 haftada 1) ya da 1–3 (7 Aralık 2026'dan beri seçenekler: Ayda 1 · 2 haftada 1 · Haftada 1 · 2 · 3; eski 4–7 değerleri 1 sayılır); alan yoksa 1. Sıklığı ve aktifliği yalnızca kullanıcı değiştirir; Claude asla değiştirmez.
 - Ayda 1 seriler: her takvim ayında bir içerik. Haftalar ayın ilk Pazartesi'sinden başlayarak sayılır (ondan önceki günler önceki ayın son haftasıdır); aynı türdeki aylık seriler `olusturma` sırasıyla ayın 1., 2., 3. ve 4. haftasına yerleşir (5. aylık seri yeniden 1. haftaya). O haftanın türündeki slotlara diğer serilerle birlikte dağıtılır.

@@ -173,3 +173,8 @@ Nasıl çalışır:
 - Kural: İçerikler'de üst satır: Onay bekleyenler · Hepsi · Gönder (Gönder = müşteriye WhatsApp; "Güncel" saati gösterilmez, yalnızca hata olursa görünür). Plan özetinde "Reels (haftalık)", "Gönderi (haftalık)", "Story (haftalık)". Seri ekleme formunda tek satır: Bul · sıklık · Ekle · Kampanya (sıklık yazısı yok). Claude'un notu kutunun içinde düzgün iki satır kesilir. Kampanya sekmesinin giriş yazısı iki satır, dokununca açılır.
 - **Özel günler** sıklığı (`haftalik: -1`): seri haftalık plana girmez; yalnızca özel günlerde (Ramazan ve Kurban Bayramı, yılbaşı, 23 Nisan, 19 Mayıs, 30 Ağustos, 29 Ekim, Anneler/Babalar Günü, Öğretmenler Günü vb.) içerik üretilir: o günün sabahı (10:00) paylaşım, bugünden 30 gün içindeki özel günler için. Tarihler her yıl kontrol edilir (dinî bayramlar değişir).
 
+### 33. Akıllı dağıtım: seriler eşit aralıkla, yeni seri en boş yere
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "iki tane ayda 1 seçilmiş ise bunları ortalama 10-15 gün aralıkla paylaşmalı 2 gün ara ile paylaşıp 1 ay hiç paylaşım yapmamalı … Yeni bir seri eklendiğinde bu sıralama vs gözden geçirilmeli"
+- Kural: Plan `araclar/plan.py` ile yapılır: her seri son paylaşımından kendi aralığı (Ayda 1 = 30 gün, 2 haftada 1 = 14, haftada 1 = 7, haftada 2 = 3,5) kadar sonra gelir; yeni seri aynı akıştaki benzer sıklıklı serilerden en uzak güne yerleşir; aynı akışta aynı gün iki içerik olmaz. Takvim her seri kartında son ve sıradaki tarihi gösterir.
+

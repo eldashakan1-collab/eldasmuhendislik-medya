@@ -518,6 +518,11 @@ function renderSeri(kind){
     else if(s.kampanya===true)c.append(el("span","rozet","KAMPANYA"));
     if(kind==="gonderi"&&!kampanya)c.append(el("div","kucuk","Kullanım: "+(TUR_ADI[s.tur]||(s.tur==="story"?"Story":TUR_ADI.hepsi))));
     if(s.aciklama){const mt=el("div","metin",s.aciklama);c.append(mt);kisaYap(mt)}
+    {const v=hf(s);if(s.aktif!==false&&v>0){const ar=v===0.25?30:7/v,ic=items.filter(it=>it.seri===s._id).map(it=>it.tarih).sort(),son=ic[ic.length-1];
+      const fmt=d=>{const[y,m,g]=d.split("-").map(Number);return g+" "+MON[m-1]};let sat;
+      if(son){const n=new Date(son+"T12:00:00");n.setDate(n.getDate()+Math.round(ar));sat="Son: "+fmt(son)+" · Sıradaki: ~"+fmt(iso(n))+" · aralık "+(ar%1?ar.toFixed(1).replace(".",","):ar)+" gün"}
+      else sat="Henüz içerik yok · ilk tarih, bu akıştaki benzer sıklıklı serilerden en uzak güne yerleşir (aralık "+(ar%1?ar.toFixed(1).replace(".",","):ar)+" gün)";
+      c.append(el("div","kucuk",sat))}}
     if(s.kaynak==="claude")c.append(el("div","kucuk","Claude'un başlattığı seri"));
     if(s.claude_notu){const n=el("div","cnot"),nm=el("div","",s.claude_notu);n.append(el("b","","Claude'un notu"),nm);c.append(n);kisaYap(nm)}
     const act=el("div","actions"),msg=el("span","msg");
