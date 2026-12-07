@@ -439,7 +439,8 @@ function renderKamp(){
 }
 function alertMsg(f,e){f.append(el("div","msg","Kaydedilemedi: "+errText(e)))}
 const TUR_ADI={hepsi:"Gönderi · karusel",gonderi:"Tek görsel gönderi",karusel:"Karusel"};
-const SIKLIK=[[0.25,"Ayda 1"],[0.5,"2 haftada 1"],[1,"Haftada 1"],[2,"Haftada 2"],[3,"Haftada 3"],[-1,"Özel günler"]];
+const SIKLIK=[[0.15,"1,5 ayda 1"],[0.25,"Ayda 1"],[0.33,"3 haftada 1"],[0.5,"2 haftada 1"],[1,"Haftada 1"],[2,"Haftada 2"],[3,"Haftada 3"],[-1,"Özel günler"]];
+const aralikGun=v=>v===0.15?45:v===0.25?30:v===0.33?21:7/v;
 const hf=s=>{const v=Number(s&&s.haftalik);return SIKLIK.some(x=>x[0]===v)?v:1};
 function siklikSecici(deger,se){se=se||document.createElement("select");se.textContent="";SIKLIK.forEach(([v,t])=>{const o=document.createElement("option");o.value=String(v);o.textContent=t;if(v===deger)o.selected=true;se.append(o)});return se}
 function gecerliKamp(){const t=iso(new Date());return kamp.filter(k=>k.aktif&&(!k.baslangic||k.baslangic<=t)&&(!k.bitis||k.bitis>=t))}
@@ -450,17 +451,17 @@ const kampanyaMi=s=>s.kaynak==="kampanya"||s.kampanya===true;
 function planSay(){
   const t={REEL:{i:0,h:0,a:0,k:false},POST:{i:0,h:0,a:0,k:false},KARUSEL:{i:0,h:0,a:0,k:false},STORY:{i:0,h:0,a:0,k:false},HEPSI:{i:0,h:0,a:0,k:false}};
   t.ozel=0;
-  const ekle=(key,s)=>{const v=hf(s);if(v<0){t.ozel++;return}if(v===0.25)t[key].a++;else if(v===0.5)t[key].h++;else t[key].i+=v;if(kampanyaMi(s))t[key].k=true};
+  const ekle=(key,s)=>{const v=hf(s);if(v<0){t.ozel++;return}if(v===0.25)t[key].a++;else if(v===0.5)t[key].h++;else if(v<1)t[key].f=(t[key].f||0)+7/aralikGun(v);else t[key].i+=v;if(kampanyaMi(s))t[key].k=true};
   seri.forEach(s=>{if(s.aktif!==false)ekle("REEL",s)});
   gseri.forEach(s=>{if(s.aktif!==false)ekle(TUR_ANAHTAR[s.tur]||"HEPSI",s)});
   yseri.forEach(s=>{if(s.aktif!==false)ekle("STORY",s)});
   return t;
 }
-const ort=x=>x.i+x.h/2+x.a/4,azami=x=>x.i+Math.ceil(x.h/2)+Math.ceil(x.a/4);
-const aralik=x=>{const a=x.i+Math.floor(x.h/2)+Math.floor(x.a/4),b=azami(x);return a===b?String(a):a+"–"+b};
+const kesir=x=>x.h/2+x.a/4+(x.f||0),ort=x=>x.i+kesir(x),azami=x=>x.i+Math.ceil(kesir(x)-1e-9);
+const aralik=x=>{const a=x.i+Math.floor(kesir(x)+1e-9),b=azami(x);return a===b?String(a):a+"–"+b};
 const gunler=(key,n)=>SLOT[key].slice(0,Math.min(n,7)).map(([d,saat])=>DAYS[d]+" "+saat).join(", ");
 function renderOzet(){
-  const t=planSay(),top=x=>({i:x.reduce((a,y)=>a+y.i,0),h:x.reduce((a,y)=>a+y.h,0),a:x.reduce((a,y)=>a+y.a,0)});
+  const t=planSay(),top=x=>({i:x.reduce((a,y)=>a+y.i,0),h:x.reduce((a,y)=>a+y.h,0),a:x.reduce((a,y)=>a+y.a,0),f:x.reduce((a,y)=>a+(y.f||0),0)});
   const reels=t.REEL,gon=top([t.POST,t.KARUSEL,t.HEPSI]),sto=t.STORY;
   const hepsi=ort(reels)+ort(gon)+ort(sto),buf=ort(reels)+ort(gon)+2*ort(sto);
   ["sOzet","gOzet","yOzet"].forEach(id=>{const o=$(id);if(!o)return;o.textContent="";
@@ -518,7 +519,7 @@ function renderSeri(kind){
     else if(s.kampanya===true)c.append(el("span","rozet","KAMPANYA"));
     if(kind==="gonderi"&&!kampanya)c.append(el("div","kucuk","Kullanım: "+(TUR_ADI[s.tur]||(s.tur==="story"?"Story":TUR_ADI.hepsi))));
     if(s.aciklama){const mt=el("div","metin",s.aciklama);c.append(mt);kisaYap(mt)}
-    {const v=hf(s);if(s.aktif!==false&&v>0){const ar=v===0.25?30:7/v,ic=items.filter(it=>it.seri===s._id).map(it=>it.tarih).sort(),son=ic[ic.length-1];
+    {const v=hf(s);if(s.aktif!==false&&v>0){const ar=aralikGun(v),ic=items.filter(it=>it.seri===s._id).map(it=>it.tarih).sort(),son=ic[ic.length-1];
       const fmt=d=>{const[y,m,g]=d.split("-").map(Number);return g+" "+MON[m-1]};let sat;
       if(son){const n=new Date(son+"T12:00:00");n.setDate(n.getDate()+Math.round(ar));sat="Son: "+fmt(son)+" · Sıradaki: ~"+fmt(iso(n))+" · aralık "+(ar%1?ar.toFixed(1).replace(".",","):ar)+" gün"}
       else sat="Henüz içerik yok · ilk tarih, bu akıştaki benzer sıklıklı serilerden en uzak güne yerleşir (aralık "+(ar%1?ar.toFixed(1).replace(".",","):ar)+" gün)";

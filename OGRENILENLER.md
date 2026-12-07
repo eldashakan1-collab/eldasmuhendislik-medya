@@ -178,3 +178,8 @@ Nasıl çalışır:
 - Kullanıcının sözü: "iki tane ayda 1 seçilmiş ise bunları ortalama 10-15 gün aralıkla paylaşmalı 2 gün ara ile paylaşıp 1 ay hiç paylaşım yapmamalı … Yeni bir seri eklendiğinde bu sıralama vs gözden geçirilmeli"
 - Kural: Plan `araclar/plan.py` ile yapılır: her seri son paylaşımından kendi aralığı (Ayda 1 = 30 gün, 2 haftada 1 = 14, haftada 1 = 7, haftada 2 = 3,5) kadar sonra gelir; yeni seri aynı akıştaki benzer sıklıklı serilerden en uzak güne yerleşir; aynı akışta aynı gün iki içerik olmaz. Takvim her seri kartında son ve sıradaki tarihi gösterir.
 
+### 34. Sıklık seçenekleri: 1,5 ayda 1 ve 3 haftada 1
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "3 haftada 1 ve 1,5 ayda bir ayda bir seçenekleri ekle"
+- Kural: Sıklık seçenekleri: 1,5 ayda 1 (45 gün) · Ayda 1 (30 gün) · 3 haftada 1 (21 gün) · 2 haftada 1 · Haftada 1 · 2 · 3 · Özel günler. Plan ve akıllı dağıtım bu aralıklarla hesaplanır.
+

@@ -57,7 +57,7 @@ def main():
 
     aktif = [s for s in seriler if s.get("aktif", True) is not False and float(s.get("haftalik", 1)) > 0]
     for s in aktif:
-        s["aralik"] = 30.0 if float(s["haftalik"]) == 0.25 else 7.0 / float(s["haftalik"])
+        s["aralik"] = {0.15: 45.0, 0.25: 30.0, 0.33: 21.0}.get(float(s["haftalik"]), 7.0 / float(s["haftalik"]))
 
     hedef = {}  # seri -> [tarih, …] (ham hedef günler)
     olaylar = {"reels": [], "gonderi": [], "story": []}  # (tarih, aralık)
