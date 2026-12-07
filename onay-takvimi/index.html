@@ -169,7 +169,7 @@ textarea{min-height:96px;line-height:1.4}
 .cnot b{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
 .kucuk{font-size:13px;color:var(--mute)}
 .ozet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px;font-size:15px}.ozet b{font-weight:800}.ozet .uyar{color:light-dark(#b42318,#ffb4b4);font-weight:700}
-.pkpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}.pk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px}.pk span{font-size:13px;color:var(--mute);font-weight:600}.pk b{font:800 26px/1.1 Outfit,sans-serif;font-variant-numeric:tabular-nums}.pk i{font-style:normal;font-size:12px;font-weight:700}.pk i.art{color:light-dark(#15803d,#6ee7a0)}.pk i.az{color:light-dark(#b42318,#ffb4b4)}.pk i.es{color:var(--mute)}.pkutu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}.pkutu h3{margin:0 0 10px;font:800 17px/1.2 Outfit,sans-serif}.pgraf svg{width:100%;height:auto;display:block}.ptur{display:grid;gap:8px}.ptur-s{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;font-size:14px}.ptur-bar{height:12px;border-radius:6px;background:light-dark(#0046B0,#5b8def)}.pust{display:grid;gap:10px}.pust-s{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center}.pust-s img,.pust-s .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--line)}.pust-s .kucuk{margin-top:2px}.pust-s b{font-size:14px}
+.rapor-sat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 10px}.renkler{display:grid;gap:10px}.renk-blok{display:grid;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px}.renk-blok b{font-size:15px}.renk-s{display:flex;gap:6px;align-items:center}.renk-s>*{flex:none}.renk-s input[type=color]{width:48px;height:44px;padding:2px!important;border-radius:10px}.renk-s input[type=text]{width:120px;font-family:ui-monospace,monospace;text-transform:uppercase}.renk-s .btn{width:40px;min-height:40px;padding:0;font-size:18px}.renk-blok>.btn{justify-self:start;font-size:13px;padding:6px 12px;min-height:36px}.pkpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}.pk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px}.pk span{font-size:13px;color:var(--mute);font-weight:600}.pk b{font:800 26px/1.1 Outfit,sans-serif;font-variant-numeric:tabular-nums}.pk i{font-style:normal;font-size:12px;font-weight:700}.pk i.art{color:light-dark(#15803d,#6ee7a0)}.pk i.az{color:light-dark(#b42318,#ffb4b4)}.pk i.es{color:var(--mute)}.pkutu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}.pkutu h3{margin:0 0 10px;font:800 17px/1.2 Outfit,sans-serif}.pgraf svg{width:100%;height:auto;display:block}.ptur{display:grid;gap:8px}.ptur-s{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;font-size:14px}.ptur-bar{height:12px;border-radius:6px;background:light-dark(#0046B0,#5b8def)}.pust{display:grid;gap:10px}.pust-s{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center}.pust-s img,.pust-s .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--line)}.pust-s .kucuk{margin-top:2px}.pust-s b{font-size:14px}
 .ozet-tablo{display:grid;gap:4px;max-width:340px}.ozet-satir{display:flex;justify-content:space-between;gap:16px;font-size:15px}.ozet-satir b{font-variant-numeric:tabular-nums}.ozet-ana{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:2px}
 .siklik{display:grid;gap:6px;font-weight:600;font-size:14px;max-width:280px}.rozet{font-size:12px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 10px;background:light-dark(#111,#f2f0eb);color:light-dark(#fff,#111);justify-self:start}
 select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;min-height:44px}
@@ -212,7 +212,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
   </section>
 
   <section id="v-performans" class="panel" aria-labelledby="t-performans" hidden>
-    <div class="bar"><div class="filters" role="group" aria-label="Dönem" id="pDonem"></div><div class="filters"><button class="chip" type="button" id="pYenile">Yenile</button><button class="chip wa-chip" type="button" id="pRapor">Rapor oluştur (PDF)</button></div></div><div class="msg" id="pRaporMsg" style="margin:-4px 0 10px"></div>
+    <div class="bar"><div class="filters" role="group" aria-label="Dönem" id="pDonem"></div><button class="chip" type="button" id="pYenile">Yenile</button></div><div class="rapor-sat"><button class="chip wa-chip" type="button" id="pRapor">Rapor oluştur (PDF)</button><button class="chip wa-chip" type="button" id="pRaporAy">Aylık rapor</button><button class="chip wa-chip" type="button" id="pRaporYil">Yıllık rapor</button></div><div class="msg" id="pRaporMsg" style="margin:-4px 0 10px"></div>
     <div id="pIc"><div class="kucuk">Açıldığında Instagram verileri Buffer'dan okunur.</div></div>
   </section>
 </div></main>
@@ -294,13 +294,18 @@ const waLink=t=>"https://wa.me/"+telNo()+"?text="+encodeURIComponent(t);
 let musteri=null,sistem=null;
 const GUNLER=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
 const SISTEM0={firma:"eldaş mühendislik",pencereler:[{gun:"Cuma",bas:"04:00",bit:"05:00"},{gun:"Cumartesi",bas:"02:00",bit:"06:00"},{gun:"Pazar",bas:"02:00",bit:"07:00"}],not:""};
-function renderFirma(){const s=sistem||SISTEM0;$("firmaAd").textContent=typeof s.firma==="string"?s.firma:"";const lg=typeof s.logo==="string"&&s.logo.startsWith("data:image/")?s.logo:"";$("firmaLogo").hidden=!lg;$("markaSvg").style.display=lg?"none":"";if(lg)$("firmaLogo").src=lg;else $("firmaLogo").removeAttribute("src")}
+const RENK_ROL=[["primary","Ana marka rengi (Primary)","Markanın kimliğini temsil eder. Logo ve tasarımlarda öne çıkar."],["secondary","İkincil renk (Secondary)","Ana rengi tamamlar ve tasarıma uyum sağlar."],["accent","Yardımcı renk (Accent)","Dikkat çekmek ve önemli detayları vurgulamak için kullanılır."],["background","Arka plan rengi (Background)","Instagram gönderilerinin zemininde kullanılır."],["neutral","Nötr renk (Neutral)","Yazılar, çizgiler ve sade tasarımlar için kullanılır."]];
+const RENK0={primary:["#0A2F6B"],secondary:["#E30613"],accent:["#F97316"],background:["#F8FAFC"],neutral:["#1E293B"]};
+const logoOk=v=>typeof v==="string"&&(v.startsWith("data:image/")||/^\/_blob\/[a-f0-9]{16,64}$/.test(v))?v:"";
+const hexOk=v=>/^#[0-9A-Fa-f]{6}$/.test(v);
+function markaRenk(){const r=(sistem&&sistem.renkler)||RENK0,o={};RENK_ROL.forEach(([k])=>{const l=Array.isArray(r[k])?r[k].filter(hexOk):[];o[k]=l[0]||RENK0[k][0]});return o}
+function renderFirma(){const s=sistem||SISTEM0;$("firmaAd").textContent=typeof s.firma==="string"?s.firma:"";const lg=logoOk(s.logo);$("firmaLogo").hidden=!lg;$("markaSvg").style.display=lg?"none":"";if(lg)$("firmaLogo").src=lg;else $("firmaLogo").removeAttribute("src")}
 function logoKucult(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=256,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let d=c.toDataURL("image/png");if(d.length>250000)d=c.toDataURL("image/webp",.85);d.length>400000?no(new Error("Logo çok büyük")):ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("Görsel okunamadı"))};im.src=u})}
 function ayarAc(){
   const s=sistem||SISTEM0,k=$("ayarIc");k.textContent="";
   const ust=el("div","ayar-ust"),x=el("button","btn rev","×");x.type="button";x.setAttribute("aria-label","Ayarları kapat");x.onclick=ayarKapat;ust.append(Object.assign(el("h2","","Ayarlar"),{id:"ayarBaslik"}),x);k.append(ust);
   const fl=el("label","","Firma adı"),fi=document.createElement("input");fi.value=s.firma||"";fl.append(fi);k.append(fl);
-  let logo=typeof s.logo==="string"?s.logo:"";
+  let logo=logoOk(s.logo);
   const ll=el("div","");ll.style.display="grid";ll.style.gap="6px";ll.append(el("b","","Firma logosu"));
   const ls=el("div","logo-sat"),lo=document.createElement("img");lo.className="logo-on";lo.alt="Logo önizleme";
   const lf=document.createElement("input");lf.type="file";lf.accept="image/*";lf.hidden=true;
@@ -313,6 +318,19 @@ function ayarAc(){
   k.append(el("div","ayar-not","Bu numara girilirse \"Gönder\" düğmeleri WhatsApp'ı doğrudan bu numarayla açar."));
   const bl=el("label","","Hizmet başlangıç tarihi"),bi=document.createElement("input");bi.type="date";bi.value=s.baslangic||"";bl.append(bi);k.append(bl);
   k.append(el("div","ayar-not","Performans raporu bu tarihten önceki ve sonraki paylaşımları karşılaştırır. Boş bırakılırsa paneldeki ilk içeriğin tarihi kullanılır."));
+  k.append(el("b","","Marka renkleri"));
+  k.append(el("div","ayar-not","Her başlığa en çok iki renk eklenebilir; kodu yazın ya da renk kutusuna dokunup seçin. Claude yeni tasarımlarda ve raporlarda bu renkleri kullanır."));
+  const rk=el("div","renkler"),rv=(s.renkler&&typeof s.renkler==="object")?s.renkler:RENK0;
+  RENK_ROL.forEach(([key,ad,ac])=>{const b=el("div","renk-blok");b.dataset.k=key;b.append(el("b","",ad),el("div","ayar-not",ac));const lst=el("div","renk-lst");b.append(lst);
+    const ekB=el("button","btn rev","+ Renk ekle");ekB.type="button";
+    const yenile=()=>{ekB.hidden=lst.children.length>=2};
+    const ekle=v=>{const r=el("div","renk-s"),cp=document.createElement("input"),tx=document.createElement("input"),sl=el("button","btn rev","×");cp.type="color";tx.type="text";tx.maxLength=7;tx.spellcheck=false;tx.autocapitalize="characters";tx.placeholder="#000000";sl.type="button";
+      cp.value=hexOk(v)?v.toLowerCase():"#000000";tx.value=hexOk(v)?v.toUpperCase():"";cp.setAttribute("aria-label",ad+" renk seçici");tx.setAttribute("aria-label",ad+" renk kodu");sl.setAttribute("aria-label","Rengi sil");
+      cp.oninput=()=>{tx.value=cp.value.toUpperCase()};tx.oninput=()=>{let t=tx.value.trim();if(t&&t[0]!=="#")t="#"+t;if(hexOk(t))cp.value=t.toLowerCase()};
+      sl.onclick=()=>{r.remove();yenile()};r.append(cp,tx,sl);lst.append(r);yenile()};
+    ekB.onclick=()=>{ekle("");const t=lst.lastChild.querySelector("input[type=text]");t.focus()};
+    (Array.isArray(rv[key])&&rv[key].length?rv[key]:[]).slice(0,2).forEach(ekle);b.append(ekB);yenile();rk.append(b)});
+  k.append(rk);
   k.append(el("b","","Sistem çalışma günleri ve saatleri"));
   const pl=el("div","");pl.style.display="grid";pl.style.gap="8px";
   const satir=(p)=>{const blk=el("div","pen-blok"),r=el("div","pen"),g=document.createElement("select");GUNLER.forEach(x=>{const o=document.createElement("option");o.textContent=x;o.value=x;if(x===p.gun)o.selected=true;g.append(o)});
@@ -333,10 +351,12 @@ function ayarAc(){
     for(const p of pen){if(!p.bas||!p.bit||p.bas>=p.bit){msg.textContent=p.gun+": bitiş saati başlangıçtan sonra olmalı.";return}}
     for(let i=0;i<pen.length;i++)for(let j=i+1;j<pen.length;j++){const a=pen[i],b=pen[j];if(a.gun===b.gun&&a.bas<b.bit&&b.bas<a.bit){msg.textContent=a.gun+" günü iki saat aralığı çakışıyor.";return}}
     pen.sort((a,b)=>GUNLER.indexOf(a.gun)-GUNLER.indexOf(b.gun)||a.bas.localeCompare(b.bas));
+    const renkler={};let rHata="";k.querySelectorAll(".renk-blok").forEach(b=>{renkler[b.dataset.k]=[...b.querySelectorAll(".renk-s input[type=text]")].map(t=>{let v=t.value.trim().toUpperCase();if(v&&v[0]!=="#")v="#"+v;return v}).filter(v=>{if(!v)return false;if(!hexOk(v)){rHata=v;return false}return true})});
+    if(rHata){msg.className="msg";msg.textContent="Renk kodu hatalı: "+rHata+" (ör. #0A2F6B)";return}
     const tel=ti.value.trim(),td=tel.replace(/\D/g,"");if(tel&&(td.length<10||td.length>15)){msg.className="msg";msg.textContent="Telefon numarası eksik ya da hatalı görünüyor.";ti.focus();return}
     if(!db){msg.className="msg";msg.textContent="Takvime erişilemiyor.";return}
     kay.disabled=true;msg.className="msg";msg.textContent="Kaydediliyor…";
-    const veri=Object.assign({},sistem||{},{firma:fi.value.trim(),logo,telefon:tel,baslangic:bi.value||"",pencereler:pen,not:nt.value.trim(),guncelleme:nowIso()});delete veri._id;
+    const veri=Object.assign({},sistem||{},{firma:fi.value.trim(),logo,telefon:tel,baslangic:bi.value||"",renkler,pencereler:pen,not:nt.value.trim(),guncelleme:nowIso()});delete veri._id;
     try{await db.collection("ayar").doc("sistem").set(veri);sistem=Object.assign({},veri);renderFirma();msg.className="msg ok";msg.textContent="✓ Ayarlar kaydedildi";kay.textContent="✓ Kaydedildi";lm.textContent="";setTimeout(()=>{kay.textContent="Kaydet"},2500)}catch(e){msg.className="msg";msg.textContent="Kaydedilemedi: "+errText(e)}finally{kay.disabled=false}
   };
   $("ayarPanel").hidden=false;$("ayarBtn").setAttribute("aria-expanded","true");fi.focus();
@@ -692,6 +712,23 @@ function perfCiz(){
 }
 
 // ===== PDF RAPOR =====
+const AYLAR=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const ayBas=(y,m)=>{while(m<0){m+=12;y--}while(m>11){m-=12;y++}return Date.parse(y+"-"+pad(m+1)+"-01T00:00:00+03:00")};
+function bugunYM(){const t=new Date().toLocaleDateString("sv-SE",{timeZone:TZ}).split("-").map(Number);return[t[0],t[1]-1,t[2]]}
+function raporCfg(tur){
+  const now=Date.now(),[Y,Mo,D]=bugunYM(),gms=86400000;
+  if(tur==="ay"){const b0=ayBas(Y,Mo-1),b1=ayBas(Y,Mo),a0=ayBas(Y,Mo-2),pm=new Date(b0+3*3600000),am=new Date(a0+3*3600000);
+    const bAd=AYLAR[pm.getUTCMonth()]+" "+pm.getUTCFullYear(),aAd=AYLAR[am.getUTCMonth()]+" "+am.getUTCFullYear();
+    return{tur,a0,a1:b0,b0,b1,aAd,bAd,aKisa:AYLAR[am.getUTCMonth()],bKisa:AYLAR[pm.getUTCMonth()],baslik:bAd+" Aylık Raporu",satir1:"Dönem: 1–"+new Date(b1-gms+3*3600000).getUTCDate()+" "+bAd,tabloBaslik:bAd+" ve "+aAd,aCumle:aAd+" döneminde",bCumle:bAd+" döneminde",dosya:"eldas-muhendislik-"+bAd.toLocaleLowerCase("tr").replace(/ /g,"-").replace(/ş/g,"s").replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c")+"-aylik-rapor.pdf"}}
+  if(tur==="yil"){const b0=ayBas(Y,0),b1=now+1,a0=ayBas(Y-1,0),a1=Math.min(b0,a0+(now-b0));
+    const kapsam=Mo===11?"Ocak–Aralık":"Ocak–"+AYLAR[Mo];
+    return{tur,a0,a1,b0,b1,aAd:(Y-1)+" ("+kapsam+")",bAd:Y+" ("+kapsam+")",aKisa:String(Y-1),bKisa:String(Y),baslik:Y+" Yıllık Raporu",satir1:"Dönem: 1 Ocak "+Y+" – bugün",tabloBaslik:Y+" ve "+(Y-1)+" (aynı dönem)",aCumle:(Y-1)+" yılının aynı döneminde",bCumle:Y+" yılında",dosya:"eldas-muhendislik-"+Y+"-yillik-rapor.pdf"}}
+  const basS=basTarih(),bas=Date.parse(basS+"T00:00:00+03:00");
+  return{tur:"hizmet",a0:pGun?bas-pGun*gms:0,a1:bas,b0:bas,b1:now+1,aAd:pGun?"başlangıçtan önceki "+pGun+" gün":"başlangıçtan önceki tüm dönem",bAd:"bizim dönem (başlangıçtan bugüne)",aKisa:"Önce",bKisa:"Bizim dönem",baslik:"Instagram Performans Raporu",satir1:"Bizim dönem başlangıcı: "+new Date(bas).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",timeZone:TZ}),tabloBaslik:"Önce ve sonra",aCumle:"Önceki dönemde ("+(pGun?"başlangıçtan önceki "+pGun+" gün":"başlangıçtan önceki tüm dönem")+")",bCumle:"Bizim dönemde"}
+}
+function raporDugmeleri(){const[Y,Mo]=bugunYM(),pa=new Date(ayBas(Y,Mo-1)+3*3600000),oa=new Date(ayBas(Y,Mo-2)+3*3600000);
+  $("pRaporAy").textContent=AYLAR[pa.getUTCMonth()]+" "+pa.getUTCFullYear()+" raporu ("+AYLAR[oa.getUTCMonth()]+" ile)";$("pRaporYil").textContent=Y+" yıllık rapor ("+(Y-1)+" ile)"}
+
 function basTarih(){const s=sistem||{};if(typeof s.baslangic==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s.baslangic))return s.baslangic;const t=items.map(p=>p.tarih).filter(Boolean).sort()[0];return t||new Date().toLocaleDateString("sv-SE",{timeZone:TZ})}
 function pdfYap(jpegler){
   const enc=new TextEncoder(),parca=[],ofs=[];let uz=0;const yaz=x=>{const b=typeof x==="string"?enc.encode(x):x;parca.push(b);uz+=b.length};
@@ -707,59 +744,58 @@ function pdfYap(jpegler){
   yaz("trailer\n<< /Size "+top+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF");
   return new Blob(parca,{type:"application/pdf"});
 }
-async function raporOlustur(btn,msg){
+async function raporOlustur(btn,msg,tur){
   btn.disabled=true;msg.className="msg";msg.textContent="Rapor hazırlanıyor…";
   try{
     if(!perfYukl)await perfYukle();if(!perf)throw new Error("Instagram verileri okunamadı.");
     const dl=await use("downloads");if(!dl)throw new Error("Bu görünümde dosya indirme açık değil.");
     await Promise.all(["800 40px Outfit","700 40px Outfit","400 20px Inter","600 20px Inter","700 20px Inter"].map(f=>document.fonts.load(f).catch(()=>{})));
-    const sayfalar=await raporCiz();
+    const cf=raporCfg(tur),sayfalar=await raporCiz(cf);
     const jp=[];for(const c of sayfalar){const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.9));jp.push({w:c.width,h:c.height,b:new Uint8Array(await b.arrayBuffer())})}
     const bug=new Date().toLocaleDateString("sv-SE",{timeZone:TZ});
-    await dl.save({filename:"eldas-muhendislik-performans-raporu-"+bug+".pdf",data:pdfYap(jp)});
+    await dl.save({filename:cf.dosya||("eldas-muhendislik-performans-raporu-"+bug+".pdf"),data:pdfYap(jp)});
     msg.className="msg ok";msg.textContent="✓ Rapor indirildi";
   }catch(e){msg.className="msg";msg.textContent=e&&e.code==="declined"?"İndirme iptal edildi.":e&&e.code==="host_unavailable"?"Bu uygulama dosya kaydedemiyor; paneli tarayıcıda ya da bilgisayarda açın.":"Rapor oluşturulamadı: "+((e&&e.message)||e)}
   finally{btn.disabled=false}
 }
-async function raporCiz(){
+async function raporCiz(cf){
   const W=1240,H=1754,M=90,ALT=H-110,sayfalar=[];let c,x,y;
-  const MAV="#0046B0",YES="#15803d",KIR="#b42318",GRI="#5f5c57",INK="#111111",CIZ="#e4e1db";
+  const MR=markaRenk(),MAV=MR.primary,VURGU=MR.accent,YES="#15803d",KIR="#b42318",GRI="#5f5c57",INK="#111111",CIZ="#e4e1db";
   const yeni=()=>{c=document.createElement("canvas");c.width=W;c.height=H;x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="alphabetic";y=M;sayfalar.push(c)};
   const yer=h=>{if(y+h>ALT)yeni()};
   const font=(sz,w,f)=>x.font=(w||400)+" "+sz+"px "+(f||"Inter")+", sans-serif";
   const satirlar=(t,mx)=>{const out=[];String(t).split("\n").forEach(par=>{let s="";par.split(" ").forEach(k=>{const d=s?s+" "+k:k;if(x.measureText(d).width>mx&&s){out.push(s);s=k}else s=d});out.push(s)});return out};
   const yazi=(t,o={})=>{font(o.sz||22,o.w,o.f);x.fillStyle=o.renk||INK;const lh=o.lh||Math.round((o.sz||22)*1.45),ls=satirlar(t,o.mx||W-2*M);ls.forEach(l=>{yer(lh);x.fillText(l,o.x||M,y+(o.sz||22));y+=lh});y+=o.alt||0};
-  const baslik=t=>{yer(90);y+=26;font(34,800,"Outfit");x.fillStyle=INK;x.fillText(t,M,y+34);y+=52;x.fillStyle=MAV;x.fillRect(M,y,70,5);y+=24};
+  const baslik=t=>{yer(90);y+=26;font(34,800,"Outfit");x.fillStyle=MR.neutral;x.fillText(t,M,y+34);y+=52;x.fillStyle=VURGU;x.fillRect(M,y,70,5);y+=24};
   const fmt=v=>v==null||!isFinite(v)?"–":Math.abs(v)>=100||Number.isInteger(v)?Math.round(v).toLocaleString("tr-TR"):v.toLocaleString("tr-TR",{maximumFractionDigits:1});
   const degis=(a,b)=>{if(!b||!isFinite(b)||a==null)return null;return(a-b)/b*100};
   const ts=p=>Date.parse(p.sentAt||p.dueAt||0)||0,gms=86400000;
-  const basS=basTarih(),bas=Date.parse(basS+"T00:00:00+03:00"),now=Date.now();
-  const tum=perf.posts.filter(p=>ts(p));
-  const once=tum.filter(p=>ts(p)<bas&&(!pGun||ts(p)>=bas-pGun*gms)),sonra=tum.filter(p=>ts(p)>=bas);
-  const oncGun=pGun||(once.length?Math.max(1,(bas-Math.min(...once.map(ts)))/gms):0),sonGun=Math.max(7,(now-bas)/gms);
+  const now=Date.now(),tum=perf.posts.filter(p=>ts(p));
+  const once=tum.filter(p=>ts(p)>=cf.a0&&ts(p)<cf.a1),sonra=tum.filter(p=>ts(p)>=cf.b0&&ts(p)<cf.b1);
+  const oncGun=cf.a0>0?Math.max(1,(cf.a1-cf.a0)/gms):(once.length?Math.max(1,(cf.a1-Math.min(...once.map(ts)))/gms):0),sonGun=Math.max(7,(Math.min(cf.b1,now)-cf.b0)/gms);
   const A=topla(once),B=topla(sonra);
   const ort=(t,k)=>t.n?t[k]/t.n:null;
   const satirV=[["Paylaşılan içerik",A.n,B.n,false],["Haftalık paylaşım",oncGun?A.n/oncGun*7:null,sonra.length?B.n/sonGun*7:null,true],["İçerik başı görüntülenme",ort(A,"views"),ort(B,"views"),true],["İçerik başı erişim",ort(A,"reach"),ort(B,"reach"),true],["İçerik başı etkileşim",ort(A,"etk"),ort(B,"etk"),true],["Etkileşim oranı (%)",A.n?A.oran:null,B.n?B.oran:null,true],["İçerik başı beğeni",ort(A,"reactions"),ort(B,"reactions"),true],["İçerik başı kaydetme",ort(A,"saves"),ort(B,"saves"),true],["İçerik başı paylaşım",ort(A,"shares"),ort(B,"shares"),true],["Haftalık yeni takipçi",oncGun?A.follows/oncGun*7:null,sonra.length?B.follows/sonGun*7:null,true],["Toplam görüntülenme",A.views,B.views,false]];
   const anaK=[["İçerik başı görüntülenme",ort(A,"views"),ort(B,"views")],["İçerik başı erişim",ort(A,"reach"),ort(B,"reach")],["Etkileşim oranı",A.oran,B.oran],["Haftalık yeni takipçi",oncGun?A.follows/oncGun*7:0,B.follows/sonGun*7]];
   let artı=0,eksi=0;anaK.forEach(([,a,b])=>{const d=degis(b,a);if(d==null)return;if(d>=2)artı++;else if(d<=-2)eksi++});
   const tarihY=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",timeZone:TZ});
-  const donemAd=pGun?("başlangıçtan önceki "+pGun+" gün"):"başlangıçtan önceki tüm dönem";
+  const donemAd=cf.aAd,bAd=cf.bAd;
   yeni();
   // kapak bandı
-  x.fillStyle="#111";x.fillRect(0,0,W,330);let lx=M;
-  const lg=sistem&&typeof sistem.logo==="string"&&sistem.logo.startsWith("data:image/")?sistem.logo:"";
+  x.fillStyle=MAV;x.fillRect(0,0,W,330);x.fillStyle=VURGU;x.fillRect(0,330,W,8);let lx=M;
+  const lg=logoOk(sistem&&sistem.logo);
   if(lg){const im=new Image();im.src=lg;try{await im.decode();const s=120/Math.max(im.width,im.height);x.fillStyle="#fff";x.beginPath();x.roundRect(M,M-10,140,140,20);x.fill();x.drawImage(im,M+70-im.width*s/2,M+60-im.height*s/2,im.width*s,im.height*s);lx=M+170}catch(e){}}
-  x.fillStyle="#fff";font(52,800,"Outfit");x.fillText("Instagram Performans Raporu",lx,M+46);
+  x.fillStyle="#fff";font(52,800,"Outfit");x.fillText(cf.baslik,lx,M+46);
   font(26,600);x.fillStyle="#d6d3cd";x.fillText(((sistem&&sistem.firma)||"eldaş mühendislik")+" · @eldasmuhendislikk",lx,M+92);
-  font(22,400);x.fillText("Hazırlanma: "+tarihY(now)+"   ·   Bizim dönem başlangıcı: "+tarihY(bas),lx,M+132);
-  x.fillText("Karşılaştırma: "+donemAd+" ↔ başlangıçtan bugüne ("+Math.max(0,Math.round((now-bas)/gms))+" gün)",lx,M+168);
+  font(22,400);x.fillText("Hazırlanma: "+tarihY(now)+"   ·   "+cf.satir1,lx,M+132);
+  x.fillText("Karşılaştırma: "+donemAd+" ↔ "+bAd,lx,M+168);
   y=380;
   // genel durum
   let dur,renk,acik;
-  if(!sonra.length){dur="Henüz bizim dönemden yayın yok";renk=GRI;acik="Bizim hazırladığımız içerikler yayınlandıkça bu rapor önceki dönemle karşılaştırma yapacak. Aşağıda şu anki başlangıç noktası (önceki dönemin değerleri) ve hazırlık durumu var."}
-  else if(!once.length){dur="Önceki dönemde yayın yok";renk=GRI;acik="Başlangıçtan önce bu hesapta yayın bulunmadığı için karşılaştırma yapılamıyor; bizim dönemin değerleri aşağıda."}
-  else if(artı>=3){dur="ARTIDAYIZ ▲";renk=YES;acik="Dört ana ölçüden "+artı+" tanesi önceki döneme göre yükseldi."}
-  else if(eksi>=3){dur="EKSİDEYİZ ▼";renk=KIR;acik="Dört ana ölçüden "+eksi+" tanesi önceki döneme göre düştü."}
+  if(!sonra.length){dur=cf.tur==="hizmet"?"Henüz bizim dönemden yayın yok":bAd+" döneminde yayın yok";renk=GRI;acik=cf.tur==="hizmet"?"Bizim hazırladığımız içerikler yayınlandıkça bu rapor önceki dönemle karşılaştırma yapacak. Aşağıda şu anki başlangıç noktası (önceki dönemin değerleri) ve hazırlık durumu var.":"Bu dönemde yayınlanmış içerik bulunmadığı için karşılaştırma yapılamıyor; "+donemAd+" değerleri aşağıda."}
+  else if(!once.length){dur=donemAd+" döneminde yayın yok";renk=GRI;acik="Karşılaştırılacak dönemde yayın bulunmadığı için yalnızca "+bAd+" değerleri gösteriliyor."}
+  else if(artı>=3){dur="ARTIDAYIZ ▲";renk=YES;acik="Dört ana ölçüden "+artı+" tanesi "+donemAd+" dönemine göre yükseldi."}
+  else if(eksi>=3){dur="EKSİDEYİZ ▼";renk=KIR;acik="Dört ana ölçüden "+eksi+" tanesi "+donemAd+" dönemine göre düştü."}
   else{dur="KARIŞIK";renk="#b45309";acik="Ana ölçülerden "+artı+" tanesi yükseldi, "+eksi+" tanesi düştü."}
   x.fillStyle=renk;x.globalAlpha=.08;x.fillRect(M,y,W-2*M,170);x.globalAlpha=1;x.fillRect(M,y,10,170);
   font(22,700);x.fillStyle=GRI;x.fillText("GENEL DURUM",M+40,y+44);font(48,800,"Outfit");x.fillStyle=renk;x.fillText(dur,M+40,y+102);
@@ -768,47 +804,47 @@ async function raporCiz(){
   const kw=(W-2*M-3*20)/4;yer(190);anaK.forEach(([ad,a,b],i)=>{const kx=M+i*(kw+20);x.strokeStyle=CIZ;x.lineWidth=2;x.beginPath();x.roundRect(kx,y,kw,170,16);x.stroke();
     font(17,600);x.fillStyle=GRI;satirlar(ad,kw-30).forEach((l,j)=>x.fillText(l,kx+16,y+32+j*22));
     font(38,800,"Outfit");x.fillStyle=INK;x.fillText(sonra.length?fmt(b)+(ad.includes("oran")?"%":""):"–",kx+16,y+106);
-    const d=degis(b,a);font(17,700);x.fillStyle=d==null?GRI:d>=0?YES:KIR;x.fillText(d==null?"önce: "+fmt(a)+(ad.includes("oran")?"%":""):(d>=0?"▲ %":"▼ %")+Math.abs(Math.round(d))+" (önce "+fmt(a)+")",kx+16,y+146)});
+    const d=degis(b,a);font(17,700);x.fillStyle=d==null?GRI:d>=0?YES:KIR;x.fillText(d==null?cf.aKisa.toLocaleLowerCase("tr")+": "+fmt(a)+(ad.includes("oran")?"%":""):(d>=0?"▲ %":"▼ %")+Math.abs(Math.round(d))+" ("+cf.aKisa.toLocaleLowerCase("tr")+" "+fmt(a)+")",kx+16,y+146)});
   y+=200;
   // özet cümleler
   baslik("Özet");
   const ozc=[];
-  ozc.push("Önceki dönemde ("+donemAd+") "+A.n+" içerik paylaşılmış; içerik başına ortalama "+fmt(ort(A,"views"))+" görüntülenme ve "+fmt(ort(A,"reach"))+" erişim alınmış, etkileşim oranı %"+fmt(A.oran)+".");
-  if(sonra.length){ozc.push("Bizim dönemde "+B.n+" içerik paylaşıldı; içerik başına ortalama "+fmt(ort(B,"views"))+" görüntülenme ve "+fmt(ort(B,"reach"))+" erişim, etkileşim oranı %"+fmt(B.oran)+".");
+  ozc.push(cf.aCumle+" "+A.n+" içerik paylaşılmış; içerik başına ortalama "+fmt(ort(A,"views"))+" görüntülenme ve "+fmt(ort(A,"reach"))+" erişim alınmış, etkileşim oranı %"+fmt(A.oran)+".");
+  if(sonra.length){ozc.push(cf.bCumle+" "+B.n+" içerik paylaşıldı; içerik başına ortalama "+fmt(ort(B,"views"))+" görüntülenme ve "+fmt(ort(B,"reach"))+" erişim, etkileşim oranı %"+fmt(B.oran)+".");
     const dv=degis(ort(B,"views"),ort(A,"views"));if(dv!=null)ozc.push("İçerik başı görüntülenme "+(dv>=0?"%"+Math.round(dv)+" arttı":"%"+Math.abs(Math.round(dv))+" azaldı")+"; haftalık paylaşım sayısı "+fmt(A.n/Math.max(oncGun,1)*7)+" iken "+fmt(B.n/sonGun*7)+" oldu.")}
-  else ozc.push("Bizim dönemde henüz yayınlanmış içerik yok; ilk karşılaştırma, hazırlanan içerikler yayınlandıktan ve Instagram verileri Buffer'a geldikten (yaklaşık 1 gün) sonra anlamlı olur.");
+  else ozc.push(cf.tur==="hizmet"?"Bizim dönemde henüz yayınlanmış içerik yok; ilk karşılaştırma, hazırlanan içerikler yayınlandıktan ve Instagram verileri Buffer'a geldikten (yaklaşık 1 gün) sonra anlamlı olur.":bAd+" döneminde yayınlanmış içerik yok.");
   ozc.forEach(t=>yazi("• "+t,{sz:21,alt:4}));
   // tablo
-  baslik("Önce ve sonra");
-  const sx=[M,M+470,M+690,M+900],th=46;yer(th*2);font(18,700);x.fillStyle=GRI;["Ölçü","Önce","Bizim dönem","Değişim"].forEach((t,i)=>x.fillText(t,sx[i]+(i?10:0),y+30));y+=th;x.fillStyle=INK;x.fillRect(M,y-4,W-2*M,2);
+  baslik(cf.tabloBaslik);
+  const sx=[M,M+470,M+690,M+900],th=46;yer(th*2);font(18,700);x.fillStyle=GRI;["Ölçü",cf.aKisa,cf.bKisa,"Değişim"].forEach((t,i)=>x.fillText(t,sx[i]+(i?10:0),y+30));y+=th;x.fillStyle=INK;x.fillRect(M,y-4,W-2*M,2);
   satirV.forEach(([ad,a,b,yuz],i)=>{yer(th);if(i%2===0){x.fillStyle="#f6f5f2";x.fillRect(M,y,W-2*M,th)}font(19,600);x.fillStyle=INK;x.fillText(ad,M+8,y+30);font(19,400);x.fillText(fmt(a),sx[1]+10,y+30);x.fillText(sonra.length?fmt(b):"–",sx[2]+10,y+30);
     const d=sonra.length&&yuz?degis(b,a):null;font(19,700);x.fillStyle=d==null?GRI:d>=0?YES:KIR;x.fillText(d==null?"–":(d>=0?"▲ %":"▼ %")+Math.abs(Math.round(d)),sx[3]+10,y+30);y+=th});
   y+=10;yazi("Karşılaştırma içerik başı ortalamalarla yapılır; böylece iki dönemdeki farklı paylaşım sayıları sonucu bozmaz. Etkileşim = beğeni + yorum + paylaşım + kaydetme; etkileşim oranı = etkileşim ÷ erişim.",{sz:17,renk:GRI});
   // grafik: aylık görüntülenme
-  baslik("Aylık görüntülenme (tüm geçmiş)");
+  baslik("Aylık görüntülenme (son 24 ay)");
   const ay=new Map();tum.forEach(p=>{const d=new Date(ts(p)),k=d.getFullYear()+"-"+pad(d.getMonth()+1);ay.set(k,(ay.get(k)||0)+mv(p,"views"))});
   if(ay.size){let ks=[...ay.keys()].sort();const ilk=ks[0].split("-").map(Number),son=new Date();const tamK=[];for(let yy=ilk[0],mm=ilk[1];yy<son.getFullYear()||(yy===son.getFullYear()&&mm<=son.getMonth()+1);mm++){if(mm>12){mm=1;yy++}tamK.push(yy+"-"+pad(mm))}ks=tamK.slice(-24);
-    const gh=360;yer(gh+60);const vs=ks.map(k=>ay.get(k)||0),mx=Math.max(1,...vs),bw=(W-2*M)/ks.length,AY=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"],bk=basS.slice(0,7);
+    const gh=360;yer(gh+60);const vs=ks.map(k=>ay.get(k)||0),mx=Math.max(1,...vs),bw=(W-2*M)/ks.length,AY=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"],ayK=t=>{const d=new Date(t);return d.getFullYear()+"-"+pad(d.getMonth()+1)},bk=ayK(cf.b0),bson=ayK(Math.min(cf.b1,now)-1),ak=cf.a0>0?ayK(cf.a0):"0000",ason=ayK(cf.a1-1);
     x.strokeStyle=CIZ;x.lineWidth=1;x.beginPath();x.moveTo(M,y+gh);x.lineTo(W-M,y+gh);x.stroke();
-    ks.forEach((k,i)=>{const h=(gh-40)*vs[i]/mx,bx=M+i*bw+bw*.15;x.fillStyle=k>=bk?MAV:"#b9b4ab";x.fillRect(bx,y+gh-h,bw*.7,h);
+    ks.forEach((k,i)=>{const h=(gh-40)*vs[i]/mx,bx=M+i*bw+bw*.15;const inB=k>=bk&&k<=bson,inA=k>=ak&&k<=ason;x.fillStyle=inB?MAV:"#b9b4ab";x.globalAlpha=inB||inA?1:.45;x.fillRect(bx,y+gh-h,bw*.7,h);x.globalAlpha=1;
       if(vs[i]&&ks.length<=18){font(14,700);x.fillStyle=INK;x.textAlign="center";x.fillText(binS(vs[i]),bx+bw*.35,y+gh-h-8);x.textAlign="left"}
       if(i%Math.ceil(ks.length/12)===0){font(14,400);x.fillStyle=GRI;x.textAlign="center";x.fillText(AY[+k.slice(5)-1]+" "+k.slice(2,4),bx+bw*.35,y+gh+24);x.textAlign="left"}
-      if(k===bk){x.strokeStyle=MAV;x.setLineDash([8,6]);x.lineWidth=3;x.beginPath();x.moveTo(M+i*bw,y);x.lineTo(M+i*bw,y+gh);x.stroke();x.setLineDash([]);font(16,700);x.fillStyle=MAV;x.fillText("Biz başladık",M+i*bw+8,y+18)}});
-    y+=gh+44;yazi("Gri çubuklar önceki dönem, mavi çubuklar bizim dönem.",{sz:17,renk:GRI})}
+      if(cf.tur==="hizmet"&&k===bk){x.strokeStyle=VURGU;x.setLineDash([8,6]);x.lineWidth=3;x.beginPath();x.moveTo(M+i*bw,y);x.lineTo(M+i*bw,y+gh);x.stroke();x.setLineDash([]);font(16,700);x.fillStyle=VURGU;x.fillText("Biz başladık",M+i*bw+8,y+18)}});
+    y+=gh+44;yazi("Koyu renkli çubuklar "+bAd+", koyu gri çubuklar "+donemAd+"; soluk çubuklar raporun dışındaki aylar.",{sz:17,renk:GRI})}
   else yazi("Grafik için yayın verisi yok.",{sz:19,renk:GRI});
   // türe göre
   baslik("İçerik türüne göre ortalama görüntülenme");
   const turO=l=>{const g={};l.forEach(p=>{const t=pTur(p);(g[t]=g[t]||[]).push(mv(p,"views"))});return g};
   const ta=turO(once),tb=turO(sonra);["Reels","Gönderi","Karusel"].forEach(t=>{const a=ta[t],b=tb[t];if(!a&&!b)return;const av=a?a.reduce((s,v)=>s+v,0)/a.length:null,bv=b?b.reduce((s,v)=>s+v,0)/b.length:null,d=degis(bv,av);
-    yazi(t+":  önce "+(a?fmt(av)+" ("+a.length+" içerik)":"–")+"   ·   bizim dönem "+(b?fmt(bv)+" ("+b.length+" içerik)":"–")+(d==null?"":"   ·   "+(d>=0?"▲ %":"▼ %")+Math.abs(Math.round(d))),{sz:20,alt:2})});
+    yazi(t+":  "+cf.aKisa.toLocaleLowerCase("tr")+" "+(a?fmt(av)+" ("+a.length+" içerik)":"–")+"   ·   "+cf.bKisa.toLocaleLowerCase("tr")+" "+(b?fmt(bv)+" ("+b.length+" içerik)":"–")+(d==null?"":"   ·   "+(d>=0?"▲ %":"▼ %")+Math.abs(Math.round(d))),{sz:20,alt:2})});
   // en iyiler
   const enIyi=(l,bas2)=>{baslik(bas2);if(!l.length){yazi("Bu dönemde yayın yok.",{sz:19,renk:GRI});return}
     l.slice().sort((p,q)=>mv(q,"views")-mv(p,"views")).slice(0,5).forEach((p,i)=>{yazi((i+1)+". "+pTur(p)+" · "+tarihY(ts(p))+" — "+fmt(mv(p,"views"))+" görüntülenme, "+fmt(mv(p,"reach"))+" erişim, "+fmt(mv(p,"reactions"))+" beğeni, "+fmt(mv(p,"saves"))+" kaydetme",{sz:19,w:600,alt:0});
       const t=(p.text||"").replace(/\s+/g," ").trim();if(t)yazi(t.length>140?t.slice(0,140)+"…":t,{sz:17,renk:GRI,x:M+30,mx:W-2*M-30});y+=6})};
-  enIyi(sonra,"Bizim dönemin en çok görüntülenen içerikleri");enIyi(once,"Önceki dönemin en çok görüntülenen içerikleri");
+  enIyi(sonra,bAd+": en çok görüntülenen içerikler");enIyi(once,donemAd+": en çok görüntülenen içerikler");
   // ne yaptık
-  baslik("Biz ne yaptık?");
-  const hz=items.filter(p=>p.tarih>=basS),tsay={};hz.forEach(p=>{const k=kindOf(p)[1];tsay[k]=(tsay[k]||0)+1});
+  baslik(cf.tur==="hizmet"?"Biz ne yaptık?":"Biz ne yaptık? ("+bAd+")");
+  const b0s=new Date(cf.b0).toLocaleDateString("sv-SE",{timeZone:TZ}),b1s=new Date(cf.b1-1).toLocaleDateString("sv-SE",{timeZone:TZ}),hz=items.filter(p=>p.tarih>=b0s&&(cf.tur==="hizmet"||p.tarih<=b1s)),tsay={};hz.forEach(p=>{const k=kindOf(p)[1];tsay[k]=(tsay[k]||0)+1});
   const yay=hz.filter(p=>p.durum==="yayinlandi").length,onl=hz.filter(p=>p.durum==="onaylandi").length,bek=hz.filter(p=>p.durum==="bekliyor"||p.durum==="revize").length;
   const rev=hz.reduce((s,p)=>s+(p.gecmis||[]).filter(g=>g.olay==="revize uygulandı").length,0),kmp=hz.filter(p=>p.seri==="kampanya").length,yz=hz.filter(p=>p.yapayZeka===true).length;
   const serAd=[...seri,...gseri,...yseri].filter(s=>s.aktif!==false&&s.baslik).map(s=>s.baslik),o=ozetHesap();
@@ -823,13 +859,13 @@ async function raporCiz(){
   if(yz)yazi("• "+yz+" içerikte yapay zekâ ile üretilmiş görsel var; Instagram'da etiketiyle yayınlanır.",{sz:20,alt:2});
   // notlar
   baslik("Yöntem ve notlar");
-  ["Veriler Instagram'dan Buffer üzerinden alınır ve günde bir kez yenilenir; son 24 saatin rakamları eksik olabilir.","Bizim dönem başlangıcı Ayarlar'daki \"Hizmet başlangıç tarihi\"dir"+((sistem&&sistem.baslangic)?".":" (girilmediği için paneldeki ilk içeriğin tarihi kullanıldı)."),"Toplam takipçi sayısı Buffer'dan alınamadığı için içeriklerden gelen yeni takipçiler kullanıldı.","Yeni paylaşılan içeriklerin görüntülenmesi ilk haftalarda artmaya devam eder; kısa sürede yapılan karşılaştırmalar temkinli okunmalıdır."].forEach(t=>yazi("• "+t,{sz:17,renk:GRI,alt:2}));
+  ["Veriler Instagram'dan Buffer üzerinden alınır ve günde bir kez yenilenir; son 24 saatin rakamları eksik olabilir.",cf.tur==="hizmet"?"Bizim dönem başlangıcı Ayarlar'daki \"Hizmet başlangıç tarihi\"dir"+((sistem&&sistem.baslangic)?".":" (girilmediği için paneldeki ilk içeriğin tarihi kullanıldı)."):"Dönemler İstanbul saatine göre ayın/yılın ilk gününden itibaren sayılır; içerik, Instagram'da yayınlandığı tarihin dönemine yazılır.","Toplam takipçi sayısı Buffer'dan alınamadığı için içeriklerden gelen yeni takipçiler kullanıldı.","Yeni paylaşılan içeriklerin görüntülenmesi ilk haftalarda artmaya devam eder; kısa sürede yapılan karşılaştırmalar temkinli okunmalıdır."].forEach(t=>yazi("• "+t,{sz:17,renk:GRI,alt:2}));
   // altbilgi
-  sayfalar.forEach((s,i)=>{const g=s.getContext("2d");g.fillStyle="#e4e1db";g.fillRect(M,H-80,W-2*M,2);g.font="400 16px Inter, sans-serif";g.fillStyle=GRI;g.fillText(((sistem&&sistem.firma)||"eldaş mühendislik")+" · Instagram Performans Raporu",M,H-48);g.textAlign="right";g.fillText("Sayfa "+(i+1)+" / "+sayfalar.length,W-M,H-48);g.textAlign="left"});
+  sayfalar.forEach((s,i)=>{const g=s.getContext("2d");g.fillStyle="#e4e1db";g.fillRect(M,H-80,W-2*M,2);g.font="400 16px Inter, sans-serif";g.fillStyle=GRI;g.fillText(((sistem&&sistem.firma)||"eldaş mühendislik")+" · "+cf.baslik,M,H-48);g.textAlign="right";g.fillText("Sayfa "+(i+1)+" / "+sayfalar.length,W-M,H-48);g.textAlign="left"});
   return sayfalar;
 }
 
-pDonemCiz();$("pRapor").onclick=()=>raporOlustur($("pRapor"),$("pRaporMsg"));$("pYenile").onclick=()=>{perfYukl=false;perfYukle()};
+pDonemCiz();raporDugmeleri();$("pRapor").onclick=()=>raporOlustur($("pRapor"),$("pRaporMsg"),"hizmet");$("pRaporAy").onclick=()=>raporOlustur($("pRaporAy"),$("pRaporMsg"),"ay");$("pRaporYil").onclick=()=>raporOlustur($("pRaporYil"),$("pRaporMsg"),"yil");$("pYenile").onclick=()=>{perfYukl=false;perfYukle()};
 const VIEWS=["icerikler","reels","gonderi","story","performans"],AKIS=["reels","gonderi","story"];let sonAkis="reels";
 function show(v){if(v==="kampanya"){ayarAc();v="icerikler"}if(v==="akis")v=sonAkis;if(!VIEWS.includes(v))v="icerikler";const ak=AKIS.includes(v);if(ak)sonAkis=v;VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v;$("t-"+x).setAttribute("aria-selected",String(x===v))});$("akisAlt").hidden=!ak;$("t-akis").setAttribute("aria-expanded",String(ak));if(v==="performans")perfAc()}
 $("t-akis").onclick=()=>{const ac=$("akisAlt").hidden;if(ac){location.hash="reels";show("reels")}else{$("akisAlt").hidden=true;$("t-akis").setAttribute("aria-expanded","false")}};

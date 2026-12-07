@@ -134,3 +134,9 @@ Her yeni işe başlamadan önce `TZ=Europe/Istanbul date` ile saati kontrol et. 
 - Yapılacak: Kullanıcı **bilgisayardan** ilk yazdığında (mobil uygulama notu yoksa ya da masaüstü bağlıysa) ilk satırda hatırlat: "Bunu yapacaktık: claude.ai → Ayarlar → Yetenekler → 'Allow network egress' açılacak (alan adı eklenebiliyorsa export-download.canva.com), Canva görsellerini ben indireyim diye." Takvimde de bilgisayarda görünen hatırlatma kutusu var (`ayar/hatirlatma`).
 - Kullanıcı yaptığını söyleyince ya da kutuda "Yaptım"a basınca: sonraki yeni oturumda Canva export adresini dene; çalışırsa bu bölümü ve OTOMASYON'daki "İndirme" notunu güncelle, `ayar/hatirlatma` belgesini sil.
 
+
+
+## Marka renkleri ve logo (7 Aralık 2026)
+- `ayar/sistem.renkler` = {primary, secondary, accent, background, neutral}: her biri en çok 2 hex kod (ilki asıl). Her çalışmanın başında okunur; STRATEJI.md ve `sablon/temel.css`'teki varsayılanlardan önce gelir. Değişmişse yeni tasarımlarda panel değerleri kullanılır ve temel.css değişkenleri güncellenir.
+- `ayar/sistem.logo`: panel varlığı (`/_blob/…`) ya da data URL. Kullanıcının 7 Aralık'ta gönderdiği logo `marka/logo-yuklenen.png` (şeffaf), orijinali `marka/logo-yuklenen-orijinal.jpg`.
+- Performans raporları (panel): hizmet (önce/sonra), aylık (geçen ay ↔ önceki ay), yıllık (bu yıl 1 Ocak'tan bugüne ↔ geçen yılın aynı dönemi). PDF'ler panelde üretilir; Claude ayrıca bir şey yapmaz.

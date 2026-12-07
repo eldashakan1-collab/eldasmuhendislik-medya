@@ -19,8 +19,13 @@ Bunların dışında hiçbir iddia, rakam, yüzde, süre, fiyat, taksit, garanti
 Teknik bilgi: yalnızca genel kabul görmüş, doğrulanabilir bilgi. Rakam, oran, tasarruf yüzdesi, sıcaklık/basınç değeri verilmez. Kesin olmayan "genellikle / olabilir" ile yumuşatılır; emin değilsen kullanma. Gaz kaçağı, gaz hattına müdahale gibi güvenlik konularında "kendiniz müdahale etmeyin, yetkili servise başvurun" çizgisi korunur.
 
 ## Marka görünümü
-- Renkler logodan: **siyah #111111** ve **beyaz #FFFFFF**. Destek: kâğıt #F3F0EA, grafit #2A2A2A, koyu gri #55524D, gri #8C8A86, çizgi #D9D5CC.
-- **Termal vurgu** yalnızca ısının yönünü ya da sıcaklığını gösteren küçük öğelerde (boru, ok, ısı dalgası, ince şerit, gradyanlı nesne): sıcak **#E8590C**, soğuk **#1C7ED6**. Zemin rengi olarak kullanılmaz. (Kullanıcı tamamen tek renk isterse kaldırılır.)
+- **Marka renkleri (kullanıcı kararı, 7 Aralık 2026; panel Ayarlar → Marka renkleri, `ayar/sistem.renkler`)** — her çalışmada önce panelden okunur, panel buradakinden önce gelir:
+  1. Ana marka rengi (Primary) **#0A2F6B** — kimlik; başlık zeminleri, logo yanı, öne çıkan alanlar.
+  2. İkincil renk (Secondary) **#E30613** — ana rengi tamamlar; kampanya rozeti, ikinci vurgu.
+  3. Yardımcı renk (Accent) **#F97316** — dikkat çekme, önemli detay, ok/çizgi vurgusu (küçük alanlarda).
+  4. Arka plan rengi (Background) **#F8FAFC** — Instagram gönderilerinin zemini.
+  5. Nötr renk (Neutral) **#1E293B** — yazılar, çizgiler, sade tasarımlar.
+  Bir başlıkta iki renk varsa ilki asıl, ikincisi destektir. Yeni tasarımlar `sablon/temel.css`'teki `--ana`, `--ikincil`, `--yardimci`, `--zemin`, `--notr` değişkenlerini kullanır. Eski palet (siyah/beyaz/kâğıt, termal #E8590C/#1C7ED6) 7 Aralık'tan önce hazırlanan içeriklerde kalır; onlar kullanıcı istemedikçe yeniden çizilmez.
 - Logo: `marka/logo-siyah.svg`, `marka/logo-beyaz.svg` (işaret + yazı), `marka/isaret-siyah.svg`, `marka/isaret-beyaz.svg` (yalnız işaret), `marka/yazi-*.svg`. Kullanıcının yüklediği logodan vektörleştirildi. **Küçük kullanılır**: 1080 px görselde tam logo 150–180 px genişlik, yalnız işaret 52–56 px. Bozulmaz, renkleri değiştirilmez, yeniden çizilmez.
 - Yazı tipleri (depoda `fontlar/`, OFL): **Outfit** 800–900 başlık, **Inter** gövde, **JetBrains Mono** teknik etiket, **Caveat** el yazısı not. Ortak stil: `sablon/temel.css`.
 

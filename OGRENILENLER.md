@@ -213,3 +213,9 @@ Nasıl çalışır:
 41. Performans raporu PDF (07.12 akşam)
 - Kullanıcının sözü: "Rapor oluştur'a tıklayınca … bizim paylaşımlar ne kadar etkileşim aldı, önce neydi, + da mıyız - de miyiz, biz ne yaptık, genel ayrıntılı bir rapor … pdf olarak"
 - Kural: Performans'taki "Rapor oluştur (PDF)" düğmesi, Ayarlar'daki "Hizmet başlangıç tarihi"nden (boşsa paneldeki ilk içerik tarihi) önceki ve sonraki paylaşımları karşılaştıran PDF indirir. Önceki dönem seçili sekmeye göre (30/90 gün/1 yıl) ya da Tümü. Karşılaştırma içerik başı ortalamalarla yapılır; 4 ana ölçüden (içerik başı görüntülenme, erişim, etkileşim oranı, haftalık yeni takipçi) 3'ü artıysa "ARTIDAYIZ", 3'ü eksiyse "EKSİDEYİZ", değilse "KARIŞIK". Bölümler: genel durum, özet, önce/sonra tablosu, aylık görüntülenme grafiği (başlangıç çizgili), türe göre, en iyi içerikler, "Biz ne yaptık?", yöntem notları. Sayılar yalnızca Buffer verisinden; yorum uydurulmaz.
+
+42. Aylık/yıllık rapor, marka renkleri, logo (07.12 akşam)
+- Kullanıcının sözü: "bunun altına bir rapor daha olsun son geçen ayın … 1 önceki ayla kıyas · yıllık rapor olsun Ocak ayından Ocak ayına · gönderdiğim logoyu yükle · Ayarlar kısmına marka renkleri … ikişer tane eklenebilsin, renk kodu ya da renk seçerek"
+- Kural: Performans'ta üç rapor düğmesi alt alta: "Rapor oluştur (PDF)" (hizmet önce/sonra), "<geçen ay> raporu (<önceki ay> ile)", "<yıl> yıllık rapor (<geçen yıl> ile)" — yıllık, 1 Ocak'tan bugüne ve geçen yılın aynı dönemiyle. Raporların renkleri marka renklerinden gelir (başlık bandı Primary, çizgi/vurgu Accent, başlıklar Neutral).
+- Marka renkleri: Primary #0A2F6B, Secondary #E30613, Accent #F97316, Background #F8FAFC, Neutral #1E293B (Ayarlar'dan değişebilir, her başlıkta en çok 2 renk). Yeni tasarımlar bu paleti kullanır; 7 Aralık öncesi içerikler kullanıcı istemedikçe yeniden çizilmez.
+- Logo: kullanıcının gönderdiği logo panele yüklendi, başlıkta ve PDF raporların kapağında görünür.

@@ -9,6 +9,12 @@
   --cizgi: #D9D5CC;
   --kagit: #F3F0EA;
   --beyaz: #FFFFFF;
+  /* Marka renkleri (7 Aralık 2026, panel Ayarlar → Marka renkleri) */
+  --ana: #0A2F6B;
+  --ikincil: #E30613;
+  --yardimci: #F97316;
+  --zemin: #F8FAFC;
+  --notr: #1E293B;
   --sicak: #E8590C;
   --soguk: #1C7ED6;
   --baslik: 'Outfit', sans-serif;
