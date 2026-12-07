@@ -117,6 +117,7 @@ textarea{min-height:96px;line-height:1.4}
   <div class="hatir" id="hatir" role="status" hidden></div>
 
   <section id="v-icerikler" aria-labelledby="t-icerikler">
+    <div class="ozet" id="iOzet" style="margin-bottom:14px"></div>
     <div class="bar">
       <div class="filters" role="group" aria-label="Filtre">
         <button class="chip" id="fWait" aria-pressed="false">Onay bekleyenler</button>
@@ -461,12 +462,13 @@ const kesir=x=>x.h/2+x.a/4+(x.f||0),ort=x=>x.i+kesir(x),azami=x=>x.i+Math.ceil(k
 const aralik=x=>{const a=x.i+Math.floor(kesir(x)+1e-9),b=azami(x);return a===b?String(a):a+"–"+b};
 const gunler=(key,n)=>SLOT[key].slice(0,Math.min(n,7)).map(([d,saat])=>DAYS[d]+" "+saat).join(", ");
 function renderOzet(){
-  const t=planSay(),top=x=>({i:x.reduce((a,y)=>a+y.i,0),h:x.reduce((a,y)=>a+y.h,0),a:x.reduce((a,y)=>a+y.a,0),f:x.reduce((a,y)=>a+(y.f||0),0)});
-  const reels=t.REEL,gon=top([t.POST,t.KARUSEL,t.HEPSI]),sto=t.STORY;
-  const hepsi=ort(reels)+ort(gon)+ort(sto),buf=ort(reels)+ort(gon)+2*ort(sto);
-  ["sOzet","gOzet","yOzet"].forEach(id=>{const o=$(id);if(!o)return;o.textContent="";
+  const oran=l=>l.filter(x=>x.aktif!==false&&hf(x)>0).reduce((a,x)=>a+7/aralikGun(hf(x)),0);
+  const ozel=[...seri,...gseri,...yseri].filter(x=>x.aktif!==false&&hf(x)<0).length;
+  const reels=oran(seri),gon=oran(gseri),sto=oran(yseri),hepsi=reels+gon+sto,buf=reels+gon+2*sto;
+  const ara=x=>{const a=Math.floor(x+1e-9),b=Math.ceil(x-1e-9);return a===b?String(a):a+"–"+b};
+  ["iOzet","sOzet","gOzet","yOzet"].forEach(id=>{const o=$(id);if(!o)return;o.textContent="";
     const tab=el("div","ozet-tablo");
-    [["Haftalık ortalama gönderi",sayi(hepsi)],["Reels (haftalık)",aralik(reels)],["Gönderi (haftalık)",aralik(gon)],["Story (haftalık)",aralik(sto)]].concat(t.ozel?[["Özel gün serisi",String(t.ozel)]]:[]).forEach(([k,v],n)=>{const r=el("div","ozet-satir"+(n?"":" ozet-ana"));r.append(el("span","",k),el("b","",v));tab.append(r)});
+    [["Haftalık ortalama gönderi",sayi(hepsi)],["Reels (haftalık)",ara(reels)],["Gönderi (haftalık)",ara(gon)],["Story (haftalık)",ara(sto)]].concat(ozel?[["Özel gün serisi",String(ozel)]]:[]).forEach(([k,v],n)=>{const r=el("div","ozet-satir"+(n?"":" ozet-ana"));r.append(el("span","",k),el("b","",v));tab.append(r)});
     o.append(tab);
     if(buf>10)o.append(el("div","uyar","Buffer'ın ücretsiz planı aynı anda en çok 10 planlı gönderi tutar; bu sıklıkta bir haftalık içeriği toptan onaylayamazsınız."));
   });
@@ -529,7 +531,7 @@ function renderSeri(kind){
     const act=el("div","actions"),msg=el("span","msg");
     const kaydet=async(veri,se)=>{se.disabled=true;msg.textContent="Kaydediliyor…";try{await db.collection(col).doc(s._id).update(Object.assign(veri,{guncelleme:nowIso()}));msg.textContent="Kaydedildi."}catch(e){msg.textContent="Kaydedilemedi: "+errText(e)}finally{se.disabled=false}};
     const ss=siklikSecici(hf(s));ss.setAttribute("aria-label",sik);
-    ss.onchange=()=>kaydet({haftalik:Number(ss.value)},ss);
+    ss.onchange=()=>{s.haftalik=Number(ss.value);renderOzet();kaydet({haftalik:Number(ss.value)},ss)};
     if(!kampanya){const kl=el("label","kutu kart","Kampanya"),kb=document.createElement("input");kb.type="checkbox";kb.checked=s.kampanya===true;kl.append(kb);c.append(kl);kb.onchange=()=>kaydet({kampanya:kb.checked,durum:s.durum==="yeni"?"yeni":"guncellendi"},kb)}
     if(kampanya&&kind==="gonderi"){const tl=el("label","siklik","Nerede kullanılsın?"),ts=turSecici(s.tur);tl.append(ts);c.append(tl);ts.onchange=()=>kaydet({tur:ts.value},ts)}
     const ed=el("button","btn rev","Düzenle");ed.type="button";

@@ -183,3 +183,8 @@ Nasıl çalışır:
 - Kullanıcının sözü: "3 haftada 1 ve 1,5 ayda bir ayda bir seçenekleri ekle"
 - Kural: Sıklık seçenekleri: 1,5 ayda 1 (45 gün) · Ayda 1 (30 gün) · 3 haftada 1 (21 gün) · 2 haftada 1 · Haftada 1 · 2 · 3 · Özel günler. Plan ve akıllı dağıtım bu aralıklarla hesaplanır.
 
+### 35. Plan özeti anında güncellenir ve İçerikler'de de görünür
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "paylaşım sıklığını değiştirir değiştirmez bu kısım güncellensin … bu kısım içerikler kısmında da üstte gözüksün"
+- Kural: Sıklık seçilince özet (Haftalık ortalama gönderi, Reels/Gönderi/Story haftalık) kaydı beklemeden yeniden hesaplanır. Hesap: her açık serinin haftalık oranı = 7 / aralık gün (1,5 ayda 1 = 45, Ayda 1 = 30, 3 haftada 1 = 21, 2 haftada 1 = 14 …); haftalık aralık = oranlar toplamının alt ve üst tam sayısı. Aynı özet İçerikler sekmesinin en üstünde de durur.
+
