@@ -62,7 +62,7 @@ header p{margin:6px 0 0;opacity:.8;max-width:56ch}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font-weight:600;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.fresh{font-size:13px;color:var(--mute)}
+.fresh{font-size:13px;color:var(--mute);display:none}.fresh.hata{display:block}.wa-yer{display:contents}
 .day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
 .date{white-space:nowrap}.date b{display:block;font:900 40px/1 Outfit,sans-serif;letter-spacing:-.02em}
 .date span{display:block;font-size:14px;color:var(--mute);margin-top:6px}.date .today{color:var(--blue);font-weight:700}
@@ -121,10 +121,10 @@ textarea{min-height:96px;line-height:1.4}
       <div class="filters" role="group" aria-label="Filtre">
         <button class="chip" id="fWait" aria-pressed="false">Onay bekleyenler</button>
         <button class="chip" id="fAll" aria-pressed="true">Hepsi</button>
+        <span id="waBar" class="wa-yer"></span>
       </div>
       <span class="fresh" id="fresh">Yükleniyor…</span>
     </div>
-    <div class="wabar" id="waBar" role="group" aria-label="WhatsApp'ta gönder"></div>
     <div class="waparca" id="waParca" hidden></div>
     <div id="list"><div class="empty">İçerikler yükleniyor…</div></div>
     <p class="howto">Onayla: içerik Buffer'a gönderilir ve saatinde otomatik yayınlanır. Revize iste: içerik bizde kalır (sıradaysa Buffer'da taslağa alınır); Claude bir sonraki çalışma penceresinde (Cuma 04:00, Cumartesi 02:00, Pazar 02:00) düzeltir ve yeni hâli buraya yeniden onaya gelir. Yayınlanana kadar her içerik için revize isteyebilirsiniz.</p>
@@ -158,7 +158,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
 .kutu{display:inline-flex!important;align-items:center;gap:8px!important;font-weight:700!important;font-size:15px!important;cursor:pointer;min-height:38px}
 .kutu input{width:22px;height:22px;margin:0;accent-color:var(--ink);cursor:pointer}
 .kutu.kart{font-weight:600!important;font-size:14px!important}
-.bul-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:-4px}.bul-btn{font-size:14px;padding:7px 16px;min-height:36px;border-radius:10px}
+.bul-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:-4px}.tek{gap:6px;align-items:center}.tek>*{flex:none}.tek .bul-satir{margin-top:0}.tek .btn{font-size:13px;padding:7px 12px;min-height:36px;border-radius:10px}.tek .sik-sec{width:94px;font-size:13px;font-weight:700;padding:7px 4px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.tek .kutu{font-size:13px!important;gap:6px!important}.tek .msg{flex-basis:100%}.tek .msg:empty{display:none}.bul-btn{font-size:14px;padding:7px 16px;min-height:36px;border-radius:10px}
 @media(max-width:520px){.dates{grid-template-columns:1fr}}
 </style>
   <section id="v-kampanya" class="panel" aria-labelledby="t-kampanya" hidden>
@@ -178,9 +178,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
     <form class="form" id="sForm">
       <label>Seri adı ya da konusu<input type="text" id="sBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="sAciklama"></textarea></label>
-      <div class="bul-satir" hidden><button class="btn rev bul-btn" type="button" id="sBul">Bul</button><span class="msg" id="sBulMsg"></span></div>
-      <label>Haftada kaç bölüm?<select id="sSiklik"></select></label>
-      <div class="actions ekle"><button class="btn dark ekle-btn" type="submit">Ekle</button><label class="kutu">Kampanya<input type="checkbox" id="sKampanya"></label><span class="msg" id="sMsg"></span></div>
+      <div class="actions ekle tek"><button class="btn rev bul-btn bul-satir" type="button" id="sBul" hidden>Bul</button><select id="sSiklik" class="sik-sec" aria-label="Ne sıklıkla?"></select><button class="btn dark ekle-btn" type="submit">Ekle</button><label class="kutu">Kampanya<input type="checkbox" id="sKampanya"></label><span class="msg" id="sBulMsg"></span><span class="msg" id="sMsg"></span></div>
     </form>
     <div class="items" id="sList"><div class="kucuk">Henüz seri fikri yok.</div></div>
   </section>
@@ -190,10 +188,8 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
     <form class="form" id="gForm">
       <label>Seri adı ya da konusu<input type="text" id="gBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="gAciklama"></textarea></label>
-      <div class="bul-satir" hidden><button class="btn rev bul-btn" type="button" id="gBul">Bul</button><span class="msg" id="gBulMsg"></span></div>
       <label>Nerede kullanılsın?<select id="gTur"><option value="hepsi">Hepsi</option><option value="gonderi">Tek görsel gönderi</option><option value="karusel">Karusel</option></select></label>
-      <label>Haftada kaç paylaşım?<select id="gSiklik"></select></label>
-      <div class="actions ekle"><button class="btn dark ekle-btn" type="submit">Ekle</button><label class="kutu">Kampanya<input type="checkbox" id="gKampanya"></label><span class="msg" id="gMsg"></span></div>
+      <div class="actions ekle tek"><button class="btn rev bul-btn bul-satir" type="button" id="gBul" hidden>Bul</button><select id="gSiklik" class="sik-sec" aria-label="Ne sıklıkla?"></select><button class="btn dark ekle-btn" type="submit">Ekle</button><label class="kutu">Kampanya<input type="checkbox" id="gKampanya"></label><span class="msg" id="gBulMsg"></span><span class="msg" id="gMsg"></span></div>
     </form>
     <div class="items" id="gList"><div class="kucuk">Henüz gönderi serisi yok.</div></div>
   </section>
@@ -203,9 +199,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
     <form class="form" id="yForm">
       <label>Seri adı ya da konusu<input type="text" id="yBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="yAciklama"></textarea></label>
-      <div class="bul-satir" hidden><button class="btn rev bul-btn" type="button" id="yBul">Bul</button><span class="msg" id="yBulMsg"></span></div>
-      <label>Haftada kaç paylaşım?<select id="ySiklik"></select></label>
-      <div class="actions ekle"><button class="btn dark ekle-btn" type="submit">Ekle</button><label class="kutu">Kampanya<input type="checkbox" id="yKampanya"></label><span class="msg" id="yMsg"></span></div>
+      <div class="actions ekle tek"><button class="btn rev bul-btn bul-satir" type="button" id="yBul" hidden>Bul</button><select id="ySiklik" class="sik-sec" aria-label="Ne sıklıkla?"></select><button class="btn dark ekle-btn" type="submit">Ekle</button><label class="kutu">Kampanya<input type="checkbox" id="yKampanya"></label><span class="msg" id="yBulMsg"></span><span class="msg" id="yMsg"></span></div>
     </form>
     <div class="items" id="yList"><div class="kucuk">Henüz Story serisi yok.</div></div>
   </section>
@@ -338,7 +332,7 @@ function renderWa(today){
   const ons=items.filter(p=>p.tarih>=today&&p.durum!=="onaylandi"&&p.durum!=="yayinlandi").sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
   const bar=$("waBar"),pan=$("waParca");bar.textContent="";pan.textContent="";pan.hidden=true;
   if(!mUrl())return;
-  const a=el("a","chip wa-chip","Müşteriye gönder");a.href=waLink(waLinkli(ons,"onayınızı bekleyen "+ons.length+" içerik"));a.target="_blank";a.rel="noopener";bar.append(a);
+  const a=el("a","chip wa-chip","Gönder");a.title="Müşteriye WhatsApp'tan gönder";a.href=waLink(waLinkli(ons,"onayınızı bekleyen "+ons.length+" içerik"));a.target="_blank";a.rel="noopener";bar.append(a);
 }
 function kisaYap(n){
   n.classList.add("kisa");const m=el("button","more","Devamı");m.type="button";m.hidden=true;n.after(m);
@@ -445,7 +439,7 @@ function renderKamp(){
 }
 function alertMsg(f,e){f.append(el("div","msg","Kaydedilemedi: "+errText(e)))}
 const TUR_ADI={hepsi:"Gönderi · karusel",gonderi:"Tek görsel gönderi",karusel:"Karusel"};
-const SIKLIK=[[0.25,"Ayda 1"],[0.5,"2 haftada 1"],[1,"Haftada 1"],[2,"Haftada 2"],[3,"Haftada 3"]];
+const SIKLIK=[[0.25,"Ayda 1"],[0.5,"2 haftada 1"],[1,"Haftada 1"],[2,"Haftada 2"],[3,"Haftada 3"],[-1,"Özel günler"]];
 const hf=s=>{const v=Number(s&&s.haftalik);return SIKLIK.some(x=>x[0]===v)?v:1};
 function siklikSecici(deger,se){se=se||document.createElement("select");se.textContent="";SIKLIK.forEach(([v,t])=>{const o=document.createElement("option");o.value=String(v);o.textContent=t;if(v===deger)o.selected=true;se.append(o)});return se}
 function gecerliKamp(){const t=iso(new Date());return kamp.filter(k=>k.aktif&&(!k.baslangic||k.baslangic<=t)&&(!k.bitis||k.bitis>=t))}
@@ -455,7 +449,8 @@ const sayi=n=>n.toLocaleString("tr-TR",{maximumFractionDigits:1});
 const kampanyaMi=s=>s.kaynak==="kampanya"||s.kampanya===true;
 function planSay(){
   const t={REEL:{i:0,h:0,a:0,k:false},POST:{i:0,h:0,a:0,k:false},KARUSEL:{i:0,h:0,a:0,k:false},STORY:{i:0,h:0,a:0,k:false},HEPSI:{i:0,h:0,a:0,k:false}};
-  const ekle=(key,s)=>{const v=hf(s);if(v===0.25)t[key].a++;else if(v===0.5)t[key].h++;else t[key].i+=v;if(kampanyaMi(s))t[key].k=true};
+  t.ozel=0;
+  const ekle=(key,s)=>{const v=hf(s);if(v<0){t.ozel++;return}if(v===0.25)t[key].a++;else if(v===0.5)t[key].h++;else t[key].i+=v;if(kampanyaMi(s))t[key].k=true};
   seri.forEach(s=>{if(s.aktif!==false)ekle("REEL",s)});
   gseri.forEach(s=>{if(s.aktif!==false)ekle(TUR_ANAHTAR[s.tur]||"HEPSI",s)});
   yseri.forEach(s=>{if(s.aktif!==false)ekle("STORY",s)});
@@ -470,7 +465,7 @@ function renderOzet(){
   const hepsi=ort(reels)+ort(gon)+ort(sto),buf=ort(reels)+ort(gon)+2*ort(sto);
   ["sOzet","gOzet","yOzet"].forEach(id=>{const o=$(id);if(!o)return;o.textContent="";
     const tab=el("div","ozet-tablo");
-    [["Haftalık ortalama gönderi",sayi(hepsi)],["Reels",aralik(reels)],["Gönderi",aralik(gon)],["Story",aralik(sto)]].forEach(([k,v],n)=>{const r=el("div","ozet-satir"+(n?"":" ozet-ana"));r.append(el("span","",k),el("b","",v));tab.append(r)});
+    [["Haftalık ortalama gönderi",sayi(hepsi)],["Reels (haftalık)",aralik(reels)],["Gönderi (haftalık)",aralik(gon)],["Story (haftalık)",aralik(sto)]].concat(t.ozel?[["Özel gün serisi",String(t.ozel)]]:[]).forEach(([k,v],n)=>{const r=el("div","ozet-satir"+(n?"":" ozet-ana"));r.append(el("span","",k),el("b","",v));tab.append(r)});
     o.append(tab);
     if(buf>10)o.append(el("div","uyar","Buffer'ın ücretsiz planı aynı anda en çok 10 planlı gönderi tutar; bu sıklıkta bir haftalık içeriği toptan onaylayamazsınız."));
   });
@@ -524,7 +519,7 @@ function renderSeri(kind){
     if(kind==="gonderi"&&!kampanya)c.append(el("div","kucuk","Kullanım: "+(TUR_ADI[s.tur]||(s.tur==="story"?"Story":TUR_ADI.hepsi))));
     if(s.aciklama){const mt=el("div","metin",s.aciklama);c.append(mt);kisaYap(mt)}
     if(s.kaynak==="claude")c.append(el("div","kucuk","Claude'un başlattığı seri"));
-    if(s.claude_notu){const n=el("div","cnot");n.append(el("b","","Claude'un notu"),document.createTextNode(" "+s.claude_notu));c.append(n);kisaYap(n)}
+    if(s.claude_notu){const n=el("div","cnot"),nm=el("div","",s.claude_notu);n.append(el("b","","Claude'un notu"),nm);c.append(n);kisaYap(nm)}
     const act=el("div","actions"),msg=el("span","msg");
     const kaydet=async(veri,se)=>{se.disabled=true;msg.textContent="Kaydediliyor…";try{await db.collection(col).doc(s._id).update(Object.assign(veri,{guncelleme:nowIso()}));msg.textContent="Kaydedildi."}catch(e){msg.textContent="Kaydedilemedi: "+errText(e)}finally{se.disabled=false}};
     const ss=siklikSecici(hf(s));ss.setAttribute("aria-label",sik);
@@ -565,9 +560,10 @@ $("fAll").onclick=()=>setFilter("all");$("fWait").onclick=()=>setFilter("wait");
 const VIEWS=["icerikler","kampanya","reels","gonderi","story"];
 function show(v){if(!VIEWS.includes(v))v="icerikler";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v;$("t-"+x).setAttribute("aria-selected",String(x===v))})}
 VIEWS.forEach(v=>$("t-"+v).onclick=()=>{location.hash=v==="icerikler"?"":v;show(v)});
+{const ki=document.querySelector("#v-kampanya .intro");if(ki)kisaYap(ki)}
 addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));
 const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
-const timer=setTimeout(()=>{$("fresh").textContent="Takvim yüklenemedi. Claude uygulamasında, oturum açıkken açın."},12000);
+const timer=setTimeout(()=>{$("fresh").classList.add("hata");$("fresh").textContent="Takvim yüklenemedi. Claude uygulamasında, oturum açıkken açın."},12000);
 use("mcp").then(m=>{mcp=m});
 let sample=null;
 use("sample").then(sm=>{sample=sm;if(sm)document.querySelectorAll(".bul-satir").forEach(x=>x.hidden=false)});
@@ -631,9 +627,9 @@ function bulSifirla(p){BUL_DURUM.delete(p);$(p+"Bul").textContent="Bul";$(p+"Bul
 const docs=snap=>(snap&&snap.docs?snap.docs:[]).map(x=>Object.assign({_id:x.id},typeof x.data==="function"?x.data():x.data));
 use("db").then(d=>{
   db=d;
-  if(!d){clearTimeout(timer);$("fresh").textContent="Takvime erişilemedi (oturum açık değil).";return}
+  if(!d){clearTimeout(timer);$("fresh").classList.add("hata");$("fresh").textContent="Takvime erişilemedi (oturum açık değil).";return}
   d.collection("icerik").onSnapshot(snap=>{clearTimeout(timer);items=docs(snap).filter(x=>x&&x.tarih&&x.tur);const t=new Date();$("fresh").textContent="Güncel · "+pad(t.getHours())+":"+pad(t.getMinutes());render()},
-    err=>{clearTimeout(timer);$("fresh").textContent="Takvim okunamadı: "+errText(err)});
+    err=>{clearTimeout(timer);$("fresh").classList.add("hata");$("fresh").textContent="Takvim okunamadı: "+errText(err)});
   d.collection("kampanya").onSnapshot(snap=>{kamp=docs(snap);renderKamp();renderSeri("reels");renderSeri("gonderi");renderSeri("story")},()=>{});
   d.collection("reels_seri").onSnapshot(snap=>{seri=docs(snap);renderSeri("reels");render()},()=>{});
   d.collection("gonderi_seri").onSnapshot(snap=>{gseri=docs(snap);renderSeri("gonderi");render()},()=>{});
