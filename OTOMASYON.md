@@ -85,7 +85,7 @@ Sabit ritim yok. Her hafta, takvimin Reels serileri ve Gönderi serileri panelle
 
 ## Ayarlar ve çalışma saatleri (kullanıcı kararı, 7 Aralık 2026)
 - Panelin adı **Firma Yönetim Paneli** (eski: Eldaş Onay Takvimi). Rapor son satırı: "Yönetim paneli: https://claude.ai/artifact/SNMGUj4rrdLn2r7L9ovS7T".
-- Ayarlar (dişli simgesi) `ayar/sistem` belgesine yazar: `firma`, `pencereler` [{gun, bas, bit}], `not` (çalışma notu), `senkron` (son eşitleme yazısı). İçerik görevi (trig_01JUHaRsq5x6kbHxibLtNMNQ, şu an Cmt+Paz 02:21/04:21/06:21) her çalışmada bu belgeyi okur: pencere dışındaysa çıkar, notu uygular. Cuma görevi (trig_01Xr5RkQGB2RvvfAiddX1Cof, Cuma 04:21) eski sabit pencereyle çalışır.
+- Ayarlar (dişli simgesi) `ayar/sistem` belgesine yazar: `firma`, `pencereler` [{gun, bas, bit, kural}] (kural = o günün kuralları), `not` (genel kurallar), `senkron` (son eşitleme yazısı). İçerik görevi (trig_01JUHaRsq5x6kbHxibLtNMNQ, şu an Cmt+Paz 02:21/04:21/06:21) her çalışmada bu belgeyi okur: pencere dışındaysa çıkar, notu uygular. Cuma görevi (trig_01Xr5RkQGB2RvvfAiddX1Cof, Cuma 04:21) eski sabit pencereyle çalışır.
 - Kullanıcı yeni gün/saat eklerse görevlerin saatleri (cron) Claude tarafından sohbette güncellenir; otomatik günlük eşitleme görevi kurulamadı (zamanlanmış görev değişikliği izin istedi).
 
 ## Çalışma pencereleri (kullanıcı kararı, 5 Aralık)

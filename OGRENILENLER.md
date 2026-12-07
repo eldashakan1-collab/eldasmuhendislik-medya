@@ -193,3 +193,8 @@ Nasıl çalışır:
 - Kullanıcının sözü: "Onay takviminin adını değiştir … firma yönetim paneli olsun. Ayarlar ikonu koy tıklayınca çıksın şu olsun firma ismi sistem çalışma saati ve günü … ayrıca çalışma not kısmı olsun örnek eğer kullanım hakkım az kalmış ise çalışmasın gibi"
 - Kural: Sayfanın adı "Firma Yönetim Paneli"; başlığın altında firma adı. Sağ üstteki dişliyle açılan Ayarlar'da firma adı, çalışma günleri ve saatleri (aynı gün çakışma kabul edilmez) ve çalışma notu var. Claude her çalışmanın başında saatleri ve notu okur; notta bilemeyeceği bir koşul varsa (ör. kalan kullanım hakkı) güvenli tarafta kalıp daha az iş yapar ve raporda belirtir.
 
+### 37. Ayarlar'da her güne ayrı kurallar; "Çalışma notu" → "Genel kurallar"
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Her güne ayrı not kısmı not yerine ismi kurallar olsun"
+- Kural: Ayarlar'daki her çalışma günü satırının altında o güne ait "Kurallar" kutusu var (`pencereler[].kural`); genel alanın adı "Genel kurallar" (`not`). Claude bir pencerede çalışırken genel kuralları ve o günün kurallarını okur; çelişirse günün kuralı geçerli.
+

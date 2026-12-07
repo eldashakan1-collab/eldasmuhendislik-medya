@@ -25,7 +25,7 @@ button,input,textarea{font:inherit}button:focus-visible,textarea:focus-visible,i
 <body>
 <style>
 header{background:#111;color:#fff;position:relative}.ayar-btn{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}.ayar-btn svg{width:22px;height:22px}.firma{font-size:14px;opacity:.75;margin-top:4px}
-.ayar-arka{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:grid;place-items:start center;padding:24px 12px;overflow:auto}.ayar-kutu{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(560px,100%);display:grid;gap:14px}.ayar-kutu h2{margin:0;font:800 24px/1.1 Outfit,sans-serif}.ayar-kutu label{display:grid;gap:6px;font-weight:700;font-size:14px}.ayar-kutu input,.ayar-kutu select,.ayar-kutu textarea{font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.ayar-kutu textarea{min-height:96px}.pen{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}.pen>*{flex:none}.pen select{width:104px;padding:9px 4px!important}.pen input{width:86px;padding:9px 4px!important;font-size:15px!important}.pen .btn{width:40px;min-height:40px;padding:0;font-size:18px}.ayar-kutu{padding:18px 16px!important}.ayar-not{font-size:13px;color:var(--mute)}
+.ayar-arka{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:grid;place-items:start center;padding:24px 12px;overflow:auto}.ayar-kutu{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(560px,100%);display:grid;gap:14px}.ayar-kutu h2{margin:0;font:800 24px/1.1 Outfit,sans-serif}.ayar-kutu label{display:grid;gap:6px;font-weight:700;font-size:14px}.ayar-kutu input,.ayar-kutu select,.ayar-kutu textarea{font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.ayar-kutu textarea{min-height:96px}.pen{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}.pen>*{flex:none}.pen select{width:96px;padding:9px 4px!important}.pen input{width:82px;padding:9px 4px!important;font-size:15px!important}.pen .btn{width:40px;min-height:40px;padding:0;font-size:18px}.ayar-kutu{padding:18px 16px!important}.ayar-not{font-size:13px;color:var(--mute)}.pen-blok{display:grid;gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px}.pen-kural{min-height:44px!important;font-size:15px!important}
 header .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between}
 .marka{display:flex;align-items:center;gap:16px}.marka svg{width:54px;height:auto;flex:none}
 h1{margin:0;font:800 clamp(32px,5vw,46px)/1.05 Outfit,sans-serif;letter-spacing:-.02em}
@@ -291,19 +291,21 @@ function ayarAc(){
   const fl=el("label","","Firma adı"),fi=document.createElement("input");fi.value=s.firma||"";fl.append(fi);k.append(fl);
   k.append(el("b","","Sistem çalışma günleri ve saatleri"));
   const pl=el("div","");pl.style.display="grid";pl.style.gap="8px";
-  const satir=(p)=>{const r=el("div","pen"),g=document.createElement("select");GUNLER.forEach(x=>{const o=document.createElement("option");o.textContent=x;o.value=x;if(x===p.gun)o.selected=true;g.append(o)});
+  const satir=(p)=>{const blk=el("div","pen-blok"),r=el("div","pen"),g=document.createElement("select");GUNLER.forEach(x=>{const o=document.createElement("option");o.textContent=x;o.value=x;if(x===p.gun)o.selected=true;g.append(o)});
     const b1=document.createElement("input"),b2=document.createElement("input");b1.type=b2.type="time";b1.value=p.bas||"02:00";b2.value=p.bit||"04:00";b1.setAttribute("aria-label","Başlangıç");b2.setAttribute("aria-label","Bitiş");
-    const sil=el("button","btn rev","×");sil.type="button";sil.setAttribute("aria-label",p.gun+" saatini sil");sil.onclick=()=>r.remove();r.append(g,b1,b2,sil);pl.append(r)};
+    const sil=el("button","btn rev","×");sil.type="button";sil.setAttribute("aria-label",p.gun+" saatini sil");sil.onclick=()=>blk.remove();r.append(g,b1,b2,sil);
+    const kr=document.createElement("textarea");kr.className="pen-kural";kr.value=p.kural||"";kr.placeholder="Bu günün kuralları";kr.setAttribute("aria-label",(p.gun||"")+" kuralları");
+    blk.append(r,kr);pl.append(blk)};
   (Array.isArray(s.pencereler)?s.pencereler:[]).forEach(satir);
   const ek=el("button","btn rev","+ Gün ekle");ek.type="button";ek.onclick=()=>satir({gun:"Cumartesi",bas:"02:00",bit:"04:00"});
   k.append(pl,ek);
   k.append(el("div","ayar-not","Claude her çalışmada bu saatleri okur, pencere dışındaysa çalışmaz; aynı gün çakışan saatler kaydedilmez. Yeni bir gün ya da saat eklerseniz Claude'a \"çalışma saatlerini güncelle\" yazın, zamanlanmış görevleri buna göre ayarlar."+(s.senkron?" Son eşitleme: "+s.senkron:"")));
-  const nl=el("label","","Çalışma notu"),nt=document.createElement("textarea");nt.value=s.not||"";nl.append(nt);k.append(nl);
-  k.append(el("div","ayar-not","Claude her çalışmanın başında bu notu okur ve uyar (ör. \"bu hafta yeni içerik üretme, yalnızca revizeleri yap\")."));
+  const nl=el("label","","Genel kurallar"),nt=document.createElement("textarea");nt.value=s.not||"";nl.append(nt);k.append(nl);
+  k.append(el("div","ayar-not","Claude her çalışmanın başında genel kuralları ve o günün kurallarını okur ve uyar (ör. \"bu hafta yeni içerik üretme, yalnızca revizeleri yap\")."));
   const act=el("div","actions"),kay=el("button","btn dark","Kaydet"),kap=el("button","btn rev","Kapat"),msg=el("span","msg");kay.type=kap.type="button";act.append(kay,kap,msg);k.append(act);
   kap.onclick=ayarKapat;
   kay.onclick=async()=>{
-    const pen=[...pl.querySelectorAll(".pen")].map(r=>{const[g,b1,b2]=r.querySelectorAll("select,input");return{gun:g.value,bas:b1.value,bit:b2.value}});
+    const pen=[...pl.querySelectorAll(".pen-blok")].map(bk=>{const[g,b1,b2]=bk.querySelectorAll(".pen select,.pen input");return{gun:g.value,bas:b1.value,bit:b2.value,kural:bk.querySelector(".pen-kural").value.trim()}});
     for(const p of pen){if(!p.bas||!p.bit||p.bas>=p.bit){msg.textContent=p.gun+": bitiş saati başlangıçtan sonra olmalı.";return}}
     for(let i=0;i<pen.length;i++)for(let j=i+1;j<pen.length;j++){const a=pen[i],b=pen[j];if(a.gun===b.gun&&a.bas<b.bit&&b.bas<a.bit){msg.textContent=a.gun+" günü iki saat aralığı çakışıyor.";return}}
     pen.sort((a,b)=>GUNLER.indexOf(a.gun)-GUNLER.indexOf(b.gun)||a.bas.localeCompare(b.bas));
