@@ -157,7 +157,7 @@ Nasıl çalışır:
 ### 29. İçerikte "Bölüm 1" gibi devamlılık yazılmaz
 - Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
 - Kullanıcının sözü: "Teknik bölüm 1 vs tarzında devamlık içeren bölüm vs gibi bir şey yazmasın"
-- Kural: Başlıkta, açıklamada, videodaki başlık kartında ve kapakta "Bölüm 1", "Seri · Bölüm N", "serinin ilk bölümünde" gibi devamlılık ifadesi olmaz; her içerik kendi başlığıyla tek başına durur (ör. "Yoğuşmalı mı, yoğuşmasız mı?"). Videodaki sekmede yalnızca seri adı (ör. "TEKNİK") kalabilir. Seri bağlantısı takvimde "Seri:" satırında görünür.
+- Kural: Başlıkta, açıklamada, videodaki başlık kartında ve kapakta "Bölüm 1", "Seri · Bölüm N", "serinin ilk bölümünde" gibi devamlılık ifadesi olmaz; her içerik kendi başlığıyla tek başına durur (ör. "Yoğuşmalı mı, yoğuşmasız mı?"). "Çizim no 001" gibi sıra numaraları da yazılmaz (karusel kare sayacı "01 / 06" serbest). Videodaki sekmede yalnızca seri adı (ör. "TEKNİK") kalabilir. Seri bağlantısı takvimde "Seri:" satırında görünür.
 
 ### 30. Takvimde seri adı ve iki satırlık açıklama
 - Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
