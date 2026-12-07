@@ -132,5 +132,10 @@ Nasıl çalışır:
 ### 24. Müşteri onay sayfası: tek bağlantı, Onaylıyorum ve Revize iste
 - Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
 - Kullanıcının sözü: "onay takvimini müşteriye gönderip onayını almak istiyorum nasıl yapabiliriz tek lünkte hepsini gönderebilir miyim ... altında da revize iste butonu olsun o butona tıklayınca bana mesaj olarak oluştsun şu görsel revize edilsin yası ile mümkün mü"
-- Kural: Onay bekleyen bütün içerikler tek sayfada (https://claude.ai/artifact/UMrfC6VY1jY5GzEkP8q95k) Instagram'daki gibi görünür. Her içeriğin altında **Onaylıyorum** ve **Revize iste** vardır; Revize iste'de karusel ve Story için görsel numarası seçilir, "Ne değişsin?" yazılır ve "Şu görsel revize edilsin: …" mesajı WhatsApp'ta hazır açılır (tarih, tür, başlık, görsel numarası, not ve "Kod: <içerik kimliği>"). Altta "Hepsini onaylıyorum". Müşterinin onayı yayın değildir: yayına giden her şey yine kullanıcının takvimdeki Onayla'sından geçer. Sayfayı Claude her yeni içerik ve revizeden sonra yeniler (OTOMASYON.md adım 9). Herkese açık paylaşımı kullanıcı açar.
+- Kural: Onay bekleyen bütün içerikler tek sayfada (https://claude.ai/artifact/UMrfC6VY1jY5GzEkP8q95k) Instagram'daki gibi görünür. Her içeriğin altında **Onaylıyorum** ve **Revize iste** vardır; Revize iste'de karusel ve Story için görsel numarası seçilir, "Ne değişsin?" yazılır ve "Şu görsel revize edilsin: …" mesajı WhatsApp'ta hazır açılır (tarih, tür, başlık, görsel numarası, not ve "Kod: <içerik kimliği>"). (Onaylıyorum ve "Hepsini onaylıyorum" düğmeleri 7 Aralık'ta kaldırıldı, bkz. 25.) Müşterinin onayı yayın değildir: yayına giden her şey yine kullanıcının takvimdeki Onayla'sından geçer. Sayfayı Claude her yeni içerik ve revizeden sonra yeniler (OTOMASYON.md adım 9). Herkese açık paylaşımı kullanıcı açar.
+
+### 25. Müşteri sayfasında yalnızca "Revize iste" var
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Müşterideki onaylıyorum kaldır onun yerine revize kalsın sadece"
+- Kural: Müşteri onay sayfasında "Onaylıyorum" ve "Hepsini onaylıyorum" düğmeleri yoktur; her içeriğin altında yalnızca tam genişlikte **Revize iste** durur. Sayfanın giriş satırı ve takvimden giden "Onaysızları gönder" mesajı da yalnızca revize düğmesinden söz eder. Onay kararını kullanıcı kendisi takvimdeki Onayla ile verir.
 

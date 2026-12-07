@@ -36,7 +36,7 @@ header .ipucu{margin-top:10px}
     <div class="marka"><svg aria-hidden="true"><use href="#logo"/></svg>eldaş mühendislik</div>
     <h1>Instagram içerik onayı</h1>
     <p id="ozet"></p>
-    <p class="ipucu">Her içeriğin altındaki düğmeyle onaylayın ya da revize isteyin; mesajınız WhatsApp'ta hazır açılır.</p>
+    <p class="ipucu">Değişiklik istediğiniz içeriğin altındaki "Revize iste" düğmesine basın; mesajınız WhatsApp'ta hazır açılır.</p>
   </div>
 </header>
 
@@ -49,7 +49,6 @@ main{padding:4px 16px 20px}
 .t-STORY{background:#7C3AED}.t-REEL{background:#DC2626}.t-POST{background:#2563EB}.t-CAROUSEL{background:#0891B2}
 h2{margin:8px 0 14px;font:700 18px/1.3 Inter,sans-serif}
 .rozet{display:inline-block;margin:0 0 12px;font-size:13px;font-weight:600;border-radius:8px;padding:5px 10px}
-.r-onay{background:color-mix(in srgb,var(--ok) 16%,transparent);color:light-dark(#166534,#86efac)}
 .r-revize{background:color-mix(in srgb,var(--amber) 18%,transparent);color:light-dark(#92400e,#fcd34d)}
 .ig{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
 .ig-bas{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600;font-size:14px}
@@ -72,9 +71,8 @@ h2{margin:8px 0 14px;font:700 18px/1.3 Inter,sans-serif}
 .metin b{margin-right:6px}.tag{color:light-dark(#00376b,#8ab4f8)}
 .devam{background:none;border:0;color:var(--mute);padding:4px 12px 10px;cursor:pointer;font-size:15px;min-height:44px}
 .ig-son{height:12px}
-.onay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.onay{display:grid;grid-template-columns:1fr;margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border:1.5px solid transparent;text-align:center}
-.tamam{background:var(--ink);color:var(--bg)}
 .duz{background:transparent;color:var(--ink);border-color:var(--ink)}
 .duz[aria-expanded=true]{background:var(--card)}
 .wa{background:var(--wa);color:#fff}
@@ -89,21 +87,13 @@ h2{margin:8px 0 14px;font:700 18px/1.3 Inter,sans-serif}
 .aks{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.aks .btn{flex:1 1 160px}
 .durum{margin:10px 0 0;font-size:14px;color:var(--mute)}
 .bosliste{padding:56px 0;text-align:center;color:var(--mute)}
-@media(max-width:360px){.onay{grid-template-columns:1fr}}
 </style>
 <main id="liste" class="sar"></main>
 
 <style>
-.son{border-top:1px solid var(--line);padding:24px 16px 30px}
-.son .btn{width:100%}
-.son p{margin:10px 0 0;font-size:14px;color:var(--mute);text-align:center}
 footer{background:#111;color:#fff;padding:22px 0}
 footer .sar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
 </style>
-<section class="son sar" id="son" hidden>
-  <a class="btn tamam" id="hepsi" target="_blank" rel="noopener"></a>
-  <p>Mesajlar WhatsApp'ta hazır açılır; göndermek için WhatsApp'taki gönder tuşuna basın.</p>
-</section>
 <footer><div class="sar"><div class="marka"><svg aria-hidden="true"><use href="#logo"/></svg>eldaş mühendislik</div><span>eldasmuhendislik.com.tr</span></div></footer>
 
 <!--VERI-->
@@ -119,7 +109,6 @@ const tur=it=>{const n=(it.medya||[]).length;if(it.tur==="STORY")return["STORY",
 const WA=String(V.wa||"").replace(/\D/g,"");
 const waUrl=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const satir=it=>{const g=gun(it.tarih);return g.gun+" "+g.ad+" "+(it.saat||"")+" · "+tur(it)[1]};
-const onayMetni=it=>["✅ Onaylıyorum",satir(it),it.baslik,"Kod: "+it.id].join("\n");
 function revizeMetni(it,sec,not){
   const n=(it.medya||[]).length,k=tur(it)[0];
   const s=[k==="REEL"?"✏️ Şu video revize edilsin:":(n>1&&!sec?"✏️ Şu içerik revize edilsin:":"✏️ Şu görsel revize edilsin:"),satir(it),it.baslik];
@@ -183,10 +172,9 @@ function kartKur(it){
   }else ig.append(el("div","ig-son"));
   kart.append(ig);
   if(it.durum==="revize"){rz.hidden=false;rz.className="rozet r-revize";rz.textContent="Düzeltiliyor; yeni hâli bu sayfaya gelecek.";return{kart,M}}
-  const onay=el("div","onay"),ok=el("a","btn tamam","✓ Onaylıyorum"),dz=el("button","btn duz","Revize iste");
-  ok.href=waUrl(onayMetni(it));ok.target="_blank";ok.rel="noopener";
+  const onay=el("div","onay"),dz=el("button","btn duz","Revize iste");
   dz.type="button";dz.setAttribute("aria-expanded","false");dz.setAttribute("aria-controls","p-"+it.id);
-  onay.append(ok,dz);kart.append(onay);
+  onay.append(dz);kart.append(onay);
   const pnl=el("div","panel");pnl.id="p-"+it.id;pnl.hidden=true;
   const ta=document.createElement("textarea"),gonder=el("a","btn wa","WhatsApp'ta gönder"),vaz=el("button","btn bos","Vazgeç");
   let sec=0;
@@ -207,10 +195,8 @@ function kartKur(it){
   kart.append(pnl,dm);
   const ac=v=>{pnl.hidden=!v;dz.setAttribute("aria-expanded",String(v));if(v)ta.focus({preventScroll:true})};
   dz.onclick=()=>ac(pnl.hidden);vaz.onclick=()=>{ac(false);dz.focus()};
-  const goster=anlik=>{const d=oku(it);if(!d){rz.hidden=true;return}rz.hidden=false;rz.className="rozet "+(d.tip==="onay"?"r-onay":"r-revize");rz.textContent=(d.tip==="onay"?"Onay mesajı hazırlandı":"Revize mesajı hazırlandı")+" · "+d.s;if(anlik)dm.textContent="WhatsApp açıldı; mesajı gönderdiyseniz işlem tamam."};
-  kart._isaretle=tip=>{yaz(it,{tip,s:saat()});goster(true)};
-  ok.addEventListener("click",()=>kart._isaretle("onay"));
-  gonder.addEventListener("click",()=>{kart._isaretle("revize");setTimeout(()=>ac(false),400)});
+  const goster=anlik=>{const d=oku(it);if(!d||d.tip!=="revize"){rz.hidden=true;return}rz.hidden=false;rz.className="rozet r-revize";rz.textContent="Revize mesajı hazırlandı · "+d.s;if(anlik)dm.textContent="WhatsApp açıldı; mesajı gönderdiyseniz isteğiniz bize ulaştı."};
+  gonder.addEventListener("click",()=>{yaz(it,{tip:"revize",s:saat()});goster(true);setTimeout(()=>ac(false),400)});
   goster(false);
   return{kart,M};
 }
@@ -218,13 +204,6 @@ const liste=$("liste"),icerik=(V.icerik||[]).slice().sort((a,b)=>(a.tarih+a.saat
 $("ozet").textContent=(icerik.length?"Onayınızı bekleyen "+icerik.length+" içerik":"Onay bekleyen içerik yok")+" · "+V.guncelleme;
 if(!icerik.length)liste.append(el("p","bosliste","Şu an onayınızı bekleyen içerik yok. Teşekkürler!"));
 const kurulan=icerik.map(it=>{const r=kartKur(it);liste.append(r.kart);r.M.yenile();return r});
-const onaylanabilir=icerik.filter(it=>it.durum!=="revize");
-if(onaylanabilir.length>1){
-  const a=$("hepsi");$("son").hidden=false;
-  a.textContent="✓ Hepsini onaylıyorum · "+onaylanabilir.length+" içerik";
-  a.href=waUrl(["✅ Onay sayfasındaki "+onaylanabilir.length+" içeriğin hepsini onaylıyorum:",...onaylanabilir.map((it,i)=>(i+1)+") "+satir(it)+" · "+it.baslik)].join("\n"));
-  a.addEventListener("click",()=>kurulan.forEach(r=>{if(r.kart._isaretle)r.kart._isaretle("onay")}));
-}
 const kisalt=()=>kurulan.forEach(r=>{if(!r.kart._devam)return;const[p,dv]=r.kart._devam;if(!p.classList.contains("acik"))dv.hidden=p.scrollHeight<=p.clientHeight+2});
 requestAnimationFrame(kisalt);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kisalt);

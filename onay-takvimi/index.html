@@ -282,7 +282,7 @@ const mUrl=()=>musteri&&typeof musteri.url==="string"&&musteri.url.startsWith("h
 function waLinkli(list,baslik){
   const s=["*eldaş mühendislik · "+baslik+"*",""];
   list.forEach((p,i)=>s.push((i+1)+") "+gunYazi(p.tarih)+" "+(p.saat||"")+" · "+kindOf(p)[1]+" · "+(p.baslik||"")));
-  s.push("","Görselleri ve metinleri tek sayfada görebilir, her içeriğin altındaki düğmeyle onaylayabilir ya da revize isteyebilirsiniz:",mUrl());
+  s.push("","Görselleri ve metinleri tek sayfada görebilirsiniz. Değişiklik istediğiniz içeriğin altındaki \"Revize iste\" düğmesiyle bize yazabilirsiniz:",mUrl());
   return s.join("\n");
 }
 function waMetin(it){
