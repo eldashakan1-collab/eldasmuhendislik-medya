@@ -59,6 +59,32 @@ def kapak(video: pathlib.Path, hedef: pathlib.Path):
     tmp.unlink()
 
 
+FONTLAR = {("Outfit", "700"), ("Outfit", "800"), ("Inter", "400"), ("Inter", "500"), ("Inter", "600"), ("Inter", "700")}
+
+
+def fontlar():
+    """fontlar/fontlar.css'ten gereken @font-face bloklarını alır, dosyaları .musteri-onay/fontlar/'a kopyalar.
+    Sayfa dışarıdan hiçbir şey yüklemesin diye (herkese açık bağlantı) yazı tipleri sayfanın kendi dosyalarıdır."""
+    import re
+    css = (KOK / "fontlar/fontlar.css").read_text()
+    hedef = CIKTI / "fontlar"
+    hedef.mkdir(parents=True, exist_ok=True)
+    bloklar, dosyalar = [], []
+    for blok in re.findall(r"@font-face\s*{[^}]*}", css):
+        aile = re.search(r"font-family:\s*'([^']+)'", blok).group(1)
+        agirlik = re.search(r"font-weight:\s*(\d+)", blok).group(1)
+        if (aile, agirlik) not in FONTLAR:
+            continue
+        ad = re.search(r"url\(files/([^)]+)\)", blok).group(1)
+        shutil.copy2(KOK / "fontlar/files" / ad, hedef / ad)
+        dosyalar.append(ad)
+        blok = blok.replace("url(files/", "url(fontlar/")
+        if "font-display" not in blok:
+            blok = blok.replace("}", "  font-display: swap;\n}")
+        bloklar.append(blok)
+    return "<style>\n" + "\n".join(bloklar) + "\n</style>", dosyalar
+
+
 def main():
     simdi = dt.datetime.now(ZoneInfo("Europe/Istanbul"))
     bugun = arg("--bugun") or simdi.date().isoformat()
@@ -115,7 +141,8 @@ def main():
     js = json.dumps(paket, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     sablon = (KOK / "musteri-onay/sablon.html").read_text()
     logo = (KOK / "marka/isaret-path.txt").read_text().strip()
-    html = sablon.replace("{{LOGO_D}}", logo).replace("<!--VERI-->", '<script type="application/json" id="veri">' + js + "</script>")
+    font_css, font_dosyalari = fontlar()
+    html = sablon.replace("<!--FONTLAR-->", font_css).replace("{{LOGO_D}}", logo).replace("<!--VERI-->", '<script type="application/json" id="veri">' + js + "</script>")
     (CIKTI / "index.html").write_text(html)
 
     eski = sorted(x.name for x in MEDYA.iterdir() if x.name not in kullanilan)
@@ -123,7 +150,7 @@ def main():
         (MEDYA / ad).unlink()
     files = [{"as": "index.html", "path": str(CIKTI / "index.html")}] + [
         {"as": "medya/" + ad, "path": str(MEDYA / ad)} for ad in sorted(kullanilan)
-    ]
+    ] + [{"as": "fontlar/" + ad, "path": str(CIKTI / "fontlar" / ad)} for ad in sorted(font_dosyalari)]
     toplam = sum(pathlib.Path(f["path"]).stat().st_size for f in files)
     print(f"{len(veri)} içerik, {len(files)} dosya, {toplam / 1048576:.1f} MiB", file=sys.stderr)
     print(json.dumps({"files": files, "remove": ["medya/" + a for a in eski], "ids": [x["id"] for x in veri]}, ensure_ascii=False))
