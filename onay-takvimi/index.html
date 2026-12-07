@@ -25,7 +25,7 @@ button,input,textarea{font:inherit}button:focus-visible,textarea:focus-visible,i
 <body>
 <style>
 header{background:#111;color:#fff;position:relative}.ayar-btn{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}.ayar-btn svg{width:22px;height:22px}.firma{font-size:14px;opacity:.75;margin-top:4px}
-.ayar-arka{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:grid;place-items:start center;padding:24px 12px;overflow:auto}.ayar-kutu{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(560px,100%);display:grid;gap:14px}.ayar-kutu h2{margin:0;font:800 24px/1.1 Outfit,sans-serif}.ayar-kutu label{display:grid;gap:6px;font-weight:700;font-size:14px}.ayar-kutu input,.ayar-kutu select,.ayar-kutu textarea{font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.ayar-kutu textarea{min-height:96px}.pen{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}.pen>*{flex:none}.pen select{width:96px;padding:9px 4px!important}.pen input{width:82px;padding:9px 4px!important;font-size:15px!important}.pen .btn{width:40px;min-height:40px;padding:0;font-size:18px}.ayar-kutu{padding:18px 16px!important}.ayar-not{font-size:13px;color:var(--mute)}.pen-blok{display:grid;gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px}.pen-kural{min-height:44px!important;font-size:15px!important}.ayar-ic{display:grid;gap:14px}.ayar-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-18px;background:var(--bg);padding:6px 0;z-index:2}.ayar-ust .btn{width:40px;min-height:40px;padding:0;font-size:20px}.ayar-kamp{display:grid;gap:12px;border-top:2px solid var(--line);padding-top:14px}.ayar-kamp .kbaslik{margin:0}.logo-sat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.logo-on{width:64px;height:64px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#fff}.msg.ok{color:#1a7f37;font-weight:700}.marka img{width:54px;height:54px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
+.ayar-arka{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:grid;place-items:start center;padding:24px 12px;overflow:auto}.ayar-kutu{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(560px,100%);display:grid;gap:14px}.ayar-kutu h2{margin:0;font:800 24px/1.1 Outfit,sans-serif}.ayar-kutu label{display:grid;gap:6px;font-weight:700;font-size:14px}.ayar-kutu input,.ayar-kutu select,.ayar-kutu textarea{font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.ayar-kutu textarea{min-height:96px}.pen{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}.pen>*{flex:none}.pen select{width:96px;padding:9px 4px!important}.pen input{width:82px;padding:9px 4px!important;font-size:15px!important}.pen .btn{width:40px;min-height:40px;padding:0;font-size:18px}.ayar-kutu{padding:18px 16px!important}.ayar-not{font-size:13px;color:var(--mute)}.pen-blok{display:grid;gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px}.pen-kural{min-height:44px!important;font-size:15px!important}.ayar-ic{display:grid;gap:14px}.ayar-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-18px;background:var(--bg);padding:6px 0;z-index:2}.ayar-ust .btn{width:40px;min-height:40px;padding:0;font-size:20px}.ayar-kamp{display:grid;gap:12px}.ayar-baslik{margin:10px 0 0;padding:16px 0 0;border-top:2px solid var(--line);font:800 20px/1.2 Outfit,sans-serif;display:flex;align-items:center;gap:10px}.ayar-baslik::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--ink);flex:none}.ayar-baslik.ilk{margin-top:0;padding-top:0;border-top:0}.ayar-kutu:focus{outline:none}.logo-sat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.logo-on{width:64px;height:64px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#fff}.msg.ok{color:#1a7f37;font-weight:700}.marka img{width:54px;height:54px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
 header .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between}
 .marka{display:flex;align-items:center;gap:16px}.marka svg{width:54px;height:auto;flex:none}
 h1{margin:0;font:800 clamp(32px,5vw,46px)/1.05 Outfit,sans-serif;letter-spacing:-.02em}
@@ -117,7 +117,7 @@ textarea{min-height:96px;line-height:1.4}
 </style>
 <div class="ayar-arka" id="ayarPanel" hidden><div class="ayar-kutu" role="dialog" aria-modal="true" aria-labelledby="ayarBaslik"><div id="ayarIc" class="ayar-ic"></div>
   <section id="v-kampanya" class="ayar-kamp" aria-labelledby="kampBaslik">
-    <h2 class="kbaslik" id="kampBaslik">Kampanya bilgileri</h2>
+    <h3 class="ayar-baslik" id="kampBaslik">Kampanya bilgileri</h3>
     <p class="intro">Bu bilgiler <b>kampanya içeriklerinin havuzudur</b>: "Kampanya" kutucuğu işaretli serilerde kullanılır, her içerikte hepsi değil uygun olanlar seçilir. Tarih verirseniz yalnızca o aralıkta kullanılır.</p>
     <form class="form" id="kForm">
       <label>Kampanya cümlesi<textarea id="kMetin" required></textarea></label>
@@ -125,7 +125,7 @@ textarea{min-height:96px;line-height:1.4}
       <div class="actions"><button class="btn dark" type="submit">Ekle</button><span class="msg" id="kMsg"></span></div>
     </form>
     <div class="items" id="kList"><div class="kucuk">Henüz kampanya bilgisi yok.</div></div>
-    <h2 class="kbaslik">Kampanya serileri</h2>
+    <h3 class="ayar-baslik">Kampanya serileri</h3>
     <div class="items" id="kSeri"><div class="kucuk">Henüz kampanya serisi yok.</div></div>
   </section>
 </div></div>
@@ -304,6 +304,7 @@ function logoKucult(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(
 function ayarAc(){
   const s=sistem||SISTEM0,k=$("ayarIc");k.textContent="";
   const ust=el("div","ayar-ust"),x=el("button","btn rev","×");x.type="button";x.setAttribute("aria-label","Ayarları kapat");x.onclick=ayarKapat;ust.append(Object.assign(el("h2","","Ayarlar"),{id:"ayarBaslik"}),x);k.append(ust);
+  k.append(el("h3","ayar-baslik ilk","Firma bilgileri"));
   const fl=el("label","","Firma adı"),fi=document.createElement("input");fi.value=s.firma||"";fl.append(fi);k.append(fl);
   let logo=logoOk(s.logo);
   const ll=el("div","");ll.style.display="grid";ll.style.gap="6px";ll.append(el("b","","Firma logosu"));
@@ -318,8 +319,7 @@ function ayarAc(){
   k.append(el("div","ayar-not","Bu numara girilirse \"Gönder\" düğmeleri WhatsApp'ı doğrudan bu numarayla açar."));
   const bl=el("label","","Hizmet başlangıç tarihi"),bi=document.createElement("input");bi.type="date";bi.value=s.baslangic||"";bl.append(bi);k.append(bl);
   k.append(el("div","ayar-not","Performans raporu bu tarihten önceki ve sonraki paylaşımları karşılaştırır. Boş bırakılırsa paneldeki ilk içeriğin tarihi kullanılır."));
-  k.append(el("b","","Marka renkleri"));
-  k.append(el("div","ayar-not","Her başlığa en çok iki renk eklenebilir; kodu yazın ya da renk kutusuna dokunup seçin. Claude yeni tasarımlarda ve raporlarda bu renkleri kullanır."));
+  k.append(el("h3","ayar-baslik","Marka renkleri"));
   const rk=el("div","renkler"),rv=(s.renkler&&typeof s.renkler==="object")?s.renkler:RENK0;
   RENK_ROL.forEach(([key,ad,ac])=>{const b=el("div","renk-blok");b.dataset.k=key;b.append(el("b","",ad),el("div","ayar-not",ac));const lst=el("div","renk-lst");b.append(lst);
     const ekB=el("button","btn rev","+ Renk ekle");ekB.type="button";
@@ -331,7 +331,7 @@ function ayarAc(){
     ekB.onclick=()=>{ekle("");const t=lst.lastChild.querySelector("input[type=text]");t.focus()};
     (Array.isArray(rv[key])&&rv[key].length?rv[key]:[]).slice(0,2).forEach(ekle);b.append(ekB);yenile();rk.append(b)});
   k.append(rk);
-  k.append(el("b","","Sistem çalışma günleri ve saatleri"));
+  k.append(el("h3","ayar-baslik","Sistem çalışma günleri ve saatleri"));
   const pl=el("div","");pl.style.display="grid";pl.style.gap="8px";
   const satir=(p)=>{const blk=el("div","pen-blok"),r=el("div","pen"),g=document.createElement("select");GUNLER.forEach(x=>{const o=document.createElement("option");o.textContent=x;o.value=x;if(x===p.gun)o.selected=true;g.append(o)});
     const b1=document.createElement("input"),b2=document.createElement("input");b1.type=b2.type="time";b1.value=p.bas||"02:00";b2.value=p.bit||"04:00";b1.setAttribute("aria-label","Başlangıç");b2.setAttribute("aria-label","Bitiş");
@@ -359,7 +359,7 @@ function ayarAc(){
     const veri=Object.assign({},sistem||{},{firma:fi.value.trim(),logo,telefon:tel,baslangic:bi.value||"",renkler,pencereler:pen,not:nt.value.trim(),guncelleme:nowIso()});delete veri._id;
     try{await db.collection("ayar").doc("sistem").set(veri);sistem=Object.assign({},veri);renderFirma();msg.className="msg ok";msg.textContent="✓ Ayarlar kaydedildi";kay.textContent="✓ Kaydedildi";lm.textContent="";setTimeout(()=>{kay.textContent="Kaydet"},2500)}catch(e){msg.className="msg";msg.textContent="Kaydedilemedi: "+errText(e)}finally{kay.disabled=false}
   };
-  $("ayarPanel").hidden=false;$("ayarBtn").setAttribute("aria-expanded","true");fi.focus();
+  $("ayarPanel").hidden=false;$("ayarBtn").setAttribute("aria-expanded","true");const ak=document.querySelector("#ayarPanel .ayar-kutu");ak.tabIndex=-1;ak.focus({preventScroll:true});$("ayarPanel").scrollTop=0;
 }
 function ayarKapat(){$("ayarPanel").hidden=true;$("ayarBtn").setAttribute("aria-expanded","false");$("ayarBtn").focus()}
 let hatir=null;
