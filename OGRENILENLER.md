@@ -198,3 +198,5 @@ Nasıl çalışır:
 - Kullanıcının sözü: "Her güne ayrı not kısmı not yerine ismi kurallar olsun"
 - Kural: Ayarlar'daki her çalışma günü satırının altında o güne ait "Kurallar" kutusu var (`pencereler[].kural`); genel alanın adı "Genel kurallar" (`not`). Claude bir pencerede çalışırken genel kuralları ve o günün kurallarını okur; çelişirse günün kuralı geçerli.
 
+
+38. Ayarlar 2 (07.12): Kaydet'e basınca yeşil "✓ Ayarlar kaydedildi" yazısı çıkar, düğme kısa süre "✓ Kaydedildi" olur. Ayarlarda firma logosu (256 px'e küçültülüp ayar/sistem.logo'da data URL olarak saklanır, başlıktaki işaretin yerine geçer) ve telefon numarası (ayar/sistem.telefon) var. Telefon girilirse tüm "Gönder" WhatsApp bağlantıları bu numarayla açılır (0 ile başlayan Türkiye numarası 90'lı biçime çevrilir). Kampanya bilgileri sekmesi kaldırıldı; kampanya havuzu ve kampanya serileri artık Ayarlar penceresinin altında (#kampanya bağlantısı Ayarlar'ı açar).
