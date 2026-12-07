@@ -205,3 +205,7 @@ Nasıl çalışır:
 - Kullanıcının sözü: "+10 yıllık tecrübeyi 15 olarak değiştirdim revizeleri yap ona göre şimdi" (kampanya bilgilerinde "+15 yıllık tecrübe").
 - Kural: Tecrübe her yerde "+15 yıllık tecrübe" (görselde "+15 yıl"). "+10 yıllık" ve "yaklaşık 20 yıllık" yazılmaz. Kural 22'nin yerine geçer.
 - Uygulandı: 8 Ara (görsel r6 + metin), 11 Ara 6. kare (r5), 15 Ara Canva görseli (el yazısı, r2) + metin.
+
+40. Gönder istatistiği, Akış menüsü, Performans (07.12 akşam)
+- Kullanıcının sözü: "Göndere bastığımda wp üste bu istatistik te yazsın · akış butonunun altında topla, tıklayınca alt 3 oluşsun, reels akış tıklanmış açılsın · performans diye bir grafik koy, instagramdaki pano gibi verileri görebileyim"
+- Kural: Üstteki "Gönder" WhatsApp mesajının başında haftalık paylaşım planı (ortalama, Reels/Gönderi/Story) ve onay bekliyor/sırada/yayınlandı sayıları yazar. Sekmeler: İçerikler · Akış ▾ · Performans; Akış'a basınca altında Reels/Gönderi/Story akış açılır, Reels akış seçili gelir. Performans: Buffer list_posts (sent, includeMetrics) ile Instagram verileri; 30/90 gün/1 yıl/Tümü, önceki döneme göre ▲▼ %, haftalık/aylık görüntülenme grafiği, türe göre ortalama, en çok görüntülenen 5 içerik. Panel yalnızca okur (list_posts), paylaşım yapmaz.

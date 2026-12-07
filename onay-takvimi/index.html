@@ -33,7 +33,7 @@ header p{margin:6px 0 0;opacity:.8;max-width:56ch}
 .counts{display:flex;gap:10px;flex-wrap:wrap}
 .count{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 16px;min-width:104px}
 .count b{display:block;font:800 28px/1 Outfit,sans-serif}.count span{font-size:13px;opacity:.85}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}#t-reels{margin-left:auto}@media(max-width:600px){#t-reels{margin-left:0}#t-reels,#t-gonderi,#t-story{font-size:14px;padding:8px 12px}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}.tabs.alt{margin-top:10px;padding-left:10px;border-left:2px solid rgba(255,255,255,.35)}.tabs.alt .tab{font-size:14px;padding:7px 14px;min-height:38px}#t-akis[aria-expanded=true]{background:rgba(255,255,255,.18);border-color:#fff}
 .tab{color:#fff;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer}
 .tab[aria-selected=true]{background:#fff;color:#111;border-color:#fff}
 .uyari{display:none;background:color-mix(in srgb,var(--amber) 16%,transparent);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:15px}
@@ -52,6 +52,9 @@ header p{margin:6px 0 0;opacity:.8;max-width:56ch}
 </div>
 <div class="wrap"><div class="tabs" role="tablist" aria-label="Bölümler">
   <button class="tab" role="tab" id="t-icerikler" aria-selected="true">İçerikler</button>
+  <button class="tab" type="button" id="t-akis" aria-expanded="false" aria-controls="akisAlt">Akış ▾</button>
+  <button class="tab" role="tab" id="t-performans" aria-selected="false">Performans</button>
+</div><div class="tabs alt" id="akisAlt" role="tablist" aria-label="Akışlar" hidden>
   <button class="tab" role="tab" id="t-reels" aria-selected="false">Reels akış</button>
   <button class="tab" role="tab" id="t-gonderi" aria-selected="false">Gönderi akış</button>
   <button class="tab" role="tab" id="t-story" aria-selected="false">Story akış</button>
@@ -166,6 +169,7 @@ textarea{min-height:96px;line-height:1.4}
 .cnot b{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
 .kucuk{font-size:13px;color:var(--mute)}
 .ozet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px;font-size:15px}.ozet b{font-weight:800}.ozet .uyar{color:light-dark(#b42318,#ffb4b4);font-weight:700}
+.pkpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}.pk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px}.pk span{font-size:13px;color:var(--mute);font-weight:600}.pk b{font:800 26px/1.1 Outfit,sans-serif;font-variant-numeric:tabular-nums}.pk i{font-style:normal;font-size:12px;font-weight:700}.pk i.art{color:light-dark(#15803d,#6ee7a0)}.pk i.az{color:light-dark(#b42318,#ffb4b4)}.pk i.es{color:var(--mute)}.pkutu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}.pkutu h3{margin:0 0 10px;font:800 17px/1.2 Outfit,sans-serif}.pgraf svg{width:100%;height:auto;display:block}.ptur{display:grid;gap:8px}.ptur-s{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;font-size:14px}.ptur-bar{height:12px;border-radius:6px;background:light-dark(#0046B0,#5b8def)}.pust{display:grid;gap:10px}.pust-s{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center}.pust-s img,.pust-s .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--line)}.pust-s .kucuk{margin-top:2px}.pust-s b{font-size:14px}
 .ozet-tablo{display:grid;gap:4px;max-width:340px}.ozet-satir{display:flex;justify-content:space-between;gap:16px;font-size:15px}.ozet-satir b{font-variant-numeric:tabular-nums}.ozet-ana{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:2px}
 .siklik{display:grid;gap:6px;font-weight:600;font-size:14px;max-width:280px}.rozet{font-size:12px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 10px;background:light-dark(#111,#f2f0eb);color:light-dark(#fff,#111);justify-self:start}
 select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;min-height:44px}
@@ -205,6 +209,11 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
       <div class="actions ekle tek"><button class="btn rev bul-btn bul-satir" type="button" id="yBul" hidden>Bul</button><select id="ySiklik" class="sik-sec" aria-label="Ne sıklıkla?"></select><button class="btn dark ekle-btn" type="submit">Ekle</button><label class="kutu">Kampanya<input type="checkbox" id="yKampanya"></label><span class="msg" id="yBulMsg"></span><span class="msg" id="yMsg"></span></div>
     </form>
     <div class="items" id="yList"><div class="kucuk">Henüz Story serisi yok.</div></div>
+  </section>
+
+  <section id="v-performans" class="panel" aria-labelledby="t-performans" hidden>
+    <div class="bar"><div class="filters" role="group" aria-label="Dönem" id="pDonem"></div><button class="chip" type="button" id="pYenile">Yenile</button></div>
+    <div id="pIc"><div class="kucuk">Açıldığında Instagram verileri Buffer'dan okunur.</div></div>
   </section>
 </div></main>
 
@@ -345,7 +354,8 @@ function renderHatir(){
 if(MASAUSTU&&MASAUSTU.addEventListener)MASAUSTU.addEventListener("change",renderHatir);
 const mUrl=()=>musteri&&typeof musteri.url==="string"&&musteri.url.startsWith("https://")?musteri.url:"";
 function waLinkli(list,baslik){
-  const s=["*eldaş mühendislik · "+baslik+"*",""];
+  const o=ozetHesap(),bug=new Date().toLocaleDateString("sv-SE",{timeZone:TZ}),gl=items.filter(p=>p.tarih>=bug);
+  const s=["*eldaş mühendislik · "+baslik+"*","","📊 *Paylaşım planı (haftalık)*","Ortalama "+sayi(o.hepsi)+" paylaşım · Reels "+o.ara(o.reels)+" · Gönderi "+o.ara(o.gon)+" · Story "+o.ara(o.sto)+(o.ozel?" · Özel gün serisi "+o.ozel:""),"Onay bekliyor: "+gl.filter(p=>p.durum==="bekliyor"||p.durum==="revize").length+" · Sırada: "+gl.filter(p=>p.durum==="onaylandi").length+" · Yayınlandı: "+items.filter(p=>p.durum==="yayinlandi").length,""];
   list.forEach((p,i)=>s.push((i+1)+") "+gunYazi(p.tarih)+" "+(p.saat||"")+" · "+kindOf(p)[1]+" · "+(p.baslik||"")));
   s.push("","Görselleri ve metinleri tek sayfada görebilirsiniz. Değişiklik istediğiniz içeriğin altındaki \"Revize iste\" düğmesiyle bize yazabilirsiniz:",mUrl());
   return s.join("\n");
@@ -512,11 +522,14 @@ function planSay(){
 const kesir=x=>x.h/2+x.a/4+(x.f||0),ort=x=>x.i+kesir(x),azami=x=>x.i+Math.ceil(kesir(x)-1e-9);
 const aralik=x=>{const a=x.i+Math.floor(kesir(x)+1e-9),b=azami(x);return a===b?String(a):a+"–"+b};
 const gunler=(key,n)=>SLOT[key].slice(0,Math.min(n,7)).map(([d,saat])=>DAYS[d]+" "+saat).join(", ");
-function renderOzet(){
+function ozetHesap(){
   const oran=l=>l.filter(x=>x.aktif!==false&&hf(x)>0).reduce((a,x)=>a+7/aralikGun(hf(x)),0);
   const ozel=[...seri,...gseri,...yseri].filter(x=>x.aktif!==false&&hf(x)<0).length;
-  const reels=oran(seri),gon=oran(gseri),sto=oran(yseri),hepsi=reels+gon+sto,buf=reels+gon+2*sto;
-  const ara=x=>{const a=Math.floor(x+1e-9),b=Math.ceil(x-1e-9);return a===b?String(a):a+"–"+b};
+  const reels=oran(seri),gon=oran(gseri),sto=oran(yseri);
+  return{reels,gon,sto,ozel,hepsi:reels+gon+sto,buf:reels+gon+2*sto,ara:x=>{const a=Math.floor(x+1e-9),b=Math.ceil(x-1e-9);return a===b?String(a):a+"–"+b}};
+}
+function renderOzet(){
+  const{reels,gon,sto,ozel,hepsi,buf,ara}=ozetHesap();
   ["iOzet","sOzet","gOzet","yOzet"].forEach(id=>{const o=$(id);if(!o)return;o.textContent="";
     const tab=el("div","ozet-tablo");
     [["Haftalık ortalama gönderi",sayi(hepsi)],["Reels (haftalık)",ara(reels)],["Gönderi (haftalık)",ara(gon)],["Story (haftalık)",ara(sto)]].concat(ozel?[["Özel gün serisi",String(ozel)]]:[]).forEach(([k,v],n)=>{const r=el("div","ozet-satir"+(n?"":" ozet-ana"));r.append(el("span","",k),el("b","",v));tab.append(r)});
@@ -616,8 +629,69 @@ function seriForm(kind){
 siklikSecici(1,$("sSiklik"));siklikSecici(1,$("gSiklik"));siklikSecici(1,$("ySiklik"));seriForm("reels");seriForm("gonderi");seriForm("story");
 function setFilter(f){filter=f;[["fAll","all"],["fWait","wait"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",String(v===f)));render()}
 $("fAll").onclick=()=>setFilter("all");$("fWait").onclick=()=>setFilter("wait");
-const VIEWS=["icerikler","reels","gonderi","story"];
-function show(v){if(v==="kampanya"){ayarAc();v="icerikler"}if(!VIEWS.includes(v))v="icerikler";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v;$("t-"+x).setAttribute("aria-selected",String(x===v))})}
+
+const ORG="601afc83b22b7749ceb7dedb";let perf=null,perfYukl=false,pGun=30;
+const DONEM=[[30,"30 gün"],[90,"90 gün"],[365,"1 yıl"],[0,"Tümü"]];
+const mv=(n,t)=>{const m=(n.metrics||[]).find(x=>x.type===t);return m&&typeof m.value==="number"?m.value:0};
+const binS=x=>x>=1e6?(x/1e6).toFixed(1).replace(".",",")+" Mn":x>=1e4?(x/1e3).toFixed(1).replace(".",",")+" B":Math.round(x).toLocaleString("tr-TR");
+function pTur(n){const a=n.assets||[];if(a.some(x=>x.type==="video"))return"Reels";return a.length>1?"Karusel":"Gönderi"}
+async function perfYukle(){
+  const ic=$("pIc");ic.textContent="";ic.append(el("div","kucuk","Instagram verileri Buffer'dan okunuyor…"));
+  if(!mcp){try{mcp=await use("mcp")}catch(e){}}
+  if(!mcp){ic.textContent="";ic.append(el("div","kucuk","Veriler okunamadı: panel Claude uygulamasında, oturum açıkken açılmalı."));return}
+  try{const tum=[];let after;for(let i=0;i<6;i++){const a={organizationId:ORG,channelIds:[CHANNEL],status:["sent"],includeMetrics:true,first:100,sort:[{field:"dueAt",direction:"desc"}]};if(after)a.after=after;
+      const r=await buffer("list_posts",a);const ed=(r&&r.edges)||[];ed.forEach(e=>e&&e.node&&tum.push(e.node));if(!(r&&r.pageInfo&&r.pageInfo.hasNextPage))break;after=r.pageInfo.endCursor}
+    perf={posts:tum,t:new Date()};perfYukl=true;perfCiz()}
+  catch(e){ic.textContent="";ic.append(el("div","kucuk","Veriler okunamadı: "+errText(e)+" Panel güncellendiyse Buffer'a okuma izni istenebilir; izin verip Yenile'ye basın."))}
+}
+function perfAc(){if(!perfYukl)perfYukle()}
+function pDonemCiz(){const b=$("pDonem");b.textContent="";DONEM.forEach(([g,ad])=>{const c=el("button","chip",ad);c.type="button";c.setAttribute("aria-pressed",String(g===pGun));c.onclick=()=>{pGun=g;pDonemCiz();if(perf)perfCiz()};b.append(c)})}
+function topla(l){const t={n:l.length,views:0,reach:0,reactions:0,comments:0,shares:0,saves:0,follows:0,izl:0};l.forEach(p=>{t.views+=mv(p,"views");t.reach+=mv(p,"reach");t.reactions+=mv(p,"reactions");t.comments+=mv(p,"comments");t.shares+=mv(p,"shares");t.saves+=mv(p,"saves");t.follows+=mv(p,"follows");t.izl+=mv(p,"totalTimeWatched")});t.etk=t.reactions+t.comments+t.shares+t.saves;t.oran=t.reach?t.etk/t.reach*100:0;return t}
+function perfCiz(){
+  const ic=$("pIc");ic.textContent="";const now=Date.now(),gms=86400000,ts=p=>Date.parse(p.sentAt||p.dueAt||0)||0;
+  const hepsi=perf.posts.filter(p=>ts(p));
+  const bu=pGun?hepsi.filter(p=>ts(p)>=now-pGun*gms):hepsi,once=pGun?hepsi.filter(p=>ts(p)<now-pGun*gms&&ts(p)>=now-2*pGun*gms):[];
+  const a=topla(bu),b=topla(once);
+  if(!hepsi.length){ic.append(el("div","kucuk","Buffer'da bu hesaptan yayınlanmış gönderi bulunamadı."));return}
+  const kp=el("div","pkpi");
+  const fark=(x,y)=>{if(!pGun)return["","es"];if(!y)return x?["yeni","es"]:["",""];const d=Math.round((x-y)/y*100);return d===0?["değişmedi","es"]:[(d>0?"▲ %":"▼ %")+Math.abs(d),d>0?"art":"az"]};
+  [["Görüntülenme","views"],["Erişilen hesap","reach"],["Etkileşim","etk"],["Etkileşim oranı","oran"],["Paylaşılan içerik","n"],["Yeni takipçi","follows"],["Beğeni","reactions"],["Yorum","comments"],["Paylaşım","shares"],["Kaydetme","saves"]].forEach(([ad,k])=>{
+    const c=el("div","pk");c.append(el("span","",ad),el("b","",k==="oran"?a.oran.toFixed(1).replace(".",",")+"%":binS(a[k])));const[f,cl]=fark(a[k],b[k]);c.append(el("i",cl,f||(pGun?"":"tüm zamanlar")));kp.append(c)});
+  ic.append(kp);
+  // grafik
+  const g=el("div","pkutu pgraf");g.append(el("h3","","Görüntülenme"));
+  const ayl=!pGun||pGun>90,kova=new Map();
+  const anahtar=d=>{const x=new Date(d);if(ayl)return x.getFullYear()+"-"+pad(x.getMonth()+1);const m=new Date(x);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return m.toISOString().slice(0,10)};
+  if(pGun){const bas=now-pGun*gms;for(let t=bas;t<=now;t+=ayl?gms*28:gms*7)kova.set(anahtar(t),0);kova.set(anahtar(now),0)}
+  bu.slice().sort((x,y)=>ts(x)-ts(y)).forEach(p=>{const k=anahtar(ts(p));kova.set(k,(kova.get(k)||0)+mv(p,"views"))});
+  const ks=[...kova.keys()].sort(),vs=ks.map(k=>kova.get(k)),mx=Math.max(1,...vs),W=360,H=200,L=4,B=22,bw=(W-L*2)/Math.max(1,ks.length);
+  const AY=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+  const etk=k=>ayl?AY[+k.slice(5,7)-1]+(ks.length>12?" "+k.slice(2,4):""):k.slice(8,10)+" "+AY[+k.slice(5,7)-1];
+  let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(ayl?"Aylık":"Haftalık")+' görüntülenme grafiği">';
+  const adim=Math.ceil(ks.length/6);
+  ks.forEach((k,i)=>{const h=(H-B-18)*vs[i]/mx,x=L+i*bw+bw*.15,w=bw*.7,y=H-B-h;svg+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(h,vs[i]?2:0).toFixed(1)+'" rx="4" fill="currentColor" class="pbar"><title>'+etk(k)+": "+vs[i].toLocaleString("tr-TR")+'</title></rect>';
+    if(vs[i]&&ks.length<=10)svg+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(y-5).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">'+binS(vs[i])+'</text>';
+    if(i%adim===0)svg+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">'+etk(k)+'</text>'});
+  svg+='</svg>';const gs=el("div","");gs.style.color="light-dark(#0046B0,#7aa2f7)";gs.innerHTML=svg;g.append(gs,el("div","kucuk",(ayl?"Aylık":"Haftalık")+" toplam; çubuğa dokununca değer görünür."));ic.append(g);
+  // tür
+  const tk=el("div","pkutu");tk.append(el("h3","","İçerik türüne göre ortalama görüntülenme"));const tl=el("div","ptur");
+  const gr={};bu.forEach(p=>{const t=pTur(p);(gr[t]=gr[t]||[]).push(p)});const ort=Object.entries(gr).map(([t,l])=>[t,topla(l).views/l.length,l.length]).sort((x,y)=>y[1]-x[1]);const om=Math.max(1,...ort.map(x=>x[1]));
+  if(!ort.length)tl.append(el("div","kucuk","Bu dönemde yayın yok."));
+  ort.forEach(([t,v,n])=>{const r=el("div","ptur-s"),br=el("div","ptur-bar");br.style.width=Math.max(2,v/om*100)+"%";const w=el("div","");w.append(br);r.append(el("b","",t),w,el("span","kucuk",binS(v)+" · "+n+" içerik"));tl.append(r)});tk.append(tl);ic.append(tk);
+  // en iyiler
+  const ek=el("div","pkutu");ek.append(el("h3","","En çok görüntülenen içerikler"));const el2=el("div","pust");
+  bu.slice().sort((x,y)=>mv(y,"views")-mv(x,"views")).slice(0,5).forEach(p=>{const r=el("div","pust-s"),th=(p.assets&&p.assets[0]&&(p.assets[0].thumbnail||(p.assets[0].type==="image"&&p.assets[0].source)))||"";
+    if(th){const im=document.createElement("img");im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.src=th;im.onerror=()=>im.replaceWith(el("div","ph"));r.append(im)}else r.append(el("div","ph"));
+    const d=el("div","");const tar=new Date(ts(p)).toLocaleDateString("tr-TR",{day:"numeric",month:"short",year:"numeric"});
+    d.append(el("b","",pTur(p)+" · "+tar),el("div","kucuk",(p.text||"(açıklama yok)").replace(/\s+/g," ").slice(0,70)),el("div","kucuk","👁 "+binS(mv(p,"views"))+" görüntülenme · "+binS(mv(p,"reach"))+" erişim · ♥ "+binS(mv(p,"reactions"))+" · 🔖 "+binS(mv(p,"saves"))));r.append(d);el2.append(r)});
+  if(!bu.length)el2.append(el("div","kucuk","Bu dönemde yayın yok."));ek.append(el2);ic.append(ek);
+  const sg=perf.posts.map(p=>p.metricsUpdatedAt).filter(Boolean).sort().pop();
+  ic.append(el("div","kucuk","Veriler Instagram'dan Buffer üzerinden gelir ve günde bir yenilenir"+(sg?" (son: "+new Date(sg).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+")":"")+". Takipçi toplamı Buffer'dan alınamadığı için içeriklerden gelen yeni takipçi gösterilir. "+(pGun?"▲▼ yüzdeler, bir önceki "+pGun+" günle karşılaştırmadır.":"")))
+}
+pDonemCiz();$("pYenile").onclick=()=>{perfYukl=false;perfYukle()};
+const VIEWS=["icerikler","reels","gonderi","story","performans"],AKIS=["reels","gonderi","story"];let sonAkis="reels";
+function show(v){if(v==="kampanya"){ayarAc();v="icerikler"}if(v==="akis")v=sonAkis;if(!VIEWS.includes(v))v="icerikler";const ak=AKIS.includes(v);if(ak)sonAkis=v;VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v;$("t-"+x).setAttribute("aria-selected",String(x===v))});$("akisAlt").hidden=!ak;$("t-akis").setAttribute("aria-expanded",String(ak));if(v==="performans")perfAc()}
+$("t-akis").onclick=()=>{const ac=$("akisAlt").hidden;if(ac){location.hash="reels";show("reels")}else{$("akisAlt").hidden=true;$("t-akis").setAttribute("aria-expanded","false")}};
 VIEWS.forEach(v=>$("t-"+v).onclick=()=>{location.hash=v==="icerikler"?"":v;show(v)});
 {const ki=document.querySelector("#v-kampanya .intro");if(ki)kisaYap(ki)}
 $("ayarBtn").onclick=ayarAc;$("ayarPanel").addEventListener("click",e=>{if(e.target.id==="ayarPanel")ayarKapat()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ayarPanel").hidden)ayarKapat()});renderFirma();
