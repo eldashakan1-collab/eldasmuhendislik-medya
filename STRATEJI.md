@@ -75,7 +75,24 @@ Takvimin "Gönderi serileri" panelindeki (`gonderi_seri`) kayıtlar burada yaşa
 ### Kullanıcı serileri (takvim panelinden)
 Henüz yok. Eklendikçe: panel kaydı kimliği · seri adı · kullanıcının açıklaması (aynen) · tür ve günler · görsel dil · 4–6 fikir.
 
+## Story serileri (takvimin "Story serileri" sekmesi, `story_seri`; kullanıcı kararı 7 Aralık 2026)
+Story serileri gönderi serilerinden ayrıldı. Her serinin haftalık sayısı paneldeki sıklıktır; günler OTOMASYON.md slot tablosunun Story satırından. Story 1–2 kare, metin karede, çağrı "mesajla yazın".
+| Seri | Kaynak | Durum | Fikirler |
+| --- | --- | --- | --- |
+| Belirti → Neden | Claude | Pasif (kullanıcı, 6 Ara); 7 Ara'da gönderi serilerinden buraya taşındı | ~~Peteğin üstü soğuk (10 Ara)~~ · Kombi basıncı sık düşüyor · Klima su damlatıyor · Bir oda hep soğuk · Kombiden ses geliyor |
+
 ## Kampanya serisi (kullanıcı kararı, 6 Aralık 2026)
+**Güncelleme (7 Aralık 2026, OGRENILENLER.md 16–17):** Kampanya içeriği iki yoldan gelir: sistemdeki "Kampanya" kartları ve formda/kartta **Kampanya kutucuğu** işaretlenmiş her seri (Reels, gönderi ya da Story; `kampanya: true`). Kampanya sekmesi bir **havuzdur**: her içerikte uygun madde(ler) seçilir, hepsi zorunlu değildir. Kampanya içeriğinde Claude reklam ajansı gibi çalışır ve önce kısa bir **kreatif brief** yazar (takvim notuna):
+1. Markanın amacı (bu içerikle ne istiyoruz: keşif talebi, güven, hatırlanma…)
+2. Hedef kitle (yeni yapı, yenileme, bireysel; bu içerikte hangisi)
+3. Ana mesaj (havuzdan seçilen madde + tek cümlelik vaat; iddia yok)
+4. Yaratıcı fikir (metafor ya da sahne; neden bu duyguyu uyandırır)
+5. Reklam senaryosu (Reels/Story için sahne sahne; gönderi için okuma sırası)
+6. Slogan (kısa, akılda kalan, iddiasız; marka adıyla ya da adsız)
+7. Görsel dil ve renkler (kampanya tarzı: mavi-beyaz, kırmızı rozet; gerekçesi)
+8. Çekim planı (kareler/sahneler, kamera, süreler)
+9. Müzik (Reels/Story'de: telifsiz, tempo ve duygu; yoksa yalnızca efekt sesi)
+Tasarım Canva'da yapılır (OGRENILENLER.md 17). Bu iki kural yalnızca kampanya içeriği içindir; öğretici serilerde uygulanmaz.
 Takvimin Kampanya sekmesindeki cümlelerle, YALNIZCA kampanya içeriği üreten seri. Sıklığı ve türü seri panellerindeki "Kampanya" kartlarından seçilir (gönderi panelinde tür, Reels panelinde ayrı kart).
 - Kaynak: o tarihte geçerli `kampanya` kayıtları (`aktif`, `baslangic` ≤ yayın günü ≤ `bitis`). Geçerli kayıt yoksa o hafta üretilmez.
 - Ana mesaj: kampanya cümlesi ya da cümlenin virgülle ayrılmış maddelerinden biri/birkaçı, **kelimesi kelimesine** (kelime eklenmez, çıkarılmaz, rakam değiştirilmez; yalnızca büyük/küçük harf ve satır bölme serbest). Maddeler dönüşümlü: aynı madde art arda iki kampanya içeriğinde ana mesaj olmaz.

@@ -78,3 +78,23 @@ Nasıl çalışır:
 - Kullanıcının sözü: "paylaşılan postlarda alt kısımda reklam dahil bir şerit üstünde eldaş mühendislik ve logosu olsun"
 - Kural: Her gönderi ve karusel karesinin (reklam dahil) en altında beyaz marka şeridi: logo işareti + "eldaş mühendislik" + eldasmuhendislik.com.tr (STRATEJI.md "Marka şeridi"). Story ve Reels'te yok.
 - Güncelleme (7 Aralık 2026) · Kullanıcının sözü: "Web adresinin altına şu telefon numarası ekli olsun her zaman 05076701407" → şeritte web adresinin altında HER ZAMAN **0507 670 14 07** yazar (Canva reklamları dahil). Adres eklenmez.
+
+### 14. Story serileri ayrı sekmede
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Story içinde alan yap"
+- Kural: Story serileri takvimin "Story serileri" sekmesinde (`story_seri` koleksiyonu) tutulur; her pencerede okunur, yeni ya da güncellenen kayıt STRATEJI.md "Story serileri" bölümüne işlenir ve STORY slotlarına dağıtılır. Gönderi serileri artık yalnızca tek görsel ve karusel içindir ("Hepsi" = tek görsel ya da karusel); eski bir gönderi serisinde `tur: "story"` kalmışsa STORY sayılır. Belirti → Neden (pasif) Story sekmesine taşındı.
+
+### 15. Takvim sayfası sade
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "sil bunu Gönderi, karusel ve Story'ler için seri ya da fikir yazın: … Sil WhatsApp: Sil eldaş mühendislik · Instagram @eldasmuhendislikk. Hazırlanan içerik önce burada bekler; … Arama çubuklarının içindeki örnekleri sil" · "Ekle butonunu biraz küçült" · "tümünü gönder yerine gönder ve onaylıları gönder butonu olsun isimlerini değiştir"
+- Kural: Takvimde başlık altı açıklama, seri sekmelerindeki tanıtım paragrafları, "WhatsApp:" etiketi ve giriş kutularındaki "Örn: …" örnekleri yer almaz; sayfaya yeni açıklama metni eklenmez. Ekle düğmeleri küçüktür. WhatsApp çubuğunda iki düğme vardır: **Gönder** (bugünden itibaren bütün içerikler, durumlarıyla) ve **Onaylıları gönder** (onaylanıp yayın sırasına girmiş içerikler).
+
+### 16. Kampanya kutucuğu ve kampanya havuzu
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Eklenin yanına bir kampanya yazısı ekle yanına da bir kutucuk kutucuğa tıklayınca o kampanya içeriği olsun" · "kampanya dediğimde havuzdan kullanabilir bilgileri hepsini zorunda değil"
+- Kural: Reels, Gönderi ve Story seri formlarında ve kartlarında "Kampanya" kutucuğu vardır (`kampanya: true`). İşaretli seri kampanya serisidir: yalnızca geçerli kampanya kaydı varken üretilir. Kampanya sekmesindeki bilgiler bir **havuzdur**: her içerikte konuya uygun madde(ler) seçilir, hepsini kullanmak zorunlu değildir; seçilen madde kelimesi kelimesine kullanılır. Kutucuk sonradan değişirse kayıt "guncellendi" olur ve seri yeniden işlenir.
+
+### 17. Kampanya içeriği: Canva ve reklam ajansı yaklaşımı (yalnızca kampanya içeriğinde)
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "sadece kampanya içeriği hazırlarken yani kampanya kısmı tiklendiğinde şu kurallar geçerli 1 canva kullan 2-) Sen profesyonel bir reklam ajansının kreatif direktörü, pazarlama stratejisti ve senaryo yazarısın. Ürettiğin her içerikte önce markanın amacını, hedef kitlesini ve verilmek istenen ana mesajı belirle. Ardından yaratıcı fikri, reklam senaryosunu, sloganı, görsel dili, renkleri, çekim planını ve müziği oluştur. Her kararın bir amacı olsun. Sadece güzel görünen değil, izleyicide duygu uyandıran, akılda kalan ve markaya değer katan içerikler üret. Tüm süreci profesyonel bir reklam ajansı gibi yönet. 3-) bu iki kural sadece kampanya içeriği hazırlarken geçerli"
+- Kural: Yalnızca kampanya içeriklerinde (Kampanya kutucuğu işaretli seriler ve Kampanya kartları): (1) tasarım **Canva**'da yapılır; indirilemezse aynı konseptle HTML sürümü takvime konur ve Canva bağlantısı nota yazılır. (2) Claude bir reklam ajansının kreatif direktörü, pazarlama stratejisti ve senaryo yazarı gibi çalışır: önce markanın amacı, hedef kitle ve ana mesaj; sonra yaratıcı fikir, reklam senaryosu, slogan, görsel dil, renkler, çekim planı ve müzik; her kararın amacı yazılır. Bu **kreatif brief** takvim belgesinin `not` alanına kısaca eklenir. Slogan iddia taşımaz: doğrulanmış iddialar ve seçilen kampanya maddeleri dışında rakam, garanti, üstünlük ya da müşteri yorumu yok. Öğretici serilerde (Duvarın Arkası, Hikâye, Teknik, Karar Rehberi…) bu iki kural uygulanmaz.

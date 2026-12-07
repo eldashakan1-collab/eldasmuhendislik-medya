@@ -47,7 +47,7 @@ Kinetik tipografi sözlük maddesi + Damla/Termo ile 3–5 sn mini sahne: kelime
 Mevsim geçişlerinde animasyonlu kontrol listesi (en fazla 4 madde, rakam yok): kış öncesi kombi bakımı, klimayı ısıtmaya alırken, tatile çıkarken ısıtma, yaz başında klima. Son madde her zaman "emin değilseniz yetkili servis".
 
 ## 4. "Kampanya" (Reels)
-Kampanya sekmesindeki geçerli cümleden ~15–20 sn kinetik tipografi Reels: cümle ya da maddeleri kelimesi kelimesine ekranda yazar ve seslendirme aynen okur; başka iddia yok; kapanışta küçük logo ve "link profilde". Panelde ayrı kart (6 Ara: pasif). Kurallar: STRATEJI.md "Kampanya serisi".
+7 Aralık 2026'dan itibaren Reels panelinde Kampanya kutucuğu işaretli her seri de kampanya Reels'idir. Kampanya Reels'inde reklam ajansı yaklaşımı (STRATEJI.md "Kampanya serisi": kreatif brief, senaryo, slogan, çekim planı, müzik) ve Canva kullanılır (Canva'nın video tasarımı indirilemezse aynı senaryo bizim şablonla üretilir, Canva bağlantısı notta); havuzdan uygun maddeler seçilir. Eski tanım: Kampanya sekmesindeki geçerli cümleden ~15–20 sn kinetik tipografi Reels: cümle ya da maddeleri kelimesi kelimesine ekranda yazar ve seslendirme aynen okur; başka iddia yok; kapanışta küçük logo ve "link profilde". Panelde ayrı kart (6 Ara: pasif). Kurallar: STRATEJI.md "Kampanya serisi".
 
 ## Kullanıcı serileri (takvim panelinden)
 Eklendikçe her biri için: panel kaydının kimliği · seri adı · kullanıcının açıklaması (aynen) · bizim biçim kararımız (görsel dil, karakter, açılış/kapanış) · 4–6 bölüm fikri · döngüdeki yeri.
