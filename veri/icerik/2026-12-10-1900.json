@@ -1,0 +1,23 @@
+{
+ "id": "2026-12-10-1900",
+ "tarih": "2026-12-10",
+ "saat": "19:00",
+ "tur": "STORY",
+ "baslik": "Peteğin üstü soğuk mu?",
+ "durum": "bekliyor",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: Peteğin üstü soğuk, altı sıcak mı? Üstü mavi, altı turuncu petek çizimi. Cevap bir sonraki karede.",
+   "id": "1483330d4ed7220f520e3eb7e7a8c438",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-10-petek-hava-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: Büyük ihtimalle içinde hava kalmış. Hava peteğin üstünde toplanır, sıcak su oraya ulaşamaz; hava alındıktan sonra kombinin su basıncı kontrol edilmeli. Bize mesajla yazın.",
+   "id": "7982a0461067eee3d469f4ecb7cdfd0b",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-10-petek-hava-2.png",
+   "tip": "image"
+  }
+ ]
+}

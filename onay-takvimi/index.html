@@ -95,7 +95,7 @@ header p{margin:6px 0 0;opacity:.8;max-width:56ch}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn{font-weight:700;font-size:15px;border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid transparent}
 .ok{background:var(--green);color:#fff}.wa{background:#128C7E;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
-.wa-chip{text-decoration:none;display:inline-flex;align-items:center;border-color:#128C7E;color:light-dark(#0b6b5f,#6ee0c4)}.wa-chip:disabled{opacity:.45;cursor:not-allowed}
+.link-chip{text-decoration:none;display:inline-flex;align-items:center}.wa-chip{text-decoration:none;display:inline-flex;align-items:center;border-color:#128C7E;color:light-dark(#0b6b5f,#6ee0c4)}.wa-chip:disabled{opacity:.45;cursor:not-allowed}
 .wabar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.walabel{font-size:13px;font-weight:700;color:var(--mute);margin-right:2px}
 .waparca{display:grid;gap:10px;border:1px solid #128C7E;border-radius:14px;padding:12px 14px;margin:0 0 16px}.dark{background:var(--ink);color:var(--bg)}
 .rev{background:transparent;border-color:var(--line);color:var(--ink)}
@@ -277,6 +277,14 @@ async function revise(it,note,btn,msg){
 function izle(x){const m=/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/main\/(.+)$/.exec(x.raw||"");return x.tip==="video"&&m?"https://cdn.jsdelivr.net/gh/"+m[1]+"/"+m[2]+"@main/"+m[3]:(x.raw||"")}
 function gunYazi(t){const[y,m,d]=t.split("-").map(Number);return d+" "+MON[m-1]+" "+DAYS[new Date(y,m-1,d).getDay()]}
 const waLink=t=>"https://wa.me/?text="+encodeURIComponent(t);
+let musteri=null;
+const mUrl=()=>musteri&&typeof musteri.url==="string"&&musteri.url.startsWith("https://")?musteri.url:"";
+function waLinkli(list,baslik){
+  const s=["*eldaş mühendislik · "+baslik+"*",""];
+  list.forEach((p,i)=>s.push((i+1)+") "+gunYazi(p.tarih)+" "+(p.saat||"")+" · "+kindOf(p)[1]+" · "+(p.baslik||"")));
+  s.push("","Görselleri ve metinleri tek sayfada görebilir, her içeriğin altındaki düğmeyle onaylayabilir ya da revize isteyebilirsiniz:",mUrl());
+  return s.join("\n");
+}
 function waMetin(it){
   const s=["*eldaş mühendislik · onay için içerik*",gunYazi(it.tarih)+" "+(it.saat||"")+" · "+kindOf(it)[1],it.baslik||""];
   const md=(it.medya||[]).filter(x=>x&&x.raw);
@@ -309,18 +317,20 @@ function waParcalar(list,baslik,durumla){
 }
 function renderWa(today){
   const yak=items.filter(p=>p.tarih>=today).sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
-  const onl=yak.filter(p=>p.durum==="onaylandi");
+  const ons=yak.filter(p=>p.durum!=="onaylandi"&&p.durum!=="yayinlandi");
   const bar=$("waBar"),pan=$("waParca");bar.textContent="";pan.textContent="";
   let acik=null;
-  [["tum","Gönder",yak,"paylaşım takvimi · "+yak.length+" içerik",true],["onayli","Onaylıları gönder",onl,"onaylanan "+onl.length+" içerik",false]].forEach(([key,etiket,list,baslik,durumla])=>{
+  [["tum","Gönder",yak,"paylaşım takvimi · "+yak.length+" içerik",true],["onaysiz","Onaysızları gönder",ons,"onayınızı bekleyen "+ons.length+" içerik",false]].forEach(([key,etiket,list,baslik,durumla])=>{
     const yazi=etiket+" · "+list.length;
     if(!list.length){const b=el("button","chip wa-chip",yazi);b.type="button";b.disabled=true;bar.append(b);return}
+    if(key==="onaysiz"&&mUrl()){const a=el("a","chip wa-chip",yazi);a.href=waLink(waLinkli(list,baslik));a.target="_blank";a.rel="noopener";bar.append(a);return}
     const parcalar=waParcalar(list,baslik,durumla);
     if(parcalar.length===1){const a=el("a","chip wa-chip",yazi);a.href=waLink(parcalar[0].metin);a.target="_blank";a.rel="noopener";bar.append(a);return}
     const b=el("button","chip wa-chip",yazi+" ▾");b.type="button";b.setAttribute("aria-expanded",String(waAcik===key));b.setAttribute("aria-controls","waParca");
     b.onclick=()=>{waAcik=waAcik===key?"":key;renderWa(iso(new Date()))};bar.append(b);
     if(waAcik===key)acik={parcalar,n:list.length};
   });
+  if(mUrl()){const a=el("a","chip link-chip","Müşteri sayfası ↗");a.href=mUrl();a.target="_blank";a.rel="noopener";bar.append(a)}
   pan.hidden=!acik;
   if(acik){
     pan.append(el("div","msg",acik.n+" içerik, bağlantı fazla uzamasın diye "+acik.parcalar.length+" mesaja bölündü. Mesajları sırayla aynı kişiye gönderin:"));
@@ -531,7 +541,7 @@ async function seriOner(kind,girdi){
   const s=[
     "Sen 2026'nın en başarılı sosyal medya stratejistlerinden, trend araştırmacılarından ve yaratıcı içerik direktörlerinden birisin. Görevin: eldaş mühendislik'in Instagram hesabı için erişimi, etkileşimi, paylaşım ve kaydetme oranlarını artıracak, yaratıcı, özgün ve viral olma potansiyeli yüksek BİR İÇERİK SERİSİ önermek. Sektör bağımsız düşün: dünyadaki başarılı içerik üreticilerinin ve başka sektörlerin yaratıcı yaklaşımlarından ilham al ama özgün bir fikir geliştir; konuyu eldaş mühendislik'in alanına bağla. Sıradan, klişe ve birbirini tekrar eden fikirlerden kaçın. Uygulanabilir, profesyonel ve dikkat çekici ol.",
     "Marka: eldaş mühendislik ısıtma, soğutma ve mekanik tesisat alanında çalışır: doğalgaz tesisatı, kombi, yerden ısıtma, klima, ısı pompası ve merkezi ısıtma sistemlerinin projelendirmesi, montajı ve teknik hizmetleri. Hedef kitle: yeni konut ya da iş yeri yaptıranlar, ısıtma/soğutma sistemini yenilemek isteyenler, mekanik tesisat hizmetine ihtiyaç duyan bireysel müşteriler. Dil Türkçe; ses tonu sakin, güven veren, net.",
-    "Kesin kurallar: Uydurma iddia, rakam, yüzde, fiyat, süre, garanti, müşteri adı ya da yorumu, proje adı yok. Kullanılabilecek iddialar yalnızca: yaklaşık 20 yıllık tecrübe; 1000'den fazla mutlu müşteri; 10'dan fazla marka ve ürün seçeneği. Teknik bilgi genel kabul görmüş olmalı. Rakip kötüleme ve 'en iyi' gibi üstünlük iddiası yok. Gaz kaçağı gibi güvenlik konularında 'kendiniz müdahale etmeyin, yetkili servise başvurun' çizgisi korunur. Hikâyedeki kişiler kurgusal ve genel olur, gerçek müşteri gibi sunulmaz. Yapay zekâ görseli önerirsen gerçek proje gibi sunma.",
+    "Kesin kurallar: Uydurma iddia, rakam, yüzde, fiyat, süre, garanti, müşteri adı ya da yorumu, proje adı yok. Kullanılabilecek iddialar yalnızca: +10 yıllık tecrübe ('yaklaşık 20 yıl' yazılmaz); 1000'den fazla mutlu müşteri; 10'dan fazla marka ve ürün seçeneği. Teknik bilgi genel kabul görmüş olmalı. Rakip kötüleme ve 'en iyi' gibi üstünlük iddiası yok. Gaz kaçağı gibi güvenlik konularında 'kendiniz müdahale etmeyin, yetkili servise başvurun' çizgisi korunur. Hikâyedeki kişiler kurgusal ve genel olur, gerçek müşteri gibi sunulmaz. Yapay zekâ görseli önerirsen gerçek proje gibi sunma.",
     "Bu serinin biçimi: "+tarif+". Ekip düz vektör animasyon, tipografi, Canva ve gerekirse yapay zekâ görseliyle üretir; gerçek çekim gerekiyorsa belirt.",
     "Fikir kategorileri (bu biçime en uygun olanı seç; yenilenen öneride farklı bir kategori dene): 1) Viral Reels fikirleri 2) Yaratıcı ve estetik post tasarımları 3) Etkileşim artıran Story fikirleri 4) İnsanların arkadaşlarına göndermek isteyeceği içerikler 5) Merak uyandıran ve izleyiciyi videoda tutan içerikler 6) Eğlenceli, mizahi ve düşündürücü içerikler 7) Trend olan video ve animasyon konseptleri 8) Yapay zekâ ile üretilebilecek yaratıcı içerikler 9) Alışılmışın dışında görsel tasarım fikirleri 10) Takipçi kazandırabilecek seri içerik konseptleri.",
     trend&&trend.metin?("Güncel sosyal medya trend notları (Claude'un web araştırması, "+(trend.guncelleme||"")+"): "+String(trend.metin).slice(0,2500)+"\nBu notları ve bildiğin güncel trendleri kullan; web'de arama yapamıyorsun, trend ya da veri uydurma."):"Bildiğin güncel sosyal medya trendlerini kullan; web'de arama yapamıyorsun, trend ya da veri uydurma.",
@@ -584,7 +594,7 @@ use("db").then(d=>{
   d.collection("reels_seri").onSnapshot(snap=>{seri=docs(snap);renderSeri("reels")},()=>{});
   d.collection("gonderi_seri").onSnapshot(snap=>{gseri=docs(snap);renderSeri("gonderi")},()=>{});
   d.collection("story_seri").onSnapshot(snap=>{yseri=docs(snap);renderSeri("story")},()=>{});
-  d.collection("ayar").onSnapshot(snap=>{trend=docs(snap).find(x=>x._id==="trendler")||null},()=>{});
+  d.collection("ayar").onSnapshot(snap=>{const ds=docs(snap);trend=ds.find(x=>x._id==="trendler")||null;musteri=ds.find(x=>x._id==="musteri")||null;renderWa(iso(new Date()))},()=>{});
 });
 }
 </script>

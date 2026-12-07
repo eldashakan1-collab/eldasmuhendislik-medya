@@ -7,4 +7,4 @@
 - `reels/BOLUMLER.md` — Reels serileri, karakterler, bölüm fikirleri, seslendirme
 - `OTOMASYON.md` — onay takvimi, çalışma pencereleri ve tüm akış
 - `marka/` logo (SVG) · `fontlar/` yazı tipleri (OFL) · `sablon/` ortak stil · `araclar/` render, Reels ve ses araçları
-- `tasarim/` görsellerin HTML kaynakları · `gorseller/` PNG çıktılar · `reels/` animasyon kaynakları ve MP4'ler · `onay-takvimi/` onay takvimi sayfasının kaynağı
+- `tasarim/` görsellerin HTML kaynakları · `gorseller/` PNG çıktılar · `reels/` animasyon kaynakları ve MP4'ler · `onay-takvimi/` onay takvimi sayfasının kaynağı · `musteri-onay/` müşteri onay sayfasının şablonu (üretici: `araclar/musteri_sayfasi.py`) · `veri/` takvim içeriklerinin aynası ve müşteri sayfası ayarı

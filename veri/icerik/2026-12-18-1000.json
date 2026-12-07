@@ -1,0 +1,48 @@
+{
+ "id": "2026-12-18-1000",
+ "tarih": "2026-12-18",
+ "saat": "10:00",
+ "tur": "POST",
+ "baslik": "Isı pompası mı, kombi mi?",
+ "durum": "bekliyor",
+ "seri": "karar-rehberi",
+ "aciklama": "Isı pompası mı, kombi mi? İkisi de ısıtır; fark, ısıyı nereden aldıklarında. 🔥❄️\n\nKombi doğalgazı yakarak ısı üretir. Isı pompası ise elektrikle çalışır ve dışarıdaki havada bulunan ısıyı toplayıp içeri taşır. Hangisinin size uygun olduğunu doğalgaz altyapınız, ısıtma sisteminiz, yalıtımınız ve dış ünite için yeriniz belirler. 6 karede özetledik, kaydırın 👉\n\nYeni bir yapı ya da yenileme planlıyorsanız projelendirmeden montaja birlikte planlayalım. Bilgi için: link profilde.\n\nSiz hangisini düşünüyorsunuz: ısı pompası mı, kombi mi? Yorumlara yazın 👇\n\n#ısıpompası #kombi #yerdenısıtma #ısıtmasistemleri #eldaşmühendislik",
+ "medya": [
+  {
+   "alt": "Kapak: panoya mandalla tutturulmuş çizgili kağıtta \"Isı pompası mı, kombi mi?\" başlığı, el yazısıyla \"İkisi de ısıtır; fark, ısıyı nereden aldıklarında.\" Isı pompası dış ünitesi ile kombi çizimi arasında kırmızı \"vs\".",
+   "id": "46aac23ea6054a8bd741940a9e438cb4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-18-isi-pompasi-mi-kombi-mi-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Kombi bir fırın gibi: ısıyı yakarak üretir. Çizim: doğalgaz borusu kombiye giriyor, alevle ısınan sıcak su peteğe gidiyor, dönüş kombiye geliyor. Notlar: Doğalgazı yakar, suyu ısıtır; petekle de yerden ısıtmayla da çalışır; doğalgaz bağlantısı gerekir.",
+   "id": "075f48e8c647921c98588552a4f461f7",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-18-isi-pompasi-mi-kombi-mi-2.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Isı pompası bir kurye gibi: ısıyı dışarıdan taşır. Çizim: soğuk hava dış üniteye giriyor, küçük ısı paketleri maviden turuncuya dönerek evin içine taşınıyor; not: kış havasında bile ısı var. Notlar: Yakıt yakmaz, elektrikle çalışır; havadaki ısıyı toplayıp içeri taşır; dış ünite için yer gerekir; bazı modeller yazın soğutma da yapar.",
+   "id": "1be0335006c9df065fccb7b829f7368e",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-18-isi-pompasi-mi-kombi-mi-3.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Isı pompası düşük sıcaklığı sever. Yerden ısıtma kesiti: kaplama, borulu şap, yalıtım ve beton; ısı tabanın tamamından yayılıyor. Notlar: yerden ısıtmayla iyi anlaşır; petekli evde peteklerin ve yalıtımın uygunluğuna bakılır; çok soğuk günlerde verimi düşebilir, doğru kapasite seçimi önemli.",
+   "id": "9a9dfcc187076f575722ee85a1dff761",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-18-isi-pompasi-mi-kombi-mi-4.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Karar vermeden önce bakılacaklar: binada doğalgaz altyapısı var mı; ısıtma yerden ısıtma mı, petek mi; evin yalıtımı nasıl; dış ünite için uygun yer var mı; elektrik altyapısı yeterli mi. Kırmızı el yazısıyla: Bu listeyi keşifte birlikte dolduralım.",
+   "id": "08e34799a28b7394b314ca2ac4354b4e",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-18-isi-pompasi-mi-kombi-mi-5.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Özet tablo: kombi doğalgazı yakar, doğalgaz bağlantısı ister, petekle de yerden ısıtmayla da çalışır; ısı pompası elektrikle yakmadan çalışır, dış ünite yeri ister, yerden ısıtmayla iyi anlaşır. İkisini birlikte kullanan hibrit sistemler de var. Projelendirmeden montaja birlikte planlayalım. Bilgi için: link profilde.",
+   "id": "a87d1d50a751f9269fa6949fbcbdb9c6",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-18-isi-pompasi-mi-kombi-mi-6.png",
+   "tip": "image"
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eldaş mühendislik içerik onayı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   nazik ve kısa: müşteri bakar, onaylar ya da düzeltme ister
+   IDEA    matbaa provası (onay föyü): her içerik telefonda görüneceği gibi, altında onay şeridi
+   PICTURE içeriğin kendisi; Instagram'daki gibi profil satırı, görsel ya da video, açıklama
+   COLOUR  beyaz zemin, siyah marka bandı; tür damgaları (Story mor, Reels kırmızı, Gönderi mavi, Karusel camgöbeği); WhatsApp yeşili yalnızca gönder düğmesinde
+   TYPE    Outfit 800 tarih ve başlıkta, Inter metinde · LAYOUT tek sütun, en çok 560px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f0eb);--mute:light-dark(#5f5c57,#a8a49d);--line:light-dark(#e4e1db,#2a2a2a);--card:light-dark(#f6f5f2,#171717);--blue:#2563EB;--wa:#128C7E;--ok:#16A34A;--amber:#D97706}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,textarea{font:inherit}a:focus-visible,button:focus-visible,textarea:focus-visible,.kaydir:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sar{max-width:560px;margin:0 auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 415 392"><path fill-rule="evenodd" d="{{LOGO_D}}"/></symbol></svg>
+
+<style>
+header{background:#111;color:#fff;padding:28px 0 26px}
+.marka{display:flex;align-items:center;gap:12px;font:700 17px/1 Outfit,sans-serif}
+.marka svg{width:34px;height:32px;fill:#fff;flex:none}
+h1{margin:18px 0 6px;font:800 clamp(30px,8vw,40px)/1.05 Outfit,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+header p{margin:0;color:rgba(255,255,255,.8);font-size:15px}
+header .ipucu{margin-top:10px}
+</style>
+<header>
+  <div class="sar">
+    <div class="marka"><svg aria-hidden="true"><use href="#logo"/></svg>eldaş mühendislik</div>
+    <h1>Instagram içerik onayı</h1>
+    <p id="ozet"></p>
+    <p class="ipucu">Her içeriğin altındaki düğmeyle onaylayın ya da revize isteyin; mesajınız WhatsApp'ta hazır açılır.</p>
+  </div>
+</header>
+
+<style>
+main{padding:4px 16px 20px}
+.kart{border-bottom:1px solid var(--line);padding:26px 0 28px}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tarih{font:800 23px/1.1 Outfit,sans-serif}.tarih span{font:500 15px/1 Inter,sans-serif;color:var(--mute);margin-left:8px}
+.tur{font:800 13px/1 Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.t-STORY{background:#7C3AED}.t-REEL{background:#DC2626}.t-POST{background:#2563EB}.t-CAROUSEL{background:#0891B2}
+h2{margin:8px 0 14px;font:700 18px/1.3 Inter,sans-serif}
+.rozet{display:inline-block;margin:0 0 12px;font-size:13px;font-weight:600;border-radius:8px;padding:5px 10px}
+.r-onay{background:color-mix(in srgb,var(--ok) 16%,transparent);color:light-dark(#166534,#86efac)}
+.r-revize{background:color-mix(in srgb,var(--amber) 18%,transparent);color:light-dark(#92400e,#fcd34d)}
+.ig{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.ig-bas{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600;font-size:14px}
+.av{width:32px;height:32px;border-radius:50%;background:#111;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3px #d6d3cd}
+.av svg{width:20px;height:19px;fill:#fff}
+.medya{position:relative;background:var(--card)}
+.kaydir{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.kaydir::-webkit-scrollbar{display:none}
+.kaydir>figure{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always}
+.kaydir img,.kaydir video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--card)}
+.dikey .kaydir{width:min(100%,calc(74vh * 9 / 16));margin-inline:auto}
+.dikey .kaydir img,.dikey .kaydir video{aspect-ratio:9/16}
+.sayac{position:absolute;top:10px;right:10px;background:rgba(17,17,17,.72);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px}
+.ok-b{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.ok-b:disabled{opacity:0;pointer-events:none}.geri{left:8px}.ileri{right:8px}
+.noktalar{display:flex;justify-content:center;gap:5px;padding:10px 0 0}
+.noktalar i{width:6px;height:6px;border-radius:50%;background:var(--line)}.noktalar i.on{background:var(--blue)}
+.metin{margin:0;padding:10px 12px 0;font-size:15px;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.metin.acik{display:block}
+.metin b{margin-right:6px}.tag{color:light-dark(#00376b,#8ab4f8)}
+.devam{background:none;border:0;color:var(--mute);padding:4px 12px 10px;cursor:pointer;font-size:15px;min-height:44px}
+.ig-son{height:12px}
+.onay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border:1.5px solid transparent;text-align:center}
+.tamam{background:var(--ink);color:var(--bg)}
+.duz{background:transparent;color:var(--ink);border-color:var(--ink)}
+.duz[aria-expanded=true]{background:var(--card)}
+.wa{background:var(--wa);color:#fff}
+.bos{background:transparent;color:var(--mute);border-color:var(--line)}
+.panel{margin-top:12px;background:var(--card);border-radius:14px;padding:14px}
+.soru{margin:0 0 8px;font-weight:600;font-size:15px}
+.secim{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.secim button{min-height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.secim button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.panel textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.aks{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.aks .btn{flex:1 1 160px}
+.durum{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.bosliste{padding:56px 0;text-align:center;color:var(--mute)}
+@media(max-width:360px){.onay{grid-template-columns:1fr}}
+</style>
+<main id="liste" class="sar"></main>
+
+<style>
+.son{border-top:1px solid var(--line);padding:24px 16px 30px}
+.son .btn{width:100%}
+.son p{margin:10px 0 0;font-size:14px;color:var(--mute);text-align:center}
+footer{background:#111;color:#fff;padding:22px 0}
+footer .sar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+</style>
+<section class="son sar" id="son" hidden>
+  <a class="btn tamam" id="hepsi" target="_blank" rel="noopener"></a>
+  <p>Mesajlar WhatsApp'ta hazır açılır; göndermek için WhatsApp'taki gönder tuşuna basın.</p>
+</section>
+<footer><div class="sar"><div class="marka"><svg aria-hidden="true"><use href="#logo"/></svg>eldaş mühendislik</div><span>eldasmuhendislik.com.tr</span></div></footer>
+
+<!--VERI-->
+<script>
+{
+const V=JSON.parse(document.getElementById("veri").textContent);
+const AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const GUN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const gun=t=>{const[y,m,d]=t.split("-").map(Number);return{gun:d+" "+AY[m-1],ad:GUN[new Date(y,m-1,d).getDay()]}};
+const tur=it=>{const n=(it.medya||[]).length;if(it.tur==="STORY")return["STORY","Story"];if(it.tur==="REEL")return["REEL","Reels"];if(n>1)return["CAROUSEL","Karusel"];return["POST","Gönderi"]};
+const WA=String(V.wa||"").replace(/\D/g,"");
+const waUrl=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+const satir=it=>{const g=gun(it.tarih);return g.gun+" "+g.ad+" "+(it.saat||"")+" · "+tur(it)[1]};
+const onayMetni=it=>["✅ Onaylıyorum",satir(it),it.baslik,"Kod: "+it.id].join("\n");
+function revizeMetni(it,sec,not){
+  const n=(it.medya||[]).length,k=tur(it)[0];
+  const s=[k==="REEL"?"✏️ Şu video revize edilsin:":(n>1&&!sec?"✏️ Şu içerik revize edilsin:":"✏️ Şu görsel revize edilsin:"),satir(it),it.baslik];
+  if(n>1&&sec)s.push((k==="STORY"?"Kare: ":"Görsel: ")+sec+"/"+n);
+  if(not.trim())s.push("Ne değişsin: "+not.trim());
+  s.push("Kod: "+it.id);
+  return s.join("\n");
+}
+const anahtar=it=>"eldas-onay:"+it.id+":"+(it.imza||"");
+const oku=it=>{try{return JSON.parse(localStorage.getItem(anahtar(it))||"null")}catch(e){return null}};
+const yaz=(it,v)=>{try{localStorage.setItem(anahtar(it),JSON.stringify(v))}catch(e){}};
+const saat=()=>{const z=new Date();return String(z.getHours()).padStart(2,"0")+":"+String(z.getMinutes()).padStart(2,"0")};
+function metinDoldur(p,txt){
+  p.append(el("b",null,V.hesap));
+  txt.split(/(#[^\s#]+)/).forEach((parca,i)=>{if(!parca)return;p.append(i%2?el("span","tag",parca):document.createTextNode(parca))});
+}
+function medyaKur(it,kart){
+  const k=tur(it)[0],md=it.medya||[];
+  const kap=el("div","medya"+(k==="STORY"||k==="REEL"?" dikey":""));
+  const ky=el("div","kaydir");
+  md.forEach((m,i)=>{
+    const f=document.createElement("figure");
+    if(m.tip==="video"){
+      const v=document.createElement("video");v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="metadata";
+      if(m.kapak)v.poster=m.kapak;v.src=m.src;v.setAttribute("aria-label",m.alt||"Video");f.append(v);
+    }else{
+      const im=document.createElement("img");im.src=m.src;im.alt=m.alt||"";im.loading=i===0?"eager":"lazy";im.decoding="async";
+      if(m.w&&m.h){im.width=m.w;im.height=m.h}f.append(im);
+    }
+    ky.append(f);
+  });
+  kap.append(ky);
+  if(md.length<2)return{kap,nk:null,yenile:()=>{}};
+  ky.tabIndex=0;ky.setAttribute("role","region");ky.setAttribute("aria-label",(k==="STORY"?"Story kareleri":"Karusel görselleri")+", "+md.length+" adet; ok tuşlarıyla gezin");
+  const say=el("div","sayac","1/"+md.length),geri=el("button","ok-b geri","‹"),ileri=el("button","ok-b ileri","›"),nk=el("div","noktalar");
+  geri.type="button";ileri.type="button";geri.setAttribute("aria-label","Önceki");ileri.setAttribute("aria-label","Sonraki");
+  md.forEach(()=>nk.append(el("i")));
+  const git=i=>ky.scrollTo({left:Math.max(0,Math.min(md.length-1,i))*ky.clientWidth,behavior:"smooth"});
+  const yenile=()=>{const i=Math.max(0,Math.min(md.length-1,Math.round(ky.scrollLeft/Math.max(1,ky.clientWidth))));kart._i=i;say.textContent=(i+1)+"/"+md.length;geri.disabled=i<=0;ileri.disabled=i>=md.length-1;[...nk.children].forEach((d,j)=>d.classList.toggle("on",j===i))};
+  geri.onclick=()=>git(kart._i-1);ileri.onclick=()=>git(kart._i+1);
+  ky.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();git(kart._i-1)}else if(e.key==="ArrowRight"){e.preventDefault();git(kart._i+1)}});
+  let bekle=0;ky.addEventListener("scroll",()=>{if(!bekle)bekle=requestAnimationFrame(()=>{bekle=0;yenile()})},{passive:true});
+  kap.append(say,geri,ileri);
+  return{kap,nk,yenile};
+}
+function kartKur(it){
+  const[k,kad]=tur(it),g=gun(it.tarih),n=(it.medya||[]).length;
+  const kart=el("article","kart");kart.id="k-"+it.id;kart._i=0;
+  const ust=el("div","ust"),tr=el("div","tarih",g.gun);tr.append(el("span",null,g.ad+" · "+(it.saat||"")));
+  ust.append(tr,el("span","tur t-"+k,kad));
+  const rz=el("div","rozet");rz.hidden=true;
+  kart.append(ust,el("h2",null,it.baslik||""),rz);
+  const ig=el("div","ig"),bas=el("div","ig-bas"),av=el("span","av");
+  av.innerHTML='<svg aria-hidden="true"><use href="#logo"/></svg>';bas.append(av,el("span",null,V.hesap));ig.append(bas);
+  const M=medyaKur(it,kart);ig.append(M.kap);if(M.nk)ig.append(M.nk);
+  if(it.aciklama){
+    const p=el("p","metin"),dv=el("button","devam","devamı");metinDoldur(p,it.aciklama);
+    dv.type="button";dv.setAttribute("aria-expanded","false");
+    dv.onclick=()=>{const a=p.classList.toggle("acik");dv.textContent=a?"daha az":"devamı";dv.setAttribute("aria-expanded",String(a))};
+    ig.append(p,dv);kart._devam=[p,dv];
+  }else ig.append(el("div","ig-son"));
+  kart.append(ig);
+  if(it.durum==="revize"){rz.hidden=false;rz.className="rozet r-revize";rz.textContent="Düzeltiliyor; yeni hâli bu sayfaya gelecek.";return{kart,M}}
+  const onay=el("div","onay"),ok=el("a","btn tamam","✓ Onaylıyorum"),dz=el("button","btn duz","Revize iste");
+  ok.href=waUrl(onayMetni(it));ok.target="_blank";ok.rel="noopener";
+  dz.type="button";dz.setAttribute("aria-expanded","false");dz.setAttribute("aria-controls","p-"+it.id);
+  onay.append(ok,dz);kart.append(onay);
+  const pnl=el("div","panel");pnl.id="p-"+it.id;pnl.hidden=true;
+  const ta=document.createElement("textarea"),gonder=el("a","btn wa","WhatsApp'ta gönder"),vaz=el("button","btn bos","Vazgeç");
+  let sec=0;
+  const guncelle=()=>{gonder.href=waUrl(revizeMetni(it,sec,ta.value))};
+  if(n>1){
+    const gr=el("div","secim");gr.setAttribute("role","group");gr.setAttribute("aria-label",k==="STORY"?"Hangi kare":"Hangi görsel");
+    for(let i=0;i<=n;i++){
+      const b=el("button",null,i===0?"Tümü":String(i));b.type="button";b.setAttribute("aria-pressed",String(i===0));if(i)b.setAttribute("aria-label",i+(k==="STORY"?". kare":". görsel"));
+      b.onclick=()=>{sec=i;[...gr.children].forEach((x,j)=>x.setAttribute("aria-pressed",String(j===i)));guncelle()};gr.append(b);
+    }
+    pnl.append(el("p","soru",k==="STORY"?"Hangi kare?":"Hangi görsel?"),gr);
+  }
+  const lb=el("label",null,"Ne değişsin?");lb.htmlFor="n-"+it.id;ta.id="n-"+it.id;ta.rows=3;
+  gonder.target="_blank";gonder.rel="noopener";vaz.type="button";
+  ta.addEventListener("input",guncelle);guncelle();
+  const aks=el("div","aks");aks.append(gonder,vaz);pnl.append(lb,ta,aks);
+  const dm=el("p","durum");dm.setAttribute("aria-live","polite");
+  kart.append(pnl,dm);
+  const ac=v=>{pnl.hidden=!v;dz.setAttribute("aria-expanded",String(v));if(v)ta.focus({preventScroll:true})};
+  dz.onclick=()=>ac(pnl.hidden);vaz.onclick=()=>{ac(false);dz.focus()};
+  const goster=anlik=>{const d=oku(it);if(!d){rz.hidden=true;return}rz.hidden=false;rz.className="rozet "+(d.tip==="onay"?"r-onay":"r-revize");rz.textContent=(d.tip==="onay"?"Onay mesajı hazırlandı":"Revize mesajı hazırlandı")+" · "+d.s;if(anlik)dm.textContent="WhatsApp açıldı; mesajı gönderdiyseniz işlem tamam."};
+  kart._isaretle=tip=>{yaz(it,{tip,s:saat()});goster(true)};
+  ok.addEventListener("click",()=>kart._isaretle("onay"));
+  gonder.addEventListener("click",()=>{kart._isaretle("revize");setTimeout(()=>ac(false),400)});
+  goster(false);
+  return{kart,M};
+}
+const liste=$("liste"),icerik=(V.icerik||[]).slice().sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
+$("ozet").textContent=(icerik.length?"Onayınızı bekleyen "+icerik.length+" içerik":"Onay bekleyen içerik yok")+" · "+V.guncelleme;
+if(!icerik.length)liste.append(el("p","bosliste","Şu an onayınızı bekleyen içerik yok. Teşekkürler!"));
+const kurulan=icerik.map(it=>{const r=kartKur(it);liste.append(r.kart);r.M.yenile();return r});
+const onaylanabilir=icerik.filter(it=>it.durum!=="revize");
+if(onaylanabilir.length>1){
+  const a=$("hepsi");$("son").hidden=false;
+  a.textContent="✓ Hepsini onaylıyorum · "+onaylanabilir.length+" içerik";
+  a.href=waUrl(["✅ Onay sayfasındaki "+onaylanabilir.length+" içeriğin hepsini onaylıyorum:",...onaylanabilir.map((it,i)=>(i+1)+") "+satir(it)+" · "+it.baslik)].join("\n"));
+  a.addEventListener("click",()=>kurulan.forEach(r=>{if(r.kart._isaretle)r.kart._isaretle("onay")}));
+}
+const kisalt=()=>kurulan.forEach(r=>{if(!r.kart._devam)return;const[p,dv]=r.kart._devam;if(!p.classList.contains("acik"))dv.hidden=p.scrollHeight<=p.clientHeight+2});
+requestAnimationFrame(kisalt);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kisalt);
+}
+</script>
+</body>
+</html>
