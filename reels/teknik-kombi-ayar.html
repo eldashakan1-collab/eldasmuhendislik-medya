@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="sure" content="36">
+<title>Teknik · Kombi açık mı kalsın, kapatılsın mı?</title>
+<link rel="stylesheet" href="../fontlar/fontlar.css">
+<style>
+  /* Seri: TEKNİK (kullanıcı serisi) — cihazın içine etiketli yakın plan. Reels sabitleri r4 (BOLUMLER.md):
+     marka renkleri (7 Ara): açık zemin #F8FAFC, lacivert #0A2F6B sekmeli başlık kartı (2. satır tek renk turuncu), çerçeveli çizim kartı, alt hap.
+     Konu (19 Ara revizesi): kombiyi tamamen kapatmak mı, kısık bırakmak mı? İki oda karşılaştırması + ipuçları. Rakam, yüzde, derece yok. 1080×1920, 36 sn. */
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F8FAFC; }
+  svg { display: block; }
+  .n9 { font-family: 'Nunito', sans-serif; font-weight: 900; }
+  .o9 { font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: -2px; }
+  .o7 { font-family: 'Outfit', sans-serif; font-weight: 700; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+</style>
+</head>
+<body>
+<svg id="sahne" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="golge" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E293B" flood-opacity=".16"/></filter>
+    <filter id="golgeK" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1E293B" flood-opacity=".16"/></filter>
+    <clipPath id="pencere"><rect x="44" y="478" width="992" height="1000" rx="36"/></clipPath>
+    <g id="damlaSekil">
+      <path d="M0 -46 C16 -24 34 -4 34 16 C34 36 18 50 0 50 C-18 50 -34 36 -34 16 C-34 -4 -16 -24 0 -46 Z" fill="#3C8BD9"/>
+      <path d="M34 16 C34 36 18 50 0 50 C-12 50 -24 44 -30 32 C-18 40 6 42 20 30 C28 24 32 18 34 10 Z" fill="#000" opacity=".10"/>
+      <ellipse cx="-15" cy="-2" rx="5.5" ry="10" fill="#FFFFFF" opacity=".7" transform="rotate(25 -15 -2)"/>
+      <circle cx="-11" cy="16" r="9.5" fill="#FFFFFF"/><circle cx="11" cy="16" r="9.5" fill="#FFFFFF"/>
+      <circle cx="-9" cy="17" r="5" fill="#1E293B"/><circle cx="13" cy="17" r="5" fill="#1E293B"/>
+      <path d="M-8 33 Q0 39 8 33" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g id="alevSekil">
+      <path d="M0 26 c-22 -10 -24 -34 -6 -52 c0 13 7 18 12 19 c2 -12 10 -19 18 -24 c-6 16 6 25 2 40 c-3 10 -14 18 -26 17 z" fill="#F97316"/>
+      <path d="M2 24 c-9 -4 -11 -15 -3 -24 c1 6 4 8 6 9 c1 -6 5 -9 8 -11 c-2 8 3 12 1 18 c-1 5 -6 8 -12 8 z" fill="#F7B32B"/>
+    </g>
+    <g id="karSekil" stroke="#3C8BD9" stroke-width="5" stroke-linecap="round"><path d="M0 -16 V16 M-14 -8 L14 8 M-14 8 L14 -8"/></g>
+  </defs>
+  <image href="zemin-acik.png" x="0" y="0" width="1080" height="1920"/>
+  <rect x="44" y="478" width="992" height="1000" rx="36" fill="#FFFFFF" filter="url(#golge)"/>
+  <g clip-path="url(#pencere)">
+    <g id="dunya"><rect x="-300" y="300" width="1680" height="1300" fill="#FFFFFF"/><g id="odalar"></g></g>
+    <!-- ipuçları -->
+    <g id="ipucu" opacity="0">
+      <rect x="44" y="478" width="992" height="1000" fill="#FFFFFF"/>
+      <g id="ip1">
+        <rect x="84" y="540" width="912" height="360" rx="30" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="3"/>
+        <g transform="translate(250 720)">
+          <circle r="104" fill="#FFFFFF" stroke="#0A2F6B" stroke-width="10" filter="url(#golgeK)"/>
+          <path d="M-62 46 A78 78 0 1 1 62 46" fill="none" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round"/>
+          <path id="kadranYay" d="M-62 46 A78 78 0 1 1 62 46" fill="none" stroke="#F97316" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/>
+          <g id="ibre"><path d="M0 0 L0 -64" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/></g>
+          <circle r="14" fill="#1E293B"/>
+        </g>
+        <text class="o9" x="400" y="690" font-size="58" fill="#1E293B" letter-spacing="-1">Kısa çıkışta</text>
+        <text class="n9" x="400" y="756" font-size="42" fill="#F97316">kapatmayın,</text>
+        <text class="n9" x="400" y="808" font-size="42" fill="#F97316">biraz kısın</text>
+      </g>
+      <g id="ip2">
+        <rect x="84" y="930" width="912" height="360" rx="30" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="3"/>
+        <g transform="translate(250 1110)">
+          <path d="M0 -110 L92 -76 V8 C92 66 50 100 0 118 C-50 100 -92 66 -92 8 V-76 Z" fill="#0A2F6B" filter="url(#golgeK)"/>
+          <g transform="scale(2.6)" stroke="#FFFFFF"><use href="#karSekil" style="stroke:#FFFFFF"/></g>
+        </g>
+        <text class="o9" x="400" y="1080" font-size="58" fill="#1E293B" letter-spacing="-1">Uzun süre yoksanız</text>
+        <text class="n9" x="400" y="1146" font-size="42" fill="#F97316">ekonomi ya da</text>
+        <text class="n9" x="400" y="1198" font-size="42" fill="#F97316">donma koruma konumu</text>
+      </g>
+      <g id="ip3" opacity="0">
+        <rect x="84" y="1320" width="912" height="112" rx="26" fill="#0A2F6B"/>
+        <text class="n9" x="540" y="1390" font-size="38" fill="#FFFFFF" text-anchor="middle">Doğru ayar: yalıtıma ve tesisata göre</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- kapanış -->
+  <g id="son" opacity="0">
+    <image href="zemin-acik.png" x="0" y="0" width="1080" height="1920"/>
+    <rect x="44" y="478" width="992" height="1000" rx="36" fill="#FFFFFF" filter="url(#golge)"/>
+    <ellipse cx="540" cy="1262" rx="150" ry="22" fill="#1E293B" opacity=".10"/>
+    <g id="sonDamla"><use href="#damlaSekil"/></g>
+    <g id="sonSoru" filter="url(#golgeK)"><circle cx="0" cy="0" r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
+    <image href="../marka/logo-siyah.svg" x="460" y="1330" width="160" height="84"/>
+  </g>
+
+  <g id="bant">
+    <g filter="url(#golge)">
+      <rect id="sekme" x="60" y="146" width="420" height="76" rx="18" fill="#0A2F6B"/>
+      <rect x="60" y="200" width="960" height="270" rx="30" fill="#0A2F6B"/>
+      <rect x="60" y="200" width="44" height="44" fill="#0A2F6B"/>
+    </g>
+    <text id="sekmeYazi" class="mono" x="90" y="190" font-size="24" fill="#FFFFFF" letter-spacing="3">TEKNİK</text>
+    <g id="bantBaslik">
+      <text class="o9" x="102" y="306" font-size="84" fill="#FFFFFF">Kombi açık mı kalsın,</text>
+      <text class="o9" x="102" y="398" font-size="84" fill="#F97316">kapatılsın mı?</text>
+    </g>
+    <g id="bantSoru" opacity="0">
+      <text class="o9" x="102" y="302" font-size="80" fill="#FFFFFF">Kombinizi nasıl</text>
+      <text class="o9" x="102" y="394" font-size="80" fill="#F97316">kullanıyorsunuz?</text>
+    </g>
+    <g id="imza" opacity=".85">
+      <image id="imzaIsaret" href="../marka/isaret-beyaz.svg" x="0" y="420" width="32" height="32"/>
+      <text id="imzaYazi" class="o7" x="980" y="445" font-size="25" fill="#FFFFFF" text-anchor="end">eldaş mühendislik</text>
+    </g>
+  </g>
+  <g id="hap" opacity="0" filter="url(#golge)">
+    <rect id="hapZemin" x="0" y="1516" height="92" rx="46" fill="#F97316"/>
+    <text id="hapYazi" class="n9" x="540" y="1577" font-size="44" fill="#FFFFFF" text-anchor="middle"></text>
+  </g>
+</svg>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const mix = (a, b, k) => `rgb(${a.map((c, j) => Math.round(lerp(c, b[j], k))).join(',')})`;
+const zipla = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.pow(1 - k, 3) + Math.sin(k * Math.PI) * .18;
+const DURAK = [[0, [60, 139, 217]], [.35, [132, 181, 229]], [.65, [247, 170, 110]], [1, [249, 115, 22]]];
+const renk = h => { h = clamp(h, 0, 1); for (let i = 1; i < DURAK.length; i++) if (h <= DURAK[i][0]) { const [h0, a] = DURAK[i - 1], [h1, b] = DURAK[i]; return mix(a, b, (h - h0) / (h1 - h0)); } return 'rgb(249,115,22)'; };
+const SICAK = [253, 238, 219], SOGUK = [214, 230, 246];
+const XA = 64, XB = 552;
+
+function oda(x0, ad, etiket) {
+  let s = `<g id="oda${ad}">`;
+  s += `<rect id="duvar${ad}" x="${x0}" y="560" width="464" height="700" fill="rgb(253,238,219)"/>`;
+  s += `<rect x="${x0}" y="1260" width="464" height="22" fill="#C8935F"/><rect x="${x0}" y="1282" width="464" height="120" fill="#EFE5D3"/>`;
+  // pencere
+  s += `<rect x="${x0 + 300}" y="640" width="132" height="170" rx="10" fill="#FFFFFF" filter="url(#golgeK)"/><rect id="cam${ad}" x="${x0 + 312}" y="652" width="108" height="146" rx="6" fill="#CFE6F7"/><path d="M${x0 + 366} 652 V798 M${x0 + 312} 725 H${x0 + 420}" stroke="#FFFFFF" stroke-width="7"/>`;
+  s += `<g id="ay${ad}" opacity="0"><circle cx="${x0 + 392}" cy="684" r="16" fill="#F7E7A6"/><circle cx="${x0 + 400}" cy="678" r="14" fill="#1E3A5F" class="ayG${ad}"/></g>`;
+  // petek
+  s += `<g id="petek${ad}">`; for (let k = 0; k < 7; k++) s += `<rect class="pf${ad}" x="${x0 + 250 + k * 26}" y="1090" width="20" height="130" rx="9" fill="#DDE3EA"/>`;
+  s += `<rect x="${x0 + 246}" y="1150" width="184" height="10" rx="5" fill="#C9D1DB"/></g>`;
+  s += `<g id="isiDalga${ad}" fill="none" stroke="#F97316" stroke-width="6" stroke-linecap="round" opacity="0"><path d="M${x0 + 280} 1070 c-8 -12 8 -22 0 -34"/><path d="M${x0 + 340} 1070 c-8 -12 8 -22 0 -34"/><path d="M${x0 + 400} 1070 c-8 -12 8 -22 0 -34"/></g>`;
+  // kombi
+  s += `<rect x="${x0 + 40}" y="630" width="160" height="240" rx="18" fill="#FBFAF7" filter="url(#golge)"/><rect x="${x0 + 62}" y="652" width="116" height="34" rx="8" fill="#1E293B"/><circle id="led${ad}" cx="${x0 + 82}" cy="669" r="7" fill="#3E9B57"/>`;
+  s += `<rect x="${x0 + 70}" y="712" width="100" height="110" rx="12" fill="#1E293B"/><g id="alev${ad}">`;
+  for (let k = 0; k < 3; k++) s += `<g class="al${ad}" data-x="${x0 + 92 + k * 28}"><use href="#alevSekil"/></g>`;
+  s += `</g>`;
+  s += `<g fill="none" stroke-linecap="round" stroke-width="12"><path d="M${x0 + 80} 870 V930" stroke="#F97316"/><path d="M${x0 + 120} 870 V930" stroke="#E0A800"/><path d="M${x0 + 160} 870 V930" stroke="#3C8BD9"/></g>`;
+  // güç göstergesi
+  s += `<text class="mono" x="${x0 + 40}" y="985" font-size="20" fill="#64748B" letter-spacing="1">GÜÇ</text>`;
+  for (let k = 0; k < 5; k++) s += `<rect class="guc${ad}" x="${x0 + 94 + k * 22}" y="${966 - k * 6}" width="16" height="${22 + k * 6}" rx="4" fill="#E2E8F0"/>`;
+  // termometre
+  s += `<rect x="${x0 + 232}" y="640" width="36" height="300" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/><circle cx="${x0 + 250}" cy="944" r="30" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/>`;
+  s += `<rect id="term${ad}" x="${x0 + 242}" y="700" width="16" height="240" rx="8" fill="#F97316"/><circle id="termTop${ad}" cx="${x0 + 250}" cy="944" r="22" fill="#F97316"/>`;
+  s += `<g id="kar${ad}" opacity="0"></g>`;
+  // etiket
+  s += `<g><rect x="${x0 + 24}" y="580" width="${etiket.length * 17 + 46}" height="44" rx="22" fill="#0A2F6B"/><text class="mono" x="${x0 + 47}" y="610" font-size="22" fill="#FFFFFF" letter-spacing="1.5">${etiket}</text></g>`;
+  s += `<g id="tik${ad}" opacity="0"><circle r="26" fill="#3E9B57"/><path d="M-12 1 l8 8 l16 -17" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  s += `<g id="uyari${ad}" opacity="0"><circle r="26" fill="#E30613"/><text class="n9" x="0" y="13" font-size="38" fill="#FFF" text-anchor="middle">!</text></g>`;
+  return s + `</g>`;
+}
+$('odalar').innerHTML = oda(XA, 'A', 'TAMAMEN KAPAT') + oda(XB, 'B', 'KISIK BIRAK') + `<rect x="532" y="540" width="8" height="900" fill="#E2E8F0"/>`;
+(() => { let k = ''; for (let i = 0; i < 7; i++) k += `<g class="kA"><use href="#karSekil"/></g>`; $('karA').innerHTML = k; })();
+function hapOlcu() {
+  $('sekme').setAttribute('width', $('sekmeYazi').getComputedTextLength() + 60);
+  $('imzaIsaret').setAttribute('x', 980 - $('imzaYazi').getComputedTextLength() - 44);
+}
+const MERKEZ_Y = 978, YARI_Y = 500;
+const SABIT = [[0, .97, 540, 960], [4.3, .97, 540, 960], [5.2, 1.75, 296, 860], [14.2, 1.75, 296, 860], [15.0, 1.75, 784, 860], [19.4, 1.75, 784, 860], [20.0, .97, 540, 960], [36, .97, 540, 960]];
+function kamera(t) {
+  for (let i = 1; i < SABIT.length; i++) if (t <= SABIT[i][0]) {
+    const [t0, s0, x0, y0] = SABIT[i - 1], [t1, s1, x1, y1] = SABIT[i], k = ease(seg(t, t0, t1));
+    let s = lerp(s0, s1, k), x = lerp(x0, x1, k), y = lerp(y0, y1, k);
+    const hw = 540 / s, hh = YARI_Y / s;
+    if (s > 1) x = clamp(x, hw, 1080 - hw);
+    return { s, x, y };
+  }
+  return { s: .97, x: 540, y: 960 };
+}
+const ETIKETLER = [[0, 4.2, 'Açık mı, kapalı mı?', '#F97316'], [4.4, 8.7, 'Kapatınca ev soğur', '#3C8BD9'],
+  [8.9, 14.3, 'Akşam: uzun süre tam güç', '#E30613'], [14.5, 19.6, 'Kısık: küçük alev, sabit ısı', '#3E9B57'],
+  [19.8, 23.2, 'Kısa çıkış: biraz kısın', '#F97316'], [23.3, 26.7, 'Uzun süre: ekonomi konumu', '#0A2F6B'],
+  [26.9, 30.8, 'Evinize göre değişir', '#0A2F6B'], [31.0, 37, 'Yorumlara yazın', '#F97316']];
+
+function odaCiz(ad, t, sic, guc, alev, gece) {
+  $('duvar' + ad).setAttribute('fill', mix(SOGUK, SICAK, sic));
+  $('cam' + ad).setAttribute('fill', mix([207, 230, 247], [30, 58, 95], gece));
+  $('ay' + ad).setAttribute('opacity', gece);
+  document.querySelectorAll('.ayG' + ad).forEach(c => c.setAttribute('fill', mix([207, 230, 247], [30, 58, 95], gece)));
+  const h = 40 + 200 * sic, x0 = ad === 'A' ? XA : XB;
+  $('term' + ad).setAttribute('y', 940 - h); $('term' + ad).setAttribute('height', h);
+  const rk = renk(.15 + .8 * sic); $('term' + ad).setAttribute('fill', rk); $('termTop' + ad).setAttribute('fill', rk);
+  document.querySelectorAll('.pf' + ad).forEach(r => r.setAttribute('fill', alev > .05 ? mix([221, 227, 234], [251, 191, 140], Math.min(1, alev * 1.4)) : '#DDE3EA'));
+  $('isiDalga' + ad).setAttribute('opacity', Math.min(1, alev * 1.5) * .9);
+  $('isiDalga' + ad).setAttribute('transform', `translate(0 ${-12 * ((t * .9) % 1)})`);
+  document.querySelectorAll('.al' + ad).forEach((g, k) => g.setAttribute('transform', `translate(${g.dataset.x} ${800 - 4 * Math.abs(Math.sin(t * 9 + k))}) scale(${Math.max(.001, alev * (.55 + .1 * Math.sin(t * 11 + k)))})`));
+  $('led' + ad).setAttribute('fill', alev > .05 ? '#3E9B57' : '#94A3B8');
+  document.querySelectorAll('.guc' + ad).forEach((r, k) => r.setAttribute('fill', k < Math.round(guc * 5) ? (guc > .85 ? '#E30613' : '#F97316') : '#E2E8F0'));
+}
+function setT(t) {
+  hapOlcu();
+  const c = kamera(t);
+  $('dunya').setAttribute('transform', `translate(540 ${MERKEZ_Y}) scale(${c.s}) translate(${-c.x} ${-c.y})`);
+  // A: kapatılır, soğur; akşam tam güçle uzun süre ısıtır
+  const kapa = seg(t, 4.6, 5.0), sogu = ease(seg(t, 5.0, 8.4)), ac = seg(t, 9.6, 10.0), isin = seg(t, 10.0, 22);
+  let sicA = 1 - .9 * sogu + .55 * isin * isin;
+  let alevA = t < 4.6 ? .45 : t < 9.6 ? .45 * (1 - kapa) : 1.25 * ac;
+  let gucA = t < 4.6 ? .4 : t < 9.6 ? .4 * (1 - kapa) : ac;
+  odaCiz('A', t, clamp(sicA, 0, 1), gucA, alevA, seg(t, 8.9, 9.6));
+  $('karA').setAttribute('opacity', seg(t, 6.0, 6.8) * (1 - seg(t, 13.0, 14.0)));
+  document.querySelectorAll('.kA').forEach((g, i) => { const y = 600 + ((t * 70 + i * 97) % 640), x = XA + 30 + ((i * 131) % 420) + 10 * Math.sin(t * 2 + i); g.setAttribute('transform', `translate(${x} ${y}) rotate(${t * 40 + i * 20}) scale(.9)`); });
+  const uy = zipla(seg(t, 10.6, 11.1)) * (1 - seg(t, 14.0, 14.4));
+  $('uyariA').setAttribute('opacity', uy > 0 ? 1 : 0); $('uyariA').setAttribute('transform', `translate(${XA + 120} ${1010 + 0}) scale(${Math.max(.001, uy)})`);
+  // B: kısık, sabit sıcaklık
+  odaCiz('B', t, .82 + .02 * Math.sin(t * 2), .2, .42, seg(t, 8.9, 9.6) * (1 - seg(t, 14.6, 15.2)));
+  const tk = zipla(seg(t, 16.4, 16.9));
+  $('tikB').setAttribute('opacity', tk > 0 ? 1 : 0); $('tikB').setAttribute('transform', `translate(${XB + 120} 1010) scale(${Math.max(.001, tk)})`);
+  // ipuçları
+  const ip = seg(t, 20.0, 20.5);
+  $('ipucu').setAttribute('opacity', ip);
+  const g1 = zipla(seg(t, 20.2, 20.8)), g2 = zipla(seg(t, 23.3, 23.9));
+  $('ip1').setAttribute('transform', `translate(0 ${(1 - g1) * 40})`); $('ip1').setAttribute('opacity', Math.min(1, g1));
+  $('ip2').setAttribute('transform', `translate(0 ${(1 - g2) * 40})`); $('ip2').setAttribute('opacity', Math.min(1, g2));
+  const kis = ease(seg(t, 21.0, 22.2));
+  $('ibre').setAttribute('transform', `rotate(${lerp(110, 70, kis)})`);
+  $('kadranYay').setAttribute('stroke-dasharray', `${lerp(92, 72, kis)} 100`);
+  $('ip3').setAttribute('opacity', seg(t, 26.9, 27.4));
+  // alt hap
+  let et = null; for (const e of ETIKETLER) if (t >= e[0] - .25 && t < e[1]) et = e;
+  if (et) {
+    const g = (et[0] <= 0 ? 1 : seg(t, et[0] - .25, et[0])) * (1 - seg(t, et[1] - .2, et[1]));
+    $('hapYazi').textContent = et[2];
+    const w = $('hapYazi').getComputedTextLength() + 100;
+    $('hapZemin').setAttribute('x', 540 - w / 2); $('hapZemin').setAttribute('width', w); $('hapZemin').setAttribute('fill', et[3]);
+    $('hap').setAttribute('opacity', g); $('hap').setAttribute('transform', `translate(0 ${(1 - g) * 18})`);
+  } else $('hap').setAttribute('opacity', 0);
+  // kapanış
+  const son = seg(t, 30.8, 31.2);
+  $('son').setAttribute('opacity', son);
+  $('bantBaslik').setAttribute('opacity', 1 - son); $('bantSoru').setAttribute('opacity', son);
+  $('sonDamla').setAttribute('transform', `translate(540 ${1000 + Math.sin(t * 5) * 10}) scale(3.2) rotate(${Math.sin(t * 6) * 4})`);
+  const sr = ease(seg(t, 31.3, 31.7));
+  $('sonSoru').setAttribute('transform', `translate(330 ${760 + Math.sin(t * 4) * 6}) scale(${sr})`);
+}
+window.setT = setT;
+setT(0);
+</script>
+</body>
+</html>
