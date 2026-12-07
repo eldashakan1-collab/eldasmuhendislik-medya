@@ -1,0 +1,15 @@
+{"duration": 31,
+ "ambient": [[0, 26.6]],
+ "events": [
+  {"t": 0.45, "type": "whoosh", "gain": 0.6}, {"t": 1.05, "type": "pop"}, {"t": 1.23, "type": "pop", "gain": 0.8},
+  {"t": 1.55, "type": "tick"}, {"t": 1.75, "type": "tick"},
+  {"t": 2.4, "type": "tick"}, {"t": 2.5, "type": "tick"}, {"t": 3.4, "type": "tick"}, {"t": 3.5, "type": "tick"},
+  {"t": 4.4, "type": "whoosh", "gain": 0.5},
+  {"t": 6.8, "type": "pop"}, {"t": 7.0, "type": "pop", "gain": 0.8}, {"t": 7.95, "type": "whoosh", "gain": 0.7},
+  {"t": 11.78, "type": "ignite"},
+  {"t": 13.75, "type": "click"}, {"t": 13.97, "type": "click"}, {"t": 14.19, "type": "click"}, {"t": 14.68, "type": "pop", "gain": 0.7},
+  {"t": 15.6, "type": "whoosh", "gain": 0.6}, {"t": 17.4, "type": "whoosh", "gain": 0.7},
+  {"t": 20.45, "type": "tick"}, {"t": 20.9, "type": "tick"}, {"t": 21.4, "type": "tick"}, {"t": 22.05, "type": "ding"},
+  {"t": 22.95, "type": "flow"}, {"t": 23.6, "type": "flow", "gain": 0.7}, {"t": 24.8, "type": "whoosh", "gain": 0.6},
+  {"t": 26.6, "type": "chime"}, {"t": 27.15, "type": "pop"}
+ ]}
