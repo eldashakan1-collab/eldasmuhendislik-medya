@@ -83,6 +83,11 @@ Sabit ritim yok. Her hafta, takvimin Reels serileri ve Gönderi serileri panelle
 - Sıklık düşer ya da seri pasif olursa: plan dışında kalan, yarından sonraki `bekliyor` içerikler takvimden silinir (dosyalar depoda kalır) ve raporda yazılır; `onaylandi` ya da `yayinlandi` içeriğe dokunulmaz, rapora yazılır. Sıklık artarsa yeni slotlar normal sırayla doldurulur.
 - 6 Aralık ayarı (kullanıcı değiştirebilir): Reels — Hikaye format haftada 1, Duvarın Arkası ve Teknik 2 haftada 1 (her hafta 2 Reels: Cmt 10:00, Çar 19:00); Usta Sözlüğü, Mevsim Ayarı ve Kampanya (Reels) pasif. Gönderi — Kampanya haftada 1 tek görsel (Sal 10:00), Karar Rehberi haftada 1 karusel (Cum 10:00); Konforun Anatomisi ve Belirti → Neden kullanıcı tarafından pasif yapıldı.
 
+## Ayarlar ve çalışma saatleri (kullanıcı kararı, 7 Aralık 2026)
+- Panelin adı **Firma Yönetim Paneli** (eski: Eldaş Onay Takvimi). Rapor son satırı: "Yönetim paneli: https://claude.ai/artifact/SNMGUj4rrdLn2r7L9ovS7T".
+- Ayarlar (dişli simgesi) `ayar/sistem` belgesine yazar: `firma`, `pencereler` [{gun, bas, bit}], `not` (çalışma notu), `senkron` (son eşitleme yazısı). İçerik görevi (trig_01JUHaRsq5x6kbHxibLtNMNQ, şu an Cmt+Paz 02:21/04:21/06:21) her çalışmada bu belgeyi okur: pencere dışındaysa çıkar, notu uygular. Cuma görevi (trig_01Xr5RkQGB2RvvfAiddX1Cof, Cuma 04:21) eski sabit pencereyle çalışır.
+- Kullanıcı yeni gün/saat eklerse görevlerin saatleri (cron) Claude tarafından sohbette güncellenir; otomatik günlük eşitleme görevi kurulamadı (zamanlanmış görev değişikliği izin istedi).
+
 ## Çalışma pencereleri (kullanıcı kararı, 5 Aralık)
 Claude bu hesap için içerik işini YALNIZCA şu saatlerde yapar (Europe/Istanbul): **Cuma 04:00–05:00 · Cumartesi 02:00–06:00 · Pazar 02:00–07:00.** (Nöbetik hesabının pencereleri de aynı saatlerde; kota ortak.)
 Şu durumlardan biri olunca DUR:

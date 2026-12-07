@@ -188,3 +188,8 @@ Nasıl çalışır:
 - Kullanıcının sözü: "paylaşım sıklığını değiştirir değiştirmez bu kısım güncellensin … bu kısım içerikler kısmında da üstte gözüksün"
 - Kural: Sıklık seçilince özet (Haftalık ortalama gönderi, Reels/Gönderi/Story haftalık) kaydı beklemeden yeniden hesaplanır. Hesap: her açık serinin haftalık oranı = 7 / aralık gün (1,5 ayda 1 = 45, Ayda 1 = 30, 3 haftada 1 = 21, 2 haftada 1 = 14 …); haftalık aralık = oranlar toplamının alt ve üst tam sayısı. Aynı özet İçerikler sekmesinin en üstünde de durur.
 
+### 36. Firma Yönetim Paneli ve Ayarlar
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Onay takviminin adını değiştir … firma yönetim paneli olsun. Ayarlar ikonu koy tıklayınca çıksın şu olsun firma ismi sistem çalışma saati ve günü … ayrıca çalışma not kısmı olsun örnek eğer kullanım hakkım az kalmış ise çalışmasın gibi"
+- Kural: Sayfanın adı "Firma Yönetim Paneli"; başlığın altında firma adı. Sağ üstteki dişliyle açılan Ayarlar'da firma adı, çalışma günleri ve saatleri (aynı gün çakışma kabul edilmez) ve çalışma notu var. Claude her çalışmanın başında saatleri ve notu okur; notta bilemeyeceği bir koşul varsa (ör. kalan kullanım hakkı) güvenli tarafta kalıp daha az iş yapar ve raporda belirtir.
+
