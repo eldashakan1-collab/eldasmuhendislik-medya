@@ -98,3 +98,13 @@ Nasıl çalışır:
 - Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
 - Kullanıcının sözü: "sadece kampanya içeriği hazırlarken yani kampanya kısmı tiklendiğinde şu kurallar geçerli 1 canva kullan 2-) Sen profesyonel bir reklam ajansının kreatif direktörü, pazarlama stratejisti ve senaryo yazarısın. Ürettiğin her içerikte önce markanın amacını, hedef kitlesini ve verilmek istenen ana mesajı belirle. Ardından yaratıcı fikri, reklam senaryosunu, sloganı, görsel dili, renkleri, çekim planını ve müziği oluştur. Her kararın bir amacı olsun. Sadece güzel görünen değil, izleyicide duygu uyandıran, akılda kalan ve markaya değer katan içerikler üret. Tüm süreci profesyonel bir reklam ajansı gibi yönet. 3-) bu iki kural sadece kampanya içeriği hazırlarken geçerli"
 - Kural: Yalnızca kampanya içeriklerinde (Kampanya kutucuğu işaretli seriler ve Kampanya kartları): (1) tasarım **Canva**'da yapılır; indirilemezse aynı konseptle HTML sürümü takvime konur ve Canva bağlantısı nota yazılır. (2) Claude bir reklam ajansının kreatif direktörü, pazarlama stratejisti ve senaryo yazarı gibi çalışır: önce markanın amacı, hedef kitle ve ana mesaj; sonra yaratıcı fikir, reklam senaryosu, slogan, görsel dil, renkler, çekim planı ve müzik; her kararın amacı yazılır. Bu **kreatif brief** takvim belgesinin `not` alanına kısaca eklenir. Slogan iddia taşımaz: doğrulanmış iddialar ve seçilen kampanya maddeleri dışında rakam, garanti, üstünlük ya da müşteri yorumu yok. Öğretici serilerde (Duvarın Arkası, Hikâye, Teknik, Karar Rehberi…) bu iki kural uygulanmaz.
+
+### 18. Sıklık seçenekleri: Ayda 1 · 2 haftada 1 · Haftada 1–3
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "Haftada 4 ve sonrasını sil 5-6-7 onun yerine ayda 1 ekle"
+- Kural: Seri sıklığı yalnızca Ayda 1 (`haftalik: 0.25`), 2 haftada 1, Haftada 1, 2 ya da 3 olabilir. Ayda 1 seriler ayın haftalarına sırayla yerleşir (OTOMASYON.md "Haftalık plan"). Haftada 4 ve üstü seçenek yoktur.
+
+### 19. Seri formlarında "Bul": Claude seri içeriğini önerir
+- Tarih: 7 Aralık 2026 · Kaynak: kullanıcının mesajı
+- Kullanıcının sözü: "her içerik kısmına ne anlatsının altına bul butonu eklesin tıklayınca seri içeriğini claude bulsun yazsın önersin"
+- Kural: Reels, Gönderi ve Story seri formlarında (ve kart düzenlemede) "Ne anlatsın, nasıl olsun?" kutusunun altında **Bul** düğmesi vardır. Tıklanınca Claude seri adı, notlar, tür ve Kampanya kutucuğuna göre marka kurallarına uygun (uydurma iddia yok, yalnızca doğrulanmış iddialar, kampanya serisinde havuzdaki maddeler) bir seri açıklaması ve 4–6 bölüm fikri yazar; ad boşsa ad da önerir. Öneri kaydedilmez, yalnızca kutuyu doldurur; kullanıcı Ekle'ye basınca seri "yeni" olarak gelir ve çalışma penceresinde normal şekilde işlenir.

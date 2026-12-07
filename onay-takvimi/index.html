@@ -153,6 +153,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
 .kutu{display:inline-flex!important;align-items:center;gap:8px!important;font-weight:700!important;font-size:15px!important;cursor:pointer;min-height:38px}
 .kutu input{width:22px;height:22px;margin:0;accent-color:var(--ink);cursor:pointer}
 .kutu.kart{font-weight:600!important;font-size:14px!important}
+.bul-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:-4px}.bul-btn{font-size:14px;padding:7px 16px;min-height:36px;border-radius:10px}
 @media(max-width:520px){.dates{grid-template-columns:1fr}}
 </style>
   <section id="v-kampanya" class="panel" aria-labelledby="t-kampanya" hidden>
@@ -170,6 +171,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
     <form class="form" id="sForm">
       <label>Seri adı ya da konusu<input type="text" id="sBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="sAciklama"></textarea></label>
+      <div class="bul-satir" hidden><button class="btn rev bul-btn" type="button" id="sBul">Bul</button><span class="msg" id="sBulMsg"></span></div>
       <label>Haftada kaç bölüm?<select id="sSiklik"></select></label>
       <div class="actions ekle"><button class="btn dark ekle-btn" type="submit">Ekle</button><label class="kutu">Kampanya<input type="checkbox" id="sKampanya"></label><span class="msg" id="sMsg"></span></div>
     </form>
@@ -181,6 +183,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
     <form class="form" id="gForm">
       <label>Seri adı ya da konusu<input type="text" id="gBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="gAciklama"></textarea></label>
+      <div class="bul-satir" hidden><button class="btn rev bul-btn" type="button" id="gBul">Bul</button><span class="msg" id="gBulMsg"></span></div>
       <label>Nerede kullanılsın?<select id="gTur"><option value="hepsi">Hepsi</option><option value="gonderi">Tek görsel gönderi</option><option value="karusel">Karusel</option></select></label>
       <label>Haftada kaç paylaşım?<select id="gSiklik"></select></label>
       <div class="actions ekle"><button class="btn dark ekle-btn" type="submit">Ekle</button><label class="kutu">Kampanya<input type="checkbox" id="gKampanya"></label><span class="msg" id="gMsg"></span></div>
@@ -193,6 +196,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
     <form class="form" id="yForm">
       <label>Seri adı ya da konusu<input type="text" id="yBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="yAciklama"></textarea></label>
+      <div class="bul-satir" hidden><button class="btn rev bul-btn" type="button" id="yBul">Bul</button><span class="msg" id="yBulMsg"></span></div>
       <label>Haftada kaç paylaşım?<select id="ySiklik"></select></label>
       <div class="actions ekle"><button class="btn dark ekle-btn" type="submit">Ekle</button><label class="kutu">Kampanya<input type="checkbox" id="yKampanya"></label><span class="msg" id="yMsg"></span></div>
     </form>
@@ -418,7 +422,7 @@ function renderKamp(){
 }
 function alertMsg(f,e){f.append(el("div","msg","Kaydedilemedi: "+errText(e)))}
 const TUR_ADI={hepsi:"Gönderi · karusel",gonderi:"Tek görsel gönderi",karusel:"Karusel"};
-const SIKLIK=[[0.5,"2 haftada 1"],[1,"Haftada 1"],[2,"Haftada 2"],[3,"Haftada 3"],[4,"Haftada 4"],[5,"Haftada 5"],[6,"Haftada 6"],[7,"Haftada 7"]];
+const SIKLIK=[[0.25,"Ayda 1"],[0.5,"2 haftada 1"],[1,"Haftada 1"],[2,"Haftada 2"],[3,"Haftada 3"]];
 const hf=s=>{const v=Number(s&&s.haftalik);return SIKLIK.some(x=>x[0]===v)?v:1};
 function siklikSecici(deger,se){se=se||document.createElement("select");se.textContent="";SIKLIK.forEach(([v,t])=>{const o=document.createElement("option");o.value=String(v);o.textContent=t;if(v===deger)o.selected=true;se.append(o)});return se}
 function gecerliKamp(){const t=iso(new Date());return kamp.filter(k=>k.aktif&&(!k.baslangic||k.baslangic<=t)&&(!k.bitis||k.bitis>=t))}
@@ -427,15 +431,15 @@ const TUR_ANAHTAR={gonderi:"POST",karusel:"KARUSEL",story:"STORY"};
 const sayi=n=>n.toLocaleString("tr-TR",{maximumFractionDigits:1});
 const kampanyaMi=s=>s.kaynak==="kampanya"||s.kampanya===true;
 function planSay(){
-  const t={REEL:{i:0,h:0,k:false},POST:{i:0,h:0,k:false},KARUSEL:{i:0,h:0,k:false},STORY:{i:0,h:0,k:false},HEPSI:{i:0,h:0,k:false}};
-  const ekle=(key,s)=>{const v=hf(s);if(v===0.5)t[key].h++;else t[key].i+=v;if(kampanyaMi(s))t[key].k=true};
+  const t={REEL:{i:0,h:0,a:0,k:false},POST:{i:0,h:0,a:0,k:false},KARUSEL:{i:0,h:0,a:0,k:false},STORY:{i:0,h:0,a:0,k:false},HEPSI:{i:0,h:0,a:0,k:false}};
+  const ekle=(key,s)=>{const v=hf(s);if(v===0.25)t[key].a++;else if(v===0.5)t[key].h++;else t[key].i+=v;if(kampanyaMi(s))t[key].k=true};
   seri.forEach(s=>{if(s.aktif!==false)ekle("REEL",s)});
   gseri.forEach(s=>{if(s.aktif!==false)ekle(TUR_ANAHTAR[s.tur]||"HEPSI",s)});
   yseri.forEach(s=>{if(s.aktif!==false)ekle("STORY",s)});
   return t;
 }
-const ort=x=>x.i+x.h/2,azami=x=>x.i+Math.ceil(x.h/2);
-const aralik=x=>{const a=x.i+Math.floor(x.h/2),b=azami(x);return a===b?String(a):a+"–"+b};
+const ort=x=>x.i+x.h/2+x.a/4,azami=x=>x.i+Math.ceil(x.h/2)+Math.ceil(x.a/4);
+const aralik=x=>{const a=x.i+Math.floor(x.h/2)+Math.floor(x.a/4),b=azami(x);return a===b?String(a):a+"–"+b};
 const gunler=(key,n)=>SLOT[key].slice(0,Math.min(n,7)).map(([d,saat])=>DAYS[d]+" "+saat).join(", ");
 function renderOzet(){
   const t=planSay(),kampYok=!gecerliKamp().length;
@@ -480,7 +484,10 @@ function renderSeri(kind){
       const kay=el("button","btn dark","Kaydet"),vaz=el("button","btn rev","Vazgeç");kay.type=vaz.type="button";
       kay.onclick=async()=>{const b=i1.value.trim();if(!b)return;kay.disabled=true;const veri={baslik:b,aciklama:ta.value.trim(),durum:s.durum==="yeni"?"yeni":"guncellendi",guncelleme:nowIso()};if(se)veri.tur=se.value;
         try{await db.collection(col).doc(s._id).update(veri)}catch(e){kay.disabled=false;alertMsg(f,e)}};
-      vaz.onclick=()=>renderSeri(kind);const a2=el("div","actions");a2.append(kay,vaz);f.append(i1,ta);if(se)f.append(se);f.append(a2);c.append(f)};
+      vaz.onclick=()=>renderSeri(kind);const a2=el("div","actions");a2.append(kay,vaz);f.append(i1,ta);
+      if(sample){const bs=el("div","bul-satir"),bb=el("button","btn rev bul-btn","Bul"),bm=el("span","msg");bb.type="button";bs.append(bb,bm);f.append(bs);
+        bb.onclick=()=>bulCalistir(kind,{baslik:i1,aciklama:ta,kampanya:{checked:s.kampanya===true||s.kaynak==="kampanya"},tur:se,kaydet:"Kaydet"},bb,bm)}
+      if(se)f.append(se);f.append(a2);c.append(f)};
     const tg=el("button","btn rev",s.aktif===false?"Aktif yap":"Pasif yap");tg.type="button";
     tg.onclick=async()=>{tg.disabled=true;try{await db.collection(col).doc(s._id).update({aktif:s.aktif===false,guncelleme:nowIso()})}catch(e){tg.disabled=false;msg.textContent=errText(e)}};
     if(kampanya)act.append(tg,msg);else act.append(ed,tg,silButon(async()=>{try{await db.collection(col).doc(s._id).delete()}catch(e){msg.textContent=errText(e)}}),msg);
@@ -508,6 +515,48 @@ addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.ha
 const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
 const timer=setTimeout(()=>{$("fresh").textContent="Takvim yüklenemedi. Claude uygulamasında, oturum açıkken açın."},12000);
 use("mcp").then(m=>{mcp=m});
+let sample=null;
+use("sample").then(sm=>{sample=sm;if(sm)document.querySelectorAll(".bul-satir").forEach(x=>x.hidden=false)});
+const TUR_TARIF={reels:"Instagram Reels serisi: her bölüm yaklaşık 30 saniye, seslendirmeli, çizgisiz düz vektör animasyon (krem zemin, siyah başlık kartı); Damla (su damlası) ve Termo (oda termostatı) karakterleri kullanılabilir",
+  gonderi:{hepsi:"Instagram gönderi serisi: tek görsel ya da 5–8 karelik karusel",gonderi:"Instagram tek görsel gönderi serisi (1080×1350, altta marka şeridi)",karusel:"Instagram karusel serisi: 5–8 kare, her karede tek fikir"},
+  story:"Instagram Story serisi: her paylaşım 1–2 kare, metin karede, çağrı \"mesajla yazın\", çıkartma yok"};
+async function seriOner(kind,girdi){
+  const tarif=kind==="gonderi"?(TUR_TARIF.gonderi[girdi.tur]||TUR_TARIF.gonderi.hepsi):TUR_TARIF[kind];
+  const mevcut=seriListe(kind).map(x=>x.baslik).filter(Boolean).slice(0,30);
+  const havuz=gecerliKamp().map(k=>k.metin).filter(Boolean).slice(0,10);
+  const s=[
+    "Sen eldaş mühendislik'in Instagram içerik planlayıcısısın. eldaş mühendislik ısıtma, soğutma ve mekanik tesisat alanında çalışır: doğalgaz tesisatı, kombi, yerden ısıtma, klima, ısı pompası ve merkezi ısıtma sistemlerinin projelendirmesi, montajı ve teknik hizmetleri. Hedef kitle: yeni konut ya da iş yeri yaptıranlar, ısıtma/soğutma sistemini yenilemek isteyenler, mekanik tesisat hizmetine ihtiyaç duyan bireysel müşteriler.",
+    "Görev: şu biçimde bir içerik serisi öner: "+tarif+".",
+    "Kurallar: Türkçe; sade, güven veren, öğretici ton (ustanın sakinliği, mühendisin netliği). Uydurma iddia, rakam, yüzde, fiyat, süre, garanti, müşteri adı ya da yorumu, proje adı yok. Kullanılabilecek iddialar yalnızca: yaklaşık 20 yıllık tecrübe; 1000'den fazla mutlu müşteri; 10'dan fazla marka ve ürün seçeneği. Rakip kötüleme ve 'en iyi' gibi üstünlük iddiası yok. Gaz kaçağı gibi güvenlik konularında 'kendiniz müdahale etmeyin, yetkili servise başvurun' çizgisi korunur. Hikâye kurulursa kişiler kurgusal ve genel olur, gerçek müşteri gibi sunulmaz.",
+    mevcut.length?"Var olan seriler (bunlarla çakışma): "+mevcut.join(" | "):"",
+    girdi.kampanya?("Bu bir KAMPANYA serisi. Yalnızca şu kampanya havuzundaki maddeler kelimesi kelimesine kullanılabilir, hepsi zorunlu değil: "+(havuz.length?havuz.join(" | "):"(şu an geçerli kampanya kaydı yok; maddeleri yazmadan genel kurgu öner)")+". Bir reklam ajansının kreatif direktörü gibi düşün: amaç, hedef kitle, ana mesaj, yaratıcı fikir ve iddiasız bir slogan öner."):"Bu öğretici bir seri; kampanya, indirim ya da taksit cümlesi kullanma.",
+    girdi.baslik?"Kullanıcının verdiği seri adı ya da konusu: "+JSON.stringify(girdi.baslik)+". Bu adı koru.":"Kullanıcı seri adı vermedi: kısa, akılda kalan bir seri adı öner.",
+    girdi.notlar?"Kullanıcının notları (bunlardan yola çık, koru ve geliştir): "+JSON.stringify(girdi.notlar.slice(0,2000)):"",
+    "Yanıt biçimi: yalnızca bir JSON nesnesi: {\"baslik\": \"…\", \"aciklama\": \"…\"}. \"aciklama\" en fazla 900 karakter, düz metin, şu sırayla: 1) serinin konusu ve amacı (1–2 cümle); 2) biçim ve ton (görsel dil, uzunluk, açılış ve kapanış); 3) \"Bölüm fikirleri:\" satırı ve altında 4–6 madde, her biri tek satır ve \"• \" ile başlar. Markdown kullanma."
+  ].filter(Boolean).join("\n\n");
+  return sample.json(s,{cache:false});
+}
+const BUL_HATA={rate_limited:"Şu an çok fazla istek var; biraz sonra yeniden deneyin.",invalid_json:"Öneri okunamadı; yeniden deneyin.",refused:"Claude bu isteğe öneri vermedi; konuyu değiştirip deneyin.",session_expired:"Oturum kapanmış; yeniden giriş yapın.",empty_completion:"Öneri boş geldi; yeniden deneyin."};
+const BUL_KAPAT=["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"];
+async function bulCalistir(kind,alanlar,dugme,mesaj){
+  if(!sample){mesaj.textContent="Claude'a şu an ulaşılamıyor.";return}
+  dugme.disabled=true;mesaj.textContent="Claude öneri hazırlıyor…";
+  try{
+    const r=await seriOner(kind,{baslik:alanlar.baslik.value.trim(),notlar:alanlar.aciklama.value.trim(),kampanya:!!(alanlar.kampanya&&alanlar.kampanya.checked),tur:alanlar.tur?alanlar.tur.value:"hepsi"});
+    const b=r&&typeof r.baslik==="string"?r.baslik.trim():"",a=r&&typeof r.aciklama==="string"?r.aciklama.trim():"";
+    if(!a){mesaj.textContent="Öneri okunamadı; yeniden deneyin.";return}
+    if(!alanlar.baslik.value.trim()&&b)alanlar.baslik.value=b.slice(0,120);
+    alanlar.aciklama.value=a.slice(0,2000);
+    mesaj.textContent="Claude önerdi. İsterseniz düzenleyin, sonra "+(alanlar.kaydet||"Ekle")+"'ye basın.";
+  }catch(e){
+    const kod=e&&e.code;
+    if(BUL_KAPAT.includes(kod)){document.querySelectorAll(".bul-satir").forEach(x=>x.hidden=true);sample=null;return}
+    mesaj.textContent=BUL_HATA[kod]||"Öneri alınamadı; yeniden deneyin.";
+  }finally{dugme.disabled=false}
+}
+[["reels","s"],["gonderi","g"],["story","y"]].forEach(([kind,p])=>{
+  $(p+"Bul").onclick=()=>bulCalistir(kind,{baslik:$(p+"Baslik"),aciklama:$(p+"Aciklama"),kampanya:$(p+"Kampanya"),tur:kind==="gonderi"?$("gTur"):null},$(p+"Bul"),$(p+"BulMsg"));
+});
 const docs=snap=>(snap&&snap.docs?snap.docs:[]).map(x=>Object.assign({_id:x.id},typeof x.data==="function"?x.data():x.data));
 use("db").then(d=>{
   db=d;
