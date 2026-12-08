@@ -241,3 +241,7 @@ Nasıl çalışır:
 47. Canva bağlantıları (08.12)
 - Sorun: Canva kısa bağlantısı (canva.link/…) uygulamada açılınca {"statusCode":400,"error":"bad request"} veriyor.
 - Kural: Notlara ve raporlara Canva kısa bağlantısı yazılmaz; resolve-shortlink ile açılıp tasarımın düz adresi (https://www.canva.com/design/<kimlik>/edit, utm eklerisiz) yazılır.
+
+48. Yapay zekâ görselinde bozuk detay (08.12)
+- Kullanıcının revizesi (10 Ara kampanya): "Alttaki kombinin borusu yamuk, başka bir görsel kullan, markalı olabilir, şimdi yap"
+- Kural: Yapay zekâ ürün görsellerinde borular, bağlantılar, vanalar ve yazılar yayına girmeden yakından (kırpıp büyüterek) kontrol edilir: kıvrılan, birbirine binen ya da havada biten boru olmamalı. Bozuk detay görülürse düzeltilir ya da görsel değiştirilir.
