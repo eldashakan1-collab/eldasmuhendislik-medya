@@ -237,3 +237,7 @@ Nasıl çalışır:
 46. Kampanya görsellerinde markalı kombi (08.12)
 - Kullanıcının sözü: "canva kombiyi logosu olan bir kombi koyabilirsin örnek bu baymak viesman hexel vaillant olabilir … daha iyi"
 - Kural: Kampanya serisi görsellerinde, kampanya havuzundaki satışı yapılan markaların (Baymak, Demirdöküm, Vaillant, ECA, Viessmann) logolu kombisi kullanılabilir. Yalnızca markanın gerçek ürün fotoğrafı kullanılır (kullanıcının gönderdiği ya da bayi portalından alınan); yapay zekâyla logolu ürün üretilmez, logo başka bir cihazın üstüne yapıştırılmaz. Canva tasarımında değişiklik kullanıcı onayından sonra yapılır.
+
+47. Canva bağlantıları (08.12)
+- Sorun: Canva kısa bağlantısı (canva.link/…) uygulamada açılınca {"statusCode":400,"error":"bad request"} veriyor.
+- Kural: Notlara ve raporlara Canva kısa bağlantısı yazılmaz; resolve-shortlink ile açılıp tasarımın düz adresi (https://www.canva.com/design/<kimlik>/edit, utm eklerisiz) yazılır.
