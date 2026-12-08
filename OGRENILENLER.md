@@ -233,3 +233,7 @@ Nasıl çalışır:
 45. Yoğuşmasız kombi konusu yok (08.12)
 - Kullanıcının revizesi (19 Ara Reels): "Yoğuşmasız kombi artık satılmıyor, hepsi yoğuşmalı; o yüzden içerik çok iyi değil. Şunu yap: evde kombiyi açık bırakmak mı yoksa kısık bırakmak mı daha az fatura getirir?"
 - Kural: Yoğuşmalı/yoğuşmasız karşılaştırması gibi piyasada artık seçenek olmayan konular işlenmez; içerik, müşterinin bugün verdiği kararlara (kullanım, ayar, bakım, seçim) odaklanır. Tasarruf konusu rakamsız anlatılır: "kısa çıkışta kapatmak yerine biraz kıs, uzun süre yoksan ekonomi/donma koruma, doğru ayar yalıtım ve tesisata göre değişir".
+
+46. Kampanya görsellerinde markalı kombi (08.12)
+- Kullanıcının sözü: "canva kombiyi logosu olan bir kombi koyabilirsin örnek bu baymak viesman hexel vaillant olabilir … daha iyi"
+- Kural: Kampanya serisi görsellerinde, kampanya havuzundaki satışı yapılan markaların (Baymak, Demirdöküm, Vaillant, ECA, Viessmann) logolu kombisi kullanılabilir. Yalnızca markanın gerçek ürün fotoğrafı kullanılır (kullanıcının gönderdiği ya da bayi portalından alınan); yapay zekâyla logolu ürün üretilmez, logo başka bir cihazın üstüne yapıştırılmaz. Canva tasarımında değişiklik kullanıcı onayından sonra yapılır.
