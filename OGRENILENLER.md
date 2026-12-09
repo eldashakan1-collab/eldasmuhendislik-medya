@@ -245,3 +245,5 @@ Nasıl çalışır:
 48. Yapay zekâ görselinde bozuk detay (08.12)
 - Kullanıcının revizesi (10 Ara kampanya): "Alttaki kombinin borusu yamuk, başka bir görsel kullan, markalı olabilir, şimdi yap"
 - Kural: Yapay zekâ ürün görsellerinde borular, bağlantılar, vanalar ve yazılar yayına girmeden yakından (kırpıp büyüterek) kontrol edilir: kıvrılan, birbirine binen ya da havada biten boru olmamalı. Bozuk detay görülürse düzeltilir ya da görsel değiştirilir.
+
+49. Kampanya metinlerinde ödeme iddiaları (taksit, senet) yanına "koşullar için bize sorun" notu konur; "1 günde iş teslimi" uzun süren hizmetlerle (yerden ısıtma vb.) yan yana yazılmaz, kapsamı netleşene kadar "uygun işlerde" diye daraltılır. Her gönderide tek çağrı olur (örn. profildeki link); yorum isteği ile link aynı gönderide birlikte verilmez. (9 Ara, 15 Ara kampanya revizesi)
