@@ -246,4 +246,6 @@ Nasıl çalışır:
 - Kullanıcının revizesi (10 Ara kampanya): "Alttaki kombinin borusu yamuk, başka bir görsel kullan, markalı olabilir, şimdi yap"
 - Kural: Yapay zekâ ürün görsellerinde borular, bağlantılar, vanalar ve yazılar yayına girmeden yakından (kırpıp büyüterek) kontrol edilir: kıvrılan, birbirine binen ya da havada biten boru olmamalı. Bozuk detay görülürse düzeltilir ya da görsel değiştirilir.
 
-49. Kampanya metinlerinde ödeme iddiaları (taksit, senet) yanına "koşullar için bize sorun" notu konur; "1 günde iş teslimi" uzun süren hizmetlerle (yerden ısıtma vb.) yan yana yazılmaz, kapsamı netleşene kadar "uygun işlerde" diye daraltılır. Her gönderide tek çağrı olur (örn. profildeki link); yorum isteği ile link aynı gönderide birlikte verilmez. (9 Ara, 15 Ara kampanya revizesi)
+49. Kampanya metninde iddia ve tek çağrı (09.12)
+- Kullanıcının revizesi (15 Ara kampanya): "Bağladığım uygulama ve skillerden faydalanarak gönderiyi daha iyi hale getir"
+- Kural: Taksit ve senet gibi ödeme maddelerinin yanına "koşullar için bize sorun" notu konur. "1 günde iş teslimi", kapsamı netleşene kadar "uygun işlerde" diye daraltılır; yerden ısıtma gibi uzun işlerin hepsine geçerliymiş gibi yazılmaz. Her gönderide tek çağrı olur: link çağrısı varsa ayrıca yorum istenmez.
