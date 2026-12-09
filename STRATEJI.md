@@ -133,3 +133,8 @@ Haftalık içerik sayısı ve türleri seri panellerindeki sıklıklardan çıka
 - Gönderi 1080×1350 (karusel 5–8 kare), Story/Reels 1080×1920 (Story: üst 200 px, alt 260 px boş).
 - Tasarım: `tasarim/<YYYY-MM-DD>-<ad>/<n>.html` (`<meta name="boyut" content="1080x1350">`) → `python3 araclar/render.py tasarim/<klasör>/*.html` → `gorseller/<klasör>-<n>.png`. Her PNG Read ile açılır: taşma, kesilme, Türkçe karakter, yazım, kontrast, logo boyutu.
 - Barındırma: depo herkese açık; Buffer'a `https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/<yol>` verilir. Değişen dosyaya yeni ad (`-r2`) ver.
+
+
+## Kampanya notu (09.12)
+- "1 günde iş teslimi" firma teyidiyle tüm işlerde geçerlidir; metinde "tüm işlerde" diye vurgulanmaz, sade haliyle yazılır.
+- Canva tasarım linkleri yalnızca Canva'ya bağlı hesapla giriş yapılmış tarayıcıda/uygulamada açılır; giriş yoksa Canva 404 gösterir.

@@ -248,4 +248,4 @@ Nasıl çalışır:
 
 49. Kampanya metninde iddia ve tek çağrı (09.12)
 - Kullanıcının revizesi (15 Ara kampanya): "Bağladığım uygulama ve skillerden faydalanarak gönderiyi daha iyi hale getir"
-- Kural: Taksit ve senet gibi ödeme maddelerinin yanına "koşullar için bize sorun" notu konur. "1 günde iş teslimi", kapsamı netleşene kadar "uygun işlerde" diye daraltılır; yerden ısıtma gibi uzun işlerin hepsine geçerliymiş gibi yazılmaz. Her gönderide tek çağrı olur: link çağrısı varsa ayrıca yorum istenmez.
+- Kural: Taksit ve senet gibi ödeme maddelerinin yanına "koşullar için bize sorun" notu konur. "1 günde iş teslimi" tüm işlerde geçerlidir (09.12 firma teyidi), ama metinde "tüm işlerde" diye vurgulanmaz; sade haliyle yazılır. Her gönderide tek çağrı olur: link çağrısı varsa ayrıca yorum istenmez.
