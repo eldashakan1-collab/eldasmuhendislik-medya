@@ -62,7 +62,7 @@ Her gönderinin ve karusel karesinin (reklam dahil) en altında 112 px beyaz şe
 | Fırın | kombi: ısıyı ateşle kendisi üretir | 18 Ara 2026 karusel |
 | Mont ve fermuar | yalıtım, ısı kaybı | |
 | Araç muayenesi | periyodik bakım | |
-| Röntgen / iskelet | projelendirme, tesisat planı | |
+| Röntgen / iskelet | projelendirme, tesisat planı | 25 Ara 2026 karusel (tadilatta tesisat) |
 | Otoyol ağı | doğalgaz/su hattı, basınç, kaçak testi | |
 | El sıkışma | eşanjör: ısı alışverişi | |
 | Gardırop değişimi | mevsim geçişi: ısıtma ↔ soğutma | |
@@ -75,10 +75,13 @@ Takvimin "Gönderi serileri" panelindeki (`gonderi_seri`) kayıtlar burada yaşa
 | Kampanya | Kampanya sekmesi | Paneldeki tür (6 Ara: tek görsel) · haftada 1 | Kampanya maddeleri dönüşümlü (aşağıda "Kampanya serisi") |
 | Konforun Anatomisi (6 Ara: kullanıcı pasif yaptı) | Claude | Tek görsel, teknik çizim · Salı | ~~Duvarın arkası (8 Ara)~~ · Kombinin içi · Yerden ısıtmanın katmanları · Isı pompasının döngüsü · Klima iç/dış ünite |
 | Belirti → Neden (6 Ara: kullanıcı pasif yaptı) | Claude | Story 1–2 kare · Perşembe | ~~Peteğin üstü soğuk (10 Ara)~~ · Kombi basıncı sık düşüyor · Klima su damlatıyor · Bir oda hep soğuk · Kombiden ses geliyor |
-| Karar Rehberi | Claude | Karusel 5–8 kare · Cuma | ~~Yerden ısıtma mı petek mi (11 Ara)~~ · ~~Isı pompası mı kombi mi (18 Ara)~~ · Tadilatta tesisat ne zaman yenilenir · Klima seçerken nelere bakılır |
+| Karar Rehberi | Claude | Karusel 5–8 kare · Cuma | ~~Yerden ısıtma mı petek mi (11 Ara)~~ · ~~Isı pompası mı kombi mi (18 Ara)~~ · ~~Tadilatta tesisat ne zaman yenilenir (25 Ara)~~ · Klima seçerken nelere bakılır |
 
 ### Kullanıcı serileri (takvim panelinden)
-Henüz yok. Eklendikçe: panel kaydı kimliği · seri adı · kullanıcının açıklaması (aynen) · tür ve günler · görsel dil · 4–6 fikir.
+- `g-mxd3otql8qha` · Isı pompası (kampanya, "Çıkış Bileti") · 2 haftada 1 · ~~Bilet 1: Senetli satış (13 Ara)~~ · sıradakiler: ücretsiz keşif, karta 12 taksit, marka seçenekleri (gerçek ürün fotoğrafıyla), kombi-petek-ısı pompası, nakit indirim.
+- `g-mxcvs2z77crx` · Kampnaya (kampanya tek görsel) · 2 haftada 1 · ~~Nakit ödemede %10 net indirim (21 Ara)~~.
+- Story: `y-mxd7ttdxap5o` Tahmin Et, Sonra Aç (haftada 2) · ~~petek önü (16)~~ ~~kombi bakımı (19)~~ ~~ısı pompası soğutma (22)~~ ~~gaz kokusu (24)~~ · sıradakiler: klima sürekli açık, yerden ısıtmada kapı açık · `y-mxd7sih0dbkh` Ev Ne Diyor? (ayda 1) · ~~borulardaki tıkırtı (25)~~.
+Eski not: Eklendikçe: panel kaydı kimliği · seri adı · kullanıcının açıklaması (aynen) · tür ve günler · görsel dil · 4–6 fikir.
 
 ## Story serileri (takvimin "Story serileri" sekmesi, `story_seri`; kullanıcı kararı 7 Aralık 2026)
 Story serileri gönderi serilerinden ayrıldı. Her serinin haftalık sayısı paneldeki sıklıktır; günler OTOMASYON.md slot tablosunun Story satırından. Story 1–2 kare, metin karede, çağrı "mesajla yazın".
@@ -119,6 +122,10 @@ Takvimin Kampanya sekmesindeki cümlelerle, YALNIZCA kampanya içeriği üreten 
 8. Sözlük kartı: "Eşanjör (isim): …"
 9. Soru–cevap balonu: genel bir soru, ustanın cevabı (uydurma müşteri adı ya da yorumu YOK)
 10. Önce/sonra şeması: eski sistem → yeni sistem (şematik)
+11. Röntgen filmi: lacivert film, parlak açık mavi/turuncu çizgiler — 25 Ara (karusel)
+12. Bilet: lacivert bilet + turuncu koçan (Isı pompası kampanya serisi) — 13 Ara
+13. Tahmin kartı: lacivert iddia + açık zeminde damgalı cevap (Tahmin Et Story serisi) — 16 Ara'dan
+14. Ev karakteri + yapışkan not (Ev Ne Diyor? Story serisi) — 25 Ara
 Yeni içerikten önce `gorseller/` ve `tasarim/` arşivine bak; benzer kalıp varsa değiştir.
 
 ## Haftalık plan

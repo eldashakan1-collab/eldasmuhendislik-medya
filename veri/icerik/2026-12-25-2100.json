@@ -1,0 +1,24 @@
+{
+ "tarih": "2026-12-25",
+ "saat": "21:00",
+ "tur": "STORY",
+ "baslik": "Ev ne diyor? Borulardaki tıkırtı",
+ "durum": "bekliyor",
+ "seri": "y-mxd7sih0dbkh",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: açık zeminde \"Ev sana bir not bıraktı.\" Pencereleri göz, kapısı ağız olan lacivert ev karakteri; sarı notta \"Geceleri borulardan hafif bir tık tık duyuyorsan, o benim.\" Beyaz notta \"Sence neden tıkırdıyorum? Tahmin et.\"",
+   "id": "a5e2e3c8e8a0d39b74ca26fe602eb24c",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-25-ev-ne-diyor-1-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: \"Cevap:\" sarı notta \"Isınan boru biraz uzar, soğuyan biraz kısalır. Bu sırada tutucularına sürtünüp tıkırdayabilir.\" Ev karakteri; beyaz notta \"Ses artıyor, değişiyor ya da yanında su izi varsa yetkili servise danışın.\"",
+   "id": "dff3420d22c368159b0a401e9e2f4bdd",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-25-ev-ne-diyor-1-2.png",
+   "tip": "image"
+  }
+ ],
+ "id": "2026-12-25-2100"
+}

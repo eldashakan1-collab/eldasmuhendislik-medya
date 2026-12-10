@@ -1,0 +1,24 @@
+{
+ "tarih": "2026-12-16",
+ "saat": "21:00",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Peteğin önünü kapatmak",
+ "durum": "bekliyor",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Peteğin önünü perdeyle ya da kanepeyle kapatmak ısınmayı etkilemez.\" Turuncu el yazısıyla \"Sence?\", Doğru / Yanlış kutuları, \"Tahminini mesajla yaz.\"",
+   "id": "cd2e2e4779842005cb02c9c8febcf056",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-16-tahmin-et-1-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: cevap kartı, kırmızı YANLIŞ damgası. \"Önü kapalı petek, ısısını odaya rahat yayamaz.\" Kısa açıklama: sıcak hava yükselerek dağılır, perde ya da mobilya akışı keser; peteğin önünü açık tutmak genellikle daha iyidir.",
+   "id": "21036132b8d93a22611165684319b739",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-16-tahmin-et-1-2.png",
+   "tip": "image"
+  }
+ ],
+ "id": "2026-12-16-2100"
+}

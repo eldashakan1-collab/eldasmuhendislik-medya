@@ -249,3 +249,7 @@ Nasıl çalışır:
 49. Kampanya metninde iddia ve tek çağrı (09.12)
 - Kullanıcının revizesi (15 Ara kampanya): "Bağladığım uygulama ve skillerden faydalanarak gönderiyi daha iyi hale getir"
 - Kural: Taksit ve senet gibi ödeme maddelerinin yanına "koşullar için bize sorun" notu konur. "1 günde iş teslimi" tüm işlerde geçerlidir (09.12 firma teyidi), ama metinde "tüm işlerde" diye vurgulanmaz; sade haliyle yazılır. Her gönderide tek çağrı olur: link çağrısı varsa ayrıca yorum istenmez.
+
+50. Markalı kombi: üreticinin kendi ürün fotoğrafı (10.12)
+- Kullanıcının revizesi (15 Ara kampanya): "Kombiye marka koy". Kampanya havuzunda: "baymak, Demirdöküm, vailant, Eca ve Viesman görsellerini kullanabilirsin satışını yapıyoruz".
+- Kural: Markalı ürün gerekiyorsa üreticinin kendi sitesindeki gerçek ürün fotoğrafı Canva'ya URL ile yüklenir (upload-asset-from-url) ve tasarıma konur; yapay zekâyla logolu ürün üretilmez. Fotoğrafın beyaz zemini için beyaz kart kullanılır (Canva arka plan silme ücretli plan istiyor). Yanında "Satışını yaptığımız markalar" satırı yazılabilir. Canva'nın dışa aktarması bu ortama indirilemediği için PNG'yi kullanıcıdan istenir; o gelene kadar içerik "revize" durumunda kalır ve notta yazar.

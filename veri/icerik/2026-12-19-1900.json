@@ -1,0 +1,24 @@
+{
+ "tarih": "2026-12-19",
+ "saat": "19:00",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Kombi bakımı",
+ "durum": "bekliyor",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Kombi bakımı yalnızca arıza olunca gerekir.\" \"Sence?\", Doğru / Yanlış kutuları.",
+   "id": "6dad4c00339e6f904ec42fe749cd0498",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-19-tahmin-et-2-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: YANLIŞ damgası. \"Bakım, arızayı beklemeden yapılır.\" Düzenli bakım verimli ve güvenli çalışmaya yardımcı olur; yetkili servise ısıtma sezonu başlamadan yaptırmak iyi bir alışkanlıktır.",
+   "id": "5148271bed98bdfa5bcca1f6396fa962",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-19-tahmin-et-2-2.png",
+   "tip": "image"
+  }
+ ],
+ "id": "2026-12-19-1900"
+}

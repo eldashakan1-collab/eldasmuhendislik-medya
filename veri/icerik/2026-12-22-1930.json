@@ -1,0 +1,24 @@
+{
+ "tarih": "2026-12-22",
+ "saat": "19:30",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Isı pompası soğutur mu?",
+ "durum": "bekliyor",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Isı pompası yalnızca ısıtma için kullanılır.\" \"Sence?\", Doğru / Yanlış kutuları.",
+   "id": "01dede3622444b1130ad1360c9e5a65f",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-22-tahmin-et-3-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: YANLIŞ damgası. \"Birçok ısı pompası soğutma da yapabilir.\" Isı pompası ısıyı bir yerden başka yere taşır; pek çok modelde yön tersine çevrilebilir; modele göre değişir.",
+   "id": "1d1c87dc736aaf72100b3e7fefc55cf9",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-22-tahmin-et-3-2.png",
+   "tip": "image"
+  }
+ ],
+ "id": "2026-12-22-1930"
+}

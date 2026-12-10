@@ -1,0 +1,24 @@
+{
+ "tarih": "2026-12-24",
+ "saat": "19:00",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Gaz kokusu",
+ "durum": "bekliyor",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Gaz kokusu alırsan ışığı açıp kokunun nereden geldiğini aramalısın.\" \"Sence?\", Doğru / Yanlış kutuları.",
+   "id": "57a2b0dc805c85911250af003b3d12ae",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-24-tahmin-et-4-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: YANLIŞ damgası. \"Işığı açmayın, kaynağı aramayın.\" Elektrik düğmelerine dokunmayın, ateş yakmayın; pencereleri açın, vanayı kapatabiliyorsanız kapatın ve binadan çıkın. Kırmızı kutuda: dışarıdan 187 Doğalgaz Acil'i arayın; kendiniz müdahale etmeyin, yetkili servise başvurun.",
+   "id": "32df57f49a63d27a6652c44e367b85bb",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-24-tahmin-et-4-2.png",
+   "tip": "image"
+  }
+ ],
+ "id": "2026-12-24-1900"
+}
