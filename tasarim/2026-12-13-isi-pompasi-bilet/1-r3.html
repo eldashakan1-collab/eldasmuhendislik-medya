@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="boyut" content="1080x1350">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<link rel="stylesheet" href="../../sablon/temel.css">
+<style>
+  /* Kullanıcı serisi "Isı pompası" (kampanya) · Bilet 1 "Çıkış Bileti": tek görsel.
+     Metin yalnızca Kampanya havuzundaki maddeler kelimesi kelimesine (Isı pompası · Senetli satış) + doğrulanmış iddia (+15 yıllık tecrübe) + çağrı.
+     Isı pompası dış ünitesi markasız, yazısız düz vektör (yapay zekâ değil). Marka renkleri. */
+  body { background: #F8FAFC; }
+  .desen { position: absolute; inset: 0 0 112px; opacity: .07; background-image: radial-gradient(circle at 1px 1px, #0A2F6B 2px, transparent 2.5px); background-size: 46px 46px; }
+  .rozet { position: absolute; left: 30px; top: 22px; width: 250px; height: 232px; z-index: 3; }
+  .rozet span { position: absolute; left: 0; right: 0; top: 90px; text-align: center; transform: rotate(-10deg);
+    font-family: 'League Gothic', sans-serif; font-size: 50px; line-height: 1; letter-spacing: .03em; color: #fff; }
+  h1 { position: absolute; left: 300px; top: 70px; width: 720px; font-family: var(--baslik); font-weight: 800; font-size: 70px; line-height: 1.02; letter-spacing: -.03em; color: #0A2F6B; }
+  h1 em { font-style: normal; color: #F97316; }
+  .bilet { position: absolute; left: 60px; top: 330px; width: 960px; height: 560px; filter: drop-shadow(0 26px 30px rgba(10,47,107,.28)); }
+  .el { position: absolute; left: 70px; top: 930px; font-family: var(--el); font-weight: 700; font-size: 72px; color: #0A2F6B; transform: rotate(-2deg); }
+  svg.firca { position: absolute; left: 62px; top: 1016px; width: 460px; height: 50px; }
+  .cagri { position: absolute; left: 0; top: 1124px; width: 1080px; height: 98px; background: #0A2F6B;
+    display: flex; align-items: center; padding-left: 64px; font-family: var(--baslik); font-weight: 700; font-size: 31px; line-height: 1.2; color: #fff; }
+  .cagri b { color: #F97316; margin-right: 12px; }
+</style>
+</head>
+<body>
+<div class="desen"></div>
+<div class="rozet"><svg viewBox="0 0 280 260" width="250" height="232"><polygon id="yildiz" fill="#E30613"/></svg><span>KAMPANYA</span></div>
+<h1>Isı pompası için<br><em>biletiniz hazır.</em></h1>
+
+<svg class="bilet" viewBox="0 0 960 560">
+  <defs>
+    <mask id="delik">
+      <rect width="960" height="560" fill="#fff"/>
+      <circle cx="660" cy="0" r="34" fill="#000"/><circle cx="660" cy="560" r="34" fill="#000"/>
+      <circle cx="0" cy="280" r="26" fill="#000"/><circle cx="960" cy="280" r="26" fill="#000"/>
+    </mask>
+    <linearGradient id="gUnite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2E8F0"/></linearGradient>
+  </defs>
+  <g mask="url(#delik)">
+    <rect x="0" y="0" width="662" height="560" rx="34" fill="#0A2F6B"/>
+    <rect x="658" y="0" width="302" height="560" rx="34" fill="#F97316"/>
+    <rect x="640" y="0" width="40" height="560" fill="#0A2F6B"/><rect x="660" y="0" width="20" height="560" fill="#F97316"/>
+  </g>
+  <!-- delikli ayırma çizgisi -->
+  <path d="M660 46 V514" stroke="#F8FAFC" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
+  <!-- bilet üst yazı -->
+  <text x="56" y="84" font-family="JetBrains Mono" font-weight="500" font-size="24" letter-spacing="3" fill="#93C5FD">ÇIKIŞ BİLETİ · KIŞ 2026</text>
+  <text x="54" y="208" font-family="League Gothic" font-size="148" letter-spacing="2" fill="#FFFFFF">ISI POMPASI</text>
+  <!-- dış ünite (markasız) -->
+  <g transform="translate(70 262)">
+    <rect x="0" y="0" width="330" height="220" rx="18" fill="url(#gUnite)"/>
+    <circle cx="112" cy="110" r="84" fill="#CBD5E1"/><circle cx="112" cy="110" r="72" fill="#94A3B8"/>
+    <g fill="#E2E8F0">
+      <path d="M112 110 C92 70 112 46 132 52 C128 76 122 92 112 110Z"/>
+      <path d="M112 110 C152 90 176 110 170 130 C146 126 130 120 112 110Z" />
+      <path d="M112 110 C132 150 112 174 92 168 C96 144 102 128 112 110Z"/>
+      <path d="M112 110 C72 130 48 110 54 90 C78 94 94 100 112 110Z"/>
+    </g>
+    <circle cx="112" cy="110" r="14" fill="#475569"/>
+    <g stroke="#94A3B8" stroke-width="6" stroke-linecap="round"><path d="M226 50 H300 M226 78 H300 M226 106 H300 M226 134 H300 M226 162 H300"/></g>
+    <rect x="30" y="220" width="40" height="14" rx="4" fill="#CBD5E1"/><rect x="260" y="220" width="40" height="14" rx="4" fill="#CBD5E1"/>
+  </g>
+  <!-- hava akışı okları -->
+  <g fill="none" stroke="#F97316" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M440 330 C480 310 520 350 560 330"/><path d="M548 318 L562 330 L546 340"/>
+    <path d="M440 400 C480 380 520 420 560 400"/><path d="M548 388 L562 400 L546 410"/>
+  </g>
+  <text x="430" y="462" font-family="Caveat" font-weight="700" font-size="42" fill="#FFFFFF">havadaki ısıyı</text><text x="430" y="504" font-family="Caveat" font-weight="700" font-size="42" fill="#FFFFFF">taşır</text>
+  <!-- koçan -->
+  <text x="810" y="96" font-family="JetBrains Mono" font-weight="500" font-size="22" letter-spacing="3" fill="#7C2D12" text-anchor="middle">KOÇAN</text>
+  <g transform="translate(810 300) rotate(-90)">
+    <text x="0" y="-12" font-family="League Gothic" font-size="112" letter-spacing="2" fill="#FFFFFF" text-anchor="middle">SENETLİ</text>
+    <text x="0" y="92" font-family="League Gothic" font-size="112" letter-spacing="2" fill="#0A2F6B" text-anchor="middle">SATIŞ</text>
+  </g>
+</svg>
+
+<div class="el">+15 yıllık tecrübe</div>
+<svg class="firca" viewBox="0 0 560 60"><path d="M6 34 C120 18 300 14 552 22 C556 24 556 30 550 32 C360 34 200 40 30 54 C14 55 2 46 6 34 Z" fill="#0A2F6B"/></svg>
+<div class="cagri"><b>›</b><span style="font-size:40px">Ücretsiz keşif için arayın.</span></div>
+
+<div class="marka-serit"><img src="../../marka/isaret-siyah.svg" alt=""><span>eldaş mühendislik</span><div class="iletisim"><em>eldasmuhendislik.com.tr</em><b>0507 670 14 07</b></div></div>
+<script>
+  const cx = 140, cy = 128, R = 112, r = 96, n = 22, p = [];
+  for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, rr = i % 2 ? r : R; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); }
+  document.getElementById('yildiz').setAttribute('points', p.join(' '));
+</script>
+</body>
+</html>
