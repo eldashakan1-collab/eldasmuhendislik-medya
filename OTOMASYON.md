@@ -140,3 +140,7 @@ Her yeni işe başlamadan önce `TZ=Europe/Istanbul date` ile saati kontrol et. 
 - `ayar/sistem.renkler` = {primary, secondary, accent, background, neutral}: her biri en çok 2 hex kod (ilki asıl). Her çalışmanın başında okunur; STRATEJI.md ve `sablon/temel.css`'teki varsayılanlardan önce gelir. Değişmişse yeni tasarımlarda panel değerleri kullanılır ve temel.css değişkenleri güncellenir.
 - `ayar/sistem.logo`: panel varlığı (`/_blob/…`) ya da data URL. Kullanıcının 7 Aralık'ta gönderdiği logo `marka/logo-yuklenen.png` (şeffaf), orijinali `marka/logo-yuklenen-orijinal.jpg`.
 - Performans raporları (panel): hizmet (önce/sonra), aylık (geçen ay ↔ önceki ay), yıllık (bu yıl 1 Ocak'tan bugüne ↔ geçen yılın aynı dönemi). PDF'ler panelde üretilir; Claude ayrıca bir şey yapmaz.
+
+## Kurallar listesi ve Onaylananlar (10 Aralık 2026)
+- Panel Ayarlar → Kurallar: sistemin öğrendikleri panelle birlikte yayımlanan `kurallar.json` dosyasından (OGRENILENLER.md'den üretilir; dosyaya yeni kural eklenince `kurallar.json` yeniden üretilip panelle yayımlanır), kullanıcının eklediği kurallar `ayar/kurallar.liste` belgesinden gelir. Claude her çalışmanın başında `ayar/kurallar`ı da okur ve uyar.
+- İçerikler filtresinde "Onaylananlar" var; "Onayı geri çek" Buffer gönderisini siler (olmazsa taslağa alır), içeriği "bekliyor"a döndürür.

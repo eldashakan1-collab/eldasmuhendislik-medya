@@ -3,9 +3,9 @@
  "saat": "10:00",
  "tur": "POST",
  "baslik": "Tadilatta tesisat ne zaman yenilenir?",
- "durum": "bekliyor",
+ "durum": "onaylandi",
  "seri": "karar-rehberi",
- "aciklama": "Tadilata başlarken herkes boyayı, parkeyi düşünür. Peki tesisat? 🔧\n\nDuvar ve zemin açıkken tesisata bakmak en kolay yoldur; boya bittikten sonra ulaşmak için yeniden kırmak gerekir. Hangi belirtilerde tesisatı konuşmalı, iş hangi sırayla ilerlemeli: 6 karede özetledik, kaydırın 👉\n\nTadilat planlıyorsanız projelendirmeden montaja birlikte planlayalım. Bilgi için: link profilde.\n\n#tadilat #tesisat #eldaşmühendislik #yerdenısıtma #kombi",
+ "aciklama": "Tadilata başlarken herkes boyayı, parkeyi düşünür. Peki tesisat? 🔧\n\nDuvar ve zemin açıkken tesisata bakmak en kolay yoldur; boya bittikten sonra ulaşmak için yeniden kırmak gerekir. Hangi belirtilerde tesisatı konuşmalı, iş hangi sırayla ilerlemeli: 6 karede özetledik, kaydırın 👉\n\nTadilat planlıyorsanız projelendirmeden montaja birlikte planlayalım. Ücretsiz keşif ve bilgi için: link profilde ya da 0507 670 14 07'yi arayın. 📞\n\n#tadilat #tesisat #eldaşmühendislik #yerdenısıtma #kombi",
  "medya": [
   {
    "alt": "Kapak: röntgen filmi gibi lacivert zemin. \"Tadilat başlıyor. Ya tesisat?\" Duvarın içinden geçen parlak turuncu ve mavi borular, petek; bir noktada \"burası görünmez\" notu.",
@@ -38,9 +38,9 @@
    "tip": "image"
   },
   {
-   "alt": "\"Tadilata başlamadan tesisatı birlikte planlayalım.\" +15 yıl tecrübe, 1000+ mutlu müşteri, 10+ marka ve ürün kutuları; \"Bilgi için: link profilde\".",
-   "id": "7207d8e02fde231df30aa1d5e66cf4d5",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-25-tadilatta-tesisat-6.png",
+   "alt": "\"Tadilata başlamadan tesisatı birlikte planlayalım.\" +15 yıl tecrübe, 1000+ mutlu müşteri, 10+ marka ve ürün kutuları; \"Ücretsiz keşif ve bilgi için: link profilde ya da 0507 670 14 07'yi arayın\".",
+   "id": "66881606ffd24fea309f1bb8a9eeecff",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-25-tadilatta-tesisat-6-r2.png",
    "tip": "image"
   }
  ],
