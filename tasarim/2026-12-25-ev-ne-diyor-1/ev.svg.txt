@@ -1,0 +1,13 @@
+<g>
+  <path d="M60 300 L330 70 L600 300 Z" fill="#0A2F6B"/>
+  <rect x="470" y="96" width="56" height="130" rx="6" fill="#0A2F6B"/>
+  <rect x="100" y="290" width="460" height="400" rx="18" fill="#0A2F6B"/>
+  <!-- pencere gözler -->
+  <rect x="150" y="350" width="140" height="130" rx="22" fill="#F8FAFC"/><rect x="370" y="350" width="140" height="130" rx="22" fill="#F8FAFC"/>
+  <circle cx="232" cy="425" r="30" fill="#0A2F6B"/><circle cx="452" cy="425" r="30" fill="#0A2F6B"/>
+  <circle cx="242" cy="414" r="10" fill="#fff"/><circle cx="462" cy="414" r="10" fill="#fff"/>
+  <path d="M150 340 Q220 318 290 336 M370 336 Q440 318 510 340" stroke="#F97316" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- kapı ağız -->
+  <rect x="280" y="540" width="100" height="150" rx="50" fill="#F97316"/>
+  <circle cx="358" cy="620" r="8" fill="#0A2F6B"/>
+</g>

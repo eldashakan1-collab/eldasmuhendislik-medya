@@ -1,13 +1,98 @@
 [
- {"id":"duvarin-arkasi","baslik":"Duvarın Arkası","akis":"reels","haftalik":0.5,"aktif":true,"olusturma":"2026-12-05T20:45:00Z"},
- {"id":"s-mxavzczmwnsq","baslik":"Hikaye format","akis":"reels","haftalik":2,"aktif":true,"olusturma":"2026-12-05T20:50:06Z"},
- {"id":"s-mxaw1nu0e4gh","baslik":"Teknik","akis":"reels","haftalik":0.5,"aktif":true,"olusturma":"2026-12-05T20:51:54Z"},
- {"id":"s-mxd49yw055f1","baslik":"Reklam ısı pompası","akis":"reels","haftalik":0.25,"aktif":true,"olusturma":"2026-12-07T10:17:51Z","kampanya":true},
- {"id":"kampanya","baslik":"Kampanya","akis":"gonderi","haftalik":0.5,"aktif":true,"olusturma":"2026-12-06T20:15:00Z","tur":"gonderi","kampanya":true},
- {"id":"karar-rehberi","baslik":"Karar Rehberi","akis":"gonderi","haftalik":1,"aktif":true,"olusturma":"2026-12-05T21:30:00Z","tur":"karusel"},
- {"id":"g-mxcvs2z77crx","baslik":"Kampnaya","akis":"gonderi","haftalik":0.5,"aktif":true,"olusturma":"2026-12-07T06:19:59Z","tur":"hepsi","kampanya":true},
- {"id":"g-mxd3otql8qha","baslik":"Isı pompası","akis":"gonderi","haftalik":0.5,"aktif":true,"olusturma":"2026-12-07T10:01:24Z","tur":"hepsi","kampanya":true},
- {"id":"belirti-neden","baslik":"Belirti → Neden","akis":"story","haftalik":0.25,"aktif":true,"olusturma":"2026-12-05T21:30:00Z"},
- {"id":"y-mxd7sih0dbkh","baslik":"Ev Ne Diyor?","akis":"story","haftalik":0.25,"aktif":true,"olusturma":"2026-12-07T11:56:15Z"},
- {"id":"y-mxd7ttdxap5o","baslik":"Tahmin Et, Sonra Aç","akis":"story","haftalik":2,"aktif":true,"olusturma":"2026-12-07T11:57:15Z"}
+ {
+  "id": "duvarin-arkasi",
+  "baslik": "Duvarın Arkası",
+  "akis": "reels",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-05T20:45:00Z"
+ },
+ {
+  "id": "s-mxavzczmwnsq",
+  "baslik": "Hikaye format",
+  "akis": "reels",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-05T20:50:06Z"
+ },
+ {
+  "id": "s-mxaw1nu0e4gh",
+  "baslik": "Teknik",
+  "akis": "reels",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-05T20:51:54Z"
+ },
+ {
+  "id": "s-mxd49yw055f1",
+  "baslik": "Reklam ısı pompası",
+  "akis": "reels",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-07T10:17:51Z",
+  "kampanya": true
+ },
+ {
+  "id": "kampanya",
+  "baslik": "Kampanya",
+  "akis": "gonderi",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-06T20:15:00Z",
+  "tur": "gonderi",
+  "kampanya": true
+ },
+ {
+  "id": "karar-rehberi",
+  "baslik": "Karar Rehberi",
+  "akis": "gonderi",
+  "haftalik": 1,
+  "aktif": true,
+  "olusturma": "2026-12-05T21:30:00Z",
+  "tur": "karusel"
+ },
+ {
+  "id": "g-mxcvs2z77crx",
+  "baslik": "Kampnaya",
+  "akis": "gonderi",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-07T06:19:59Z",
+  "tur": "hepsi",
+  "kampanya": true
+ },
+ {
+  "id": "g-mxd3otql8qha",
+  "baslik": "Isı pompası",
+  "akis": "gonderi",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-07T10:01:24Z",
+  "tur": "hepsi",
+  "kampanya": true
+ },
+ {
+  "id": "belirti-neden",
+  "baslik": "Belirti → Neden",
+  "akis": "story",
+  "haftalik": 0.25,
+  "aktif": true,
+  "olusturma": "2026-12-05T21:30:00Z"
+ },
+ {
+  "id": "y-mxd7sih0dbkh",
+  "baslik": "Ev Ne Diyor?",
+  "akis": "story",
+  "haftalik": 0.25,
+  "aktif": true,
+  "olusturma": "2026-12-07T11:56:15Z"
+ },
+ {
+  "id": "y-mxd7ttdxap5o",
+  "baslik": "Tahmin Et, Sonra Aç",
+  "akis": "story",
+  "haftalik": 2,
+  "aktif": true,
+  "olusturma": "2026-12-07T11:57:15Z"
+ }
 ]

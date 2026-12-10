@@ -1,0 +1,25 @@
+/* Karar Rehberi · görsel dil 11: röntgen filmi (lacivert film, açık mavi parlak çizgiler, beyaz yazı, turuncu vurgu).
+   Metafor: röntgen / iskelet = duvarın içindeki tesisat (STRATEJI.md metafor kütüphanesi). 1080×1350, alt 112 px marka şeridi. */
+body { background: #0A2F6B; color: #fff; }
+.film { position: absolute; left: 36px; top: 36px; right: 36px; bottom: 148px; border-radius: 26px;
+  background: radial-gradient(120% 90% at 50% 40%, #12407F 0%, #0A2F6B 55%, #061D45 100%); box-shadow: inset 0 0 0 2px rgba(191,227,255,.18); overflow: hidden; }
+.film::after { content: ''; position: absolute; inset: 0; opacity: .06; background-image: radial-gradient(circle at 1px 1px, #fff 1.5px, transparent 2px); background-size: 40px 40px; }
+.ust { position: absolute; left: 84px; right: 84px; top: 74px; display: flex; justify-content: space-between; font-size: 21px; color: #93C5FD; z-index: 2; }
+h1, h2 { position: absolute; left: 84px; width: 900px; z-index: 2; }
+h1 { top: 130px; font-size: 96px; }
+h2 { top: 130px; font-size: 66px; letter-spacing: -.02em; }
+h1 em, h2 em { font-style: normal; color: #F97316; }
+.yazi { position: absolute; left: 84px; width: 900px; font-size: 38px; line-height: 1.35; color: #DBEAFE; z-index: 2; }
+ul.maddeler { position: absolute; left: 84px; width: 900px; list-style: none; display: grid; gap: 30px; z-index: 2; }
+ul.maddeler li { position: relative; padding-left: 62px; font-size: 42px; line-height: 1.28; color: #EFF6FF; font-weight: 500; }
+ul.maddeler li::before { content: ''; position: absolute; left: 6px; top: 12px; width: 26px; height: 26px; border-radius: 50%; border: 5px solid #F97316; }
+ol.sira { position: absolute; left: 84px; width: 900px; list-style: none; display: grid; gap: 18px; counter-reset: s; z-index: 2; }
+ol.sira li { counter-increment: s; display: flex; align-items: center; gap: 28px; padding: 22px 28px; border-radius: 22px; background: rgba(191,227,255,.08); border: 2px solid rgba(191,227,255,.22);
+  font-family: var(--baslik); font-weight: 700; font-size: 44px; letter-spacing: -.01em; }
+ol.sira li::before { content: counter(s); flex: none; width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; background: #F97316; color: #fff; font-size: 40px; font-weight: 800; }
+ol.sira li small { display: block; font-family: var(--govde); font-weight: 500; font-size: 28px; color: #BFDBFE; letter-spacing: 0; margin-top: 4px; }
+svg.rontgen { position: absolute; z-index: 1; overflow: visible; }
+.ilerleme { position: absolute; left: 84px; right: 84px; bottom: 182px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; z-index: 2; }
+.ilerleme i { height: 6px; border-radius: 3px; background: rgba(191,227,255,.22); }
+.ilerleme i.on { background: #F97316; }
+.kaydir { position: absolute; right: 84px; bottom: 206px; font-family: var(--el); font-weight: 700; font-size: 46px; color: #F97316; z-index: 2; }
