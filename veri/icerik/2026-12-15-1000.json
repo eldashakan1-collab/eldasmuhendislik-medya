@@ -4,16 +4,16 @@
  "saat": "10:00",
  "tur": "POST",
  "baslik": "Kampanya: Ücretsiz keşif",
- "durum": "revize",
+ "durum": "bekliyor",
  "seri": "kampanya",
  "aciklama": "Kombiniz bu kışı çıkarır mı? Emin değilseniz ücretsiz keşifle bakalım. 🔍\n\nUstamız evinize gelir; kombinizi ve tesisatınızı yerinde inceler, ihtiyacınızı birlikte netleştiririz.\n\n✔️ Ücretsiz keşif\n✔️ Karta 12 taksit\n✔️ Senetli satış\n✔️ 1 günde iş teslimi\n(Taksit ve senet koşulları için bize sorun.)\n\nDoğalgaz tesisatı, kombi, yerden ısıtma, klima ve ısı pompasında +15 yıllık tecrübeyle projelendirmeden montaja yanınızdayız.\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#eldaşmühendislik #kombi #doğalgaztesisatı #kombideğişimi #ısıpompası",
  "medya": [
   {
-   "alt": "Kampanya görseli (Canva): kırmızı tırtıklı KAMPANYA rozeti, büyük mavi \"ÜCRETSİZ KEŞİF\", el yazısıyla \"+15 yıllık tecrübe\"; onay işaretleriyle \"Karta 12 taksit\", \"Senetli satış\", \"1 günde iş teslimi\"; mavi bantta \"Keşif ve bilgi için: link profilde\". Sağda mavi zemin önünde beyaz duvar tipi kombi (yapay zekâ görseli). Altta eldaş mühendislik logosu, web adresi ve 0507 670 14 07.",
-   "id": "8d9e4fee705f2eef7425a13706a4da12",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-15-kampanya-canva-r2.png",
+   "alt": "Kampanya görseli (Canva): kırmızı tırtıklı KAMPANYA rozeti, büyük mavi \"ÜCRETSİZ KEŞİF\", el yazısıyla \"+15 yıllık tecrübe\"; onay işaretleriyle \"Karta 12 taksit\", \"Senetli satış\", \"1 günde iş teslimi\". Sağda mavi zemin önünde, arka planı kaldırılmış, sola bakan Baymak Duotec Plus kombi (üretici ürün fotoğrafı). Mavi bantta \"Ücretsiz keşif için arayın.\" Altta eldaş mühendislik logosu, web adresi ve 0507 670 14 07.",
+   "id": "d32e98614ecc4367665b8f4fd387ef7a",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-15-kampanya-canva-r3.png",
    "tip": "image"
   }
  ],
- "yapayZeka": true
+ "yapayZeka": false
 }
