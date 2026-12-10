@@ -262,3 +262,7 @@ Nasıl çalışır:
 52. Panelde Kurallar listesi ve Onaylananlar (10.12)
 - Kullanıcının sözü: "Ayarlar kısmına öğrendiklerim kısmı olsun … madde madde görebileyim, ekleme yapabileyim, ismini kurallar olarak değiştir" · "Onaylananlar kısmı olsun, geri çekebileyim onayları ordan"
 - Kural: Ayarlar → Kurallar bölümü `ayar/kurallar.liste` belgesini gösterir: sistemin öğrendikleri (bu dosyadaki maddeler, `kaynak: "sistem"`) ve kullanıcının eklediği kurallar (`kaynak: "kullanici"`). Claude her çalışmada bu listeyi okur; kullanıcının eklediği kurallar bu dosyadakilerle aynı ağırlıktadır, çelişirse kullanıcınınki geçerlidir. Bu dosyaya yeni kural eklenince listeye de eklenir. İçerikler filtresinde "Onaylananlar" var; her onaylı kartta "Onayı geri çek" (iki dokunuş) Buffer gönderisini siler ve içeriği "bekliyor"a döndürür.
+
+53. Ürün fotoğrafı: arka plansız, sıkı kırpılmış, metne dönük (10.12)
+- Kullanıcının sözü: "kombinin arka planı beyaz olmasın kırp sıfırla, kombinin yönü sağa doğru bakıyor sola doğru baksın, kırpmayı yaparsan biraz daha büyüt"
+- Kural: Ürün fotoğrafı beyaz kart ya da beyaz zeminle konmaz; arka planı silinir (Canva ücretli olduğu için bu ortamda yapılır), ürünün kenarına sıfır kırpılır ve boşalan yer büyütmeye kullanılır. Ürün tasarımdaki metne doğru bakar. Ayna çevirmede ürün üstündeki logo ve ekran yazısı ters kalmaz, düz hâliyle geri konur.

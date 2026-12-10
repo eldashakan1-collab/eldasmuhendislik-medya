@@ -310,5 +310,11 @@
   "metin": "Ayarlar → Kurallar bölümü `ayar/kurallar.liste` belgesini gösterir: sistemin öğrendikleri (bu dosyadaki maddeler, `kaynak: \"sistem\"`) ve kullanıcının eklediği kurallar (`kaynak: \"kullanici\"`). Claude her çalışmada bu listeyi okur; kullanıcının eklediği kurallar bu dosyadakilerle aynı ağırlıktadır, çelişirse kullanıcınınki geçerlidir. Bu dosyaya yeni kural eklenince listeye de eklenir. İçerikler filtresinde \"Onaylananlar\" var; her onaylı kartta \"Onayı geri çek\" (iki dokunuş) Buffer gönderisini siler ve içeriği \"bekliyor\"a döndürür.",
   "kaynak": "sistem",
   "tarih": "2026-12-10"
+ },
+ {
+  "baslik": "53. Ürün fotoğrafı: arka plansız, sıkı kırpılmış, metne dönük (10.12)",
+  "metin": "Ürün fotoğrafı beyaz kart ya da beyaz zeminle konmaz; arka planı silinir, ürünün kenarına sıfır kırpılır ve boşalan yer büyütmeye kullanılır. Ürün tasarımdaki metne doğru bakar. Ayna çevirmede ürün üstündeki logo ve ekran yazısı ters kalmaz, düz hâliyle geri konur.",
+  "kaynak": "sistem",
+  "tarih": "2026-12-10"
  }
 ]
