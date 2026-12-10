@@ -253,3 +253,11 @@ Nasıl çalışır:
 50. Markalı kombi: üreticinin kendi ürün fotoğrafı (10.12)
 - Kullanıcının revizesi (15 Ara kampanya): "Kombiye marka koy". Kampanya havuzunda: "baymak, Demirdöküm, vailant, Eca ve Viesman görsellerini kullanabilirsin satışını yapıyoruz".
 - Kural: Markalı ürün gerekiyorsa üreticinin kendi sitesindeki gerçek ürün fotoğrafı Canva'ya URL ile yüklenir (upload-asset-from-url) ve tasarıma konur; yapay zekâyla logolu ürün üretilmez. Fotoğrafın beyaz zemini için beyaz kart kullanılır (Canva arka plan silme ücretli plan istiyor). Yanında "Satışını yaptığımız markalar" satırı yazılabilir. Canva'nın dışa aktarması bu ortama indirilemediği için PNG'yi kullanıcıdan istenir; o gelene kadar içerik "revize" durumunda kalır ve notta yazar.
+
+51. Çağrı: link profilde ya da arayın; "ücretsiz keşif" (10.12)
+- Kullanıcının sözü: "Keşif ve bilgi için link profilde ya da arayınız olsun; ayrıca keşif yerine ücretsiz keşif yaz; onaylananlar dahil, link profilde olan yerleri aramaya yönlendir"
+- Kural: Çağrı her yerde (açıklama ve görseldeki bant) "Ücretsiz keşif ve bilgi için: link profilde ya da 0507 670 14 07'yi arayın." olur. "Keşif" tek başına yazılmaz, "ücretsiz keşif" yazılır. Yalnızca "link profilde" diyen eski çağrılar bu cümleye çevrilir. Onaylı ama yayınlanmamış içerikte değişiklik panele yazılır; Buffer'daki eski sürüm için kullanıcı "Onaylananlar"dan onayı geri çekip yeniden onaylar.
+
+52. Panelde Kurallar listesi ve Onaylananlar (10.12)
+- Kullanıcının sözü: "Ayarlar kısmına öğrendiklerim kısmı olsun … madde madde görebileyim, ekleme yapabileyim, ismini kurallar olarak değiştir" · "Onaylananlar kısmı olsun, geri çekebileyim onayları ordan"
+- Kural: Ayarlar → Kurallar bölümü `ayar/kurallar.liste` belgesini gösterir: sistemin öğrendikleri (bu dosyadaki maddeler, `kaynak: "sistem"`) ve kullanıcının eklediği kurallar (`kaynak: "kullanici"`). Claude her çalışmada bu listeyi okur; kullanıcının eklediği kurallar bu dosyadakilerle aynı ağırlıktadır, çelişirse kullanıcınınki geçerlidir. Bu dosyaya yeni kural eklenince listeye de eklenir. İçerikler filtresinde "Onaylananlar" var; her onaylı kartta "Onayı geri çek" (iki dokunuş) Buffer gönderisini siler ve içeriği "bekliyor"a döndürür.

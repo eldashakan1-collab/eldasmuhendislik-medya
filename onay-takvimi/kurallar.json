@@ -1,0 +1,314 @@
+[
+{
+"baslik": "1. Kampanya örnekleri iddia değildir",
+"metin": "Kampanya, taksit, garanti, indirim gibi bilgiler YALNIZCA onay takvimindeki \"Kampanya bilgileri\" panelinden (`kampanya` koleksiyonu, `aktif: true`, tarih aralığı yayın gününü kapsıyor) alınır ve kelimesi kelimesine kullanılır. Mesajdaki \"12 taksit\" ve \"10 yıl işçilik garantisi\" yalnızca örnektir; panelde yazmıyorsa kullanılmaz.",
+"kaynak": "sistem",
+"tarih": "2026-12-05"
+},
+{
+"baslik": "2. Reels serileri kullanıcının panelinden de gelir",
+"metin": "Her pencerede `reels_seri` koleksiyonu okunur. `durum: \"yeni\"` ya da `\"guncellendi\"` olan (ve `aktif: false` olmayan) her kayıt reels/BOLUMLER.md'ye seri olarak işlenir, döngüye eklenir; kayıt `durum: \"islendi\"` ve `claude_notu` ile güncellenir. Kullanıcı serileri döngüde önceliklidir.",
+"kaynak": "sistem",
+"tarih": "2026-12-05"
+},
+{
+"baslik": "3. Yayın aracı Metricool değil Buffer",
+"metin": "Eldaş içerikleri onaydan sonra Buffer'a gider (organizasyon `601afc83b22b7749ceb7dedb`, Instagram kanalı @eldasmuhendislikk). Metricool yalnızca Nöbetik içindir; Eldaş için Metricool aracı çağrılmaz. Buffer ücretsiz planında aynı anda 10 zamanlanmış gönderi sınırı olduğundan bu sınıra yaklaşınca kullanıcıya hatırlat.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "4. Onay almayan hiçbir şey paylaşılmaz",
+"metin": "Claude hiçbir koşulda Buffer'a (ya da Metricool'a) gönderi açmaz, zamanlamaz, taslak bile koymaz; test için de göndermez. Yayına giden tek yol, onay takvimindeki \"Onayla\" düğmesine iki kez dokunulmasıdır. Revize istenen içerik Buffer'da taslağa alınır. Pencerelerde yalnızca okuma (get_post, list_posts, list_channels) yapılır.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "5. Gönderi serileri de kullanıcının panelinden gelir",
+"metin": "Her pencerede `gonderi_seri` koleksiyonu okunur; yeni/güncellenen kayıtlar STRATEJI.md \"Gönderi serileri\" bölümüne işlenir, `tur` alanına göre Salı/Perşembe/Cuma slotlarına dağıtılır ve kayıt `islendi` + `claude_notu` ile güncellenir. Kullanıcı serileri Claude'un serilerinden önce gelir.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "6. Reels haftada 2",
+"metin": "Her hafta iki Reels üretilir: **Çarşamba 19:00** (belge `YYYY-MM-DD-1900`) ve **Cumartesi 10:00** (`YYYY-MM-DD-1000`). Gün ve saat kullanıcı söylemediği için Claude'un seçimidir (Reels'ler 3–4 gün arayla, iki farklı saat); kullanıcı değiştirirse bu madde güncellenir. İkisi de seslendirmeli, ~30 sn, düz vektör animasyon. Aynı haftanın iki Reels'i farklı seriden ve farklı Reels görsel dilinden olur; art arda iki bölüm aynı seriden gelmez. Haftalık Buffer gönderisi 6'ya çıktı (Story'nin iki karesi ayrı sayılır): ücretsiz plandaki 10 zamanlanmış gönderi sınırı yaklaşık 1,5 haftalık onaya denk gelir; sınıra yaklaşınca kullanıcıya hatırlat.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "7. Her serinin haftalık sayısı panelden seçilir",
+"metin": "Haftalık plan sabit ritimden değil, takvimin seri panellerindeki açık serilerin `haftalik` değerlerinden çıkar (0.5 = 2 haftada 1, 1–7). Gün ve saatler OTOMASYON.md \"Haftalık plan\" slot tablosundan. Claude sıklığı ve aktifliği asla kendisi değiştirmez. Sıklık düşerse plan dışı kalan, yarından sonraki `bekliyor` içerikler takvimden çıkarılır ve raporlanır; onaylı ya da yayınlanmış içeriğe dokunulmaz. Toplam Buffer gönderisi 10 sınırına yaklaşınca kullanıcıya hatırlatılır.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "8. Kampanya bilgileriyle ayrı bir seri: yalnızca kampanya içeriği",
+"metin": "Kampanya sekmesindeki geçerli cümleler YALNIZCA \"Kampanya\" serisinde, kelimesi kelimesine kullanılır (STRATEJI.md \"Kampanya serisi\"); diğer seriler öğretici kalır. Seri iki panelde de kart olarak durur (gönderi: haftada 1 tek görsel, açık; Reels: kapalı). Geçerli kampanya yoksa seri o hafta üretilmez. Yazım hatası şüphesi olan madde (\"%10 A varan indirim\") kullanıcı yanıtlayana kadar kullanılmaz.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "9. Higgsfield'den destek alınır (hak varsa)",
+"metin": "Her içerikte higgsfield.ai bağlıysa ve kredi varsa sahne/arka plan görseli, mekân/ürün görüntüsü ya da Reels video plakası için kullanılır (STRATEJI.md \"Higgsfield desteği\"). Yazı, logo, rakam ve kampanya cümlesi HTML katmanında eklenir. Yapay zekâ görseli kullanılan içerikte takvim belgesine `yapayZeka: true` yazılır (Instagram'da etiketlenir); görüntü gerçek Eldaş projesi gibi sunulmaz. 6 Aralık'ta bağlantı oturum istedi; kullanıcı giriş yapana kadar Higgsfield'siz üretilir.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "10. Reels, kullanıcının gönderdiği fotoğraftaki tarzda olur",
+"metin": "Reels'in görsel tarzı kullanıcının referansından alınır (reels/BOLUMLER.md \"Reels tarzı\" ve \"Sabitler\"): krem kâğıt zemin, üstte küçük marka hapı, lacivert başlık bandı (1. satır beyaz, 2. satır amber), çizgisiz düz vektör çizim çerçeveli kartta, altta renkli hap yazı. Yalnızca görsel değişir; içerik, seslendirme ve süre aynı kalır. Referansın sahibi olan hesabın adı, logosu ve metinleri kullanılmaz.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "11. Reels başlığı bize özgü olur",
+"metin": "Reels başlığında referanstaki lacivert bant/amber satır ve üstteki marka hapı kullanılmaz. Bizim başlığımız: siyah dosya sekmeli kart, sekmede mono yazıyla seri adı ve bölüm, Outfit 900 cümle düzeninde iki satır (2. satır sıcaktan soğuğa renk geçişli), kartın içinde \"eldaş mühendislik\" imzası (reels/BOLUMLER.md \"Sabitler\"). Referanstan yalnızca krem zemin, çerçeveli çizim kartı ve alt hap kalır.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "12. Reklam gönderileri Canva'da, gönderilen reklam örnekleri tarzında",
+"metin": "Kampanya (reklam) gönderileri, afiş ve broşürler Canva'da yapılır: mavi-beyaz, büyük sıkışık başlık, el yazısı vurgu, onay ikonlu liste, kırmızı \"KAMPANYA\" rozeti, markasız ürün görseli, altta marka şeridi. Metin yalnızca kampanya maddeleri (aynen) ve marka; fiyat, telefon, adres, başka marka yok. Canva'nın yapay zekâ görseli kullanıldıysa `yapayZeka: true`. Canva PNG'si bu ortamdan indirilemiyor; kullanıcı PNG'yi gönderene ya da ağ izni verilene kadar takvimde aynı içerikli HTML sürüm durur.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "13. Her gönderide altta marka şeridi",
+"metin": "Her gönderi ve karusel karesinin (reklam dahil) en altında beyaz marka şeridi: logo işareti + \"eldaş mühendislik\" + eldasmuhendislik.com.tr (STRATEJI.md \"Marka şeridi\"). Story ve Reels'te yok.",
+"kaynak": "sistem",
+"tarih": "2026-12-06"
+},
+{
+"baslik": "14. Story serileri ayrı sekmede",
+"metin": "Story serileri takvimin \"Story serileri\" sekmesinde (`story_seri` koleksiyonu) tutulur; her pencerede okunur, yeni ya da güncellenen kayıt STRATEJI.md \"Story serileri\" bölümüne işlenir ve STORY slotlarına dağıtılır. Gönderi serileri artık yalnızca tek görsel ve karusel içindir (\"Hepsi\" = tek görsel ya da karusel); eski bir gönderi serisinde `tur: \"story\"` kalmışsa STORY sayılır. Belirti → Neden (pasif) Story sekmesine taşındı.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "15. Takvim sayfası sade",
+"metin": "Takvimde başlık altı açıklama, seri sekmelerindeki tanıtım paragrafları, \"WhatsApp:\" etiketi ve giriş kutularındaki \"Örn: …\" örnekleri yer almaz; sayfaya yeni açıklama metni eklenmez. Ekle düğmeleri küçüktür. WhatsApp çubuğunda iki düğme vardır: **Gönder** (bugünden itibaren bütün içerikler, durumlarıyla) ve **Onaylıları gönder** (onaylanıp yayın sırasına girmiş içerikler).",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "16. Kampanya kutucuğu ve kampanya havuzu",
+"metin": "Reels, Gönderi ve Story seri formlarında ve kartlarında \"Kampanya\" kutucuğu vardır (`kampanya: true`). İşaretli seri kampanya serisidir: yalnızca geçerli kampanya kaydı varken üretilir. Kampanya sekmesindeki bilgiler bir **havuzdur**: her içerikte konuya uygun madde(ler) seçilir, hepsini kullanmak zorunlu değildir; seçilen madde kelimesi kelimesine kullanılır. Kutucuk sonradan değişirse kayıt \"guncellendi\" olur ve seri yeniden işlenir.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "17. Kampanya içeriği: Canva ve reklam ajansı yaklaşımı (yalnızca kampanya içeriğinde)",
+"metin": "Yalnızca kampanya içeriklerinde (Kampanya kutucuğu işaretli seriler ve Kampanya kartları): (1) tasarım **Canva**'da yapılır; indirilemezse aynı konseptle HTML sürümü takvime konur ve Canva bağlantısı nota yazılır. (2) Claude bir reklam ajansının kreatif direktörü, pazarlama stratejisti ve senaryo yazarı gibi çalışır: önce markanın amacı, hedef kitle ve ana mesaj; sonra yaratıcı fikir, reklam senaryosu, slogan, görsel dil, renkler, çekim planı ve müzik; her kararın amacı yazılır. Bu **kreatif brief** takvim belgesinin `not` alanına kısaca eklenir. Slogan iddia taşımaz: doğrulanmış iddialar ve seçilen kampanya maddeleri dışında rakam, garanti, üstünlük ya da müşteri yorumu yok. Öğretici serilerde (Duvarın Arkası, Hikâye, Teknik, Karar Rehberi…) bu iki kural uygulanmaz.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "18. Sıklık seçenekleri: Ayda 1 · 2 haftada 1 · Haftada 1–3",
+"metin": "Seri sıklığı yalnızca Ayda 1 (`haftalik: 0.25`), 2 haftada 1, Haftada 1, 2 ya da 3 olabilir. Ayda 1 seriler ayın haftalarına sırayla yerleşir (OTOMASYON.md \"Haftalık plan\"). Haftada 4 ve üstü seçenek yoktur.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "19. Seri formlarında \"Bul\": Claude seri içeriğini önerir",
+"metin": "Reels, Gönderi ve Story seri formlarında (ve kart düzenlemede) \"Ne anlatsın, nasıl olsun?\" kutusunun altında **Bul** düğmesi vardır. Tıklanınca Claude seri adı, notlar, tür ve Kampanya kutucuğuna göre marka kurallarına uygun (uydurma iddia yok, yalnızca doğrulanmış iddialar, kampanya serisinde havuzdaki maddeler) bir seri açıklaması ve 4–6 bölüm fikri yazar; ad boşsa ad da önerir. Öneri kaydedilmez, yalnızca kutuyu doldurur; kullanıcı Ekle'ye basınca seri \"yeni\" olarak gelir ve çalışma penceresinde normal şekilde işlenir.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "20. Bul'dan sonra düğme \"Yenile\" olur",
+"metin": "Bul ilk öneriyi getirince düğme \"Yenile\" olur. Yenile, kullanıcının ilk yazdığı konuyu koruyarak yepyeni bir seri adı ve içerik önerir ve önceki önerilerden farklı olur. Seri eklenince ya da iki kutu boşaltılınca düğme yeniden \"Bul\" olur.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "21. Bul, 2026'nın sosyal medya stratejisti gibi öneri yapar ve mevcut serilere benzemez",
+"metin": "Bul/Yenile, Reels, Gönderi ve Story panellerindeki bütün mevcut serileri (ad ve açıklama) okur ve onlara benzemeyen bir seri önerir. Bu rolle ve bu 10 kategoriden biçime en uygun olanla çalışır. Öneri şu satırlarla gelir: Kategori, Yaratıcı konsept, Görsel tasarım / video senaryosu, İlk 3 saniye, Kullanılacak metin, Açıklama ve etkileşim çağrısı, Bölüm fikirleri (4–6). Sayfadaki Claude web'de arama yapamadığı için güncel trendler takvimdeki `ayar/trendler` notundan gelir. Claude bu notu her çalışma penceresinde web araştırmasıyla yeniler (ilk not: 7 Aralık 2026). Marka kuralları (yalnızca doğrulanmış iddialar, rakip kötüleme yok, güvenlik çizgisi) bu rolde de geçerlidir. Kullanıcı bir öneriyi seri olarak eklediğinde Claude o seriyi işlerken de bu yaklaşımı korur: viral potansiyel, ilk 3 saniye ve paylaşılabilirlik.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "22. Tecrübe \"+10 yıllık tecrübe\" diye yazılır",
+"metin": "Tecrübe iddiası her içerikte (görsel, açıklama, alt metin, Bul önerileri) \"+10 yıllık tecrübe\" olarak yazılır; görseldeki istatistik kutusunda \"+10 yıl\". \"Yaklaşık 20 yıllık tecrübe\" artık kullanılmaz. 7 Aralık'ta 8 Ara (görsel r4 + metin), 11 Ara (6. kare r4) ve 15 Ara kampanya (görsel r2 + metin) güncellendi; Canva'daki 15 Ara sürümü kullanıcının onayını bekliyor.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "23. WhatsApp çubuğu: \"Gönder\" ve \"Onaysızları gönder\"",
+"metin": "İkinci düğme bugünden itibaren onaylanmamış (bekliyor + revize) içerikleri gönderir. Müşteri onay sayfası varken mesaj kısa liste ve sayfanın tek bağlantısıdır; çubuğun sonunda \"Müşteri sayfası ↗\" bağlantısı durur.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "24. Müşteri onay sayfası: tek bağlantı, Onaylıyorum ve Revize iste",
+"metin": "Onay bekleyen bütün içerikler tek sayfada (https://claude.ai/artifact/UMrfC6VY1jY5GzEkP8q95k) Instagram'daki gibi görünür. Her içeriğin altında **Onaylıyorum** ve **Revize iste** vardır; Revize iste'de karusel ve Story için görsel numarası seçilir, \"Ne değişsin?\" yazılır ve \"Şu görsel revize edilsin: …\" mesajı WhatsApp'ta hazır açılır (tarih, tür, başlık, görsel numarası, not ve \"Kod: <içerik kimliği>\"). (Onaylıyorum ve \"Hepsini onaylıyorum\" düğmeleri 7 Aralık'ta kaldırıldı, bkz. 25.) Müşterinin onayı yayın değildir: yayına giden her şey yine kullanıcının takvimdeki Onayla'sından geçer. Sayfayı Claude her yeni içerik ve revizeden sonra yeniler (OTOMASYON.md adım 9). Herkese açık paylaşımı kullanıcı açar.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "25. Müşteri sayfasında yalnızca \"Revize iste\" var",
+"metin": "Müşteri onay sayfasında \"Onaylıyorum\" ve \"Hepsini onaylıyorum\" düğmeleri yoktur; her içeriğin altında yalnızca tam genişlikte **Revize iste** durur. Sayfanın giriş satırı ve takvimden giden \"Onaysızları gönder\" mesajı da yalnızca revize düğmesinden söz eder. Onay kararını kullanıcı kendisi takvimdeki Onayla ile verir.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "26. Canva PNG'si gelince: 4:5, doğrulanmış iddialara göre düzeltme, yapay zekâ etiketi",
+"metin": "Kullanıcının Canva'dan indirip gönderdiği PNG takvimdeki HTML sürümün yerine konur: 1080×1440 ise kesilmeden 1080×1350'ye getirilir (yanlara 34 px kenar uzatma). Görselde güncel kurallara uymayan yazı varsa (ör. \"yaklaşık 20 yıllık tecrübe\") görsel üzerinde aynı tarzla düzeltilir ve kullanıcıya söylenir. Canva'nın yapay zekâ aracıyla yapılan tasarımlarda `yapayZeka: true` (Instagram'da \"Yapay zekâ bilgisi\" etiketi). Müşteri sayfası da yenilenir.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "27. Bilgisayara geçince ağ ayarını hatırlat",
+"metin": "Kullanıcı bilgisayardan ilk yazdığında Claude ilk iş \"Bunu yapacaktık\" diye ağ ayarını (claude.ai → Ayarlar → Yetenekler → \"Allow network egress\"; alan adı eklenebiliyorsa export-download.canva.com) hatırlatır. Takvim de bilgisayarda açılınca aynı hatırlatmayı \"Yaptım\" düğmesiyle gösterir; yapılınca hatırlatma kalkar.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "28. Kampanya sekmesinde kampanya serileri ve içerikleri",
+"metin": "Kampanya bilgileri sekmesinde kampanya cümlelerinin altında \"Kampanya serileri\" bölümü vardır: Reels, Gönderi ve Story panellerindeki kampanya serileri (Kampanya kartları ve \"Kampanya\" kutucuğu işaretli seriler) durum ve sıklıklarıyla listelenir; her serinin altında o seriye ait hazırlanan içerikler (küçük görsel, tarih, tür, başlık, durum) durur, dokununca İçerikler sekmesinde o içeriğe gider. Bunun için Claude her kampanya içeriğinin `seri` alanına serinin kimliğini yazar (Kampanya kartı için \"kampanya\").",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "29. İçerikte \"Bölüm 1\" gibi devamlılık yazılmaz",
+"metin": "Başlıkta, açıklamada, videodaki başlık kartında ve kapakta \"Bölüm 1\", \"Seri · Bölüm N\", \"serinin ilk bölümünde\" gibi devamlılık ifadesi olmaz; her içerik kendi başlığıyla tek başına durur (ör. \"Yoğuşmalı mı, yoğuşmasız mı?\"). \"Çizim no 001\" gibi sıra numaraları da yazılmaz (karusel kare sayacı \"01 / 06\" serbest). Videodaki sekmede yalnızca seri adı (ör. \"TEKNİK\") kalabilir. Seri bağlantısı takvimde \"Seri:\" satırında görünür.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "30. Takvimde seri adı ve iki satırlık açıklama",
+"metin": "İçerik kartındaki \"Son işlem\" satırının sonunda \"· Seri: <seri adı>\" yazar (her içeriğin `seri` alanı dolu olmalı). İçerik açıklamaları, seri açıklamaları ve Claude'un notları iki satır görünür; metne ya da \"Devamı\"na dokununca açılır.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "31. Takvim düzeni (7 Aralık 2026, öğleden sonra)",
+"metin": "Seri kartında \"Haftada kaç bölüm/paylaşım?\" yazısı yok; sıklık seçicisi Düzenle · Pasif yap · Sil ile aynı satırda, küçük düğmeler olarak (4'ü yan yana). İçerik kartında düğmeler tek satırda: Onayla · Revize iste · Gönder. Filtrede \"Yaklaşanlar\" yok; açılışta \"Hepsi\" seçili. WhatsApp çubuğunda yalnızca **Müşteriye gönder**: sayfa açmadan WhatsApp'ı onay bekleyenlerin kısa listesi ve müşteri sayfası bağlantısıyla açar. Sekmeler: İçerikler · Kampanya bilgileri · Reels akış · Gönderi akış · Story akış (akışlar geniş ekranda sağda, telefonda tek satırda). Akış sekmelerinin üstündeki plan özeti sade tablo: Haftalık ortalama gönderi, Reels, Gönderi, Story (gün ve saat yazılmaz; Buffer 10 sınırı aşılırsa uyarı).",
+"kaynak": "sistem",
+"tarih": ""
+},
+{
+"baslik": "32. Takvim düzeni 2 ve \"Özel günler\" sıklığı",
+"metin": "İçerikler'de üst satır: Onay bekleyenler · Hepsi · Gönder (Gönder = müşteriye WhatsApp; \"Güncel\" saati gösterilmez, yalnızca hata olursa görünür). Plan özetinde \"Reels (haftalık)\", \"Gönderi (haftalık)\", \"Story (haftalık)\". Seri ekleme formunda tek satır: Bul · sıklık · Ekle · Kampanya (sıklık yazısı yok). Claude'un notu kutunun içinde düzgün iki satır kesilir. Kampanya sekmesinin giriş yazısı iki satır, dokununca açılır.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "33. Akıllı dağıtım: seriler eşit aralıkla, yeni seri en boş yere",
+"metin": "Plan `araclar/plan.py` ile yapılır: her seri son paylaşımından kendi aralığı (Ayda 1 = 30 gün, 2 haftada 1 = 14, haftada 1 = 7, haftada 2 = 3,5) kadar sonra gelir; yeni seri aynı akıştaki benzer sıklıklı serilerden en uzak güne yerleşir; aynı akışta aynı gün iki içerik olmaz. Takvim her seri kartında son ve sıradaki tarihi gösterir.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "34. Sıklık seçenekleri: 1,5 ayda 1 ve 3 haftada 1",
+"metin": "Sıklık seçenekleri: 1,5 ayda 1 (45 gün) · Ayda 1 (30 gün) · 3 haftada 1 (21 gün) · 2 haftada 1 · Haftada 1 · 2 · 3 · Özel günler. Plan ve akıllı dağıtım bu aralıklarla hesaplanır.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "35. Plan özeti anında güncellenir ve İçerikler'de de görünür",
+"metin": "Sıklık seçilince özet (Haftalık ortalama gönderi, Reels/Gönderi/Story haftalık) kaydı beklemeden yeniden hesaplanır. Hesap: her açık serinin haftalık oranı = 7 / aralık gün (1,5 ayda 1 = 45, Ayda 1 = 30, 3 haftada 1 = 21, 2 haftada 1 = 14 …); haftalık aralık = oranlar toplamının alt ve üst tam sayısı. Aynı özet İçerikler sekmesinin en üstünde de durur.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "36. Firma Yönetim Paneli ve Ayarlar",
+"metin": "Sayfanın adı \"Firma Yönetim Paneli\"; başlığın altında firma adı. Sağ üstteki dişliyle açılan Ayarlar'da firma adı, çalışma günleri ve saatleri (aynı gün çakışma kabul edilmez) ve çalışma notu var. Claude her çalışmanın başında saatleri ve notu okur; notta bilemeyeceği bir koşul varsa (ör. kalan kullanım hakkı) güvenli tarafta kalıp daha az iş yapar ve raporda belirtir.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "37. Ayarlar'da her güne ayrı kurallar; \"Çalışma notu\" → \"Genel kurallar\"",
+"metin": "Ayarlar'daki her çalışma günü satırının altında o güne ait \"Kurallar\" kutusu var (`pencereler[].kural`); genel alanın adı \"Genel kurallar\" (`not`). Claude bir pencerede çalışırken genel kuralları ve o günün kurallarını okur; çelişirse günün kuralı geçerli.",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "38. Ayarlar 2 (07.12): Kaydet'e basınca yeşil \"✓ Ayarlar kaydedildi\" yazısı çıkar, düğme kısa süre \"✓ Kaydedildi\" …",
+"metin": "Ayarlar 2 (07.12): Kaydet'e basınca yeşil \"✓ Ayarlar kaydedildi\" yazısı çıkar, düğme kısa süre \"✓ Kaydedildi\" olur. Ayarlarda firma logosu (256 px'e küçültülüp ayar/sistem.logo'da data URL olarak saklanır, başlıktaki işaretin yerine geçer) ve telefon numarası (ayar/sistem.telefon) var. Telefon girilirse tüm \"Gönder\" WhatsApp bağlantıları bu numarayla açılır (0 ile başlayan Türkiye numarası 90'lı biçime çevrilir). Kampanya bilgileri sekmesi kaldırıldı; kampanya havuzu ve kampanya serileri artık Ayarlar penceresinin altında (#kampanya bağlantısı Ayarlar'ı açar).",
+"kaynak": "sistem",
+"tarih": "2026-12-07"
+},
+{
+"baslik": "39. Tecrübe +15 yıl (07.12 akşam)",
+"metin": "Tecrübe her yerde \"+15 yıllık tecrübe\" (görselde \"+15 yıl\"). \"+10 yıllık\" ve \"yaklaşık 20 yıllık\" yazılmaz. Kural 22'nin yerine geçer.",
+"kaynak": "sistem",
+"tarih": ""
+},
+{
+"baslik": "40. Gönder istatistiği, Akış menüsü, Performans (07.12 akşam)",
+"metin": "Üstteki \"Gönder\" WhatsApp mesajının başında haftalık paylaşım planı (ortalama, Reels/Gönderi/Story) ve onay bekliyor/sırada/yayınlandı sayıları yazar. Sekmeler: İçerikler · Akış ▾ · Performans; Akış'a basınca altında Reels/Gönderi/Story akış açılır, Reels akış seçili gelir. Performans: Buffer list_posts (sent, includeMetrics) ile Instagram verileri; 30/90 gün/1 yıl/Tümü, önceki döneme göre ▲▼ %, haftalık/aylık görüntülenme grafiği, türe göre ortalama, en çok görüntülenen 5 içerik. Panel yalnızca okur (list_posts), paylaşım yapmaz.",
+"kaynak": "sistem",
+"tarih": ""
+},
+{
+"baslik": "41. Performans raporu PDF (07.12 akşam)",
+"metin": "Performans'taki \"Rapor oluştur (PDF)\" düğmesi, Ayarlar'daki \"Hizmet başlangıç tarihi\"nden (boşsa paneldeki ilk içerik tarihi) önceki ve sonraki paylaşımları karşılaştıran PDF indirir. Önceki dönem seçili sekmeye göre (30/90 gün/1 yıl) ya da Tümü. Karşılaştırma içerik başı ortalamalarla yapılır; 4 ana ölçüden (içerik başı görüntülenme, erişim, etkileşim oranı, haftalık yeni takipçi) 3'ü artıysa \"ARTIDAYIZ\", 3'ü eksiyse \"EKSİDEYİZ\", değilse \"KARIŞIK\". Bölümler: genel durum, özet, önce/sonra tablosu, aylık görüntülenme grafiği (başlangıç çizgili), türe göre, en iyi içerikler, \"Biz ne yaptık?\", yöntem notları. Sayılar yalnızca Buffer verisinden; yorum uydurulmaz.",
+"kaynak": "sistem",
+"tarih": ""
+},
+{
+"baslik": "42. Aylık/yıllık rapor, marka renkleri, logo (07.12 akşam)",
+"metin": "Performans'ta üç rapor düğmesi alt alta: \"Rapor oluştur (PDF)\" (hizmet önce/sonra), \"<geçen ay> raporu (<önceki ay> ile)\", \"<yıl> yıllık rapor (<geçen yıl> ile)\" — yıllık, 1 Ocak'tan bugüne ve geçen yılın aynı dönemiyle. Raporların renkleri marka renklerinden gelir (başlık bandı Primary, çizgi/vurgu Accent, başlıklar Neutral).",
+"kaynak": "sistem",
+"tarih": ""
+},
+{
+"baslik": "43. Reels marka renkleriyle + Ayarlar düzeni (07.12 akşam)",
+"metin": "Reels şablonu marka renkleriyle: açık zemin #F8FAFC (`reels/zemin-acik.png`), başlık kartı ve etiketler Primary #0A2F6B, 2. satır ve hap vurgusu Accent #F97316, uyarı/sıcak Secondary #E30613, karakter çizgileri Neutral #1E293B, çizim kartı beyaz. Soğuk su mavisi (#3C8BD9) işlevsel renk olarak kalır. Yeni Reels bu `-r2` dosyalarını şablon alır.",
+"kaynak": "sistem",
+"tarih": ""
+},
+{
+"baslik": "44. Ayarlar otomatik kayıt, açılış filtresi (08.12)",
+"metin": "Ayarlar'da Kaydet düğmesi yok; pencere ×, dışarıya dokunma ya da Esc ile kapanırken değişiklik varsa kaydedilir ve altta yeşil \"✓ Ayarlar kaydedildi\" çıkar. Hatalı alan varsa (çakışan saat, hatalı renk kodu/telefon) pencere kapanmaz, hata üstte yazar. Panel açılışta İçerikler > \"Onay bekleyenler\" filtresiyle gelir.",
+"kaynak": "sistem",
+"tarih": "2026-12-08"
+},
+{
+"baslik": "45. Yoğuşmasız kombi konusu yok (08.12)",
+"metin": "Yoğuşmalı/yoğuşmasız karşılaştırması gibi piyasada artık seçenek olmayan konular işlenmez; içerik, müşterinin bugün verdiği kararlara (kullanım, ayar, bakım, seçim) odaklanır. Tasarruf konusu rakamsız anlatılır: \"kısa çıkışta kapatmak yerine biraz kıs, uzun süre yoksan ekonomi/donma koruma, doğru ayar yalıtım ve tesisata göre değişir\".",
+"kaynak": "sistem",
+"tarih": "2026-12-08"
+},
+{
+"baslik": "46. Kampanya görsellerinde markalı kombi (08.12)",
+"metin": "Kampanya serisi görsellerinde, kampanya havuzundaki satışı yapılan markaların (Baymak, Demirdöküm, Vaillant, ECA, Viessmann) logolu kombisi kullanılabilir. Yalnızca markanın gerçek ürün fotoğrafı kullanılır (kullanıcının gönderdiği ya da bayi portalından alınan); yapay zekâyla logolu ürün üretilmez, logo başka bir cihazın üstüne yapıştırılmaz. Canva tasarımında değişiklik kullanıcı onayından sonra yapılır.",
+"kaynak": "sistem",
+"tarih": "2026-12-08"
+},
+{
+"baslik": "47. Canva bağlantıları (08.12)",
+"metin": "Notlara ve raporlara Canva kısa bağlantısı yazılmaz; resolve-shortlink ile açılıp tasarımın düz adresi (https://www.canva.com/design/<kimlik>/edit, utm eklerisiz) yazılır.",
+"kaynak": "sistem",
+"tarih": "2026-12-08"
+},
+{
+"baslik": "48. Yapay zekâ görselinde bozuk detay (08.12)",
+"metin": "Yapay zekâ ürün görsellerinde borular, bağlantılar, vanalar ve yazılar yayına girmeden yakından (kırpıp büyüterek) kontrol edilir: kıvrılan, birbirine binen ya da havada biten boru olmamalı. Bozuk detay görülürse düzeltilir ya da görsel değiştirilir.",
+"kaynak": "sistem",
+"tarih": "2026-12-08"
+},
+{
+"baslik": "49. Kampanya metninde iddia ve tek çağrı (09.12)",
+"metin": "Taksit ve senet gibi ödeme maddelerinin yanına \"koşullar için bize sorun\" notu konur. \"1 günde iş teslimi\" tüm işlerde geçerlidir (09.12 firma teyidi), ama metinde \"tüm işlerde\" diye vurgulanmaz; sade haliyle yazılır. Her gönderide tek çağrı olur: link çağrısı varsa ayrıca yorum istenmez.",
+"kaynak": "sistem",
+"tarih": "2026-12-09"
+},
+{
+"baslik": "50. Markalı kombi: üreticinin kendi ürün fotoğrafı (10.12)",
+"metin": "Markalı ürün gerekiyorsa üreticinin kendi sitesindeki gerçek ürün fotoğrafı Canva'ya URL ile yüklenir (upload-asset-from-url) ve tasarıma konur; yapay zekâyla logolu ürün üretilmez. Fotoğrafın beyaz zemini için beyaz kart kullanılır (Canva arka plan silme ücretli plan istiyor). Yanında \"Satışını yaptığımız markalar\" satırı yazılabilir. Canva'nın dışa aktarması bu ortama indirilemediği için PNG'yi kullanıcıdan istenir; o gelene kadar içerik \"revize\" durumunda kalır ve notta yazar.",
+"kaynak": "sistem",
+"tarih": "2026-12-10"
+},
+{
+"baslik": "51. Çağrı: link profilde ya da arayın; \"ücretsiz keşif\" (10.12)",
+"metin": "Çağrı her yerde (açıklama ve görseldeki bant) \"Ücretsiz keşif ve bilgi için: link profilde ya da 0507 670 14 07'yi arayın.\" olur. \"Keşif\" tek başına yazılmaz, \"ücretsiz keşif\" yazılır. Yalnızca \"link profilde\" diyen eski çağrılar bu cümleye çevrilir. Onaylı ama yayınlanmamış içerikte değişiklik panele yazılır; Buffer'daki eski sürüm için kullanıcı \"Onaylananlar\"dan onayı geri çekip yeniden onaylar.",
+"kaynak": "sistem",
+"tarih": "2026-12-10"
+},
+{
+"baslik": "52. Panelde Kurallar listesi ve Onaylananlar (10.12)",
+"metin": "Ayarlar → Kurallar bölümü `ayar/kurallar.liste` belgesini gösterir: sistemin öğrendikleri (bu dosyadaki maddeler, `kaynak: \"sistem\"`) ve kullanıcının eklediği kurallar (`kaynak: \"kullanici\"`). Claude her çalışmada bu listeyi okur; kullanıcının eklediği kurallar bu dosyadakilerle aynı ağırlıktadır, çelişirse kullanıcınınki geçerlidir. Bu dosyaya yeni kural eklenince listeye de eklenir. İçerikler filtresinde \"Onaylananlar\" var; her onaylı kartta \"Onayı geri çek\" (iki dokunuş) Buffer gönderisini siler ve içeriği \"bekliyor\"a döndürür.",
+"kaynak": "sistem",
+"tarih": "2026-12-10"
+}
+]

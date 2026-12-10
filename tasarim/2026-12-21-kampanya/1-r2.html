@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="boyut" content="1080x1350">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<link rel="stylesheet" href="../../sablon/temel.css">
+<style>
+  /* Kampanya serisi · reklam tarzı (kullanıcının reklam örnekleri; 21 Ara: ana madde 'nakit ödemede %10 net indirim'; marka lacivert).
+     Metin yalnızca Kampanya sekmesindeki maddeler (kelimesi kelimesine) + doğrulanmış iddia 1 + çağrı.
+     Kombi çizimi markasız, yazısız, ekransız düz vektör (yapay zekâ görseli değil). */
+  :root { --mavi: #0A2F6B; --mavi2: #1F4FA3; --kirmizi: #E30613; }
+  body { background: #FFFFFF; }
+  svg.zemin { position: absolute; left: 0; top: 0; width: 1080px; height: 1238px; }
+  .rozet { position: absolute; left: 26px; top: 8px; width: 280px; height: 260px; }
+  .rozet span { position: absolute; left: 0; right: 0; top: 98px; text-align: center; transform: rotate(-10deg);
+    font-family: 'League Gothic', sans-serif; font-size: 56px; line-height: 1; letter-spacing: .03em; color: #fff; }
+  .dev { position: absolute; left: 40px; top: 262px; font-family: 'League Gothic', sans-serif; line-height: .98; color: var(--mavi); white-space: nowrap; }
+  .dev .a { font-size: 112px; letter-spacing: .01em; display:block; }
+  .dev .b { font-size: 212px; display:block; color: var(--kirmizi); }
+  .dev .c { font-size: 172px; display:block; }
+  .el { position: absolute; left: 50px; top: 742px; font-family: var(--el); font-weight: 700; font-size: 76px; color: var(--mavi);
+    transform: rotate(-2.4deg); transform-origin: left center; white-space: nowrap; }
+  svg.firca { position: absolute; left: 34px; top: 828px; width: 500px; height: 60px; }
+  ul { position: absolute; left: 44px; top: 896px; list-style: none; display: grid; gap: 18px; }
+  li { display: flex; align-items: center; gap: 22px; font-family: var(--baslik); font-weight: 700; font-size: 46px; letter-spacing: -.015em; line-height: 1; color: #111; }
+  li svg { flex: none; width: 62px; height: 62px; }
+  .cagri { position: absolute; left: 0; top: 1136px; width: 640px; height: 102px; line-height: 1.2; background: var(--mavi);
+    display: flex; align-items: center; padding-left: 40px; font-family: var(--baslik); font-weight: 700; font-size: 31px; color: #fff; letter-spacing: -.005em; }
+</style>
+</head>
+<body>
+<svg class="zemin" viewBox="0 0 1080 1238">
+  <defs>
+    <linearGradient id="gMavi" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#1F4FA3"/><stop offset="1" stop-color="#0A2F6B"/></linearGradient>
+    <linearGradient id="gGovde" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F6F9"/><stop offset="1" stop-color="#E4E9F0"/></linearGradient>
+    <linearGradient id="gBoruD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D3DAE4"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D1DC"/></linearGradient>
+    <linearGradient id="gBoruY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EEF1F5"/><stop offset="1" stop-color="#C9D1DC"/></linearGradient>
+    <linearGradient id="gPirinc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B07F22"/><stop offset=".45" stop-color="#E7BE5C"/><stop offset="1" stop-color="#9C6E1B"/></linearGradient>
+    <linearGradient id="gKrom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AA4B1"/><stop offset=".45" stop-color="#F3F5F8"/><stop offset="1" stop-color="#8F99A6"/></linearGradient>
+    <filter id="golge" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="26" stdDeviation="26" flood-color="#021E5C" flood-opacity=".42"/></filter>
+  </defs>
+  <!-- mavi zemin eğrisi -->
+  <path d="M1080 0 L740 0 C668 70 632 200 638 380 C644 560 700 720 680 900 C668 1020 620 1140 582 1238 L1080 1238 Z" fill="url(#gMavi)"/>
+  <path d="M1080 0 L816 0 C752 70 718 200 724 380 C730 560 788 720 768 900 C756 1020 708 1140 670 1238 L1080 1238 Z" fill="#FFFFFF" opacity=".06"/>
+  <!-- ince açık mavi fırça izi (dekor) -->
+  <path d="M560 1196 C700 1150 860 1176 1060 1120" stroke="#5B92F0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>
+
+  <g filter="url(#golge)">
+    <!-- baca borusu ve dirseği -->
+    <rect x="782" y="128" width="64" height="86" fill="url(#gBoruD)"/>
+    <path d="M782 136 C782 78 820 46 878 46 L920 46 L920 110 L878 110 C858 110 846 120 846 136 Z" fill="url(#gBoruY)"/>
+    <rect x="916" y="42" width="20" height="72" rx="4" fill="#E6EBF1"/>
+    <rect x="936" y="46" width="70" height="64" fill="url(#gBoruY)"/>
+    <rect x="772" y="196" width="84" height="20" rx="4" fill="#E9EDF2"/>
+    <!-- gövde: yan yüz + ön yüz -->
+    <path d="M992 222 L1020 244 L1020 792 L992 782 Z" fill="#CBD3DE"/>
+    <rect x="636" y="210" width="360" height="578" rx="28" fill="url(#gGovde)"/>
+    <rect x="660" y="218" width="312" height="6" rx="3" fill="#FFFFFF" opacity=".9"/>
+    <!-- alt kapak bölmesi -->
+    <path d="M650 646 L982 646" stroke="#DCE2EA" stroke-width="3"/>
+    <rect x="664" y="660" width="304" height="108" rx="18" fill="#F3F6F9" stroke="#E1E6EE" stroke-width="2"/>
+    <rect x="752" y="690" width="128" height="34" rx="12" fill="#E6EBF2"/>
+    <circle cx="778" cy="707" r="7" fill="#C6CFDB"/><circle cx="816" cy="707" r="7" fill="#C6CFDB"/><circle cx="854" cy="707" r="7" fill="#C6CFDB"/>
+    <!-- alt yüz -->
+    <path d="M652 788 L980 788 L1004 798 L668 798 Z" fill="#BFC8D4"/>
+  </g>
+
+  <!-- bağlantılar: krom rakor, pirinç vana, yalıtımlı borular (markasız) -->
+  <g>
+    <g transform="translate(684 798)"><rect x="-11" y="0" width="22" height="34" fill="url(#gKrom)"/><rect x="-19" y="34" width="38" height="42" rx="6" fill="url(#gPirinc)"/><rect x="-24" y="46" width="14" height="10" rx="3" fill="#2F6FD6"/><rect x="-15" y="76" width="30" height="370" fill="url(#gBoruD)"/></g>
+    <g transform="translate(748 798)"><rect x="-11" y="0" width="22" height="40" fill="url(#gKrom)"/><rect x="-19" y="40" width="38" height="42" rx="6" fill="url(#gPirinc)"/><rect x="10" y="52" width="16" height="10" rx="3" fill="#D9412B"/><rect x="-15" y="82" width="30" height="364" fill="url(#gBoruD)"/></g>
+    <g transform="translate(816 798)"><rect x="-11" y="0" width="22" height="30" fill="url(#gKrom)"/><rect x="-21" y="30" width="42" height="46" rx="6" fill="url(#gPirinc)"/><rect x="-36" y="44" width="20" height="12" rx="3" fill="#F2C230"/><rect x="-13" y="76" width="26" height="370" fill="url(#gKrom)"/></g>
+    <g transform="translate(884 798)"><rect x="-11" y="0" width="22" height="40" fill="url(#gKrom)"/><rect x="-19" y="40" width="38" height="42" rx="6" fill="url(#gPirinc)"/><rect x="10" y="52" width="16" height="10" rx="3" fill="#D9412B"/><rect x="-15" y="82" width="30" height="364" fill="url(#gBoruD)"/></g>
+    <g transform="translate(948 798)"><rect x="-11" y="0" width="22" height="34" fill="url(#gKrom)"/><rect x="-19" y="34" width="38" height="42" rx="6" fill="url(#gPirinc)"/><rect x="-24" y="46" width="14" height="10" rx="3" fill="#2F6FD6"/><rect x="-15" y="76" width="30" height="370" fill="url(#gBoruD)"/></g>
+  </g>
+</svg>
+
+<div class="rozet">
+  <svg viewBox="0 0 280 260" width="280" height="260"><polygon id="yildiz" fill="#E30613"/></svg>
+  <span>KAMPANYA</span>
+</div>
+
+<div class="dev"><span class="a">NAKİT ÖDEMEDE</span><span class="b">%10 NET</span><span class="c">İNDİRİM</span></div>
+<div class="el">+15 yıllık tecrübe</div>
+<svg class="firca" viewBox="0 0 560 60"><path d="M6 34 C120 18 300 14 552 22 C556 24 556 30 550 32 C360 34 200 40 30 54 C14 55 2 46 6 34 Z" fill="#0A2F6B"/><path d="M40 44 C200 34 380 30 520 30" stroke="#FFFFFF" stroke-width="2" opacity=".25" fill="none"/></svg>
+
+<ul>
+  <li><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="27" fill="none" stroke="#0A2F6B" stroke-width="5"/><path d="M17 32 l9 9 l20 -21" fill="none" stroke="#0A2F6B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Kombi</li>
+  <li><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="27" fill="none" stroke="#0A2F6B" stroke-width="5"/><path d="M17 32 l9 9 l20 -21" fill="none" stroke="#0A2F6B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Petek</li>
+  <li><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="27" fill="none" stroke="#0A2F6B" stroke-width="5"/><path d="M17 32 l9 9 l20 -21" fill="none" stroke="#0A2F6B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Isı pompası</li>
+</ul>
+
+<div class="cagri"><span>Ücretsiz keşif ve bilgi için: link profilde<br>ya da 0507 670 14 07'yi arayın.</span></div>
+
+<div class="marka-serit"><img src="../../marka/isaret-siyah.svg" alt=""><span>eldaş mühendislik</span><div class="iletisim"><em>eldasmuhendislik.com.tr</em><b>0507 670 14 07</b></div></div>
+
+<script>
+  // 22 köşeli rozet (tırtıklı kampanya etiketi)
+  const cx = 140, cy = 128, R = 112, r = 96, n = 22, p = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = Math.PI * i / n - Math.PI / 2, rr = i % 2 ? r : R;
+    p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1));
+  }
+  document.getElementById('yildiz').setAttribute('points', p.join(' '));
+</script>
+</body>
+</html>
