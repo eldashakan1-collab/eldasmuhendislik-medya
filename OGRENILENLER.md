@@ -254,9 +254,10 @@ Nasıl çalışır:
 - Kullanıcının revizesi (15 Ara kampanya): "Kombiye marka koy". Kampanya havuzunda: "baymak, Demirdöküm, vailant, Eca ve Viesman görsellerini kullanabilirsin satışını yapıyoruz".
 - Kural: Markalı ürün gerekiyorsa üreticinin kendi sitesindeki gerçek ürün fotoğrafı Canva'ya URL ile yüklenir (upload-asset-from-url) ve tasarıma konur; yapay zekâyla logolu ürün üretilmez. Fotoğrafın beyaz zemini için beyaz kart kullanılır (Canva arka plan silme ücretli plan istiyor). Yanında "Satışını yaptığımız markalar" satırı yazılabilir. Canva'nın dışa aktarması bu ortama indirilemediği için PNG'yi kullanıcıdan istenir; o gelene kadar içerik "revize" durumunda kalır ve notta yazar.
 
-51. Çağrı: link profilde ya da arayın; "ücretsiz keşif" (10.12)
-- Kullanıcının sözü: "Keşif ve bilgi için link profilde ya da arayınız olsun; ayrıca keşif yerine ücretsiz keşif yaz; onaylananlar dahil, link profilde olan yerleri aramaya yönlendir"
-- Kural: Çağrı her yerde (açıklama ve görseldeki bant) "Ücretsiz keşif ve bilgi için: link profilde ya da 0507 670 14 07'yi arayın." olur. "Keşif" tek başına yazılmaz, "ücretsiz keşif" yazılır. Yalnızca "link profilde" diyen eski çağrılar bu cümleye çevrilir. Onaylı ama yayınlanmamış içerikte değişiklik panele yazılır; Buffer'daki eski sürüm için kullanıcı "Onaylananlar"dan onayı geri çekip yeniden onaylar.
+51. Çağrı: yalnızca "Ücretsiz keşif için arayın" (10.12, iki revize)
+- Kullanıcının sözü (1): "Keşif ve bilgi için link profilde ya da arayınız olsun; ayrıca keşif yerine ücretsiz keşif yaz; onaylananlar dahil, link profilde olan yerleri aramaya yönlendir"
+- Kullanıcının sözü (2, geçerli olan): "Ücretsiz keşif ve bilgi için: link profilde ya da … arayın yerine ücretsiz keşif için arayın yazsın sadece"
+- Kural: Görseldeki bant ve videodaki çağrı yalnızca "Ücretsiz keşif için arayın." olur (numara zaten marka şeridinde). Açıklamada çağrı "Ücretsiz keşif için arayın: 0507 670 14 07 📞" olur; "link profilde" ve "ve bilgi için" yazılmaz. "Keşif" tek başına yazılmaz, "ücretsiz keşif" yazılır. Yalnızca "link profilde" diyen eski çağrılar bu cümleye çevrilir. Onaylı ama yayınlanmamış içerikte değişiklik panele yazılır; Buffer'daki eski sürüm için kullanıcı "Onaylananlar"dan onayı geri çekip yeniden onaylar.
 
 52. Panelde Kurallar listesi ve Onaylananlar (10.12)
 - Kullanıcının sözü: "Ayarlar kısmına öğrendiklerim kısmı olsun … madde madde görebileyim, ekleme yapabileyim, ismini kurallar olarak değiştir" · "Onaylananlar kısmı olsun, geri çekebileyim onayları ordan"

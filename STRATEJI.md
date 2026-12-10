@@ -107,7 +107,7 @@ Takvimin Kampanya sekmesindeki cümlelerle, YALNIZCA kampanya içeriği üreten 
 - Destek olarak yalnızca "Doğrulanmış iddialar" 1–3 kullanılabilir; başka iddia, rakam, süre, yorum yok.
 - Yazım hatası şüphesi olan madde (ör. "nakit ödemede %10 A varan indirim") kullanıcı düzeltene ya da yanıtlayana kadar kullanılmaz; kullanıcıya bir kez sorulur.
 - Görsel (kullanıcı kararı, 6 Aralık 2026): **Canva'da**, kullanıcının gönderdiği reklam örnekleri tarzında — mavi-beyaz renkler, büyük sıkışık (condensed) başlık, el yazısı vurgu satırı, mavi onay ikonlu liste, köşede kırmızı "KAMPANYA" rozeti, net bir ürün görseli (markasız kombi/klima; başka firma logosu yok), en altta marka şeridi. Fiyat yalnızca Kampanya sekmesinde yazıyorsa ve aynen kullanılır; telefon yalnızca marka şeridinde web adresinin altında (0507 670 14 07); adres eklenmez. Bu tarz yalnızca reklam (kampanya) gönderileri içindir; diğer gönderiler marka görünümünde kalır. Canva'dan indirilemezse aynı içerik HTML'de bu tarza yakın üretilir (OTOMASYON.md).
-- Açıklama: kanca cümle, kampanya cümlesi aynen, çağrı ("Keşif ve bilgi için: link profilde" ya da "mesajla yazın"), iddiasız yorum sorusu (ör. "Aklınıza takılan bir şey varsa yorumlara yazın 👇"), en fazla 5 hashtag.
+- Açıklama: kanca cümle, kampanya cümlesi aynen, çağrı ("Ücretsiz keşif için arayın: 0507 670 14 07"), iddiasız yorum sorusu (ör. "Aklınıza takılan bir şey varsa yorumlara yazın 👇"), en fazla 5 hashtag.
 - Reels: ~15–20 sn kinetik tipografi; seslendirme cümleyi aynen okur; kapanışta logo ve çağrı.
 - Kullanılan içeriğin kimliği kampanya kaydının `kullanim` dizisine eklenir.
 
