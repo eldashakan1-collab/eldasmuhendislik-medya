@@ -94,5 +94,13 @@
   "haftalik": 2,
   "aktif": true,
   "olusturma": "2026-12-07T11:57:15Z"
+ },
+ {
+  "id": "s-montaj",
+  "baslik": "Montaj",
+  "akis": "reels",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-13T20:20:00Z"
  }
 ]
