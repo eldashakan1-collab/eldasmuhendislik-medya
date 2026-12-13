@@ -89,4 +89,4 @@ KURAL: Tabloda tarihi bir Reels slotuna (Çarşamba ya da Cumartesi) denk gelen 
 
 ## Seri 8 · Montaj (2 haftada 1, ilk 24 Ara Per 12:00)
 - Sabit kamera, tek oda, boş halden bitmiş hale aşama aşama. Kareler Canva yapay zekâsı (her kare bir öncekinin düzenlemesi). Canva tasarımı "Montaj bölüm 1 - aşama kareleri" (DAHdpHOIQHY), 1080x1440 sayfalar → PDF → burada 9:16 kurgu.
-| MT-1 | 24 Ara 2026 | Montaj · Boş odadan sıcak salona | Boş oda → kombi + gaz/su boruları → yerden ısıtma boruları → şap → sıva, boya, parke | Hangi aşamayı görmek istersiniz? | efekt sesi | kareler Canva'da hazır (MAHdpDJ20Ug, MAHdpMuQoXo, MAHdpLCIj_M, MAHdpMcGCSQ, MAHdpPPV5KQ); PDF bekleniyor |
+| MT-1 | 24 Ara 2026 | Montaj · Boş odadan sıcak salona | Boş oda → kombi + gaz/su boruları → yerden ısıtma boruları → şap → sıva, boya, parke | Hangi aşamayı görmek istersiniz? | efekt sesi | reels/montaj-1.mp4 (18 sn, efekt sesi) |
