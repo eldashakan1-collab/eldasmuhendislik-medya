@@ -266,3 +266,15 @@ Nasıl çalışır:
 53. Ürün fotoğrafı: arka plansız, sıkı kırpılmış, metne dönük (10.12)
 - Kullanıcının sözü: "kombinin arka planı beyaz olmasın kırp sıfırla, kombinin yönü sağa doğru bakıyor sola doğru baksın, kırpmayı yaparsan biraz daha büyüt"
 - Kural: Ürün fotoğrafı beyaz kart ya da beyaz zeminle konmaz; arka planı silinir (Canva ücretli olduğu için bu ortamda yapılır), ürünün kenarına sıfır kırpılır ve boşalan yer büyütmeye kullanılır. Ürün tasarımdaki metne doğru bakar. Ayna çevirmede ürün üstündeki logo ve ekran yazısı ters kalmaz, düz hâliyle geri konur.
+
+54. Başlıklar kanca olur (13.12)
+- Kullanıcının sözü: "bu başlıklar kanca başlık olsun, dikkat çekici olmalı; keşfette karşısına çıktığında kişiyi tıklamaya yönelten merak uyandıran başlıklar olsun, bunu bir öğrenme olarak al"
+- Kural: Reels/gönderi başlık kartı ve açıklamanın ilk satırı merak boşluğu açan bir kanca olur (çelişki, şaşırtıcı sonuç, "suçlu" sorusu: ör. "Kombi çalışıyor, salon buz gibi!"). Konuyu ilk karede söyleyip bitirmez; cevabı videoya bırakır. Kanca da iddia kurallarına uyar: uydurma rakam, abartı ya da yanlış vaat yok.
+
+55. Kampanya görselleri Canva'da, gerçek fotoğrafla (13.12)
+- Kullanıcının sözü: "AI içeriği olduğu belli, burada Canva'yı kullanmanı istiyorum ve kullandığın görseller çizim olmasın, gerçek görseller kullan" (sesli yazımda "çanta" = Canva)
+- Kural: Kampanya/reklam gönderileri Canva'da yapılır; ürün görseli çizim ya da yapay zekâ değil, üreticinin gerçek ürün fotoğrafıdır (kural 50, 53). Canva dışa aktarması buraya inmediği için PNG indirme linki verilir, kullanıcı gönderince panele konur.
+
+56. Montaj serisi (13.12)
+- Kullanıcının sözü: "videodaki gibi içerik üretebilir miyiz bak, olursa bunun için bir reels serisi oluştur, 2 haftada 1, seri adı Montaj olsun"
+- Kural: Sabit kamerayla tek oda, boş halden bitmiş hale aşama aşama (kombi/borular, yerden ısıtma, şap, parke, hazır). Kareler Canva'nın yapay zekâsıyla, her biri bir öncekini düzenleyerek üretilir (kamera ve oda aynı kalır); Canva tasarımında sayfa sayfa dizilip PDF olarak dışa aktarılır, kullanıcı PDF'i gönderince video burada kurgulanır (9:16, üstte kanca başlık, altta aşama adı, efekt sesi, marka kapanışı). "Yapay zekâ bilgisi" etiketiyle yayınlanır; gerçek bir müşteri işi gibi sunulmaz, logo ve markalı ürün üretilmez. Canva yapay zekâ kotası dolarsa bölüm daha az aşamayla yapılır.

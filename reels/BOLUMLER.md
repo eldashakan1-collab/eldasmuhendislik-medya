@@ -86,3 +86,7 @@ KURAL: Tabloda tarihi bir Reels slotuna (Çarşamba ya da Cumartesi) denk gelen 
 ### 7. "Reklam ısı pompası" (panel: `s-mxd49yw055f1` · kampanya · işlendi 10 Aralık 2026)
 - Biçim: ~27 sn "Reklam Arası": TV çerçeveli çizim kartı, renk çubuklu açılış, parazit geçişi, Termo ifadesiz spiker, Damla ünitenin yanında, kırmızı KAMPANYA alt bandında havuz maddesi kelimesi kelimesine, siyah kapanış kartı ve slogan "Isı pompası, eldaş mühendislik ile." Başlık sekmesi "REKLAM ARASI · BÖLÜM N". Şablon: `reels/reklam-isi-pompasi-1.html`.
 - Fikirler: ~~Bölüm 1 Reklam Arası, ücretsiz keşif (22 Ara)~~ · Bölüm sonu, nakit ödemede %10 net indirim · Haber bülteni, karta 12 taksit · Alışveriş kanalı, senetli satış (markalar yalnızca gerçek görselle) · Dizi fragmanı, +15 yıllık tecrübe.
+
+## Seri 8 · Montaj (2 haftada 1, ilk 24 Ara Per 12:00)
+- Sabit kamera, tek oda, boş halden bitmiş hale aşama aşama. Kareler Canva yapay zekâsı (her kare bir öncekinin düzenlemesi). Canva tasarımı "Montaj bölüm 1 - aşama kareleri" (DAHdpHOIQHY), 1080x1440 sayfalar → PDF → burada 9:16 kurgu.
+| MT-1 | 24 Ara 2026 | Montaj · Boş odadan sıcak salona | Boş oda → kombi + gaz/su boruları → yerden ısıtma boruları → şap → sıva, boya, parke | Hangi aşamayı görmek istersiniz? | efekt sesi | kareler Canva'da hazır (MAHdpDJ20Ug, MAHdpMuQoXo, MAHdpLCIj_M, MAHdpMcGCSQ, MAHdpPPV5KQ); PDF bekleniyor |
