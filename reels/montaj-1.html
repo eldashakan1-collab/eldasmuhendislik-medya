@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="19">
+<meta name="sure" content="25">
 <title>Montaj · Bölüm 1 · Boş odadan sıcak salona</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -40,9 +40,9 @@
 </head>
 <body>
 <div id="sekme">MONTAJ</div>
-<div id="baslik"><div class="s1 o9" id="b1">Buz gibi boş bir oda…</div><div class="s2 o9" id="b2">15 saniye sonra?</div></div>
+<div id="baslik"><div class="s1 o9" id="b1">Bu yıkık odaya</div><div class="s2 o9" id="b2">20 saniye verin.</div></div>
 <div id="hap" class="n9"></div>
-<div id="adim"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="adim"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="ai" class="o7">Yapay zekâ ile görselleştirilmiştir</div>
 <div id="son">
   <img src="../marka/logo-beyaz.svg" alt="eldaş mühendislik">
@@ -55,41 +55,36 @@
 const $ = id => document.getElementById(id);
 const cl = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
-// aşama başlangıçları (sn) ve geçiş süresi
-const BAS = [0, 1.8, 4.7, 8.7, 11.3];
-const GECIS = 0.55;
-const ETIKET = ['1 · Boş oda', '2 · Kombi, gaz ve su boruları', '3 · Yerden ısıtma boruları', '4 · Şap', '5 · Sıva, boya, parke'];
+// aşama başlangıçları (sn): araclar/montaj_bg.py PLAN ile aynı
+const BAS = [0, 2.0, 4.3, 7.3, 10.9, 13.0, 16.7];
+const ETIKET = ['Eski, yıkık oda', '1 · Söküm ve temizlik', '2 · Kombi, gaz ve su boruları', '3 · Yerden ısıtma boruları', '4 · Şap', '5 · Sıva, boya, parke', '6 · Eşyalar yerinde'];
+const KANCA = ['Bu yıkık odaya', '20 saniye verin.'];
+const BITTI = ['Sıcak salon hazır.', 'Borular artık görünmüyor.'];
+const SON = 20.0;            // kapanış kartı
 const adimlar = [...document.querySelectorAll('#adim i')];
 function setT(t) {
   let aktif = 0;
   BAS.forEach((b, i) => { if (t >= b) aktif = i; });
-  // kanca başlık: 0–3.3 sn, ikinci satır 0.9'da; sonra küçülüp kaybolur
-  const g = ease(t / 0.35), c = ease((t - 3.0) / 0.35);
-  $('baslik').style.opacity = g * (1 - c);
-  $('baslik').style.transform = `scale(${0.92 + 0.08 * g - 0.06 * c})`;
-  $('sekme').style.opacity = g * (1 - c);
-  $('b2').style.opacity = ease((t - 0.9) / 0.3);
-  // bitti mesajı: 14.4–16
-  if (t >= 14.4) {
-    const h = ease((t - 14.4) / 0.35);
-    $('baslik').style.opacity = h * (1 - ease((t - 15.8) / 0.3));
-    $('sekme').style.opacity = $('baslik').style.opacity;
-    $('b1').textContent = 'Sıcak salon hazır.'; $('b2').textContent = 'Borular artık görünmüyor.';
-    $('b2').style.opacity = 1;
-    $('baslik').style.transform = 'scale(1)';
-  } else if (t < 14.4) { $('b1').textContent = 'Buz gibi boş bir oda…'; $('b2').textContent = '15 saniye sonra?'; }
-  // aşama hapı
-  const hapAc = t >= 0.6 && t < 16;
+  // kanca başlık: 0–2.6 sn; bitti mesajı: 18.7–20
+  let op = 0, metin = KANCA;
+  if (t < 3) { op = ease(t / 0.35) * (1 - ease((t - 2.3) / 0.35)); }
+  else if (t >= 18.7) { op = ease((t - 18.7) / 0.35) * (1 - ease((t - SON + 0.2) / 0.3)); metin = BITTI; }
+  $('b1').textContent = metin[0]; $('b2').textContent = metin[1];
+  $('b2').style.opacity = metin === KANCA ? ease((t - 0.8) / 0.3) : 1;
+  $('baslik').style.opacity = op; $('sekme').style.opacity = op;
+  $('baslik').style.transform = `scale(${0.94 + 0.06 * op})`;
+  // aşama hapı ve ilerleme
+  const hapAc = t >= 0.6 && t < SON;
   const yerel = t - Math.max(0.6, BAS[aktif]);
   $('hap').textContent = ETIKET[aktif];
   const hp = hapAc ? ease(yerel / 0.25) : 0;
-  $('hap').style.opacity = hp * (1 - ease((t - 15.7) / 0.3));
+  $('hap').style.opacity = hp * (1 - ease((t - SON + 0.3) / 0.3));
   $('hap').style.transform = `translateX(-50%) translateY(${(1 - hp) * 30}px)`;
   adimlar.forEach((a, i) => a.classList.toggle('on', i <= aktif && t >= 0.6));
-  $('adim').style.opacity = t < 16 ? ease((t - 0.6) / 0.3) * (1 - ease((t - 15.7) / 0.3)) : 0;
-  $('ai').style.opacity = t < 16 ? 1 : 0;
+  $('adim').style.opacity = t < SON ? ease((t - 0.6) / 0.3) * (1 - ease((t - SON + 0.3) / 0.3)) : 0;
+  $('ai').style.opacity = t < SON ? 1 : 0;
   // kapanış kartı
-  const s = ease((t - 16) / 0.45);
+  const s = ease((t - SON) / 0.45);
   $('son').style.opacity = s;
   $('son').style.transform = `scale(${1.04 - 0.04 * s})`;
 }

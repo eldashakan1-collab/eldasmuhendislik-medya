@@ -5,7 +5,9 @@ borular aşağı doğru çizilir, yerden ısıtma borusu kolektörden yola çık
 şap bir noktadan yayılır, sıva yukarıdan aşağı iner, parke sıra sıra döşenir. Kamera sabit.
 
 Kullanım: python3 araclar/montaj_bg.py reels/montaj-1 /tmp/montaj-1-bg.mp4
-Klasörde 1.jpg … 5.jpg (1080x1920) olmalı. Zamanlama aşağıdaki PLAN'dadır.
+Klasörde 0.jpg (eski, yıkık oda) … 5.jpg (bitmiş boş oda) ve 6.jpg (eşyalı, yenilenmiş) olmalı (1080x1920).
+Geçiş 0: söküm/temizlik (duvarlar yukarıdan dökülür, zemin önden arkaya süpürülür); geçiş 5: ışık pencereden
+yayılır, eşyalar belirir. Zamanlama aşağıdaki PLAN'dadır.
 """
 import subprocess
 import sys
@@ -14,14 +16,16 @@ import cv2
 import numpy as np
 
 W, H, FPS = 1080, 1920, 30
-SURE = 19.0
+SURE = 25.0
 # (başlangıç sn, bitiş sn) — geçiş k: k.jpg → (k+1).jpg
-PLAN = [(1.8, 4.2), (4.7, 8.2), (8.7, 10.9), (11.3, 14.3)]
+PLAN = [(2.0, 4.0), (4.3, 6.8), (7.3, 10.6), (10.9, 12.7), (13.0, 15.9), (16.7, 18.6)]
 FLOOR_Y = 1215          # arka duvar ile zeminin birleştiği çizgi (1. kare, orta sütun)
 SOFT = 0.045            # açılma kenarının yumuşaklığı (ilerleme birimi)
 
 klasor, cikti = sys.argv[1], sys.argv[2]
 I = [cv2.imread(f"{klasor}/{i}.jpg") for i in range(1, 6)]
+I0 = cv2.imread(f"{klasor}/0.jpg")
+I6 = cv2.imread(f"{klasor}/6.jpg")
 LW, LH = 270, 480
 sx = W / LW
 
@@ -124,11 +128,24 @@ kaydir = (xx / LW + (sira % 2) * 0.5) % 1.0
 o4[ahsap] = 0.52 + 0.46 * ((sira[ahsap] + kaydir[ahsap] * 0.9) / SIRA)
 G4 = [(I[3], I[4], buyut(o4))]
 
-GECIS = [G1, G2, G3, G4]
+# --- Geçiş 0: söküm ve temizlik (eski sıva yukarıdan aşağı dökülür, zemin önden arkaya temizlenir)
+o0 = np.zeros((LH, LW), np.float32)
+ust = yy < fy
+o0[ust] = 0.6 * (yy[ust] / fy) + 0.12 * gurultu(11, 10)[ust]
+o0[~ust] = 0.42 + 0.5 * (1 - (yy[~ust] - fy) / (LH - fy)) + 0.08 * gurultu(13, 10)[~ust]
+o0 = (o0 - o0.min()) / (o0.max() - o0.min())
+G0 = [(I0, I[0], buyut(o0))]
+# --- Geçiş 5: ışık pencereden yayılır, eşyalar belirir
+pcx, pcy = 541 / sx, 828 / sx
+o5 = np.hypot((xx - pcx) * 1.1, yy - pcy)
+o5 = 0.85 * o5 / o5.max() + 0.15 * gurultu(17, 14)
+o5 = (o5 - o5.min()) / (o5.max() - o5.min())
+G5 = [(I[4], I6, buyut(o5))]
+GECIS = [G0, G1, G2, G3, G4, G5]
 # parlama yalnızca gerçekten değişen yerde
 PARLA = [[np.clip(cv2.absdiff(A, B).max(2).astype(np.float32) / 45.0, 0, 1) for A, B, _ in g] for g in GECIS]
 # alt aşama süre payları
-PAY = [[1.0], [0.35, 0.65], [1.0], [1.0]]
+PAY = [[1.0], [1.0], [0.35, 0.65], [1.0], [1.0], [1.0]]
 
 proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
                          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
@@ -140,7 +157,7 @@ for f in range(n):
     kare = None
     for k, (a, b) in enumerate(PLAN):
         if tt < a:
-            kare = I[k]
+            kare = ([I0] + I)[k]
             break
         if tt <= b:
             p = (tt - a) / (b - a)
@@ -158,8 +175,8 @@ for f in range(n):
                 acc += pay
             break
     if kare is None:
-        kare = I[4]
-    z = 1 + 0.06 * min(tt / 16, 1)
+        kare = I6
+    z = 1 + 0.06 * min(tt / 20, 1)
     M = cv2.getRotationMatrix2D((W / 2, 880), 0, z)
     kare = cv2.warpAffine(kare, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     proc.stdin.write(kare.tobytes())
