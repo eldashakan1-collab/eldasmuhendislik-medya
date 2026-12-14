@@ -1,7 +1,7 @@
 """Montaj serisi: yapay zekâ aşama karelerini 1080x1920'ye büyütür ve hepsini aynı kameraya hizalar.
 
 Kullanım: python3 araclar/montaj_kareler.py <ham_klasor> <cikti_klasor> [referans=1]
-  ham_klasor  : 0-on.jpg … N-on.jpg (ElevenLabs önizlemeleri, ~578x1024)
+  ham_klasor  : 0-on.jpg … N-on.jpg (ElevenLabs tam çözünürlük 1536x2720; ağ izni yoksa ~578x1024 önizleme)
   cikti_klasor: 0.jpg … N.jpg (1080x1920, hizalı) ve hiza.json
 
 Büyütme: FSRCNN x2 (opencv-contrib 4.x, /tmp/cvc4; model /tmp/srmodel/FSRCNN_x2.pb), yoksa Lanczos + hafif keskinleştirme.
@@ -38,7 +38,9 @@ except Exception as e:  # model yoksa Lanczos
 
 
 def buyut(im):
-    if sr is not None:
+    if im.shape[0] >= H:  # tam çözünürlük (ör. 1536x2720): büyütme gerekmez, yalnızca oturt
+        up = im
+    elif sr is not None:
         up = sr.upsample(im)
     else:
         up = cv2.resize(im, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)

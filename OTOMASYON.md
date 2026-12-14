@@ -129,7 +129,7 @@ Her yeni işe başlamadan önce `TZ=Europe/Istanbul date` ile saati kontrol et. 
    Hiçbir değişiklik olmadıysa mesaj gönderme.
 11. **Yedek yol**: Takvime yazılamazsa (araç yok/hata) dosyaları yine repoya koy, kullanıcıya görselleri SendUserFile ile ve açıklamayı mesajla gönder, sorunu kısaca bildir. Asla onaysız içeriği Buffer'a ya da Metricool'a gönderme.
 
-## Bekleyen hatırlatma (kullanıcı kararı, 7 Aralık 2026)
+## Hatırlatma — TAMAMLANDI (14 Aralık 2026: ağ izni açıldı, Canva ve ElevenLabs indirmesi çalışıyor; OGRENILENLER.md 59)
 - Kullanıcının sözü: "bilgisayara oturduğumda açtığında ilk yazdığında bana yapmam gerekeni söyle bunu yapacaktık diye"
 - Yapılacak: Kullanıcı **bilgisayardan** ilk yazdığında (mobil uygulama notu yoksa ya da masaüstü bağlıysa) ilk satırda hatırlat: "Bunu yapacaktık: claude.ai → Ayarlar → Yetenekler → 'Allow network egress' açılacak (alan adı eklenebiliyorsa export-download.canva.com), Canva görsellerini ben indireyim diye." Takvimde de bilgisayarda görünen hatırlatma kutusu var (`ayar/hatirlatma`).
 - Kullanıcı yaptığını söyleyince ya da kutuda "Yaptım"a basınca: sonraki yeni oturumda Canva export adresini dene; çalışırsa bu bölümü ve OTOMASYON'daki "İndirme" notunu güncelle, `ayar/hatirlatma` belgesini sil.

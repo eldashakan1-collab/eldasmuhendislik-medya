@@ -3,14 +3,14 @@
  "saat": "10:00",
  "tur": "POST",
  "baslik": "Kampanya: Nakit ödemede %10 net indirim",
- "durum": "revize",
+ "durum": "bekliyor",
  "seri": "g-mxcvs2z77crx",
  "aciklama": "Nakit ödeyecekseniz bu satırı atlamayın. 💳\n\nNakit ödemede %10 net indirim.\n\n✔️ Kombi\n✔️ Petek\n✔️ Isı pompası\n(İndirim koşulları için bize sorun.)\n\n+15 yıllık tecrübe ve 10'dan fazla marka ve ürün seçeneğiyle doğru sistemi birlikte seçelim.\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#eldaşmühendislik #kombi #petek #ısıpompası #doğalgaztesisatı",
  "medya": [
   {
-   "alt": "Kampanya görseli: kırmızı KAMPANYA rozeti, lacivert \"NAKİT ÖDEMEDE\", kırmızı büyük \"%10 NET\", lacivert \"İNDİRİM\"; el yazısıyla \"+15 yıllık tecrübe\"; onay işaretli liste: Kombi, Petek, Isı pompası. Sağda lacivert zeminde markasız beyaz kombi çizimi ve düz borular. Altta \"Ücretsiz keşif için arayın.\" ve marka şeridi.",
-   "id": "1877670a3620f2ceb191ea9ea0905234",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-21-kampanya-1-r3.png",
+   "alt": "Kampanya görseli: sol üstte kırmızı KAMPANYA rozeti, mavi büyük \"%10 NET İNDİRİM\", el yazısıyla \"nakit ödemede\"; onay işaretli liste: Kombi, Petek, Isı pompası. Sağda mavi-beyaz zeminde önde Baymak kombi, arkasında E.C.A. kombi (üretici ürün fotoğrafları). Altta mavi bantta \"Ücretsiz keşif için arayın.\" ve marka şeridi: logo, eldaş mühendislik, eldasmuhendislik.com.tr, 0507 670 14 07.",
+   "id": "ddb8b0de56ce82a616f07bd737c45353",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-21-kampanya-1-r4.png",
    "tip": "image"
   }
  ],
