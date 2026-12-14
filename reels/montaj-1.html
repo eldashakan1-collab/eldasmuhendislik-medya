@@ -9,7 +9,7 @@
   /* KATMAN: yalnızca yazılar (saydam). Arka plan videosu araclar/montaj_bg.py ile üretilir, ffmpeg ile üst üste konur.
      Seri: MONTAJ (2 haftada 1). Sabit kamera, aynı oda aşama aşama. Kareler Canva yapay zekâsıyla
      (her kare bir öncekinin düzenlemesi). Üstte kanca başlık, altta aşama hapı + 5 adımlı ilerleme,
-     köşede "Yapay zekâ ile görselleştirilmiştir". 1080×1920, 18 sn. */
+     yapay zekâ uyarısı videoda değil, Instagram açıklamasında. 1080×1920, 18 sn. */
   html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   #sahne { position: absolute; inset: 0; overflow: hidden; }
   .kare { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; transform-origin: 50% 46%; }
@@ -27,8 +27,6 @@
   #adim { position: absolute; left: 140px; right: 140px; top: 1560px; display: flex; gap: 14px; }
   #adim i { flex: 1; height: 12px; border-radius: 6px; background: rgba(255,255,255,.45); }
   #adim i.on { background: #F97316; }
-  #ai { position: absolute; left: 40px; bottom: 300px; color: rgba(255,255,255,.85); font-size: 24px;
-        background: rgba(0,0,0,.35); padding: 8px 16px; border-radius: 12px; }
   #son { position: absolute; inset: 0; background: rgba(10,47,107,.92); opacity: 0; display: flex; flex-direction: column;
          align-items: center; justify-content: center; text-align: center; color: #fff; }
   #son img { width: 420px; }
@@ -43,7 +41,6 @@
 <div id="baslik"><div class="s1 o9" id="b1">Bu yıkık odaya</div><div class="s2 o9" id="b2">20 saniye verin.</div></div>
 <div id="hap" class="n9"></div>
 <div id="adim"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div id="ai" class="o7">Yapay zekâ ile görselleştirilmiştir</div>
 <div id="son">
   <img src="../marka/logo-beyaz.svg" alt="eldaş mühendislik">
   <div class="e1 o9">Projeden montaja</div>
@@ -82,7 +79,6 @@ function setT(t) {
   $('hap').style.transform = `translateX(-50%) translateY(${(1 - hp) * 30}px)`;
   adimlar.forEach((a, i) => a.classList.toggle('on', i <= aktif && t >= 0.6));
   $('adim').style.opacity = t < SON ? ease((t - 0.6) / 0.3) * (1 - ease((t - SON + 0.3) / 0.3)) : 0;
-  $('ai').style.opacity = t < SON ? 1 : 0;
   // kapanış kartı
   const s = ease((t - SON) / 0.45);
   $('son').style.opacity = s;

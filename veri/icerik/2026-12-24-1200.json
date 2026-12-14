@@ -1,32 +1,71 @@
 {
- "tarih": "2026-12-24",
- "saat": "12:00",
- "tur": "REEL",
- "seri": "s-montaj",
- "baslik": "Bu yıkık odaya 20 saniye verin.",
- "durum": "bekliyor",
- "buffer": [],
- "metricool": [],
- "link": "",
- "kapakMs": 1200,
- "yapayZeka": true,
  "aciklama": "Bu yıkık odaya 20 saniye verin… 👀\n\nEski, yıkık bir oda: önce söküm ve temizlik, sonra kombi ile gaz ve su hatları, yerden ısıtma boruları, şap, sıva, boya ve parke… ve sıcacık bir salon. Duvar ve zemin kapanınca borular görünmez; bu yüzden tesisat, boyadan ve parkeden önce planlanır.\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\nProjelendirmeden montaja birlikte planlayalım. Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\nHangi aşamayı daha yakından görmek istersiniz? Yorumlara yazın 👇\n\n#yerdenısıtma #kombi #tesisat #tadilat #eldaşmühendislik",
- "medya": [
+ "baslik": "Bu yıkık odaya 20 saniye verin.",
+ "buffer": [
   {
-   "alt": "Animasyon (25 sn, sabit kamera, seslendirmeli): aynı oda kendi kendine yenileniyor. Başta eski, yıkık bir oda: dökülen sıva, açıkta tuğlalar, küf lekeleri, pencere altında paslı eski radyatör, yerde moloz. Söküm ve temizlik: eski sıva yukarıdan dökülüyor, moloz önden arkaya temizleniyor, kaba beton oda kalıyor. Sol duvarda markasız beyaz kombi beliriyor, gaz ve su boruları aşağı çiziliyor. Yalıtım levhaları seriliyor, kırmızı yerden ısıtma borusu spiral döşeniyor; şap bir noktadan yayılıyor; sıva ve boya tavandan iniyor, parke sıra sıra döşeniyor. Son adımda ışık pencereden yayılıyor ve oda eşyalı, sıcak bir salona dönüşüyor: gri kanepe, halı, sehpada çay, bitki, lambader, perdeler, dışarıda kar. Seslendirme: \"Eski, yıkık bir oda… Önce söküm ve temizlik. Kombi yerine oturuyor, gaz ve su hatları çekiliyor. Yerden ısıtma boruları tek tek döşeniyor. Üstüne şap dökülüyor. Sıva, boya, parke… Borular artık görünmüyor. Ve oda, sıcacık bir salona dönüşüyor. Projeden montaja, Eldaş Mühendislik. Ücretsiz keşif için arayın.\" Üstte kanca başlık \"Bu yıkık odaya 20 saniye verin.\", altta aşama hapı ve yedi adımlı ilerleme çubuğu, köşede \"Yapay zekâ ile görselleştirilmiştir\". Kapanışta lacivert kart: logo, \"Projeden montaja aynı ekip.\", \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07.",
-   "id": "f56d7cd950bc55ac2c023454621985ee",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-1-r3.mp4",
-   "tip": "video"
+   "id": "6b1f0f15409ff9579894eb97"
   }
  ],
- "not": "Montaj serisi · Bölüm 1. Kareler Canva yapay zekâsıyla üretildi (her kare bir öncekinin düzenlemesi, kamera sabit); temsilî canlandırma, gerçek müşteri işi değil. Instagram'da \"Yapay zekâ bilgisi\" etiketiyle yayınlanır. Seslendirme yok, efekt sesleri sentez.",
+ "durum": "bekliyor",
  "gecmis": [
   {
    "not": "",
    "olay": "eklendi",
    "t": "2026-12-13T20:58:00Z"
+  },
+  {
+   "not": "Hayır attığım videoda böyle değil 4 resmi arka arkaya geçirmişsin ama attığım video öyle değil incele videoyu",
+   "olay": "revize istendi",
+   "t": "2026-12-13T20:57:00Z"
+  },
+  {
+   "not": "r2: aşamalar slayt yerine kendi kendine kuruluyor",
+   "olay": "revize uygulandı",
+   "t": "2026-12-13T21:20:00Z"
+  },
+  {
+   "not": "Seslendirme daha belirgin olsun boş ev çok eski püskü ve yıkık olsun ilk başta en son adımda ev dolu ve yebilenmiş olsun",
+   "olay": "revize istendi",
+   "t": "2026-12-13T21:23:00Z"
+  },
+  {
+   "not": "r3: yıkık başlangıç, söküm, eşyalı son kare; belirgin seslendirme",
+   "olay": "revize uygulandı",
+   "t": "2026-12-13T21:50:00Z"
+  },
+  {
+   "not": "",
+   "olay": "onaylandı",
+   "t": "2026-12-13T21:33:10.386Z"
+  },
+  {
+   "not": "Montaj videosundaki yapay zekâ ile görselleştiirlmiştir yazısın kaldır ben instagram açıklamasına koyacağım bu uyarıyı",
+   "olay": "revize istendi",
+   "t": "2026-12-14T05:32:00Z"
+  },
+  {
+   "not": "r4: videodaki yapay zekâ yazısı kaldırıldı; yeniden onay bekliyor",
+   "olay": "revize uygulandı",
+   "t": "2026-12-14T05:40:00Z"
   }
  ],
- "guncelleme": "2026-12-13T20:58:00Z",
+ "guncelleme": "2026-12-14T05:40:00Z",
+ "kapakMs": 1200,
+ "link": "",
+ "medya": [
+  {
+   "alt": "Animasyon (25 sn, sabit kamera, seslendirmeli): aynı oda kendi kendine yenileniyor. Başta eski, yıkık bir oda: dökülen sıva, açıkta tuğlalar, küf lekeleri, pencere altında paslı eski radyatör, yerde moloz. Söküm ve temizlik: eski sıva yukarıdan dökülüyor, moloz önden arkaya temizleniyor, kaba beton oda kalıyor. Sol duvarda markasız beyaz kombi beliriyor, gaz ve su boruları aşağı çiziliyor. Yalıtım levhaları seriliyor, kırmızı yerden ısıtma borusu spiral döşeniyor; şap bir noktadan yayılıyor; sıva ve boya tavandan iniyor, parke sıra sıra döşeniyor. Son adımda ışık pencereden yayılıyor ve oda eşyalı, sıcak bir salona dönüşüyor: gri kanepe, halı, sehpada çay, bitki, lambader, perdeler, dışarıda kar. Seslendirme: \"Eski, yıkık bir oda… Önce söküm ve temizlik. Kombi yerine oturuyor, gaz ve su hatları çekiliyor. Yerden ısıtma boruları tek tek döşeniyor. Üstüne şap dökülüyor. Sıva, boya, parke… Borular artık görünmüyor. Ve oda, sıcacık bir salona dönüşüyor. Projeden montaja, Eldaş Mühendislik. Ücretsiz keşif için arayın.\" Üstte kanca başlık \"Bu yıkık odaya 20 saniye verin.\", altta aşama hapı ve yedi adımlı ilerleme çubuğu. Kapanışta lacivert kart: logo, \"Projeden montaja aynı ekip.\", \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07.",
+   "id": "d0d38598ce84752f4b426aefa8b43019",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-1-r4.mp4",
+   "tip": "video"
+  }
+ ],
+ "metricool": [],
+ "not": "Montaj serisi · Bölüm 1 (r4). r4: videodaki \"Yapay zekâ ile görselleştirilmiştir\" yazısı kaldırıldı; uyarı açıklamada duruyor (kural 58). Buffer'daki eski gönderi r3 videosuyla planlı: yeniden Onayla deyince panel onu silip yeni videoyla kurar. Yıkık odayla başlar, eşyalı salonla biter; her aşama kendi kendine kurulur. Seslendirme Speko · Emre (−14 LUFS). Kareler: 1–5 Canva yapay zekâsı, başlangıç ve son vidIQ (GPT Image); temsilî canlandırma, gerçek müşteri işi değil. Instagram'da \"Yapay zekâ bilgisi\" etiketiyle yayınlanır.",
+ "saat": "12:00",
+ "seri": "s-montaj",
+ "tarih": "2026-12-24",
+ "tur": "REEL",
+ "yapayZeka": true,
  "id": "2026-12-24-1200"
 }
