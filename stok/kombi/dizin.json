@@ -1,0 +1,11 @@
+{
+  "aciklama": "Kullanıcının 14 Ara 2026'da gönderdiği marka kombi fotoğrafları (üretici ürün görselleri). Reklam görsellerinde stok fotoğraf olarak kullanılabilir. Logolu ürün yalnızca bu gerçek fotoğraflardan; yapay zekâ ile logolu ürün üretilmez. Logo okunur kalsın diye görseller yatay çevrilmez.",
+  "eklenme": "2026-12-14",
+  "gorseller": [
+    {"dosya": "vaillant-1.jpg", "marka": "Vaillant", "aci": "3/4, sol yan görünür", "zemin": "petrol yeşili duvar", "boyut": "735x870", "dekupe": null},
+    {"dosya": "vaillant-2.jpg", "marka": "Vaillant", "aci": "3/4, sol yan görünür", "zemin": "petrol yeşili duvar", "boyut": "600x600", "dekupe": null},
+    {"dosya": "vaillant-3.jpg", "marka": "Vaillant", "aci": "önden, ekranlı", "zemin": "petrol yeşili duvar + ahşap zemin", "boyut": "1199x1579", "dekupe": "vaillant-3-dekupe.png"},
+    {"dosya": "eca-1.jpg", "marka": "E.C.A.", "aci": "3/4, sol yan görünür, yuvarlak ekran", "zemin": "beyaz", "boyut": "290x400", "dekupe": "eca-1-dekupe.png"},
+    {"dosya": "eca-2.jpg", "marka": "E.C.A.", "aci": "3/4, sol yan görünür, dijital ekran", "zemin": "beyaz", "boyut": "999x1261", "dekupe": "eca-2-dekupe.png"}
+  ]
+}
