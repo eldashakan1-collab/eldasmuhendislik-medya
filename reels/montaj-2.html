@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="sure" content="25">
+<title>Montaj · Bölüm 2 · Kombi ve petek montajı</title>
+<link rel="stylesheet" href="../fontlar/fontlar.css">
+<style>
+  /* KATMAN: yalnızca yazılar (saydam). Arka plan videosu araclar/montaj_bg.py ile üretilir, ffmpeg ile üst üste konur.
+     Seri: MONTAJ (2 haftada 1), bölüm 2: kombi + petek. Sabit kamera, aynı oda aşama aşama. Kareler ElevenLabs
+     Seedream 5.5 (her kare bir öncekinin düzenlemesi, araclar/montaj_kareler.py ile hizalı). Üstte kanca başlık, altta aşama hapı + 5 adımlı ilerleme,
+     yapay zekâ uyarısı videoda değil, Instagram açıklamasında. 1080×1920, 18 sn. */
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  #sahne { position: absolute; inset: 0; overflow: hidden; }
+  .kare { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; transform-origin: 50% 46%; }
+  .o9 { font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: -2px; }
+  .o7 { font-family: 'Outfit', sans-serif; font-weight: 700; }
+  .n9 { font-family: 'Nunito', sans-serif; font-weight: 900; }
+  #baslik { position: absolute; left: 60px; right: 60px; top: 230px; background: #0A2F6B; border-radius: 30px;
+            padding: 34px 44px 38px; box-shadow: 0 18px 40px rgba(0,0,0,.35); transform-origin: 50% 0; }
+  #baslik .s1 { color: #fff; font-size: 84px; line-height: 1; }
+  #baslik .s2 { color: #F97316; font-size: 84px; line-height: 1.05; margin-top: 10px; }
+  #sekme { position: absolute; left: 60px; top: 176px; background: #0A2F6B; color: #fff; border-radius: 16px 16px 0 0;
+           padding: 12px 26px 30px; font-size: 26px; letter-spacing: 4px; font-family: 'JetBrains Mono', monospace; }
+  #hap { position: absolute; left: 50%; top: 1440px; transform: translateX(-50%); background: #F97316; color: #fff;
+         border-radius: 50px; padding: 22px 44px; font-size: 50px; white-space: nowrap; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  #adim { position: absolute; left: 140px; right: 140px; top: 1560px; display: flex; gap: 14px; }
+  #adim i { flex: 1; height: 12px; border-radius: 6px; background: rgba(255,255,255,.45); }
+  #adim i.on { background: #F97316; }
+  #son { position: absolute; inset: 0; background: rgba(10,47,107,.92); opacity: 0; display: flex; flex-direction: column;
+         align-items: center; justify-content: center; text-align: center; color: #fff; }
+  #son img { width: 420px; }
+  #son .e1 { font-size: 92px; margin-top: 70px; line-height: 1.05; }
+  #son .e2 { font-size: 92px; color: #F97316; line-height: 1.05; }
+  #son .e3 { margin-top: 60px; background: #F97316; border-radius: 50px; padding: 26px 56px; font-size: 54px; }
+  #son .e4 { margin-top: 30px; font-size: 64px; }
+</style>
+</head>
+<body>
+<div id="sekme">MONTAJ</div>
+<div id="baslik"><div class="s1 o9" id="b1">Soba gidince</div><div class="s2 o9" id="b2">bu odaya ne oldu?</div></div>
+<div id="hap" class="n9"></div>
+<div id="adim"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="son">
+  <img src="../marka/logo-beyaz.svg" alt="eldaş mühendislik">
+  <div class="e1 o9">Projeden montaja</div>
+  <div class="e2 o9">aynı ekip.</div>
+  <div class="e3 n9">Ücretsiz keşif için arayın.</div>
+  <div class="e4 o7">0507 670 14 07</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const cl = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+// aşama başlangıçları (sn): reels/montaj-2.json plan ile aynı
+const BAS = [0, 2.4, 4.5, 7.45, 10.65, 14.35, 16.55];
+const ETIKET = ['Eski, sobalı oda', '1 · Söküm ve temizlik', '2 · Kombi, gaz ve su hatları', '3 · Petek boruları', '4 · Sıva, boya, parke', '5 · Petekler asıldı', '6 · Sıcacık salon'];
+const KANCA = ['Soba gidince', 'bu odaya ne oldu?'];
+const BITTI = ['Soba gitti,', 'kombi geldi.'];
+const SON = 20.0;            // kapanış kartı
+const adimlar = [...document.querySelectorAll('#adim i')];
+function setT(t) {
+  let aktif = 0;
+  BAS.forEach((b, i) => { if (t >= b) aktif = i; });
+  // kanca başlık: 0–2.6 sn; bitti mesajı: 18.7–20
+  let op = 0, metin = KANCA;
+  if (t < 3) { op = ease(t / 0.35) * (1 - ease((t - 2.3) / 0.35)); }
+  else if (t >= 18.7) { op = ease((t - 18.7) / 0.35) * (1 - ease((t - SON + 0.2) / 0.3)); metin = BITTI; }
+  $('b1').textContent = metin[0]; $('b2').textContent = metin[1];
+  $('b2').style.opacity = metin === KANCA ? ease((t - 0.8) / 0.3) : 1;
+  $('baslik').style.opacity = op; $('sekme').style.opacity = op;
+  $('baslik').style.transform = `scale(${0.94 + 0.06 * op})`;
+  // aşama hapı ve ilerleme
+  const hapAc = t >= 0.6 && t < SON;
+  const yerel = t - Math.max(0.6, BAS[aktif]);
+  $('hap').textContent = ETIKET[aktif];
+  const hp = hapAc ? ease(yerel / 0.25) : 0;
+  $('hap').style.opacity = hp * (1 - ease((t - SON + 0.3) / 0.3));
+  $('hap').style.transform = `translateX(-50%) translateY(${(1 - hp) * 30}px)`;
+  adimlar.forEach((a, i) => a.classList.toggle('on', i <= aktif && t >= 0.6));
+  $('adim').style.opacity = t < SON ? ease((t - 0.6) / 0.3) * (1 - ease((t - SON + 0.3) / 0.3)) : 0;
+  // kapanış kartı
+  const s = ease((t - SON) / 0.45);
+  $('son').style.opacity = s;
+  $('son').style.transform = `scale(${1.04 - 0.04 * s})`;
+}
+setT(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{
+ "klasor": "reels/montaj-4",
+ "sure": 25,
+ "plan": null,
+ "zemin_y": null,
+ "zum": {
+  "merkez": [
+   540,
+   900
+  ],
+  "oran": 0.06
+ },
+ "gecisler": [
+  {
+   "mod": "dokul"
+  },
+  {
+   "mod": "hat",
+   "kaynak": [
+    900,
+    750
+   ]
+  },
+  {
+   "mod": "hat",
+   "kaynak": [
+    900,
+    1300
+   ]
+  },
+  {
+   "mod": "radyal",
+   "kaynak": [
+    540,
+    1500
+   ]
+  },
+  {
+   "mod": "duvar_zemin"
+  },
+  {
+   "mod": "isik",
+   "kaynak": [
+    540,
+    850
+   ]
+  }
+ ],
+ "ses": {
+  "klasor": "reels/ses/montaj-4",
+  "zaman": null,
+  "metin": [
+   "Eski, yıkık bir oda… paslı borular, eski petek.",
+   "Önce söküm ve temizlik.",
+   "Kombi ve kolektör yerine oturuyor.",
+   "Kolektörden her peteğe ayrı bir hat çekiliyor.",
+   "Üstüne şap dökülüyor.",
+   "Sıva, boya, parke… Borular artık görünmüyor.",
+   "Petekler asılıyor ve oda sıcacık bir salona dönüşüyor.",
+   "Projeden montaja, Eldaş Mühendislik. Ücretsiz keşif için arayın."
+  ]
+ },
+ "bolum": {
+  "id": "2027-02-04-1200",
+  "kod": "MT-4",
+  "konu": "Kombi + petek + altyapı montajı",
+  "kanca": [
+   "Bu borular",
+   "nereye gidiyor?"
+  ],
+  "etiket": [
+   "Eski, yıkık oda",
+   "1 · Söküm ve temizlik",
+   "2 · Kombi ve kolektör",
+   "3 · Altyapı boruları",
+   "4 · Şap",
+   "5 · Sıva, boya, parke",
+   "6 · Petekler ve eşyalar"
+  ],
+  "bitti": [
+   "Altyapı yenilendi,",
+   "borular görünmüyor."
+  ]
+ },
+ "kareler": [
+  {
+   "no": 0,
+   "durum": "bekliyor",
+   "prompt": "Photorealistic interior photo, vertical 9:16. Camera fixed at eye level in the middle of the room, looking straight at the back wall, symmetric one-point perspective: the back wall in the center with an old wooden window, the left and right side walls, the ceiling and the floor all clearly visible. A very old, ruined apartment room before renovation: old rusty galvanized pipes run along the walls, a rusty old cast-iron radiator hangs crooked under the window, an old wooden door in the left wall, peeling paint and crumbling plaster with exposed brick, damp stains, black mould, broken old floor tiles, rubble and debris, a bare light bulb hanging from the ceiling. Cold grey winter daylight. Empty room, no furniture, no people, no text, no logos."
+  },
+  {
+   "no": 1,
+   "durum": "bekliyor",
+   "prompt": "Same room after demolition and cleaning. Change: remove all the old rusty pipes, the old radiator, rubble, debris, mould, loose plaster and the broken floor tiles. Walls are bare grey cement plaster base, the floor is a clean flat grey concrete slab, the old window is replaced by a plain white PVC window of the same size, the old door is replaced by a plain new door. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  },
+  {
+   "no": 2,
+   "durum": "bekliyor",
+   "prompt": "Add only this: on the right side wall at eye height a modern white wall-hung gas combi boiler, plain with no logo and no text, with a yellow gas pipe and copper water pipes under it; low on the right wall below the boiler an open white manifold cabinet with a brass heating manifold with red and blue valves. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  },
+  {
+   "no": 3,
+   "durum": "bekliyor",
+   "prompt": "Add only this: the heating infrastructure on the floor. From the manifold, several separate pairs of heating pipes in red and blue protective corrugated sleeves run across the concrete floor, neatly clipped, each pair going to a radiator location: one pair to the center under the window, one pair to the left wall beside the door, one pair to the right wall near the front. Each pair ends in two upright pipe stubs at the wall. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  },
+  {
+   "no": 4,
+   "durum": "bekliyor",
+   "prompt": "Change only this: the whole floor is covered by a smooth fresh grey cement screed that hides all the floor pipes; only the short upright pipe stubs at the walls remain visible. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  },
+  {
+   "no": 5,
+   "durum": "bekliyor",
+   "prompt": "Finish the walls, ceiling and floor: walls smoothly plastered and painted warm off-white, ceiling white, warm oak parquet floor with white skirting boards, the manifold cabinet closed with a white cover. The boiler and the pipe stubs with chrome valves at the radiator locations stay. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  },
+  {
+   "no": 6,
+   "durum": "bekliyor",
+   "prompt": "Add white steel panel radiators at the three valve locations (under the window, on the left wall beside the door, on the right wall near the front), then furnish the room as a cozy living room on a winter evening without covering the boiler or the radiators: a beige rug, a low coffee table with tea glasses, two armchairs, a bookshelf, a plant, sheer curtains, a modern ceiling lamp instead of the bare bulb, warm lamp light, snow outside. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  }
+ ],
+ "not": "Satır 2, 5, 6, 8 bölüm 1'in kayıtlarından (reels/ses/montaj-1/2, 5, 6, 8)."
+}

@@ -1,0 +1,123 @@
+{
+ "klasor": "reels/montaj-3",
+ "sure": 25,
+ "plan": null,
+ "zemin_y": null,
+ "zum": {
+  "merkez": [
+   540,
+   900
+  ],
+  "oran": 0.06
+ },
+ "gecisler": [
+  {
+   "mod": "dokul"
+  },
+  {
+   "mod": "radyal",
+   "kaynak": [
+    540,
+    1050
+   ]
+  },
+  {
+   "mod": "hat",
+   "kaynak": [
+    880,
+    800
+   ]
+  },
+  {
+   "mod": "hat",
+   "kaynak": [
+    960,
+    1300
+   ]
+  },
+  {
+   "mod": "duvar_zemin"
+  },
+  {
+   "mod": "isik",
+   "kaynak": [
+    540,
+    900
+   ]
+  }
+ ],
+ "ses": {
+  "klasor": "reels/ses/montaj-3",
+  "zaman": null,
+  "metin": [
+   "Eski, yıkık bir oda… dışarıda boş bir teras.",
+   "Önce söküm ve temizlik.",
+   "Isı pompasının dış ünitesi terasa yerleşiyor.",
+   "İç ünite ve tesisat hatları bağlanıyor.",
+   "Yerden ısıtma boruları tek tek döşeniyor.",
+   "Şap, parke ve yeni cam kapı.",
+   "Ve oda, sıcacık bir salona dönüşüyor.",
+   "Projeden montaja, Eldaş Mühendislik. Ücretsiz keşif için arayın."
+  ]
+ },
+ "bolum": {
+  "id": "2027-01-21-1200",
+  "kod": "MT-3",
+  "konu": "Isı pompası montajı",
+  "kanca": [
+   "Dışarıdaki bu kutu",
+   "evi nasıl ısıtıyor?"
+  ],
+  "etiket": [
+   "Eski, yıkık oda",
+   "1 · Söküm ve temizlik",
+   "2 · Isı pompası dış ünitesi",
+   "3 · İç ünite ve hatlar",
+   "4 · Yerden ısıtma boruları",
+   "5 · Şap, parke, cam kapı",
+   "6 · Sıcacık salon"
+  ],
+  "bitti": [
+   "Isı pompası kuruldu,",
+   "salon sıcacık."
+  ]
+ },
+ "kareler": [
+  {
+   "no": 0,
+   "durum": "bekliyor",
+   "prompt": "Photorealistic interior photo, vertical 9:16. Camera fixed at eye level in the middle of the room, looking straight at the back wall, symmetric one-point perspective: the back wall in the center with a wide opening for a glass terrace door, the left and right side walls, the ceiling and the floor all clearly visible. A very old, ruined ground-floor room of a detached house before renovation: the terrace door opening has a broken old wooden door frame with shattered glass, and through it an empty concrete terrace and a bare winter garden are visible. Crumbling plaster with patches of exposed stone and brick, damp stains and black mould, an old rusty cast-iron radiator lying on the floor, rubble, broken plaster and debris, a bare light bulb hanging from the ceiling. Cold grey winter daylight. Empty room, no furniture, no people, no text, no logos."
+  },
+  {
+   "no": 1,
+   "durum": "bekliyor",
+   "prompt": "Same room after demolition and cleaning. Change: remove the broken door frame and shattered glass so the opening is clean and empty, remove the rusty radiator, rubble, debris, mould and loose plaster. Walls are bare grey cement plaster base, the floor is a clean flat grey concrete slab. The empty concrete terrace and the garden stay visible through the opening. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  },
+  {
+   "no": 2,
+   "durum": "bekliyor",
+   "prompt": "Add only this: outside on the terrace, centered in the view through the door opening, a modern white air-to-water heat pump outdoor unit with a large round black fan grille, plain with no logo and no text, standing on a small concrete base a few meters behind the opening. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  },
+  {
+   "no": 3,
+   "durum": "bekliyor",
+   "prompt": "Add only this: on the right side wall, a plain white wall-mounted heat pump indoor hydro unit (a white box, no logo, no text) at eye height, with a tall white hot water cylinder standing on the floor below it; black insulated pipes run from the indoor unit along the right wall to the back wall and out through a neat hole beside the door opening toward the outdoor unit; a floor heating manifold with red and blue valves mounted low on the right wall near the corner. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  },
+  {
+   "no": 4,
+   "durum": "bekliyor",
+   "prompt": "Add only this: the whole floor is covered with white insulation boards and a red underfloor heating pipe laid in a neat spiral loop pattern over the entire floor, connected to the manifold on the right wall. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  },
+  {
+   "no": 5,
+   "durum": "bekliyor",
+   "prompt": "Finish the room: the floor heating is covered and a light oak parquet floor is laid with white skirting boards; walls smoothly plastered and painted soft white; ceiling white; a new large glass terrace door with slim black frames is installed in the opening. The heat pump outdoor unit stays visible outside through the glass; the indoor unit, hot water cylinder and manifold on the right wall stay. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  },
+  {
+   "no": 6,
+   "durum": "bekliyor",
+   "prompt": "Furnish the room as a cozy modern living room on a snowy winter evening, without covering the indoor unit, the hot water cylinder or the view of the outdoor unit: a light grey sofa against the left wall, a round coffee table with tea glasses, a beige rug, a tall plant, a warm floor lamp, a modern ceiling lamp instead of the bare bulb, warm lamp light inside, snow on the terrace and on top of the outdoor unit. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+  }
+ ],
+ "not": "Satır 2, 5, 7, 8 bölüm 1'in kayıtlarından (reels/ses/montaj-1/2, 4, 7, 8). Kaynak noktaları kareler gelince düzeltilecek."
+}
