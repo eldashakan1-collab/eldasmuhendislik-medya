@@ -58,7 +58,8 @@
   },
   {
    "mod": "nesne",
-   "sira": "x"
+   "sira": "x",
+   "esik": 12
   },
   {
    "mod": "isik",
@@ -91,7 +92,7 @@
    "Projeden montaja, Eldaş Mühendislik. Ücretsiz keşif için arayın."
   ]
  },
- "not": "Kareler tam çözünürlükte indirilir (ham/N-on.jpg = 1536x2720). Geçiş 2 ve 4'ün kaynak/sıra ayarları kareler gelince kontrol edilecek (petek boruları kombinin altından başlar).",
+ "not": "ElevenLabs ücretsiz planı UTC gününde 3 görsel üretiyor. Kareler tam çözünürlükte indirilir (ham/N-on.jpg = 1536x2720). Geçiş 4 (petekler) eşik 12.",
  "bolum": {
   "id": "2027-01-07-1200",
   "kod": "MT-2",
@@ -132,24 +133,28 @@
   },
   {
    "no": 3,
-   "durum": "bekliyor (günlük sınır)",
+   "durum": "hazır",
    "node": "mOxFb5r7zm7bi857PrhA",
    "prompt": "Add only this: radiator heating pipes. From the bottom of the boiler pipes, a pair of parallel white multilayer heating pipes runs along the bottom of the left wall to the back corner, then along the bottom of the back wall to below the window, where the pair rises a little and ends in two pipe stubs with small valves at the center under the window. A second pair continues along the bottom of the back wall to the right corner and along the bottom of the right wall, ending in two pipe stubs with valves halfway along the right wall. Pipes are fixed to the wall with small clips, just above the floor. Keep everything else exactly the same: camera, framing, perspective, boiler, gas and water pipes, grey walls, concrete floor, window, light bulb, lighting."
   },
   {
    "no": 4,
-   "durum": "bekliyor",
-   "prompt": "Finish the walls, ceiling and floor: walls smoothly plastered and painted warm off-white, ceiling painted white, warm oak parquet floor with white skirting boards. The radiator heating pipes along the bottom of the walls are now hidden inside the wall; only the short pipe stubs with chrome valves stick out under the window and on the right wall. The boiler and the gas and water pipes under it stay as they are. Keep exactly the same: camera position, framing, perspective, room shape, window, light bulb, lighting."
+   "durum": "hazır",
+   "prompt": "Finish the walls, ceiling and floor: walls smoothly plastered and painted warm off-white, ceiling painted white, warm oak parquet floor with white skirting boards. The radiator heating pipes along the bottom of the walls are now hidden inside the wall; only the short pipe stubs with chrome valves stick out under the window and on the right wall. The boiler and the gas and water pipes under it stay as they are. Keep exactly the same: camera position, framing, perspective, room shape, window, light bulb, lighting.",
+   "node": "hPKw8xhyBcdFDPMgsbe5"
   },
   {
    "no": 5,
-   "durum": "bekliyor",
-   "prompt": "Add only this: white steel panel radiators connected to the valves: one long low panel radiator centered under the window on the back wall, and one panel radiator on the right side wall where the valves are. Keep everything else exactly the same: camera, framing, perspective, walls, parquet floor, window, boiler, light bulb, lighting."
+   "durum": "hazır",
+   "prompt": "Add only this: white steel panel radiators connected to the valves: one long low panel radiator centered under the window on the back wall, and one panel radiator on the right side wall where the valves are. Keep everything else exactly the same: camera, framing, perspective, walls, parquet floor, window, boiler, light bulb, lighting.",
+   "node": "393Li0H6JbpIqsTJeyt0",
+   "not": "Peteğin önünde yapay zekânın bıraktığı vana kalıntısı yerelde temizlendi; temiz kare akışa referans düğüm K4UfMVNHmeIjf6AtPNTL olarak yüklendi."
   },
   {
    "no": 6,
-   "durum": "bekliyor",
-   "prompt": "Furnish the room as a cozy, warm Turkish living room on a winter evening, without covering the boiler or the radiators: a round beige wool rug in the middle, a low wooden coffee table with a teapot and tea glasses, two cozy armchairs on either side of the table, a tall green plant in the back right corner, a warm floor lamp in the back left corner, light sheer curtains at the window, two framed pictures on the walls, a modern ceiling lamp instead of the bare bulb, warm lamp light, snow falling outside the window. Keep exactly the same: camera position, framing, perspective, walls, parquet floor, window, boiler, radiators."
+   "durum": "bekliyor (günlük sınır, 16 Ara)",
+   "prompt": "Furnish the room as a cozy, warm Turkish living room on a winter evening, without covering the boiler or the radiators: a round beige wool rug in the middle, a low wooden coffee table with a teapot and tea glasses, two cozy armchairs on either side of the table, a tall green plant in the back right corner, a warm floor lamp in the back left corner, light sheer curtains at the window, two framed pictures on the walls, a modern ceiling lamp instead of the bare bulb, warm lamp light, snow falling outside the window. Keep exactly the same: camera position, framing, perspective, walls, parquet floor, window, boiler, radiators.",
+   "node": "n8WjrQEy1HQ9PtEYO5Gd (9:16 2K ayarlı, K4UfMVNHmeIjf6AtPNTL'den)"
   }
  ]
 }

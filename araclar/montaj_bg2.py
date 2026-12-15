@@ -153,6 +153,9 @@ def o_duvar_zemin(A, B, g, D):
     ahsap = cv2.morphologyEx(ahsap.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)).astype(bool)
     if ahsap.sum() < 0.05 * LW * (LH - fy):
         ahsap = yy > fy
+    else:
+        # zemin = her sütunda ilk ahşap pikselden aşağısı (açık renkli tahtalar da zemine katılır)
+        ahsap = np.maximum.accumulate(ahsap.astype(np.uint8), axis=0).astype(bool) & (yy > fy - 12)
     o = np.zeros((LH, LW), np.float32)
     duvar = ~ahsap
     o[duvar] = 0.48 * (yy[duvar] / fy).clip(0, 1) + 0.04 * gurultu(7, 12)[duvar]
