@@ -298,3 +298,6 @@ Nasıl çalışır:
 61. Gerçek ürün: duvara takılı görünüm (17.12)
 - Kullanıcının sözü: "Görselle takmış gibi gerçek görseller kullan ve tekrardan yap yeni görsellerle"
 - Kural: Kampanya görsellerinde kombi, kesilip zemine yapıştırılmış gibi durmaz; üreticinin duvara takılı çektiği gerçek fotoğraf (ör. vaillant-3.jpg) tam sayfa kullanılır, yazılar fotoğrafın boş duvar alanına yerleşir.
+
+- **62 (17.12)**: Kredi/kota bitince aralıklı deneme yok; yenilenme tarihi okunur, tek deneme o tarihten hemen sonraya kurulur (ElevenLabs: 25 Ara 09:10).
+- **22 Ara Reel revizesi (17.12)**: "Geçişler arasında çok bekliyor, içerik yetersiz" → r4: 24 sn'den 15 sn'ye, beklemeler kesildi, kanca başlık "Dışarısı buz gibi, ama ısı orada!", ilk hap "Havadan ısı alınır mı?" (kural 54 ve 60).
