@@ -290,3 +290,11 @@ Nasıl çalışır:
 59. Ağ izni açıldı (14.12)
 - Kullanıcının sözü: "canva için izinler tamam mı şimdi kontrol et"
 - Kural: Claude ayarlarında izin verilen siteler arasında export-download.canva.com ve elevenlabsusercontent.com var. Canva reklam PNG'leri ve ElevenLabs görselleri Claude tarafından doğrudan indirilir; kullanıcıdan indirip göndermesi istenmez. İndirme bir oturumda reddedilirse (ayar o oturuma yansımamışsa) link verilir ve durum raporda bir satırla yazılır.
+
+60. Reels: dopamin döngüsü (17.12)
+- Kullanıcının sözü: "Reels hazırlarken dopamin döngüsünü göz önünde bulundur"
+- Kural: Reels hazırlarken dopamin döngüsü gözetilir: 0–1 sn'de merak açan kanca (görsel + yazı), her 2–3 sn'de yeni bir görsel değişim (sahne, ölçek, renk, ses efekti), videonun ortasında ikinci bir kanca ('ama asıl fark şimdi'), sonda tatmin edici bitiş (önce/sonra, tamamlanan iş) ve hemen ardından CTA. Bekleten geçiş, boş kare, uzun durağan çekim yok. Döngüyü kapatan son kare açılışa bağlanır ki tekrar izlensin.
+
+61. Gerçek ürün: duvara takılı görünüm (17.12)
+- Kullanıcının sözü: "Görselle takmış gibi gerçek görseller kullan ve tekrardan yap yeni görsellerle"
+- Kural: Kampanya görsellerinde kombi, kesilip zemine yapıştırılmış gibi durmaz; üreticinin duvara takılı çektiği gerçek fotoğraf (ör. vaillant-3.jpg) tam sayfa kullanılır, yazılar fotoğrafın boş duvar alanına yerleşir.

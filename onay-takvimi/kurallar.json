@@ -352,5 +352,17 @@
   "metin": "Claude ayarlarında izin verilen siteler arasında export-download.canva.com ve elevenlabsusercontent.com var. Canva reklam PNG'leri ve ElevenLabs görselleri Claude tarafından doğrudan indirilir; kullanıcıdan indirip göndermesi istenmez. İndirme bir oturumda reddedilirse (ayar o oturuma yansımamışsa) link verilir ve durum raporda bir satırla yazılır.",
   "kaynak": "sistem",
   "tarih": "2026-12-14"
+ },
+ {
+  "baslik": "60. Reels: dopamin döngüsü (17.12)",
+  "metin": "Reels hazırlarken dopamin döngüsü gözetilir: 0–1 sn'de merak açan kanca (görsel + yazı), her 2–3 sn'de yeni bir görsel değişim (sahne, ölçek, renk, ses efekti), videonun ortasında ikinci bir kanca ('ama asıl fark şimdi'), sonda tatmin edici bitiş (önce/sonra, tamamlanan iş) ve hemen ardından CTA. Bekleten geçiş, boş kare, uzun durağan çekim yok. Döngüyü kapatan son kare açılışa bağlanır ki tekrar izlensin.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-17"
+ },
+ {
+  "baslik": "61. Gerçek ürün: duvara takılı görünüm (17.12)",
+  "metin": "Kampanya görsellerinde kombi, kesilip zemine yapıştırılmış gibi durmaz; üreticinin duvara takılı çektiği gerçek fotoğraf (ör. vaillant-3.jpg) tam sayfa kullanılır, yazılar fotoğrafın boş duvar alanına yerleşir.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-17"
  }
 ]
