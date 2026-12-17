@@ -475,7 +475,8 @@ function card(it){
   const meta=el("div","meta");
   meta.append(el("span","time",it.saat||""));
   if(it.baslik)meta.append(el("span","title",it.baslik));
-  meta.append(el("span","stamp s-"+it.durum,LABEL[it.durum]||it.durum));
+  meta.append(it._paylasildi?el("span","stamp s-yayinlandi","Paylaşıldı"):el("span","stamp s-"+it.durum,LABEL[it.durum]||it.durum));
+  if(it._paylasildi)c.classList.add("paylasildi");
   head.append(kind,meta);c.append(head);
   const body=el("div","body");
   const strip=el("div","strip"+((it.medya||[]).length>1?" multi":""));
@@ -489,11 +490,12 @@ function card(it){
   body.append(strip);
   const tx=el("div","text");
   if(it.yapayZeka===true)tx.append(el("div","kucuk","Yapay zekâ destekli görsel/video: Instagram'da \"Yapay zekâ bilgisi\" etiketiyle yayınlanır."));
+  if(it._paylasildi)tx.append(el("div","note","Paylaşıldı: bu, yayınlanan en son içerik. Daha eskiler bu listede gösterilmez."));
   if(it.not){const n=linkified((it.durum==="revize"?"Revize notunuz: ":"Not: ")+it.not,"note"+(it.durum==="revize"?" rev":""));tx.append(n)}
   if(typeof it.altyazili==="string"&&it.altyazili.startsWith("https://")&&!(it.not||"").includes(it.altyazili)){const a=el("a","golink","Altyazılı sürüm (OpusClip) ↗");a.href=it.altyazili;a.target="_blank";a.rel="noopener";tx.append(a)}
   if(it.aciklama){const cap=el("div","cap",it.aciklama);tx.append(cap);kisaYap(cap)}
   else if(it.tur==="STORY")tx.append(el("div","msg","Story'lerde açıklama yok; kareler şeritte, 5'er dakika arayla yayınlanır."));
-  if(it.durum!=="yayinlandi"){
+  if(it.durum!=="yayinlandi"&&!it._paylasildi){
     const act=el("div","actions"),msg=el("div","msg");
     const box=el("div","revbox"),ta=document.createElement("textarea");ta.id="rev-"+it._id;ta.setAttribute("aria-label","Revize notu");
     ta.placeholder=it.durum==="onaylandi"?"Ne değişsin? İçerik sıradan çıkar, düzeltilip yeniden onayınıza gelir.":"Ne değişsin?";
@@ -511,11 +513,12 @@ function card(it){
   body.append(tx);c.append(body);
   return c;
 }
+function gecti(p){return new Date((p.tarih||"")+"T"+(p.saat||"00:00")+":00")<new Date()}
 function render(){
   const today=iso(new Date());
   let list=items.slice().sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
   $("cWait").textContent=list.filter(p=>p.durum==="bekliyor"||p.durum==="revize").length;
-  $("cOk").textContent=list.filter(p=>p.durum==="onaylandi").length;
+  $("cOk").textContent=list.filter(p=>p.durum==="onaylandi"&&!gecti(p)).length;
   $("cPub").textContent=list.filter(p=>p.durum==="yayinlandi").length;
   const uy=[];if(!CHANNEL)uy.push("Buffer'da Instagram kanalı henüz bağlanmadı: onay düğmesi kanal bağlanınca çalışacak. Revize şimdiden istenebilir.");
   if(list.some(p=>p.durum==="bekliyor"&&!hazir(p)))uy.push("Bazı içeriklerin yayın dosyaları henüz GitHub'a yüklenmedi.");
@@ -523,7 +526,8 @@ function render(){
   renderWa(today);
   renderKampSeri();
   if(filter==="wait")list=list.filter(p=>p.durum==="bekliyor"||p.durum==="revize");
-  if(filter==="ok")list=list.filter(p=>p.durum==="onaylandi");
+  if(filter==="ok"){const gecmis=list.filter(p=>(p.durum==="onaylandi"||p.durum==="yayinlandi")&&gecti(p)),son=gecmis[gecmis.length-1];
+    list=list.filter(p=>p.durum==="onaylandi"&&!gecti(p));if(son)list.unshift(Object.assign({},son,{_paylasildi:true}));}
   if(filter==="next")list=list.filter(p=>p.tarih>=today);
   const box=$("list");box.textContent="";
   if(!list.length){box.append(el("div","empty",filter==="wait"?"Onay bekleyen içerik yok.":filter==="ok"?"Onaylanmış, yayın sırasında bekleyen içerik yok.":"Gösterilecek içerik yok."));return}
