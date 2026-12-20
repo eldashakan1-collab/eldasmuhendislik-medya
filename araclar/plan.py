@@ -28,7 +28,14 @@ SLOT = {
     "KARUSEL": [(4, "10:00"), (2, "13:00"), (0, "13:00"), (6, "15:00"), (1, "13:00"), (3, "13:00"), (5, "15:00")],
     "STORY": [(3, "19:00"), (0, "19:30"), (5, "19:00"), (1, "19:30"), (6, "19:00"), (2, "21:00"), (4, "21:00")],
 }
-HAZIRLIK = 3  # yeni seri en erken bugün+3 (hazırlık ve onay payı)
+HAZIRLIK = 3
+# Kullanıcı kuralı (20.12): aynı serinin iki paylaşımı arasında EN AZ bu kadar gün olur (art arda paylaşımı önler).
+EN_AZ = {1.0: 5, 0.5: 10, 0.33: 15, 0.25: 20, 0.15: 35}
+
+
+def en_az(h):
+    h = float(h)
+    return EN_AZ.get(h, max(1, int(7 / h * 0.6)))  # yeni seri en erken bugün+3 (hazırlık ve onay payı)
 GUN = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
 
 
@@ -94,8 +101,12 @@ def main():
                 continue  # bu hedefin içeriği zaten var
             tur = {"reels": "REEL", "story": "STORY"}.get(s["akis"]) or {"karusel": "KARUSEL"}.get(s.get("tur"), "POST")
             gunler = {g: saat for g, saat in SLOT[tur]}
-            for fark in sorted(range(-3, 4), key=lambda x: (abs(x), x)):
+            for fark in sorted(range(-3, 8), key=lambda x: (abs(x), x)):
                 d = t + dt.timedelta(days=fark)
+                ayni = [dt.date.fromisoformat(it["tarih"]) for it in icerik if it.get("seri") == s["id"]] + \
+                       [dt.date.fromisoformat(p["tarih"]) for p in plan if p["seri"] == s["id"]]
+                if any(abs((d - x).days) < en_az(s["haftalik"]) for x in ayni):
+                    continue
                 if d >= bugun + dt.timedelta(days=HAZIRLIK) and d.weekday() in gunler and not dolu.get((s["akis"], d)):
                     dolu[(s["akis"], d)] = True
                     plan.append({"tarih": d.isoformat(), "saat": gunler[d.weekday()], "akis": s["akis"], "tur": tur,

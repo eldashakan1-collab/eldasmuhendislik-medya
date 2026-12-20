@@ -301,3 +301,8 @@ Nasıl çalışır:
 
 - **62 (17.12)**: Kredi/kota bitince aralıklı deneme yok; yenilenme tarihi okunur, tek deneme o tarihten hemen sonraya kurulur (ElevenLabs: 25 Ara 09:10).
 - **22 Ara Reel revizesi (17.12)**: "Geçişler arasında çok bekliyor, içerik yetersiz" → r4: 24 sn'den 15 sn'ye, beklemeler kesildi, kanca başlık "Dışarısı buz gibi, ama ısı orada!", ilk hap "Havadan ısı alınır mı?" (kural 54 ve 60).
+
+- **63 (20.12)**: Seri en az aralıkları: haftada 1 → 5, 2 haftada 1 → 10, 3 haftada 1 → 15, ayda 1 → 20, 1,5 ayda 1 → 35 gün (plan.py).
+- **64 (20.12)**: Seri kartlarında ✎ düzenle ikonu; seri planı (claude_notu) da düzenlenebilir.
+- **22 Ara Reel r5 (20.12)**: r4'te zaman sıkıştırması yapılırken seslendirme düşmüştü. Ders: bir videoyu yeniden kurgularken eski miksi çözümle, ses satırlarını (reels/ses/<ad>/) yeni zamana yeniden yerleştir; çıktıda ses akışı ve LUFS'u kontrol et; AAC 48 kHz.
+- **20.12**: Saati geçmiş "onaylandı" içerikler Buffer'da "sent" olarak doğrulandı ve panelde "yayınlandı" yapıldı (bağlantılarıyla).

@@ -370,5 +370,17 @@
   "metin": "Bir aracın kredisi ya da ücretsiz kotası biterse aralıklarla tekrar denenmez. Önce hesaptaki nicel veri okunur (kalan kredi, yenilenme tarihi; ör. ElevenLabs account_get_usage → next_character_count_reset_unix). Tek bir deneme, yenilenme anından hemen sonraya kurulur; o deneme de başarısız olursa yeni deneme kurulmaz, kullanıcıya bildirilir.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-17"
+ },
+ {
+  "baslik": "63. Seri aralığı: art arda paylaşım yok (20.12)",
+  "metin": "Aynı serinin iki paylaşımı arasında en az şu kadar gün olur: haftada 1 → 5 gün, 2 haftada 1 → 10 gün, 3 haftada 1 → 15 gün, ayda 1 → 20 gün, 1,5 ayda 1 → 35 gün. Örnek: haftada bir olan seri hafta sonu ve ardından hafta başı (1–2 gün arayla) paylaşılmaz. araclar/plan.py bu alt sınırı uygular; panel seri kartında aralığın yanında 'en az N gün' yazar.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-20"
+ },
+ {
+  "baslik": "64. Seri kartında düzenle ikonu (20.12)",
+  "metin": "Akış sekmelerindeki her seri kartının başlığında ✎ ikonu vardır; kullanıcı seri adını, açıklamasını ve Claude'un yazdığı seri planını (claude_notu) düzenleyebilir.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-20"
  }
 ]

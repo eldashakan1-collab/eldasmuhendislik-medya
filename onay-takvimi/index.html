@@ -159,6 +159,7 @@ textarea{min-height:96px;line-height:1.4}
 .items{display:grid;gap:12px}
 .item{border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
 .item .ust{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.ust-sag{display:flex;align-items:center;gap:8px}.duz-ikon{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer;line-height:1}.duz-ikon:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .item h3{margin:0;font:800 22px/1.15 Outfit,sans-serif}
 .item .metin{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
 .durum{font-size:13px;font-weight:800;border-radius:999px;padding:6px 12px;white-space:nowrap}
@@ -569,6 +570,7 @@ function alertMsg(f,e){f.append(el("div","msg","Kaydedilemedi: "+errText(e)))}
 const TUR_ADI={hepsi:"Gönderi · karusel",gonderi:"Tek görsel gönderi",karusel:"Karusel"};
 const SIKLIK=[[0.15,"1,5 ayda 1"],[0.25,"Ayda 1"],[0.33,"3 haftada 1"],[0.5,"2 haftada 1"],[1,"Haftada 1"],[2,"Haftada 2"],[3,"Haftada 3"],[-1,"Özel günler"]];
 const aralikGun=v=>v===0.15?45:v===0.25?30:v===0.33?21:7/v;
+const enAzAra=v=>({1:5,0.5:10,0.33:15,0.25:20,0.15:35})[v]||Math.max(1,Math.floor(7/v*0.6));
 const hf=s=>{const v=Number(s&&s.haftalik);return SIKLIK.some(x=>x[0]===v)?v:1};
 function siklikSecici(deger,se){se=se||document.createElement("select");se.textContent="";SIKLIK.forEach(([v,t])=>{const o=document.createElement("option");o.value=String(v);o.textContent=t;if(v===deger)o.selected=true;se.append(o)});return se}
 function gecerliKamp(){const t=iso(new Date());return kamp.filter(k=>k.aktif&&(!k.baslangic||k.baslangic<=t)&&(!k.bitis||k.bitis>=t))}
@@ -645,7 +647,9 @@ function renderSeri(kind){
   const kam=x=>x.kaynak==="kampanya"?0:1;
   list.slice().sort((x,y)=>kam(x)-kam(y)||String(y.olusturma).localeCompare(String(x.olusturma))).forEach(s=>{
     const c=el("div","item"),ust=el("div","ust"),[dl,dc]=sDurum(s),kampanya=s.kaynak==="kampanya";
-    ust.append(el("h3","",s.baslik||"Adsız seri"),el("span","durum "+dc,dl));
+    const ik=el("button","duz-ikon","✎");ik.type="button";ik.title="Düzenle";ik.setAttribute("aria-label","Seriyi düzenle");
+    const sag=el("div","ust-sag");sag.append(el("span","durum "+dc,dl),ik);
+    ust.append(el("h3","",s.baslik||"Adsız seri"),sag);
     c.append(ust);
     if(kampanya){c.append(el("span","rozet","KAMPANYA SEKMESİNDEN"));const g=gecerliKamp();c.append(el("div","kucuk",g.length?"Şu an geçerli "+g.length+" kampanya kaydı var.":"Şu an geçerli kampanya kaydı yok; seri, Kampanya sekmesine geçerli bir cümle girilince üretir."))}
     else if(s.kampanya===true)c.append(el("span","rozet","KAMPANYA"));
@@ -653,7 +657,7 @@ function renderSeri(kind){
     if(s.aciklama){const mt=el("div","metin",s.aciklama);c.append(mt);kisaYap(mt)}
     {const v=hf(s);if(s.aktif!==false&&v>0){const ar=aralikGun(v),ic=items.filter(it=>it.seri===s._id).map(it=>it.tarih).sort(),son=ic[ic.length-1];
       const fmt=d=>{const[y,m,g]=d.split("-").map(Number);return g+" "+MON[m-1]};let sat;
-      if(son){const n=new Date(son+"T12:00:00");n.setDate(n.getDate()+Math.round(ar));sat="Son: "+fmt(son)+" · Sıradaki: ~"+fmt(iso(n))+" · aralık "+(ar%1?ar.toFixed(1).replace(".",","):ar)+" gün"}
+      if(son){const n=new Date(son+"T12:00:00");n.setDate(n.getDate()+Math.round(ar));sat="Son: "+fmt(son)+" · Sıradaki: ~"+fmt(iso(n))+" · aralık "+(ar%1?ar.toFixed(1).replace(".",","):ar)+" gün (en az "+enAzAra(v)+" gün)"}
       else sat="Henüz içerik yok · ilk tarih, bu akıştaki benzer sıklıklı serilerden en uzak güne yerleşir (aralık "+(ar%1?ar.toFixed(1).replace(".",","):ar)+" gün)";
       c.append(el("div","kucuk",sat))}}
     if(s.kaynak==="claude")c.append(el("div","kucuk","Claude'un başlattığı seri"));
@@ -668,13 +672,15 @@ function renderSeri(kind){
     ed.onclick=()=>{c.textContent="";const f=el("div","form");const i1=document.createElement("input");i1.type="text";i1.value=s.baslik||"";i1.setAttribute("aria-label","Seri adı");
       const ta=document.createElement("textarea");ta.value=s.aciklama||"";ta.setAttribute("aria-label","Açıklama");
       const se=kind==="gonderi"?turSecici(s.tur):null;
+      const tn=document.createElement("textarea");tn.value=s.claude_notu||"";tn.placeholder="Seri planı (Claude\u2019un notu)";tn.setAttribute("aria-label","Seri planı");
       const kay=el("button","btn dark","Kaydet"),vaz=el("button","btn rev","Vazgeç");kay.type=vaz.type="button";
-      kay.onclick=async()=>{const b=i1.value.trim();if(!b)return;kay.disabled=true;const veri={baslik:b,aciklama:ta.value.trim(),durum:s.durum==="yeni"?"yeni":"guncellendi",guncelleme:nowIso()};if(se)veri.tur=se.value;
+      kay.onclick=async()=>{const b=i1.value.trim();if(!b)return;kay.disabled=true;const veri={baslik:b,aciklama:ta.value.trim(),claude_notu:tn.value.trim(),durum:s.durum==="yeni"?"yeni":"guncellendi",guncelleme:nowIso()};if(se)veri.tur=se.value;
         try{await db.collection(col).doc(s._id).update(veri)}catch(e){kay.disabled=false;alertMsg(f,e)}};
-      vaz.onclick=()=>renderSeri(kind);const a2=el("div","actions");a2.append(kay,vaz);f.append(i1,ta);
+      vaz.onclick=()=>renderSeri(kind);const a2=el("div","actions");a2.append(kay,vaz);f.append(i1,ta,el("div","kucuk","Seri planı (Claude\u2019un notu)"),tn);
       if(sample){const bs=el("div","bul-satir"),bb=el("button","btn rev bul-btn","Bul"),bm=el("span","msg");bb.type="button";bs.append(bb,bm);f.append(bs);
         bb.onclick=()=>bulCalistir(kind,{baslik:i1,aciklama:ta,kampanya:{checked:s.kampanya===true||s.kaynak==="kampanya"},tur:se,kaydet:"Kaydet"},bb,bm,"kart-"+s._id)}
       if(se)f.append(se);f.append(a2);c.append(f)};
+    ik.onclick=()=>ed.onclick();
     const tg=el("button","btn rev",s.aktif===false?"Aktif yap":"Pasif yap");tg.type="button";
     tg.onclick=async()=>{tg.disabled=true;try{await db.collection(col).doc(s._id).update({aktif:s.aktif===false,guncelleme:nowIso()})}catch(e){tg.disabled=false;msg.textContent=errText(e)}};
     act.classList.add("kact");if(kampanya)act.append(tg,ss,msg);else act.append(ed,tg,silButon(async()=>{try{await db.collection(col).doc(s._id).delete()}catch(e){msg.textContent=errText(e)}}),ss,msg);

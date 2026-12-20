@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="15">
+<meta name="sure" content="19.6">
 <title>Reklam Arası · Isı pompası · Bölüm 1</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -222,7 +222,7 @@ function drawT(t) {
   const bs = seg(t, 16.9, 17.2);
   $('bantBaslik').setAttribute('opacity', 1 - bs); $('bantSon').setAttribute('opacity', bs);
 }
-const KN=[[0, 1.3], [0.8, 2.1], [1.1, 2.45], [2.4, 4.1], [4.9, 7.7], [7.8, 12.6], [10.2, 16.55], [10.45, 16.85], [11.6, 19.7], [13.6, 22.0], [15, 23.6]];
+const KN=[[0, 0.1], [2.0, 2.1], [2.3, 2.45], [4.2, 4.35], [7.15, 7.3], [7.6, 7.8], [12.25, 12.6], [12.5, 12.85], [13.75, 14.1], [14.6, 16.85], [14.75, 17.0], [17.25, 19.5], [17.35, 19.95], [18.95, 21.55], [19.6, 22.4]];
 function W(u){for(let i=1;i<KN.length;i++){const[a,x]=KN[i-1],[b,y]=KN[i];if(u<=b)return x+(y-x)*Math.max(0,u-a)/(b-a);}return KN[KN.length-1][1];}
 function setT(u){drawT(W(u));}
 setT(0);
