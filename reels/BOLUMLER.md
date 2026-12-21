@@ -36,7 +36,7 @@ Sistemlerin içini Damla'nın gözünden anlatır. Bölüm fikirleri (kullanıld
 - Isı pompası: dışarıdaki havadan ısıyı toplayan kurye (Pervane ile)
 - Klima: yazın odanın sıcağını dışarı taşıyan yolculuk
 - Petekteki hava: Hava kabarcığı Damla'nın yolunu kesiyor
-- Balans ayarı: uzak oda neden soğuk kalır? (Damla'lar kısa yolu seçer, vana dengeler)
+- ~~Balans ayarı: uzak oda neden soğuk kalır? (26 Ara)~~
 - Merkezi ısıtma: apartmanın tek kalbi, her daireye eşit pay
 - Doğalgaz tesisatı: kaçak testi neden yapılır? (güvenlik; uzman işi vurgusu)
 
@@ -82,6 +82,7 @@ KURAL: Tabloda tarihi bir Reels slotuna (Çarşamba ya da Cumartesi) denk gelen 
 | TK-1 | 19 Ara 2026 | Teknik · Kombi açık mı kalsın, kapatılsın mı? (19 Ara revizesi; eski yoğuşmalı konusu iptal: yoğuşmasız kombi artık satılmıyor) | İki oda: tamamen kapatılan ev soğur, akşam kombi uzun süre tam güçte çalışır; kısık bırakılan ev tam soğumaz, küçük alevle sakin çalışır. İpucu: kısa çıkışta biraz kısın, uzun süre yoksanız ekonomi/donma koruma; doğru ayar yalıtım ve tesisata göre | Siz kombinizi nasıl kullanıyorsunuz? | Speko · Emre | reels/teknik-kombi-ayar.mp4 |
 | HK-1 | 16 Ara 2026 | Hikâye · Biri neden hep üşüyor? | Termostatın yeri: üst katta mutfak kapısının yanında (ocak ısıtınca kombiyi erken durdurur, salon soğuk), alt katta salonda iç duvarda | Sizin termostatınız nerede? | Speko · Emre | reels/hikaye-bolum-1.mp4 |
 | DA-1 | 12 Ara 2026 | Duvarın Arkası · Bir damlanın yolculuğu | Kombi döngüsü: termostat → kombi → eşanjör → pompa → gidiş → petek / yerden ısıtma → dönüş | Siz en çok hangi odada üşüyorsunuz? | Speko · Emre | reels/duvarin-arkasi-bolum-1-r4.mp4 (r4: kendi başlığımız, tek renk; r3 renk geçişli, r2 referans bandı, r1 eski çizim) |
+| DA-2 | 26 Ara 2026 | Duvarın Arkası · Kombi aynı, ama bu oda hep soğuk! | Balans ayarı: üç oda kesiti, yakın petek suyu kapar, uzaktaki soğuk; "Suçlu kombi değil" damgası; vanalar ayarlanır, her oda payını alır | Sizin evde hangi oda hep soğuk? | Speko · Emre (reels/ses/duvarin-arkasi-balans; 8 reklam-isi-pompasi-1/8) | reels/duvarin-arkasi-balans.mp4 (28 sn) |
 
 ### 7. "Reklam ısı pompası" (panel: `s-mxd49yw055f1` · kampanya · işlendi 10 Aralık 2026)
 - Biçim: ~27 sn "Reklam Arası": TV çerçeveli çizim kartı, renk çubuklu açılış, parazit geçişi, Termo ifadesiz spiker, Damla ünitenin yanında, kırmızı KAMPANYA alt bandında havuz maddesi kelimesi kelimesine, siyah kapanış kartı ve slogan "Isı pompası, eldaş mühendislik ile." Başlık sekmesi "REKLAM ARASI · BÖLÜM N". Şablon: `reels/reklam-isi-pompasi-1.html`.

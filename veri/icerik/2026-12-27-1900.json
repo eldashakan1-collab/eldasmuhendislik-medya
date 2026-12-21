@@ -1,0 +1,24 @@
+{
+ "tarih": "2026-12-27",
+ "saat": "19:00",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Kombi basıncı",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Kombinin basıncı ne kadar yüksekse ev o kadar çabuk ısınır.\" \"Sence?\", Doğru / Yanlış kutuları.",
+   "id": "fd2d4390082d9e161008faa9740e1061",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-27-tahmin-et-5-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: YANLIŞ damgası. \"Basınç ısıtma hızını belirlemez.\" Basınç tesisatın suyla dolu ve düzgün çalışması içindir; göstergedeki değer üreticinin önerdiği aralıkta kalmalı, fazlası emniyet ventilinden su attırabilir. Uyarı kutusu: basınç sık düşüyor ya da kendi kendine yükseliyorsa tesisata yetkili servis baksın.",
+   "id": "20f3b52e7e15e12602198f50ebd4b849",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-27-tahmin-et-5-2.png",
+   "tip": "image"
+  }
+ ],
+ "id": "2026-12-27-1900",
+ "durum": "bekliyor"
+}

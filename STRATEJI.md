@@ -78,9 +78,9 @@ Takvimin "Gönderi serileri" panelindeki (`gonderi_seri`) kayıtlar burada yaşa
 | Karar Rehberi | Claude | Karusel 5–8 kare · Cuma | ~~Yerden ısıtma mı petek mi (11 Ara)~~ · ~~Isı pompası mı kombi mi (18 Ara)~~ · ~~Tadilatta tesisat ne zaman yenilenir (25 Ara)~~ · Klima seçerken nelere bakılır |
 
 ### Kullanıcı serileri (takvim panelinden)
-- `g-mxd3otql8qha` · Isı pompası (kampanya, "Çıkış Bileti") · 2 haftada 1 · ~~Bilet 1: Senetli satış (13 Ara)~~ · sıradakiler: ücretsiz keşif, karta 12 taksit, marka seçenekleri (gerçek ürün fotoğrafıyla), kombi-petek-ısı pompası, nakit indirim.
+- `g-mxd3otql8qha` · Isı pompası (kampanya, "Çıkış Bileti") · 2 haftada 1 · ~~Bilet 1: Senetli satış (13 Ara)~~ · ~~Bilet 2: Karta 12 taksit (27 Ara)~~ · sıradakiler: ücretsiz keşif, marka seçenekleri (gerçek ürün fotoğrafıyla), kombi-petek-ısı pompası, nakit indirim.
 - `g-mxcvs2z77crx` · Kampnaya (kampanya tek görsel) · 2 haftada 1 · ~~Nakit ödemede %10 net indirim (21 Ara)~~.
-- Story: `y-mxd7ttdxap5o` Tahmin Et, Sonra Aç (haftada 2) · ~~petek önü (16)~~ ~~kombi bakımı (19)~~ ~~ısı pompası soğutma (22)~~ ~~gaz kokusu (24)~~ · sıradakiler: klima sürekli açık, yerden ısıtmada kapı açık · `y-mxd7sih0dbkh` Ev Ne Diyor? (ayda 1) · ~~borulardaki tıkırtı (25)~~.
+- Story: `y-mxd7ttdxap5o` Tahmin Et, Sonra Aç (haftada 2) · ~~petek önü (16)~~ ~~kombi bakımı (19)~~ ~~ısı pompası soğutma (22)~~ ~~gaz kokusu (24)~~ ~~kombi basıncı (27)~~ · sıradakiler: klima sürekli açık, yerden ısıtmada kapı açık · `y-mxd7sih0dbkh` Ev Ne Diyor? (ayda 1) · ~~borulardaki tıkırtı (25)~~.
 Eski not: Eklendikçe: panel kaydı kimliği · seri adı · kullanıcının açıklaması (aynen) · tür ve günler · görsel dil · 4–6 fikir.
 
 ## Story serileri (takvimin "Story serileri" sekmesi, `story_seri`; kullanıcı kararı 7 Aralık 2026)
@@ -145,3 +145,6 @@ Haftalık içerik sayısı ve türleri seri panellerindeki sıklıklardan çıka
 ## Kampanya notu (09.12)
 - "1 günde iş teslimi" firma teyidiyle tüm işlerde geçerlidir; metinde "tüm işlerde" diye vurgulanmaz, sade haliyle yazılır.
 - Canva tasarım linkleri yalnızca Canva'ya bağlı hesapla giriş yapılmış tarayıcıda/uygulamada açılır; giriş yoksa Canva 404 gösterir.
+
+## Kampanya: Baymak Duotec (17 Ara kayıtları)
+- 29 Ara: iki kayıt birlikte (47 bin tl nakit · karta 12 taksit ayda 4350 tl), gerçek ürün fotoğrafı `gorseller/kaynak/baymak-duotec-kesik-sola.png`. Kayıtlar 17 ve 24 Oca'da bitiyor; bir sonraki kampanya içeriği (12 Oca) bunlardan birini ana mesaj yapabilir ama art arda aynı madde olmaz.
