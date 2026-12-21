@@ -8,12 +8,37 @@
   "olusturma": "2026-12-05T20:45:00Z"
  },
  {
+  "id": "kampanya",
+  "baslik": "Kampanya",
+  "akis": "reels",
+  "haftalik": 0.5,
+  "aktif": false,
+  "olusturma": "2026-12-06T20:15:00Z",
+  "kampanya": true
+ },
+ {
+  "id": "mevsim-ayari",
+  "baslik": "Mevsim Ayarı",
+  "akis": "reels",
+  "haftalik": 0.5,
+  "aktif": false,
+  "olusturma": "2026-12-05T20:43:00Z"
+ },
+ {
+  "id": "s-montaj",
+  "baslik": "Montaj",
+  "akis": "reels",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-13T20:20:00Z"
+ },
+ {
   "id": "s-mxavzczmwnsq",
   "baslik": "Hikaye format",
   "akis": "reels",
   "haftalik": 0.5,
   "aktif": true,
-  "olusturma": "2026-12-05T20:50:06Z"
+  "olusturma": "2026-12-05T20:50:06.851Z"
  },
  {
   "id": "s-mxaw1nu0e4gh",
@@ -21,7 +46,7 @@
   "akis": "reels",
   "haftalik": 0.5,
   "aktif": true,
-  "olusturma": "2026-12-05T20:51:54Z"
+  "olusturma": "2026-12-05T20:51:54.216Z"
  },
  {
   "id": "s-mxd49yw055f1",
@@ -29,7 +54,35 @@
   "akis": "reels",
   "haftalik": 0.5,
   "aktif": true,
-  "olusturma": "2026-12-07T10:17:51Z",
+  "olusturma": "2026-12-07T10:17:51.072Z",
+  "kampanya": true
+ },
+ {
+  "id": "usta-sozlugu",
+  "baslik": "Usta Sözlüğü",
+  "akis": "reels",
+  "haftalik": 0.5,
+  "aktif": false,
+  "olusturma": "2026-12-05T20:44:00Z"
+ },
+ {
+  "id": "g-mxcvs2z77crx",
+  "baslik": "Kampnaya",
+  "akis": "gonderi",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-07T06:19:59.634Z",
+  "tur": "hepsi",
+  "kampanya": true
+ },
+ {
+  "id": "g-mxd3otql8qha",
+  "baslik": "Isı pompası",
+  "akis": "gonderi",
+  "haftalik": 0.5,
+  "aktif": true,
+  "olusturma": "2026-12-07T10:01:24.621Z",
+  "tur": "hepsi",
   "kampanya": true
  },
  {
@@ -52,24 +105,13 @@
   "tur": "karusel"
  },
  {
-  "id": "g-mxcvs2z77crx",
-  "baslik": "Kampnaya",
+  "id": "konforun-anatomisi",
+  "baslik": "Konforun Anatomisi",
   "akis": "gonderi",
-  "haftalik": 0.5,
-  "aktif": true,
-  "olusturma": "2026-12-07T06:19:59Z",
-  "tur": "hepsi",
-  "kampanya": true
- },
- {
-  "id": "g-mxd3otql8qha",
-  "baslik": "Isı pompası",
-  "akis": "gonderi",
-  "haftalik": 0.5,
-  "aktif": true,
-  "olusturma": "2026-12-07T10:01:24Z",
-  "tur": "hepsi",
-  "kampanya": true
+  "haftalik": 1,
+  "aktif": false,
+  "olusturma": "2026-12-05T21:30:00Z",
+  "tur": "gonderi"
  },
  {
   "id": "belirti-neden",
@@ -85,7 +127,7 @@
   "akis": "story",
   "haftalik": 0.25,
   "aktif": true,
-  "olusturma": "2026-12-07T11:56:15Z"
+  "olusturma": "2026-12-07T11:56:15.108Z"
  },
  {
   "id": "y-mxd7ttdxap5o",
@@ -93,14 +135,6 @@
   "akis": "story",
   "haftalik": 2,
   "aktif": true,
-  "olusturma": "2026-12-07T11:57:15Z"
- },
- {
-  "id": "s-montaj",
-  "baslik": "Montaj",
-  "akis": "reels",
-  "haftalik": 0.5,
-  "aktif": true,
-  "olusturma": "2026-12-13T20:20:00Z"
+  "olusturma": "2026-12-07T11:57:15.909Z"
  }
 ]

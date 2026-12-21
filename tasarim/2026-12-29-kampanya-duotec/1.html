@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="boyut" content="1080x1350">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<link rel="stylesheet" href="../../sablon/temel.css">
+<style>
+  /* Kampanya kartı · 29 Ara: Kampanya havuzundaki iki Baymak Duotec kaydı kelimesi kelimesine (yalnızca büyük/küçük harf ve satır bölme).
+     Ürün: üreticinin gerçek ürün fotoğrafı (arka planı temizlenmiş), çevrilmeden. */
+  body { background: linear-gradient(160deg, #0A2F6B 0%, #123E86 58%, #0A2F6B 100%); }
+  .isik { position: absolute; right: -120px; top: 240px; width: 760px; height: 760px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(147,197,253,.35), rgba(147,197,253,0) 65%); }
+  .rozet { position: absolute; left: 34px; top: 26px; width: 220px; height: 204px; z-index: 3; }
+  .rozet span { position: absolute; left: 0; right: 0; top: 80px; text-align: center; transform: rotate(-10deg);
+    font-family: 'League Gothic', sans-serif; font-size: 44px; line-height: 1; letter-spacing: .03em; color: #fff; }
+  .model { position: absolute; left: 270px; top: 54px; width: 780px; font-family: 'League Gothic', sans-serif; font-size: 92px; line-height: .95; color: #fff; letter-spacing: .01em; }
+  .model small { display: block; font-size: 60px; color: #93C5FD; }
+  .kombi { position: absolute; right: 40px; top: 300px; height: 740px; filter: drop-shadow(0 30px 34px rgba(0,0,0,.45)); }
+  .fiyat { position: absolute; left: 64px; top: 360px; width: 560px; color: #fff; }
+  .fiyat .el { font-family: var(--el); font-weight: 700; font-size: 62px; color: #FDBA74; transform: rotate(-3deg); display: inline-block; }
+  .fiyat .buyuk { white-space: nowrap; font-family: 'League Gothic', sans-serif; font-size: 220px; line-height: .86; letter-spacing: .01em; margin-top: 4px; }
+  .fiyat .buyuk em { font-style: normal; color: #F97316; }
+  .fiyat .alt { font-family: var(--baslik); font-weight: 800; font-size: 46px; line-height: 1.05; margin-top: 10px; }
+  .taksit { position: absolute; left: 64px; top: 830px; width: 560px; background: #FFFFFF; border-radius: 26px; padding: 26px 30px 28px;
+    box-shadow: 0 20px 34px rgba(0,0,0,.28); }
+  .taksit .ust { display: flex; align-items: center; gap: 14px; font-family: var(--baslik); font-weight: 900; font-size: 50px; color: #0A2F6B; }
+  .taksit .ust i { width: 46px; height: 46px; border-radius: 50%; background: #0A2F6B; display: grid; place-items: center; }
+  .taksit .ust i svg { width: 28px; height: 28px; }
+  .taksit p { margin: 10px 0 0; font-family: var(--baslik); font-weight: 700; font-size: 34px; line-height: 1.18; color: #1E293B; }
+  .taksit p b { color: #E30613; }
+  .cagri { position: absolute; left: 0; top: 1124px; width: 1080px; height: 98px; background: #F97316;
+    display: flex; align-items: center; padding-left: 64px; font-family: var(--baslik); font-weight: 800; font-size: 40px; color: #fff; }
+</style>
+</head>
+<body>
+<div class="isik"></div>
+<div class="rozet"><svg viewBox="0 0 280 260" width="220" height="204"><polygon id="yildiz" fill="#E30613"/></svg><span>KAMPANYA</span></div>
+<div class="model">BAYMAK DUOTEC<small>24-f KW KOMBİ</small></div>
+<img class="kombi" src="kombi.png" alt="">
+<div class="fiyat">
+  <span class="el">montaj dahil</span>
+  <div class="buyuk"><em>47 BİN</em> <span style="font-size:110px">TL</span></div>
+  <div class="alt">nakit fiyatta geçerli</div>
+</div>
+<div class="taksit">
+  <div class="ust"><i><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Karta 12 taksit</div>
+  <p><b>ayda 4350 TL</b> taksit ile montaj dahil fiyat</p>
+</div>
+<div class="cagri">› Ücretsiz keşif için arayın.</div>
+<div class="marka-serit"><img src="../../marka/isaret-siyah.svg" alt=""><span>eldaş mühendislik</span><div class="iletisim"><em>eldasmuhendislik.com.tr</em><b>0507 670 14 07</b></div></div>
+<script>
+  const cx = 140, cy = 128, R = 112, r = 96, n = 22, p = [];
+  for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, rr = i % 2 ? r : R; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); }
+  document.getElementById('yildiz').setAttribute('points', p.join(' '));
+</script>
+</body>
+</html>
