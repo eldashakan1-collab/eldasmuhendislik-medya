@@ -306,3 +306,5 @@ Nasıl çalışır:
 - **64 (20.12)**: Seri kartlarında ✎ düzenle ikonu; seri planı (claude_notu) da düzenlenebilir.
 - **22 Ara Reel r5 (20.12)**: r4'te zaman sıkıştırması yapılırken seslendirme düşmüştü. Ders: bir videoyu yeniden kurgularken eski miksi çözümle, ses satırlarını (reels/ses/<ad>/) yeni zamana yeniden yerleştir; çıktıda ses akışı ve LUFS'u kontrol et; AAC 48 kHz.
 - **20.12**: Saati geçmiş "onaylandı" içerikler Buffer'da "sent" olarak doğrulandı ve panelde "yayınlandı" yapıldı (bağlantılarıyla).
+
+- **65 (21.12)**: Ayarlar: Kampanya bilgileri firma bilgilerinin hemen altına, Hizmet başlangıç tarihi en alta taşındı. Maskot yükleme alanı eklendi (ayar/sistem.maskot); maskot varsa içeriklerde kullanılır.

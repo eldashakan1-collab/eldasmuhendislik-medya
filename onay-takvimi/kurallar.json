@@ -382,5 +382,11 @@
   "metin": "Akış sekmelerindeki her seri kartının başlığında ✎ ikonu vardır; kullanıcı seri adını, açıklamasını ve Claude'un yazdığı seri planını (claude_notu) düzenleyebilir.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-20"
+ },
+ {
+  "baslik": "65. Maskot (21.12)",
+  "metin": "Ayarlar > Firma bilgileri'nde maskot yüklenir (ayar/sistem.maskot, /_blob/ adresi). Claude her çalışmada bu alanı okur; maskot varsa uygun içeriklerde kullanır: Reels sunucusu/anlatıcısı, kapanış kartı, story ve kampanya görselleri. Maskotun çizimi değiştirilmez, yeni poz yapay zekâyla üretilecekse kullanıcıya sorulur.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-21"
  }
 ]

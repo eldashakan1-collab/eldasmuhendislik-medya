@@ -25,6 +25,7 @@ button,input,textarea{font:inherit}button:focus-visible,textarea:focus-visible,i
 <body>
 <style>
 header{background:#111;color:#fff;position:relative}.ayar-btn{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}.ayar-btn svg{width:22px;height:22px}.firma{font-size:14px;opacity:.75;margin-top:4px}
+.maskot-on{width:96px;height:96px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:repeating-conic-gradient(#0000 0 25%,#8882 0 50%) 0 0/16px 16px}
 .ayar-arka{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:grid;place-items:start center;padding:24px 12px;overflow:auto}.ayar-kutu{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(560px,100%);display:grid;gap:14px}.ayar-kutu h2{margin:0;font:800 24px/1.1 Outfit,sans-serif}.ayar-kutu label{display:grid;gap:6px;font-weight:700;font-size:14px}.ayar-kutu input,.ayar-kutu select,.ayar-kutu textarea{font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.ayar-kutu textarea{min-height:96px}.pen{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}.pen>*{flex:none}.pen select{width:96px;padding:9px 4px!important}.pen input{width:82px;padding:9px 4px!important;font-size:15px!important}.pen .btn{width:40px;min-height:40px;padding:0;font-size:18px}.ayar-kutu{padding:18px 16px!important}.ayar-not{font-size:13px;color:var(--mute)}.pen-blok{display:grid;gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px}.pen-kural{min-height:44px!important;font-size:15px!important}.ayar-ic{display:grid;gap:14px}.ayar-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-18px;background:var(--bg);padding:6px 0;z-index:2}.ayar-ust .btn{width:40px;min-height:40px;padding:0;font-size:20px}.ayar-kamp{display:grid;gap:12px}.ayar-baslik{margin:10px 0 0;padding:16px 0 0;border-top:2px solid var(--line);font:800 20px/1.2 Outfit,sans-serif;display:flex;align-items:center;gap:10px}.ayar-baslik::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--ink);flex:none}.ayar-baslik.ilk{margin-top:0;padding-top:0;border-top:0}.ayar-kutu:focus{outline:none}.kural-lst{margin:0;padding-left:22px;display:grid;gap:8px;font-size:14px}.kural-lst summary{cursor:pointer;font-weight:700;line-height:1.35}.kural-metin{margin:6px 0;white-space:pre-wrap;line-height:1.4}.kural-lst .btn{margin-top:6px;min-height:34px;padding:6px 12px;font-size:13px}.ayar-msg:empty{display:none}.ayar-msg.hata{color:light-dark(#b42318,#ffb4b4);font-weight:700}.bildirim{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#15803d;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}.bildirim.acik{opacity:1;transform:translate(-50%,0)}.logo-sat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.logo-on{width:64px;height:64px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#fff}.msg.ok{color:#1a7f37;font-weight:700}.marka img{width:54px;height:54px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
 header .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between}
 .marka{display:flex;align-items:center;gap:16px}.marka svg{width:54px;height:auto;flex:none}
@@ -309,13 +310,14 @@ const GUNLER=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","P
 const SISTEM0={firma:"eldaş mühendislik",pencereler:[{gun:"Cuma",bas:"04:00",bit:"05:00"},{gun:"Cumartesi",bas:"02:00",bit:"06:00"},{gun:"Pazar",bas:"02:00",bit:"07:00"}],not:""};
 const RENK_ROL=[["primary","Ana marka rengi (Primary)","Markanın kimliğini temsil eder. Logo ve tasarımlarda öne çıkar."],["secondary","İkincil renk (Secondary)","Ana rengi tamamlar ve tasarıma uyum sağlar."],["accent","Yardımcı renk (Accent)","Dikkat çekmek ve önemli detayları vurgulamak için kullanılır."],["background","Arka plan rengi (Background)","Instagram gönderilerinin zemininde kullanılır."],["neutral","Nötr renk (Neutral)","Yazılar, çizgiler ve sade tasarımlar için kullanılır."]];
 const RENK0={primary:["#0A2F6B"],secondary:["#E30613"],accent:["#F97316"],background:["#F8FAFC"],neutral:["#1E293B"]};
+const maskotOk=v=>typeof v==="string"&&/^\/_blob\/[A-Za-z0-9_-]{8,128}$/.test(v)?v:"";
 const logoOk=v=>typeof v==="string"&&(v.startsWith("data:image/")||/^\/_blob\/[a-f0-9]{16,64}$/.test(v))?v:"";
 const hexOk=v=>/^#[0-9A-Fa-f]{6}$/.test(v);
 function markaRenk(){const r=(sistem&&sistem.renkler)||RENK0,o={};RENK_ROL.forEach(([k])=>{const l=Array.isArray(r[k])?r[k].filter(hexOk):[];o[k]=l[0]||RENK0[k][0]});return o}
 function renderFirma(){const s=sistem||SISTEM0;$("firmaAd").textContent=typeof s.firma==="string"?s.firma:"";const lg=logoOk(s.logo);$("firmaLogo").hidden=!lg;$("markaSvg").style.display=lg?"none":"";if(lg)$("firmaLogo").src=lg;else $("firmaLogo").removeAttribute("src")}
 function logoKucult(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=256,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let d=c.toDataURL("image/png");if(d.length>250000)d=c.toDataURL("image/webp",.85);d.length>400000?no(new Error("Logo çok büyük")):ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("Görsel okunamadı"))};im.src=u})}
 function ayarAc(){
-  const s=sistem||SISTEM0,k=$("ayarIc");k.textContent="";
+  const s=sistem||SISTEM0,k=$("ayarIc"),ks=$("v-kampanya");if(ks)k.parentNode.append(ks);k.textContent="";
   const ust=el("div","ayar-ust"),x=el("button","btn rev","×");x.type="button";x.setAttribute("aria-label","Ayarları kapat");x.onclick=ayarKapat;ust.append(Object.assign(el("h2","","Ayarlar"),{id:"ayarBaslik"}),x);k.append(ust);
   k.append(el("h3","ayar-baslik ilk","Firma bilgileri"));
   const fl=el("label","","Firma adı"),fi=document.createElement("input");fi.value=s.firma||"";fl.append(fi);k.append(fl);
@@ -330,8 +332,17 @@ function ayarAc(){
   ls.append(lo,lb,lk,lf);ll.append(ls,lm);lgoster();k.append(ll);
   const tl=el("label","","Telefon numarası"),ti=document.createElement("input");ti.type="tel";ti.inputMode="tel";ti.autocomplete="tel";ti.placeholder="0532 123 45 67";ti.value=s.telefon||"";tl.append(ti);k.append(tl);
   k.append(el("div","ayar-not","Bu numara girilirse \"Gönder\" düğmeleri WhatsApp'ı doğrudan bu numarayla açar."));
-  const bl=el("label","","Hizmet başlangıç tarihi"),bi=document.createElement("input");bi.type="date";bi.value=s.baslangic||"";bl.append(bi);k.append(bl);
-  k.append(el("div","ayar-not","Performans raporu bu tarihten önceki ve sonraki paylaşımları karşılaştırır. Boş bırakılırsa paneldeki ilk içeriğin tarihi kullanılır."));
+  let maskot=maskotOk(s.maskot);
+  const ml=el("div","");ml.style.display="grid";ml.style.gap="6px";ml.append(el("b","","Maskot"));
+  const ms=el("div","logo-sat"),mo=document.createElement("img");mo.className="maskot-on";mo.alt="Maskot önizleme";
+  const mf=document.createElement("input");mf.type="file";mf.accept="image/png,image/webp,image/jpeg,image/svg+xml";mf.hidden=true;
+  const mb=el("button","btn rev","Maskot yükle"),mk=el("button","btn rev","Kaldır"),mm=el("span","msg");mb.type=mk.type="button";
+  const mgoster=()=>{mo.hidden=!maskot;if(maskot)mo.src=maskot;else mo.removeAttribute("src");mk.hidden=!maskot;mb.textContent=maskot?"Değiştir":"Maskot yükle"};
+  mb.onclick=()=>mf.click();mk.onclick=()=>{maskot="";mgoster();mm.textContent="Kaydet'e basınca kaldırılır."};
+  mf.onchange=async()=>{const f=mf.files&&mf.files[0];mf.value="";if(!f)return;mm.textContent="Yükleniyor…";mb.disabled=true;
+    try{const as=await claude.use("assets");if(!as)throw new Error("Yükleme bu görünümde kullanılamıyor.");const r=await as.upload(f);maskot="/_blob/"+r.id;mgoster();mm.textContent="Yüklendi. Pencereyi kapatınca kaydedilir."}catch(e){mm.textContent=errText(e)}finally{mb.disabled=false}};
+  ms.append(mo,mb,mk,mf);ml.append(ms,mm,el("div","ayar-not","Arka planı şeffaf (PNG) bir görsel en iyisidir. Claude maskotu uygun gördüğü içeriklerde kullanır: Reels sunucusu, kapanış kartı, story ve kampanya görselleri."));mgoster();k.append(ml);
+  if(ks)k.append(ks);
   k.append(el("h3","ayar-baslik","Marka renkleri"));
   const rk=el("div","renkler"),rv=(s.renkler&&typeof s.renkler==="object")?s.renkler:RENK0;
   RENK_ROL.forEach(([key,ad,ac])=>{const b=el("div","renk-blok");b.dataset.k=key;b.append(el("b","",ad),el("div","ayar-not",ac));const lst=el("div","renk-lst");b.append(lst);
@@ -365,6 +376,9 @@ function ayarAc(){
   kb.onclick=async()=>{const m=kt.value.trim();if(!m)return;if(!db){km.textContent="Takvime erişilemiyor.";return}kb.disabled=true;
     try{const l=((kurallar&&kurallar.liste)||[]).slice();l.push({metin:m,kaynak:"kullanici",tarih:nowIso()});await db.collection("ayar").doc("kurallar").set({liste:l,guncelleme:nowIso()});kurallar={liste:l};kt.value="";kuralCiz();bildir("✓ Kural eklendi")}catch(e){km.textContent="Eklenemedi: "+errText(e)}finally{kb.disabled=false}};
   const kr=el("div","actions");kr.append(kb,km);k.append(kl,kr);kuralCiz();
+  k.append(el("h3","ayar-baslik","Hizmet başlangıç tarihi"));
+  const bl=el("label","","Başlangıç tarihi"),bi=document.createElement("input");bi.type="date";bi.value=s.baslangic||"";bl.append(bi);k.append(bl);
+  k.append(el("div","ayar-not","Performans raporu bu tarihten önceki ve sonraki paylaşımları karşılaştırır. Boş bırakılırsa paneldeki ilk içeriğin tarihi kullanılır."));
   const msg=el("div","msg ayar-msg");msg.setAttribute("role","status");ust.after(msg);
   k.append(el("div","ayar-not","Değişiklikler, pencereyi kapattığınızda (× ya da dışarıya dokununca) kendiliğinden kaydedilir."));
   const topla=()=>{
@@ -375,7 +389,7 @@ function ayarAc(){
     const renkler={};let rHata="";k.querySelectorAll(".renk-blok").forEach(b=>{renkler[b.dataset.k]=[...b.querySelectorAll(".renk-s input[type=text]")].map(t=>{let v=t.value.trim().toUpperCase();if(v&&v[0]!=="#")v="#"+v;return v}).filter(v=>{if(!v)return false;if(!hexOk(v)){rHata=v;return false}return true})});
     if(rHata)return{hata:"Renk kodu hatalı: "+rHata+" (ör. #0A2F6B)"};
     const tel=ti.value.trim(),td=tel.replace(/\D/g,"");if(tel&&(td.length<10||td.length>15))return{hata:"Telefon numarası eksik ya da hatalı görünüyor."};
-    return{veri:{firma:fi.value.trim(),logo,telefon:tel,baslangic:bi.value||"",renkler,pencereler:pen,not:nt.value.trim()}};
+    return{veri:{firma:fi.value.trim(),logo,telefon:tel,baslangic:bi.value||"",maskot,renkler,pencereler:pen,not:nt.value.trim()}};
   };
   const ilk=JSON.stringify(topla().veri||null);
   ayarKaydet=async()=>{
