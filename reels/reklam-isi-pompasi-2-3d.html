@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="14.933">
+<meta name="sure" content="17.267">
 <title>Reklam Arası · Isı pompası · Bölüm 2 (3D)</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -37,7 +37,7 @@
   <g id="kartSon" opacity="0"><rect x="44" y="478" width="992" height="1000" rx="36" fill="#0B0F19"/><text class="lg" x="540" y="830" font-size="210" fill="#FFFFFF" text-anchor="middle" letter-spacing="6">ISI POMPASI</text><text class="n9" x="540" y="930" font-size="52" fill="#F97316" text-anchor="middle">Isı pompası, eldaş mühendislik ile.</text><g id="kartCagri" filter="url(#golgeK)"><rect x="150" y="990" width="780" height="150" rx="30" fill="#F97316"/><text class="n9" x="540" y="1084" font-size="54" fill="#FFFFFF" text-anchor="middle">Ücretsiz keşif için arayın</text></g><image href="../marka/logo-beyaz.svg" x="440" y="1330" width="200" height="105"/></g>
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
   
-  <clipPath id="kartK"><rect x="44" y="478" width="992" height="1000" rx="36"/></clipPath><g clip-path="url(#kartK)"><g id="maskotAc" data-x="780" data-y="1490"><image href="../marka/maskot/isaret.png" x="604" y="1090" width="352" height="400"/></g><g id="maskotSon" data-x="167" data-y="1490"><image href="../marka/maskot/yakin.png" x="60" y="1155" width="214" height="335"/></g></g>
+  <clipPath id="kartK"><rect x="44" y="478" width="992" height="1000" rx="36"/></clipPath><g clip-path="url(#kartK)"><g id="maskotAc" data-x="780" data-y="1490"><image href="../marka/maskot/isaret.png" x="604" y="1090" width="352" height="400"/></g><g id="maskotSon" data-x="166" data-y="1490"><image href="../marka/maskot/yakin.png" x="60" y="1155" width="212" height="335"/></g></g>
   <g id="kanca"><g filter="url(#golge2)"><rect x="84" y="520" width="912" height="300" rx="36" fill="#0A2F6B"/></g><text class="o9" x="540" y="648" font-size="96" fill="#FFFFFF" text-anchor="middle">Dışarısı soğuk,</text><text class="o9" x="540" y="751" font-size="96" fill="#F97316" text-anchor="middle">ama ısı orada!</text><g filter="url(#golgeK)" transform="translate(960 534)"><circle r="48" fill="#F7B32B"/><text class="n9" x="0" y="24" font-size="68" fill="#1E293B" text-anchor="middle">?</text></g></g>
   <g id="bant">
     <g filter="url(#golge2)">
@@ -101,7 +101,7 @@ function hap(t) {
   $('hap').setAttribute('opacity', g); $('hap').setAttribute('transform', `translate(0 ${(1 - g) * 18})`);
 }
 const guncelle = kur3(K, S);
-const KN = [[0, 0], [0.2, 0.26], [2.487, 2.73], [2.607, 3.0], [4.987, 5.57], [5.107, 6.21], [7.384, 8.67], [7.504, 9.21], [8.967, 10.79], [9.087, 10.76], [10.782, 12.59], [10.902, 13.01], [12.356, 14.58], [12.476, 15.3], [14.476, 17.46], [14.933, 19.6]], SURE = 14.933;
+const KN = [[0, 0], [0.2, 0.26], [2.552, 2.73], [2.672, 3.0], [5.12, 5.57], [5.24, 6.21], [7.583, 8.67], [7.703, 9.21], [9.208, 10.79], [9.328, 10.76], [11.07, 12.59], [11.19, 13.01], [12.686, 14.58], [12.806, 15.3], [14.863, 17.46], [17.267, 19.6]], SURE = 17.267;
 let U = 0;
 const W = u => { if (!KN) return u; for (let i = 1; i < KN.length; i++) { const [a, x] = KN[i - 1], [b, y] = KN[i]; if (u <= b) return x + (y - x) * Math.max(0, u - a) / Math.max(1e-6, b - a); } return KN[KN.length - 1][1]; };
 window.setT = u => {

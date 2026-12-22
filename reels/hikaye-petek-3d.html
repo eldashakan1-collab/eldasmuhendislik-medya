@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="20.467">
+<meta name="sure" content="20.633">
 <title>Hikâye · Bölüm 2 · Petek yanıyor, oda ısınmıyor! (3D)</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -37,7 +37,7 @@
   
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
   <image id="sonLogo" opacity="0" href="../marka/logo-siyah.svg" x="460" y="1340" width="160" height="84"/>
-  <clipPath id="kartK"><rect x="44" y="478" width="992" height="1000" rx="36"/></clipPath><g clip-path="url(#kartK)"><g id="maskotAc" data-x="263" data-y="1134"><image href="../marka/maskot/isaret.png" x="100" y="764" width="325" height="370"/></g><g id="maskotSon" data-x="198" data-y="1490"><image href="../marka/maskot/yakin.png" x="60" y="1060" width="275" height="430"/></g></g>
+  <clipPath id="kartK"><rect x="44" y="478" width="992" height="1000" rx="36"/></clipPath><g clip-path="url(#kartK)"><g id="maskotAc" data-x="263" data-y="1134"><image href="../marka/maskot/isaret.png" x="100" y="764" width="325" height="370"/></g><g id="maskotSon" data-x="196" data-y="1490"><image href="../marka/maskot/yakin.png" x="60" y="1060" width="272" height="430"/></g></g>
   <g id="kanca"><g filter="url(#golge2)"><rect x="84" y="1120" width="912" height="300" rx="36" fill="#0A2F6B"/></g><text class="o9" x="540" y="1248" font-size="96" fill="#FFFFFF" text-anchor="middle">Sebep peteğin</text><text class="o9" x="540" y="1351" font-size="96" fill="#F97316" text-anchor="middle">tam önünde!</text><g filter="url(#golgeK)" transform="translate(960 1134)"><circle r="48" fill="#F7B32B"/><text class="n9" x="0" y="24" font-size="68" fill="#1E293B" text-anchor="middle">?</text></g></g>
   <g id="bant">
     <g filter="url(#golge2)">
@@ -101,7 +101,7 @@ function hap(t) {
   $('hap').setAttribute('opacity', g); $('hap').setAttribute('transform', `translate(0 ${(1 - g) * 18})`);
 }
 const guncelle = kur3(K, S);
-const KN = [[0, 0], [0.2, 0.31], [2.508, 3.08], [2.608, 3.45], [4.567, 5.8], [4.667, 6.21], [7.592, 9.72], [7.692, 10.01], [11.308, 14.35], [11.408, 15.01], [13.808, 17.89], [13.908, 18.25], [15.792, 20.51], [15.892, 21.01], [17.85, 23.36], [17.95, 24.16], [20.025, 26.65], [20.467, 27.5]], SURE = 20.467;
+const KN = [[0, 0], [0.2, 0.31], [2.508, 3.08], [2.608, 3.45], [4.567, 5.8], [4.667, 6.21], [7.592, 9.72], [7.692, 10.01], [11.308, 14.35], [11.408, 15.01], [13.808, 17.89], [13.908, 18.25], [15.792, 20.51], [15.892, 21.01], [17.85, 23.36], [17.95, 24.16], [20.025, 26.65], [20.633, 27.5]], SURE = 20.633;
 let U = 0;
 const W = u => { if (!KN) return u; for (let i = 1; i < KN.length; i++) { const [a, x] = KN[i - 1], [b, y] = KN[i]; if (u <= b) return x + (y - x) * Math.max(0, u - a) / Math.max(1e-6, b - a); } return KN[KN.length - 1][1]; };
 window.setT = u => {
