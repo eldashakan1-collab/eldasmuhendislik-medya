@@ -27,10 +27,14 @@ def main() -> None:
     sure = float(m.group(1)) if m else 30.0
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome",
-                              args=["--no-sandbox", "--allow-file-access-from-files"])
+                              args=["--no-sandbox", "--allow-file-access-from-files", "--use-gl=angle",
+                                    "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg.on("pageerror", lambda e: print("SAYFA HATASI:", e))
         pg.goto(html.as_uri())
         pg.evaluate("document.fonts.ready")
+        # 3D kabuk (reel3d.py) modül olarak yüklenir: setT ve HAZIR bekle
+        pg.wait_for_function("typeof window.setT === 'function' && window.HAZIR !== false", timeout=120000)
         pg.wait_for_timeout(500)
         if mod == "onizleme":
             for t in [float(x) for x in sys.argv[3].split(",")]:
