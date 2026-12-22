@@ -1,0 +1,1 @@
+Geçici yer tutucu işaret (halka). Firmanın logosu gelince isaret-*.svg, logo-*.svg, *-r2.png ve isaret-path.txt (SVG path d değeri, viewBox 0 0 415 392) değiştirilir.
