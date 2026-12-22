@@ -320,3 +320,4 @@ Nasıl çalışır:
 - **74 (22.12)**: Maskot pozları `marka/maskot/*.png`; reel3d json `maskot: {ac, yan, son}`. Panelde maskot yükleme artık anında kaydedilir (önce pencere kapanmadan kaydolmuyordu).
 - **75 (22.12)**: Marka + fiyat yazan görselde başka markanın fotoğrafı kullanılmaz.
 - Panel: `render()` değişmeyen kartları yeniden kurmaz ve ekran konumunu korur (kartBellek).
+- **76 (22.12)**: Reklam Reels'lerinde kanca paneli ve maskot yok. Diğerlerinde kanca cevabı vermez ("Suçlu kombi değil!" cevabı söylüyordu). Güvenli alanda içerik sınıra yapışmaz, ek pay bırakılır (`.ic` scale .9).

@@ -433,7 +433,7 @@
  },
  {
   "baslik": "73. Gönderilerde güvenli alan (22.12)",
-  "metin": "Kullanıcının sözü: \"Gönderiler güvenli alan içinde mi kontrol et\". 1080x1350 gönderi ve karusellerde yazı, ürün, maskot ve logo şeridi x 84–996, y 135–1215 içinde kalır; profil ızgarasının 3:4 ve kare kesitinde hiçbir şey kesilmez. Stil: sablon/guvenli.css.",
+  "metin": "Kullanıcının sözü: \"Gönderiler güvenli alan içinde mi kontrol et\". 1080x1350 gönderi ve karusellerde yazı, ürün, maskot ve logo şeridi x 84–996, y 135–1215 içinde kalır; profil ızgarasının 3:4 ve kare kesitinde hiçbir şey kesilmez. Stil: sablon/guvenli.css. İçerik bu sınıra yapışmaz; her yandan en az 45 px ek pay bırakılır (22 Ara, 8 Ocak karuseli revizesi).",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-22"
  },
@@ -447,6 +447,12 @@
   "baslik": "75. Fiyatlı üründe doğru marka (22.12)",
   "metin": "Marka ve fiyat yazan kampanyada yalnızca o markanın gerçek ürün fotoğrafı kullanılır; başka markanın fotoğrafı konmaz. Doğru fotoğraf yoksa maskot ya da tipografik düzen kullanılır.",
   "kaynak": "Claude",
+  "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "76. Reklam Reels'lerinde kanca paneli ve maskot yok (22.12)",
+  "metin": "Kullanıcının sözü: \"Reels olan reklamda da kullanma\". Reklam Arası Reels'lerinde açılıştaki merak paneli ve maskot kullanılmaz; açılışı kendi kartı (REKLAM ARASI, SON DAKİKA) ve üst başlık taşır. Diğer Reels'lerde kanca başlığı cevabı söylemez; merak uyandıran bir soru ya da uyarı olur (ör. \"Peteğin ısısı nereye kaçıyor?\").",
+  "kaynak": "kullanıcı",
   "tarih": "2026-12-22"
  }
 ]
