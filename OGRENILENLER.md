@@ -308,3 +308,4 @@ Nasıl çalışır:
 - **20.12**: Saati geçmiş "onaylandı" içerikler Buffer'da "sent" olarak doğrulandı ve panelde "yayınlandı" yapıldı (bağlantılarıyla).
 
 - **65 (21.12)**: Ayarlar: Kampanya bilgileri firma bilgilerinin hemen altına, Hizmet başlangıç tarihi en alta taşındı. Maskot yükleme alanı eklendi (ayar/sistem.maskot); maskot varsa içeriklerde kullanılır.
+- **22.12 (1 aylık üretim)**: Speko aynı anda en fazla 3 seslendirme isteğini kabul ediyor (4.'sü "Too Many Requests"); replikler 3'erli gönderilir, her partiden sonra dosyalar sırayla kopyalanır. Reels ses miksi artık `araclar/reel_ses.py` ile: önce `sure` ile kırpılmış replik sürelerine bakılır, sahne zamanlaması bu sürelere göre kurulur, sonra `miks` (loudnorm −17, sidechain efekt, AAC 48 kHz). Riskli replikler (rakam, marka adı) audio_transcribe ile doğrulanır.

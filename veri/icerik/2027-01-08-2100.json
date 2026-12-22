@@ -1,0 +1,25 @@
+{
+ "tarih": "2027-01-08",
+ "saat": "21:00",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Kapat-aç her zaman ekonomik mi",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Kombiyi kapatıp açmak, kısık bırakmaktan her zaman daha ekonomiktir.\" \"Sence?\", Doğru / Yanlış kutuları.",
+   "id": "9f19cc08d878a3210f749f87346dd11d",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-tahmin-et-9-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: YANLIŞ damgası. \"Her ev için aynı değil.\" Tamamen kapatınca ev soğur; tekrar açınca kombi soğuyan evi ısıtmak için uzun süre tam güçte çalışır. Hangisinin daha uygun olduğu evin yalıtımına ve kullanım alışkanlığına göre değişir. Uyarı kutusu: Uzun süre evde yoksanız kombinizin ekonomi ya da donma koruma konumunu kullanın.",
+   "id": "1ae6245bc19719fbfd0d5ee79aed8ffa",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-tahmin-et-9-2.png",
+   "tip": "image"
+  }
+ ],
+ "not": "",
+ "id": "2027-01-08-2100",
+ "durum": "bekliyor"
+}

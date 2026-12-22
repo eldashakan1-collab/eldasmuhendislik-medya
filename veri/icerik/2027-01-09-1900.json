@@ -1,0 +1,25 @@
+{
+ "tarih": "2027-01-09",
+ "saat": "19:00",
+ "tur": "STORY",
+ "baslik": "Ev ne diyor? Klimanın dış ünitesi su akıtıyor",
+ "seri": "y-mxd7sih0dbkh",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: \"Klima kontrolü 1/2\". \"Klimanın dış ünitesi kışın su mu akıtıyor?\" tıp tıp damlayan dış ünite çizimi; \"Çoğu zaman endişelenecek bir şey yok. Nedeni bir sonraki karede →\"",
+   "id": "c4cb06c1ce6661b7a0acf2cd9068c5dc",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-09-klima-damla-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: \"Ünite buzunu çözüyor olabilir.\" Buzlanır → çözer → su akar şeması. Isıtma modunda dış ünite soğuk havada buzlanabilir; cihaz arada bu buzu çözer ve dışarıya su akıtır, bu genellikle normaldir. Uyarı: su içerideki üniteden damlıyorsa tahliye hattı tıkanmış olabilir, servis baksın. \"Klimanız ne yapıyor? Bize mesajla yazın.\"",
+   "id": "a55977f3c92b4db12b4a4c975616d0fc",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-09-klima-damla-2.png",
+   "tip": "image"
+  }
+ ],
+ "not": "",
+ "id": "2027-01-09-1900",
+ "durum": "bekliyor"
+}

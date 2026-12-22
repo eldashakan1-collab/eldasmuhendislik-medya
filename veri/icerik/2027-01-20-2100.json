@@ -1,0 +1,25 @@
+{
+ "tarih": "2027-01-20",
+ "saat": "21:00",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Hata kodu ve reset",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Kombi ekranında hata kodu çıkınca defalarca resetlemek çözümdür.\" \"Sence?\", Doğru / Yanlış kutuları.",
+   "id": "ef02e8bd17d9d76c525ecc370bf7b565",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-20-tahmin-et-13-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: YANLIŞ damgası. \"Tekrar eden kod bir işarettir.\" Bir kez çıkan hata reset sonrası geçebilir; ama aynı kod tekrar ediyorsa cihaz bir sorunu haber veriyordur. Sürekli resetlemek sorunu gidermez. Uyarı kutusu: Hata kodunu not alın ve yetkili servise iletin; gaz kokusu varsa cihaza dokunmayın, 187'yi arayın.",
+   "id": "deebd2561bdbf72933d379ad712ea8bd",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-20-tahmin-et-13-2.png",
+   "tip": "image"
+  }
+ ],
+ "not": "",
+ "id": "2027-01-20-2100",
+ "durum": "bekliyor"
+}

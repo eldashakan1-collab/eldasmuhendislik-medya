@@ -1,0 +1,25 @@
+{
+ "tarih": "2027-01-11",
+ "saat": "19:30",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Kombinin çevresi",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Kombinin önüne ve üstüne eşya koymak sorun olmaz.\" \"Sence?\", Doğru / Yanlış kutuları.",
+   "id": "1a9fc5a84bd2d5c2087d8ffd1119e699",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-11-tahmin-et-10-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: YANLIŞ damgası. \"Kombinin nefes alanı olmalı.\" Kombinin çevresinde hava dolaşımı ve servis için boşluk gerekir. Üstüne konan eşyalar baca ve havalandırma bağlantılarını ya da bakım erişimini engelleyebilir. Uyarı kutusu: Kombiyi dolaba almadan ya da çevresini kapatmadan önce yetkili servise danışın.",
+   "id": "3d6089ac89d161140316e68e8e13133e",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-11-tahmin-et-10-2.png",
+   "tip": "image"
+  }
+ ],
+ "not": "",
+ "id": "2027-01-11-1930",
+ "durum": "bekliyor"
+}

@@ -1,0 +1,25 @@
+{
+ "tarih": "2026-12-30",
+ "saat": "21:00",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Yerden ısıtma ve halı",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Yerden ısıtmalı evde kalın halı serilmesi ısınmayı etkilemez.\" \"Sence?\", Doğru / Yanlış kutuları.",
+   "id": "a3574e24c51af54a30b46c741c70f216",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-30-tahmin-et-6-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: YANLIŞ damgası. \"Kalın halı ısıyı tutar.\" Yerden ısıtmada ısı zeminden yayılır; kalın ve yoğun halılar bu geçişi yavaşlatabilir. İnce ve yerden ısıtmaya uygun olduğu belirtilen kaplamalar tercih edilir. Uyarı kutusu: Kaplama seçmeden önce tesisatı yapan ekibe hangi malzemenin uygun olduğunu sorun.",
+   "id": "d1ea409b852c5098443dc9192c2f2a4e",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-30-tahmin-et-6-2.png",
+   "tip": "image"
+  }
+ ],
+ "not": "",
+ "id": "2026-12-30-2100",
+ "durum": "bekliyor"
+}

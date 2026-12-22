@@ -22,12 +22,14 @@ Kullanıcı başka bir hesabın Reels ızgarasının ekran görüntüsünü örn
 - Kapak: ilk kare kapak gibi kurulur (bant + çizim + alt hapta merak sorusu); Buffer'da kapak seçimi olmadığı için Instagram ızgarada ilk kareyi gösterir.
 - Kapanış (son ~3 sn): başlık kartının metni soruya döner (2. satır tek renk turuncu), çizim kartında büyük Damla + sarı "?" rozeti + küçük siyah logo, alt hap "Yorumlara yazın" (turuncu).
 - Güvenli alan: kritik öğeler y 128–1610 arasında; alt 300 px boş, sağ kenarda (x>960) önemli öğe yok.
-- Yazı tipi: Nunito 800/900 (`fontlar/`, OFL). Şablon: `reels/duvarin-arkasi-bolum-1-r4.html` (setT(t) ile kare kare çizim). Önizleme ve video: `araclar/reel_build.py`; ses miksi değişmedi.
+- Yazı tipi: Nunito 800/900 (`fontlar/`, OFL). Şablon: `reels/duvarin-arkasi-bolum-1-r4.html` (setT(t) ile kare kare çizim). Önizleme ve video: `araclar/reel_build.py`; ses miksi `araclar/reel_ses.py` (sure / miks).
 
 ## Karakterler (görünüşleri sabit)
 - **Damla** — su damlası; ısıyı taşır. Damla biçimi, çizgisiz (r2), alt yarıda hafif koyu gölge, beyaz göz + lacivert göz bebeği (hareket yönüne bakar), küçük gülümseme, sol üstte parlama. Renk ısıya göre: soğuk #3C8BD9 → açık mavi (132,181,229) → açık turuncu (247,170,110) → sıcak #EE6E28 (çamur kahvesi ara ton YOK).
 - **Termo** — yuvarlak oda termostatı; beyaz disk ve yumuşak gölge (hat yok), açık gri halka, iki lacivert oval göz, turuncu ibre. Üşüyünce başında mavi kar tanesi ve titreme; ısı gelince gülümser.
 - **Buhar** — baca gazındaki su buharı (Teknik serisi, 19 Ara 2026): üç daireli beyaz bulut, çizgisiz, iki lacivert oval göz ve küçük gülümseme; sıcakken arkasında turuncu hale, soğurken mavi hale; serin yüzeye değince küçülüp Damla'ya dönüşür.
+- **Hava** (DA-3, 9 Oca 2027): petekte yol kesen açık gri kabarcık, gri kenar çizgisi, kızgın kaşlar; vana açılınca şaşırıp küçülerek çıkar.
+- **Vana** (TK-3): beyaz yüzlü termostatik vana başlığı, pirinç bağlantı.
 - Gerektiğinde yeni yan karakter aynı çizim dilinde eklenir ve buraya yazılır (ör. **Hava**: petekte yol kesen gri kabarcık; **Pervane**: ısı pompası dış ünitesinin pervanesi).
 
 ## 1. "Duvarın Arkası" (ana seri)
@@ -35,7 +37,7 @@ Sistemlerin içini Damla'nın gözünden anlatır. Bölüm fikirleri (kullanıld
 - Yerden ısıtma: Damla zeminin altında, düşük sıcaklıkta uzun bir yolculuk
 - Isı pompası: dışarıdaki havadan ısıyı toplayan kurye (Pervane ile)
 - Klima: yazın odanın sıcağını dışarı taşıyan yolculuk
-- Petekteki hava: Hava kabarcığı Damla'nın yolunu kesiyor
+- ~~Petekteki hava: Hava kabarcığı Damla'nın yolunu kesiyor (9 Oca)~~
 - ~~Balans ayarı: uzak oda neden soğuk kalır? (26 Ara)~~
 - Merkezi ısıtma: apartmanın tek kalbi, her daireye eşit pay
 - Doğalgaz tesisatı: kaçak testi neden yapılır? (güvenlik; uzman işi vurgusu)
@@ -57,14 +59,14 @@ Eklendikçe her biri için: panel kaydının kimliği · seri adı · kullanıc�
 - Biçim: ~30 sn, seslendirmeli **"iki daire, iki yol"** hikâyesi. Aynı gün taşınan iki komşu, aynı ihtiyaç; birinde sık yapılan bir hata, ötekinde doğrusu. Sonda tek cümlelik ders ve yorum sorusu.
 - Sınırlar (STRATEJI.md): kıyas firma adı, logo ya da "diğer firmalar" imasıyla yapılmaz; "acele/plansız iş" ile "planlı iş" karşılaştırılır, rakip kötülenmez. Daireler kurgusal örnektir (üst kat / alt kat; seslendirmede A/B gibi tek harf kullanılmaz), gerçek müşteri ya da Eldaş projesi gibi sunulmaz; müşteri adı, yorum, rakam yok. Gerçek müşteri hikâyesi yalnızca kullanıcı izinli olarak verirse kullanılır.
 - Görsel dil: **bölünmüş ev kesiti** — çizim kartında aynı planlı iki daire (iki katlı bina: üst kat / alt kat; mutfak + salon, kombi mutfakta), siyah "ÜST KAT" / "ALT KAT" etiketleri, odalarda sıcak/soğuk renk tonu (soğuk oda açık mavi, ılık oda açık turuncu). Kahraman **Termo** (oda termostatı): her dairede bir Termo; üşüyen/terleyen/gülümseyen yüz. Damla gerekirse yan karakter. Başlık sekmesi: "HİKAYE · BÖLÜM N".
-- Fikirler: ~~Termostat nereye takılır? (16 Ara)~~ · Petek önüne kanepe/perde · Tadilatta tesisatı en sona bırakmak · Bakımı ilk soğuğa bırakmak · Bir oda hep soğuk: balans ayarı (DA'daki fikirle çakışırsa yalnız birinde) · Tatile çıkarken ısıtmayı tamamen kapatmak mı, düşürmek mi?
+- Fikirler: ~~Termostat nereye takılır? (16 Ara)~~ · ~~Petek önüne kanepe/perde (30 Ara)~~ · ~~Tadilatta tesisatı en sona bırakmak (13 Oca)~~ · Bakımı ilk soğuğa bırakmak · Bir oda hep soğuk: balans ayarı (DA'daki fikirle çakışırsa yalnız birinde) · Tatile çıkarken ısıtmayı tamamen kapatmak mı, düşürmek mi?
 - Döngüdeki yeri: haftada 1, **Çarşamba 19:00** (Cumartesi slotunu Duvarın Arkası ve Teknik dönüşümlü kullanır).
 
 ### 6. "Teknik" (panel: Teknik · `s-mxaw1nu0e4gh` · işlendi 7 Aralık 2026)
 - Kullanıcının açıklaması (aynen): "Teknik bilgi veren damlanın yolculuğunda olduğu gibi animasyonla anlatan bir seri olsun örnek ; yoğuşmalı kombi ve yoğuşmasız kombi arasındaki fark animasyonu ya da yerden ısıtma nedir ya da kombi bakımı nasıl yapılır ne ile yarar vs"
 - Biçim: ~30 sn, seslendirmeli, Damla ve Termo'lu düz vektör animasyon; Duvarın Arkası'ndan farkı: evin içinde yolculuk değil, **cihazın ya da katmanın içine yakın plan** ("nasıl çalışır / farkı ne"). Parçalar küçük JetBrains Mono etiketlerle adlandırılır (rakam, derece, yüzde yok).
 - Görsel dil: **etiketli kesit yakın plan** — çizim kartında tek cihaz büyük, gövdesi açılır, iç parçalar sırayla belirir; gerekirse kart ikiye bölünüp iki seçenek yan yana karşılaştırılır. Başlık sekmesi: "TEKNİK · BÖLÜM N". Yeni yan karakter **Buhar** (baca gazındaki su buharı): yarı saydam beyaz bulut, iki nokta göz; soğuk yüzeye değince Damla'ya dönüşür.
-- Fikirler: ~~Yoğuşmalı mı, yoğuşmasız mı? (19 Ara)~~ · Yerden ısıtma nedir: katmanlar ve düşük sıcaklık · Kombi bakımında neler yapılır, ne işe yarar · Genleşme tankı ne işe yarar · Termostatik vana nasıl çalışır · Isı pompası havadan ısıyı nasıl alır (DA'daki "kurye" fikriyle çakışırsa yalnız birinde)
+- Fikirler: ~~Yoğuşmalı mı, yoğuşmasız mı? (19 Ara)~~ · Yerden ısıtma nedir: katmanlar ve düşük sıcaklık · Kombi bakımında neler yapılır, ne işe yarar · ~~Genleşme tankı ne işe yarar (2 Oca)~~ · ~~Termostatik vana nasıl çalışır (16 Oca)~~ · Isı pompası havadan ısıyı nasıl alır (DA'daki "kurye" fikriyle çakışırsa yalnız birinde)
 - Döngüdeki yeri: 2 haftada 1 (Reels 0.5'likleri arasında `olusturma` sırasıyla 2. → **tek ISO haftaları**), **Cumartesi 10:00**. Çift haftalarda Cumartesi'yi Duvarın Arkası alır.
 
 ## Seslendirme
@@ -82,11 +84,18 @@ KURAL: Tabloda tarihi bir Reels slotuna (Çarşamba ya da Cumartesi) denk gelen 
 | TK-1 | 19 Ara 2026 | Teknik · Kombi açık mı kalsın, kapatılsın mı? (19 Ara revizesi; eski yoğuşmalı konusu iptal: yoğuşmasız kombi artık satılmıyor) | İki oda: tamamen kapatılan ev soğur, akşam kombi uzun süre tam güçte çalışır; kısık bırakılan ev tam soğumaz, küçük alevle sakin çalışır. İpucu: kısa çıkışta biraz kısın, uzun süre yoksanız ekonomi/donma koruma; doğru ayar yalıtım ve tesisata göre | Siz kombinizi nasıl kullanıyorsunuz? | Speko · Emre | reels/teknik-kombi-ayar.mp4 |
 | HK-1 | 16 Ara 2026 | Hikâye · Biri neden hep üşüyor? | Termostatın yeri: üst katta mutfak kapısının yanında (ocak ısıtınca kombiyi erken durdurur, salon soğuk), alt katta salonda iç duvarda | Sizin termostatınız nerede? | Speko · Emre | reels/hikaye-bolum-1.mp4 |
 | DA-1 | 12 Ara 2026 | Duvarın Arkası · Bir damlanın yolculuğu | Kombi döngüsü: termostat → kombi → eşanjör → pompa → gidiş → petek / yerden ısıtma → dönüş | Siz en çok hangi odada üşüyorsunuz? | Speko · Emre | reels/duvarin-arkasi-bolum-1-r4.mp4 (r4: kendi başlığımız, tek renk; r3 renk geçişli, r2 referans bandı, r1 eski çizim) |
+| HK-2 | 30 Ara 2026 | Hikâye · Petek yanıyor, oda ısınmıyor! | Üst katta kalın perde ve kanepe peteğin önünde, ısı perde arkasında kalıp camda kaybolur; alt katta önü açık petek, sıcak hava odada döner; düzeltme | Sizin peteğinizin önünde ne var? | Speko · Emre (reels/ses/hikaye-petek) | reels/hikaye-petek.mp4 (27,5 sn) |
+| TK-2 | 2 Oca 2027 | Teknik · Kombinin içindeki gizli balon | Genleşme tankı: kapak açılır, Damla ısınınca büyür, tank kesiti su/zar/hava, zar esner, basınç dengede; sık oynuyorsa servis | Kombinizin basıncı sabit mi? | Speko · Emre (reels/ses/teknik-genlesme) | reels/teknik-genlesme.mp4 (27 sn) |
+| RA-2 | 5 Oca 2027 | Reklam Arası · Bölüm 2 | Isı pompası; "ASIL HABER" rozeti; havuzdan: nakit ödemede %10 net indirim, ücretsiz keşif | — (çağrı) | Speko · Emre (reels/ses/reklam-isi-pompasi-2) | reels/reklam-isi-pompasi-2.mp4 (19,6 sn) |
+| DA-3 | 9 Oca 2027 | Duvarın Arkası · Peteğin altı sıcak, üstü neden soğuk? | Hava karakteri yolu keser; kombi kapalı, petek soğuyunca hava alma vanası; basınç kontrolü; emin değilseniz servis | Sizin peteğinizin üstü sıcak mı? | Speko · Emre (reels/ses/duvarin-arkasi-hava) | reels/duvarin-arkasi-hava.mp4 (25,5 sn) |
+| HK-3 | 13 Oca 2027 | Hikâye · Boya bitti, şimdi duvar kırılıyor! | Üst kat önce boya-parke, sonra kırma; alt kat önce tesisat; sıra kartı 1 tesisat 2 sıva-boya 3 parke | Siz tadilatta neyi önce yaptırdınız? | Speko · Emre (reels/ses/hikaye-tadilat) | reels/hikaye-tadilat.mp4 (29 sn) |
+| TK-3 | 16 Oca 2027 | Teknik · Bu vana odayı nasıl hissediyor? | Termostatik vana kesiti: dolgu, mil, tıkaç; oda ısınınca kısılır, su öteki odalara; perdeyle kapatılırsa yanlış ölçer | Sizin peteklerinizde bu vana var mı? | Speko · Emre (reels/ses/teknik-termostatik) | reels/teknik-termostatik.mp4 (26 sn) |
+| RA-3 | 19 Oca 2027 | Reklam Arası · Bölüm 3 (son dakika) | Isı pompası; SON DAKİKA kartı, "AYRINTI" rozeti; havuzdan: karta 12 taksit, +15 yıllık tecrübe | — (çağrı) | Speko · Emre (reels/ses/reklam-isi-pompasi-3) | reels/reklam-isi-pompasi-3.mp4 (19 sn) |
 | DA-2 | 26 Ara 2026 | Duvarın Arkası · Kombi aynı, ama bu oda hep soğuk! | Balans ayarı: üç oda kesiti, yakın petek suyu kapar, uzaktaki soğuk; "Suçlu kombi değil" damgası; vanalar ayarlanır, her oda payını alır | Sizin evde hangi oda hep soğuk? | Speko · Emre (reels/ses/duvarin-arkasi-balans; 8 reklam-isi-pompasi-1/8) | reels/duvarin-arkasi-balans.mp4 (28 sn) |
 
 ### 7. "Reklam ısı pompası" (panel: `s-mxd49yw055f1` · kampanya · işlendi 10 Aralık 2026)
 - Biçim: ~27 sn "Reklam Arası": TV çerçeveli çizim kartı, renk çubuklu açılış, parazit geçişi, Termo ifadesiz spiker, Damla ünitenin yanında, kırmızı KAMPANYA alt bandında havuz maddesi kelimesi kelimesine, siyah kapanış kartı ve slogan "Isı pompası, eldaş mühendislik ile." Başlık sekmesi "REKLAM ARASI · BÖLÜM N". Şablon: `reels/reklam-isi-pompasi-1.html`.
-- Fikirler: ~~Bölüm 1 Reklam Arası, ücretsiz keşif (22 Ara)~~ · Bölüm sonu, nakit ödemede %10 net indirim · Haber bülteni, karta 12 taksit · Alışveriş kanalı, senetli satış (markalar yalnızca gerçek görselle) · Dizi fragmanı, +15 yıllık tecrübe.
+- Fikirler: ~~Bölüm 1 Reklam Arası, ücretsiz keşif (22 Ara)~~ · ~~Bölüm 2 Reklam Arası, nakit ödemede %10 net indirim (5 Oca)~~ · ~~Bölüm 3 Son dakika/haber bülteni, karta 12 taksit (19 Oca)~~ · Alışveriş kanalı, senetli satış (markalar yalnızca gerçek görselle) · Dizi fragmanı, +15 yıllık tecrübe.
 
 ## Seri 8 · Montaj (2 haftada 1, ilk 24 Ara Per 12:00)
 - Sabit kamera, tek oda, boş halden bitmiş hale aşama aşama. Kareler Canva yapay zekâsı (her kare bir öncekinin düzenlemesi). Canva tasarımı "Montaj bölüm 1 - aşama kareleri" (DAHdpHOIQHY), 1080x1440 sayfalar → PDF → burada 9:16 kurgu.

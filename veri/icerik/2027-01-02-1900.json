@@ -1,0 +1,25 @@
+{
+ "tarih": "2027-01-02",
+ "saat": "19:00",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Petek havası",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Peteğin havasını almak, ısınmayı iyileştirebilir.\" \"Sence?\", Doğru / Yanlış kutuları.",
+   "id": "ca699153edcfd8ccfae83542bd04599d",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-02-tahmin-et-7-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: DOĞRU damgası. \"Hava, sıcak suyun yolunu keser.\" Petekte biriken hava, sıcak suyun peteğin üst kısmına ulaşmasını engelleyebilir; petek altı sıcak, üstü soğuk kalır. Hava alındıktan sonra tesisattaki su azalabilir. Uyarı kutusu: Hava aldıktan sonra kombinin basınç göstergesine bakın; düşükse kullanım kılavuzuna göre tamamlayın ya da servise danışın.",
+   "id": "7b44ad3a62e8448e60feba5209655c4e",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-02-tahmin-et-7-2.png",
+   "tip": "image"
+  }
+ ],
+ "not": "",
+ "id": "2027-01-02-1900",
+ "durum": "bekliyor"
+}

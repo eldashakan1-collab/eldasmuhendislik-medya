@@ -1,0 +1,25 @@
+{
+ "tarih": "2027-01-14",
+ "saat": "19:00",
+ "tur": "STORY",
+ "baslik": "Tahmin et: Yeni şapta yerden ısıtma",
+ "seri": "y-mxd7ttdxap5o",
+ "aciklama": "",
+ "medya": [
+  {
+   "alt": "Story 1: lacivert zeminde \"Yeni dökülen şap kurumadan yerden ısıtma tam güçte çalıştırılabilir.\" \"Sence?\", Doğru / Yanlış kutuları.",
+   "id": "57df9ade16d2ff9e3af19618c9eff44c",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-14-tahmin-et-11-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: YANLIŞ damgası. \"Şap önce kurur, sistem yavaş açılır.\" Şap dökülen bir zeminde yerden ısıtma, tesisatı kuran ekibin önerdiği şekilde kademeli olarak devreye alınır. Aceleyle tam güce almak zeminde sorunlara yol açabilir. Uyarı kutusu: İlk çalıştırmayı tesisatı yapan ekiple birlikte planlayın.",
+   "id": "c21f42aa60c9f148d38fcbe2d67aaa1b",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-14-tahmin-et-11-2.png",
+   "tip": "image"
+  }
+ ],
+ "not": "",
+ "id": "2027-01-14-1900",
+ "durum": "bekliyor"
+}
