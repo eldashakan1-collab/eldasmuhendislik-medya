@@ -34,6 +34,20 @@ def main() -> None:
                      f'<g filter="url(#golgeK)" transform="translate(960 {ky + 14})"><circle r="48" fill="#F7B32B"/><text class="n9" x="0" y="24" font-size="68" fill="#1E293B" text-anchor="middle">?</text></g></g>')
     else:
         kanca_svg = ""
+    mk = cfg.get("maskot")
+    maskot_svg = ""
+    if mk:
+        from PIL import Image
+        rk = bool((cfg.get("kart") or {}).get("tip") == "reklam")
+        def gor(id_, poz, x, alt, boy):
+            w, h = Image.open(KOK / f"marka/maskot/{poz}.png").size
+            en = boy * w / h
+            x = x if x >= 0 else 1036 + x - en
+            return (f'<g id="{id_}" data-x="{x + en / 2:.0f}" data-y="{alt}"><image href="../marka/maskot/{poz}.png" x="{x:.0f}" y="{alt - boy}" width="{en:.0f}" height="{boy}"/></g>')
+        ky2 = (kn or {}).get("y", 1120)
+        maskot_svg = ('<clipPath id="kartK"><rect x="44" y="478" width="992" height="1000" rx="36"/></clipPath><g clip-path="url(#kartK)">'
+                      + gor("maskotAc", mk["ac"], 100 if mk["yan"] == "sol" else -80, 1490 if rk else ky2 + 14, 400 if rk else 370)
+                      + gor("maskotSon", mk["son"], 60, 1490, 335 if rk else 430) + '</g>')
     rozet = cfg.get("rozet")
     logo = cfg.get("logo")
     kc = cfg.get("kart")
@@ -92,6 +106,7 @@ def main() -> None:
   {kart}
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
   {f'<image id="sonLogo" opacity="0" href="../marka/logo-{logo}.svg" x="460" y="{cfg.get("logoY", 1330)}" width="160" height="84"/>' if logo else ''}
+  {maskot_svg}
   {kanca_svg}
   <g id="bant">
     <g filter="url(#golge2)">
@@ -155,11 +170,15 @@ function hap(t) {{
   $('hap').setAttribute('opacity', g); $('hap').setAttribute('transform', `translate(0 ${{(1 - g) * 18}})`);
 }}
 const guncelle = kur3(K, S);
-window.setT = t => {{
+const KN = {json.dumps((cfg.get("hiz") or {}).get("KN"))}, SURE = {cfg["sure"]};
+let U = 0;
+const W = u => {{ if (!KN) return u; for (let i = 1; i < KN.length; i++) {{ const [a, x] = KN[i - 1], [b, y] = KN[i]; if (u <= b) return x + (y - x) * Math.max(0, u - a) / Math.max(1e-6, b - a); }} return KN[KN.length - 1][1]; }};
+window.setT = u => {{
+  U = u; const t = W(u);
   $('sekme').setAttribute('width', $('sekmeYazi').getComputedTextLength() + 60);
   $('imzaIsaret').setAttribute('x', 980 - $('imzaYazi').getComputedTextLength() - 44);
   hap(t);
-  const kc = $('kanca'); if (kc) {{ const c = KANCA_T, o = 1 - seg(t, c, c + .35), cik = ease(seg(t, c, c + .35));
+  const kc = $('kanca'); if (kc) {{ const t = U, c = KANCA_T, o = 1 - seg(t, c, c + .35), cik = ease(seg(t, c, c + .35));
     kc.setAttribute('opacity', o); kc.style.display = o > 0 ? '' : 'none';
     kc.setAttribute('transform', `translate(540 ${{KANCA_Y + 150 + cik * 60}}) scale(${{1 + .025 * Math.sin(t * 7)}}) translate(-540 ${{-(KANCA_Y + 150)}})`); }}
   const so = seg(t, SORU_T, SORU_T + .4);
@@ -171,6 +190,11 @@ window.setT = t => {{
       $('kartCagri').setAttribute('opacity', c > 0 ? 1 : 0); $('kartCagri').setAttribute('transform', `translate(540 1065) scale(${{Math.max(.001, c >= 1 ? 1 : z * c)}}) translate(-540 -1065)`); }}
     else $('kartCagri').setAttribute('transform', `translate(540 1102) scale(${{1 + .04 * Math.sin(t * 8)}}) translate(-540 -1102)`); }}
   const lg = $('sonLogo'); if (lg) lg.setAttribute('opacity', seg(t, SON_T, SON_T + .4));
+  const ma = $('maskotAc'), ms = $('maskotSon');
+  if (ma) {{ const c = ease(seg(u, KANCA_T, KANCA_T + .3)); ma.style.display = c < 1 ? '' : 'none';
+    ma.setAttribute('transform', `translate(0 ${{c * 520 + Math.abs(Math.sin(u * 5)) * -10}}) rotate(${{Math.sin(u * 5) * 2}} ${{ma.dataset.x}} ${{ma.dataset.y}})`); }}
+  if (ms) {{ const c = ease(seg(t, SON_T + .1, SON_T + .7)); ms.style.display = c > 0 ? '' : 'none';
+    ms.setAttribute('transform', `translate(0 ${{(1 - c) * 480}}) rotate(${{Math.sin(u * 5) * 2}} ${{ms.dataset.x}} ${{ms.dataset.y}})`); }}
   E._kul.clear();
   guncelle(t, E);
   for (const [k, d] of pills) if (!E._kul.has(k)) d.style.display = 'none';

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="29">
+<meta name="sure" content="22.033">
 <title>Hikâye · Bölüm 3 · Boya bitti, şimdi duvar kırılıyor! (3D)</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -37,6 +37,7 @@
   
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
   <image id="sonLogo" opacity="0" href="../marka/logo-siyah.svg" x="460" y="1340" width="160" height="84"/>
+  <clipPath id="kartK"><rect x="44" y="478" width="992" height="1000" rx="36"/></clipPath><g clip-path="url(#kartK)"><g id="maskotAc" data-x="263" data-y="1134"><image href="../marka/maskot/isaret.png" x="100" y="764" width="325" height="370"/></g><g id="maskotSon" data-x="198" data-y="1490"><image href="../marka/maskot/yakin.png" x="60" y="1060" width="275" height="430"/></g></g>
   <g id="kanca"><g filter="url(#golge2)"><rect x="84" y="1120" width="912" height="300" rx="36" fill="#0A2F6B"/></g><text class="o9" x="540" y="1248" font-size="76" fill="#FFFFFF" text-anchor="middle">İki komşu, iki sıra:</text><text class="o9" x="540" y="1351" font-size="96" fill="#F97316" text-anchor="middle">hangisi doğru?</text><g filter="url(#golgeK)" transform="translate(960 1134)"><circle r="48" fill="#F7B32B"/><text class="n9" x="0" y="24" font-size="68" fill="#1E293B" text-anchor="middle">?</text></g></g>
   <g id="bant">
     <g filter="url(#golge2)">
@@ -100,11 +101,15 @@ function hap(t) {
   $('hap').setAttribute('opacity', g); $('hap').setAttribute('transform', `translate(0 ${(1 - g) * 18})`);
 }
 const guncelle = kur3(K, S);
-window.setT = t => {
+const KN = [[0, 0], [0.2, 0.31], [2.175, 2.68], [2.275, 3.0], [5.383, 6.73], [5.483, 7.11], [8.325, 10.52], [8.425, 10.81], [10.467, 13.26], [10.567, 13.8], [13.617, 17.46], [13.717, 17.91], [16.317, 21.03], [16.417, 21.41], [18.9, 24.39], [19.0, 24.96], [21.575, 28.05], [22.033, 29]], SURE = 22.033;
+let U = 0;
+const W = u => { if (!KN) return u; for (let i = 1; i < KN.length; i++) { const [a, x] = KN[i - 1], [b, y] = KN[i]; if (u <= b) return x + (y - x) * Math.max(0, u - a) / Math.max(1e-6, b - a); } return KN[KN.length - 1][1]; };
+window.setT = u => {
+  U = u; const t = W(u);
   $('sekme').setAttribute('width', $('sekmeYazi').getComputedTextLength() + 60);
   $('imzaIsaret').setAttribute('x', 980 - $('imzaYazi').getComputedTextLength() - 44);
   hap(t);
-  const kc = $('kanca'); if (kc) { const c = KANCA_T, o = 1 - seg(t, c, c + .35), cik = ease(seg(t, c, c + .35));
+  const kc = $('kanca'); if (kc) { const t = U, c = KANCA_T, o = 1 - seg(t, c, c + .35), cik = ease(seg(t, c, c + .35));
     kc.setAttribute('opacity', o); kc.style.display = o > 0 ? '' : 'none';
     kc.setAttribute('transform', `translate(540 ${KANCA_Y + 150 + cik * 60}) scale(${1 + .025 * Math.sin(t * 7)}) translate(-540 ${-(KANCA_Y + 150)})`); }
   const so = seg(t, SORU_T, SORU_T + .4);
@@ -116,6 +121,11 @@ window.setT = t => {
       $('kartCagri').setAttribute('opacity', c > 0 ? 1 : 0); $('kartCagri').setAttribute('transform', `translate(540 1065) scale(${Math.max(.001, c >= 1 ? 1 : z * c)}) translate(-540 -1065)`); }
     else $('kartCagri').setAttribute('transform', `translate(540 1102) scale(${1 + .04 * Math.sin(t * 8)}) translate(-540 -1102)`); }
   const lg = $('sonLogo'); if (lg) lg.setAttribute('opacity', seg(t, SON_T, SON_T + .4));
+  const ma = $('maskotAc'), ms = $('maskotSon');
+  if (ma) { const c = ease(seg(u, KANCA_T, KANCA_T + .3)); ma.style.display = c < 1 ? '' : 'none';
+    ma.setAttribute('transform', `translate(0 ${c * 520 + Math.abs(Math.sin(u * 5)) * -10}) rotate(${Math.sin(u * 5) * 2} ${ma.dataset.x} ${ma.dataset.y})`); }
+  if (ms) { const c = ease(seg(t, SON_T + .1, SON_T + .7)); ms.style.display = c > 0 ? '' : 'none';
+    ms.setAttribute('transform', `translate(0 ${(1 - c) * 480}) rotate(${Math.sin(u * 5) * 2} ${ms.dataset.x} ${ms.dataset.y})`); }
   E._kul.clear();
   guncelle(t, E);
   for (const [k, d] of pills) if (!E._kul.has(k)) d.style.display = 'none';

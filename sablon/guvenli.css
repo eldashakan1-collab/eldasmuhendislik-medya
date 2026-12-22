@@ -1,0 +1,7 @@
+/* Kural 73: güvenli alan. 1080x1350 gönderide yazı, ürün, maskot ve logo x 84–996, y 135–1215 içinde kalır
+   (profil ızgarasının 3:4 ve kare kesitlerinde hiçbir şey kesilmez). Kenar payında yalnızca zemin bulunur. */
+.marka-serit { left: 84px; right: 84px; bottom: 138px; height: 100px; border-radius: 28px; padding: 0 32px; box-shadow: 0 8px 24px rgba(15,23,42,.14); }
+.zemin { bottom: 0; }
+.ilerleme { bottom: 262px; }
+.kaydir { bottom: 284px; }
+.maskot { position: absolute; z-index: 3; }

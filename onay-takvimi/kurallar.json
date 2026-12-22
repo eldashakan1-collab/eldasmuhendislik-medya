@@ -424,5 +424,29 @@
   "metin": "Kullanıcının sözü: \"Reklamlarda Pinterest görsellerini kullanabilirsin gerekirse Pinterest bağlan\". Pinterest, reklam görsellerinde fikir ve görsel kaynak olarak kullanılır. Bir pin'deki görsel reklamda doğrudan ancak üreticinin ya da firmanın kendi hesabından geliyorsa veya kullanıcının kendisine aitse kullanılır; başkasının fotoğrafı doğrudan konmaz, yalnızca kompozisyon/renk/düzen fikri alınır. Markalı ürün yine yalnızca üreticinin gerçek fotoğrafıyla gösterilir. Pinterest için bağlayıcı yok; tarama yerleşik tarayıcıyla, kullanıcının Pinterest oturumuyla yapılır.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "72. Reels hızı ve süresi (22.12)",
+  "metin": "Kullanıcının sözü: \"Reelsleri biraz daha hızlandır her reels 20 saniye civarında olsun 30 saniyeyi asla geçmesin\". Reels hedefi 20 sn (17–23), 30 sn kesin üst sınır. Replikler arası boşluk en çok 0,1 sn; seslendirme perdesi bozulmadan hızlandırılır (atempo 1,05–1,2). Araç: araclar/reel_hiz.py.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "73. Gönderilerde güvenli alan (22.12)",
+  "metin": "Kullanıcının sözü: \"Gönderiler güvenli alan içinde mi kontrol et\". 1080x1350 gönderi ve karusellerde yazı, ürün, maskot ve logo şeridi x 84–996, y 135–1215 içinde kalır; profil ızgarasının 3:4 ve kare kesitinde hiçbir şey kesilmez. Stil: sablon/guvenli.css.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "74. Maskot (22.12)",
+  "metin": "Kullanıcının sözü: \"maskot yükledim gerekli görürsen kullan\". Baretli robot maskotun pozları marka/maskot/ klasöründedir (onay, isaret, anahtar, pano, tablet, tamam, yakin). Reels'te açılış kancasında ve kapanışta, karusellerde ilk ve son karede, kampanyalarda ürünün yanında kullanılır. Logosu ters dönmesin diye yatay çevrilmez; yazıyı ve ürün logosunu kapatmaz.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "75. Fiyatlı üründe doğru marka (22.12)",
+  "metin": "Marka ve fiyat yazan kampanyada yalnızca o markanın gerçek ürün fotoğrafı kullanılır; başka markanın fotoğrafı konmaz. Doğru fotoğraf yoksa maskot ya da tipografik düzen kullanılır.",
+  "kaynak": "Claude",
+  "tarih": "2026-12-22"
  }
 ]

@@ -349,7 +349,7 @@ function ayarAc(){
   const mgoster=()=>{mo.hidden=!maskot;if(maskot)mo.src=maskot;else mo.removeAttribute("src");mk.hidden=!maskot;mb.textContent=maskot?"Değiştir":"Maskot yükle"};
   mb.onclick=()=>mf.click();mk.onclick=()=>{maskot="";mgoster();mm.textContent="Kaydet'e basınca kaldırılır."};
   mf.onchange=async()=>{const f=mf.files&&mf.files[0];mf.value="";if(!f)return;mm.textContent="Yükleniyor…";mb.disabled=true;
-    try{const as=await claude.use("assets");if(!as)throw new Error("Yükleme bu görünümde kullanılamıyor.");const r=await as.upload(f);maskot="/_blob/"+r.id;mgoster();mm.textContent="Yüklendi. Pencereyi kapatınca kaydedilir."}catch(e){mm.textContent=errText(e)}finally{mb.disabled=false}};
+    try{const as=await claude.use("assets");if(!as)throw new Error("Yükleme bu görünümde kullanılamıyor.");const r=await as.upload(f);maskot="/_blob/"+r.id;mgoster();if(db){await db.collection("ayar").doc("sistem").update({maskot,guncelleme:nowIso()});if(sistem)sistem.maskot=maskot;mm.textContent="✓ Yüklendi ve kaydedildi."}else mm.textContent="Yüklendi. Pencereyi kapatınca kaydedilir."}catch(e){mm.textContent=errText(e)}finally{mb.disabled=false}};
   ms.append(mo,mb,mk,mf);ml.append(ms,mm,el("div","ayar-not","Arka planı şeffaf (PNG) bir görsel en iyisidir. Claude maskotu uygun gördüğü içeriklerde kullanır: Reels sunucusu, kapanış kartı, story ve kampanya görselleri."));mgoster();k.append(ml);
   if(ks)k.append(ks);
   k.append(el("h3","ayar-baslik","Marka renkleri"));
@@ -563,7 +563,27 @@ function card(it){
   return c;
 }
 function gecti(p){return new Date((p.tarih||"")+"T"+(p.saat||"00:00")+":00")<new Date()}
+/* Liste yenilenirken: değişmeyen kartlar aynen kalır, ekran bulunduğu yerde durur */
+let kartBellek=new Map();
+function kartAl(p){
+  const anahtar=JSON.stringify(p)+"|"+(serAdi(p)||"")+"|"+!!mcp+"|"+!!CHANNEL;
+  const e=kartBellek.get(p._id);
+  if(e&&e.anahtar===anahtar)return e.dugum;
+  const d=card(p);d.dataset.kart=p._id;
+  const eskiTa=e&&e.dugum.querySelector(".revbox.on textarea"),yeniTa=d.querySelector(".revbox textarea");
+  if(eskiTa&&yeniTa&&eskiTa.value.trim()&&p.durum!=="revize"){yeniTa.value=eskiTa.value;yeniTa.parentElement.classList.add("on")}
+  kartBellek.set(p._id,{anahtar,dugum:d});return d;
+}
 function render(){
+  const kok=document.scrollingElement||document.documentElement,y0=kok.scrollTop,box0=$("list");
+  let capa=null;if(y0>0)for(const k of box0.querySelectorAll("[data-kart]")){const r=k.getBoundingClientRect();if(r.bottom>80){capa={id:k.dataset.kart,ust:r.top};break}}
+  box0.style.minHeight=box0.offsetHeight+"px";
+  try{renderIc()}finally{
+    const hizala=()=>{const k=capa&&[...box0.querySelectorAll("[data-kart]")].find(x=>x.dataset.kart===capa.id);if(k)kok.scrollTop+=k.getBoundingClientRect().top-capa.ust;else kok.scrollTop=y0};
+    if(y0>0)hizala();box0.style.minHeight="";if(y0>0)hizala();
+  }
+}
+function renderIc(){
   const today=iso(new Date());
   let list=items.slice().sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
   $("cWait").textContent=list.filter(p=>p.durum==="bekliyor"||p.durum==="revize").length;
@@ -585,7 +605,7 @@ function render(){
     const [y,m,dd]=d.split("-").map(Number),dt=new Date(y,m-1,dd);
     const row=el("section","day"),dc=el("div","date");
     dc.append(el("b","",dd+" "+MON[m-1]),el("span",d===today?"today":"",(d===today?"Bugün · ":"")+DAYS[dt.getDay()]));
-    const ps=el("div","posts");groups[d].forEach(p=>ps.append(card(p)));
+    const ps=el("div","posts");groups[d].forEach(p=>ps.append(kartAl(p)));
     row.append(dc,ps);box.append(row);
   });
 }
