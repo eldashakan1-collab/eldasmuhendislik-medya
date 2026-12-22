@@ -7,10 +7,11 @@
  "aciklama": "Peteğinizdeki bu başlık odayı hissediyor. 🌡️\n\nAdı termostatik vana. İçinde ısınınca genleşen bir dolgu var: oda ısınınca dolgu genleşir, mili iter, vana kısılır. Petek daha az sıcak su alır, sıcak su öteki odalara gider. Oda soğuyunca dolgu büzülür, vana yeniden açılır.\n\nBaşlığı perde ya da mobilyayla kapatmayın; yanlış ölçer. Sizin peteklerinizde termostatik vana var mı? Yorumlara yazın 👇\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#petek #termostatikvana #ısıtma #kombi #eldaşmühendislik",
  "medya": [
   {
-   "alt": "3D animasyon (26 sn, seslendirmeli): petek ve yüzlü vana başlığı, algılama halkaları, \"TERMOSTATİK VANA\" etiketi. Kesit: başlık içinde sarı DOLGU, MİL, tıkaç ve boruda turuncu akış; ODA paneli karlıdan güneşliye döner, dolgu genleşir, mil tıkacı iter, akış azalır, \"KISILIR\", petek solar, \"ÖTEKİ ODALAR\" oku. Oda soğuyunca dolgu büzülür, \"AÇILIR\". Perde başlığın önüne iner, ısı hapsolur, \"YANLIŞ ÖLÇER\" damgası. Kapanış: \"Sizin peteklerinizde bu vana var mı?\" vana karakteri, soru rozeti, logo. Rakam yok.",
-   "id": "2c3044fcf7a705930075d6c85e566de3",
+   "alt": "3D animasyon (26 sn, seslendirmeli): petek ve yüzlü vana başlığı, algılama halkaları, \"TERMOSTATİK VANA\" etiketi. Kesit: başlık içinde sarı DOLGU, MİL, tıkaç ve boruda turuncu akış; ODA paneli karlıdan güneşliye döner, dolgu genleşir, mil tıkacı iter, akış azalır, \"KISILIR\", petek solar, \"ÖTEKİ ODALAR\" oku. Oda soğuyunca dolgu büzülür, \"AÇILIR\". Perde başlığın önüne iner, ısı hapsolur, \"YANLIŞ ÖLÇER\" damgası. Kapanış: \"Sizin peteklerinizde bu vana var mı?\" vana karakteri, soru rozeti, logo. Rakam yok. İlk 2,5 sn ve kapak: \"Bu küçük başlık odayı ölçüyor!\"",
+   "id": "6943b38e6892a1bcd74571a770899172",
    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-termostatik-3d.mp4",
-   "tip": "video"
+   "tip": "video",
+   "kapakMs": 1000
   }
  ],
  "not": "Teknik serisi Bölüm 3. Ses: Speko · Emre.",

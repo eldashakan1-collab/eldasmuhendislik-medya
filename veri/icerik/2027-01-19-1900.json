@@ -7,10 +7,11 @@
  "aciklama": "Son dakika! Isı pompası cephesinden haber var. 📰\n\nDışarısı soğuk olsa da havada ısı vardır; ısı pompası bu ısıyı toplar, evinize taşır.\n\nHaberin ayrıntısı:\n✔️ Karta 12 taksit\n✔️ +15 yıllık tecrübe\n(Taksit koşulları için bize sorun.)\n\nIsı pompası, eldaş mühendislik ile.\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#ısıpompası #eldaşmühendislik #ısıtma #yerdenısıtma #mekaniktesisat",
  "medya": [
   {
-   "alt": "3D animasyon (19 sn, seslendirmeli): kırmızı \"SON DAKİKA\" kartı ve kayan haber bandı; stüdyoda Termo spiker, \"ISI POMPASI\" yazısı, markasız dış ünite havadan ısıyı alır, Damla eve taşır. \"AYRINTI\" rozeti; KAMPANYA bandında \"KARTA 12 TAKSİT.\" ve \"+15 YILLIK TECRÜBE.\" Siyah kapanış: \"Isı pompası, eldaş mühendislik ile.\" \"Ücretsiz keşif için arayın\", logo.",
-   "id": "efcef8447cd3f502196fb7e7ef7d4aa6",
+   "alt": "3D animasyon (19 sn, seslendirmeli): kırmızı \"SON DAKİKA\" kartı ve kayan haber bandı; stüdyoda Termo spiker, \"ISI POMPASI\" yazısı, markasız dış ünite havadan ısıyı alır, Damla eve taşır. \"AYRINTI\" rozeti; KAMPANYA bandında \"KARTA 12 TAKSİT.\" ve \"+15 YILLIK TECRÜBE.\" Siyah kapanış: \"Isı pompası, eldaş mühendislik ile.\" \"Ücretsiz keşif için arayın\", logo. İlk 2,5 sn ve kapak: \"Isı pompası alacaksanız bunu bilin!\"",
+   "id": "c05398bf723f341f71fe87eb6eb254d2",
    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/reklam-isi-pompasi-3-3d.mp4",
-   "tip": "video"
+   "tip": "video",
+   "kapakMs": 1000
   }
  ],
  "not": "Kreatif brief: Reklam ısı pompası Bölüm 3 (haber bülteni). Havuzdan aynen: \"ısı pompası\", \"karta 12 taksit\", \"+15 yıllık tecrübe\". Ses: Speko · Emre.",
