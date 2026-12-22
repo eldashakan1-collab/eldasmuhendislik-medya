@@ -2,6 +2,7 @@
 
 @eldasmuhendislikk hesabının içerik deposu. Görseller ve videolar buradan (raw adresleriyle) Buffer'a verilir; kurallar ve akış bu dosyalarda durur.
 
+- `DEVIR.md` — yeni sohbete aktarma: tüm kimlikler, açık işler ve başlangıç mesajı
 - `OGRENILENLER.md` — revizelerden çıkan kalıcı kurallar (önce bu okunur, çelişkide bu geçerlidir)
 - `STRATEJI.md` — marka, doğrulanmış iddialar, metafor kütüphanesi, görsel dil, ritim
 - `reels/BOLUMLER.md` — Reels serileri, karakterler, bölüm fikirleri, seslendirme
