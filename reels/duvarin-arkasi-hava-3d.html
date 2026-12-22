@@ -37,6 +37,7 @@
   
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
   <image id="sonLogo" opacity="0" href="../marka/logo-beyaz.svg" x="460" y="1320" width="160" height="84"/>
+  <g id="kanca"><g filter="url(#golge2)"><rect x="84" y="1120" width="912" height="300" rx="36" fill="#0A2F6B"/></g><text class="o9" x="540" y="1248" font-size="96" fill="#FFFFFF" text-anchor="middle">Peteğin içinde</text><text class="o9" x="540" y="1351" font-size="95" fill="#F97316" text-anchor="middle">biri saklanıyor!</text><g filter="url(#golgeK)" transform="translate(960 1134)"><circle r="48" fill="#F7B32B"/><text class="n9" x="0" y="24" font-size="68" fill="#1E293B" text-anchor="middle">?</text></g></g>
   <g id="bant">
     <g filter="url(#golge2)">
       <rect id="sekme" x="60" y="146" width="420" height="76" rx="18" fill="#0A2F6B"/>
@@ -71,6 +72,7 @@ const { seg, ease, zipla } = K;
 const S = K.kur($('c'), { bg: "#EEF2F6" });
 const HAP = [[0, 2.7, "Altı sıcak, üstü soğuk", "#1E293B"], [2.8, 4.9, "Damla peteğe giriyor", "#E35D3B"], [5.0, 7.0, "Yolu kesen: Hava", "#64748B"], [7.1, 10.3, "Hava üstte toplanır", "#3C8BD9"], [10.4, 12.7, "Önce kombiyi kapatın", "#1E293B"], [12.8, 15.3, "Petek soğuyunca vanayı açın", "#0A2F6B"], [15.4, 17.7, "Su gelince kapatın", "#3C8BD9"], [17.8, 21.2, "Basınca bakın", "#3E9B57"], [21.3, 23.4, "Emin değilseniz servis", "#F97316"], [23.5, 27, "Yorumlara yazın", "#F97316"]];
 const KART = null;
+const KANCA_T = 2.5, KANCA_Y = 1120;
 const SORU_T = 23.3, SON_T = 23.1, ROZET = [700, 930];
 const etk = $('etk'), pills = new Map();
 const E = {
@@ -102,6 +104,9 @@ window.setT = t => {
   $('sekme').setAttribute('width', $('sekmeYazi').getComputedTextLength() + 60);
   $('imzaIsaret').setAttribute('x', 980 - $('imzaYazi').getComputedTextLength() - 44);
   hap(t);
+  const kc = $('kanca'); if (kc) { const c = KANCA_T, o = 1 - seg(t, c, c + .35), cik = ease(seg(t, c, c + .35));
+    kc.setAttribute('opacity', o); kc.style.display = o > 0 ? '' : 'none';
+    kc.setAttribute('transform', `translate(540 ${KANCA_Y + 150 + cik * 60}) scale(${1 + .025 * Math.sin(t * 7)}) translate(-540 ${-(KANCA_Y + 150)})`); }
   const so = seg(t, SORU_T, SORU_T + .4);
   $('bantBaslik').setAttribute('opacity', 1 - so); $('bantSoru').setAttribute('opacity', so);
   if (ROZET) { const r = ease(seg(t, SON_T + .4, SON_T + .8)); $('sonRozet').setAttribute('opacity', r > 0 ? 1 : 0);

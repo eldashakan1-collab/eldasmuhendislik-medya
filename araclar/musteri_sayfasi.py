@@ -53,7 +53,7 @@ def kapak(video: pathlib.Path, hedef: pathlib.Path):
     if hedef.exists() and hedef.stat().st_mtime >= video.stat().st_mtime:
         return
     tmp = hedef.with_suffix(".png")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "0.3", "-i", str(video), "-frames:v", "1", str(tmp)], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "1.0", "-i", str(video), "-frames:v", "1", str(tmp)], check=True)
     with Image.open(tmp) as im:
         im.convert("RGB").save(hedef, "WEBP", quality=86, method=6)
     tmp.unlink()

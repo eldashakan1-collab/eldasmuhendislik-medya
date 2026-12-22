@@ -412,5 +412,17 @@
   "metin": "Kullanıcının sözü: \"Hepsini 3d ye çevir\". Animasyonlu (çizim) Reels artık 3D yapılır: sahne reels/3d/<ad>.js (three.js kiti reels/3d/kit.js), ayar reels/3d/<ad>.json, kabuk araclar/reel3d.py, video araclar/reel3d_video.sh <ad>. Seslendirme ve zamanlama 2D ile aynı kalır; ses mevcut miksin üstüne kopyalanır. Gerçek fotoğraflı kampanya görselleri ve yazı ağırlıklı story/karuseller değişmez; yayınlanmış içerikler kullanıcı istemedikçe ellenmez.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "70. Reels: ilk 3 saniye ve kapak (22.12)",
+  "metin": "Kullanıcının sözü: \"reels üretirken ilk 3 saniye merak uyandırsın kapak fotoğrafı çok önemli merak uyandıran dikkat çekici ve kanca başlıklar kullan bu kuralar tüm reeelseşr için geçerli\". Her Reels'in 0–2,5 sn'sinde kart ortasında büyük bir kanca paneli (iki satır, beyaz + turuncu, sarı ? rozeti) durur; üstteki başlığı tekrarlamaz, onu tamamlayan ve cevabı videoya saklayan bir merak cümlesidir. Bu kare (1. sn) Instagram kapağıdır: medya.kapakMs = 1000, panel bunu Buffer'a thumbnailOffset olarak gönderir. Kanca, Instagram ızgarasının 3:4 kesitine sığar. Kanca cümlesi yalnızca videoda gösterilen bilgiye dayanır, rakam/iddia uydurmaz.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "71. Pinterest görselleri (22.12)",
+  "metin": "Kullanıcının sözü: \"Reklamlarda Pinterest görsellerini kullanabilirsin gerekirse Pinterest bağlan\". Pinterest, reklam görsellerinde fikir ve görsel kaynak olarak kullanılır. Bir pin'deki görsel reklamda doğrudan ancak üreticinin ya da firmanın kendi hesabından geliyorsa veya kullanıcının kendisine aitse kullanılır; başkasının fotoğrafı doğrudan konmaz, yalnızca kompozisyon/renk/düzen fikri alınır. Markalı ürün yine yalnızca üreticinin gerçek fotoğrafıyla gösterilir. Pinterest için bağlayıcı yok; tarama yerleşik tarayıcıyla, kullanıcının Pinterest oturumuyla yapılır.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-22"
  }
 ]

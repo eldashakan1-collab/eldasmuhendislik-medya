@@ -23,6 +23,17 @@ def main() -> None:
     b1, b2 = cfg["baslik"]
     s1, s2 = cfg["soru"]
     bp, sp = cfg.get("baslikPx", 90), cfg.get("soruPx", 80)
+    kn = cfg.get("kanca")
+    if kn:
+        ky = kn.get("y", 1120)
+        def kpx(m): return min(kn.get("px", 96), int(860 / (len(m) * .56)))
+        p1, p2 = kpx(kn["s1"]), kpx(kn["s2"])
+        kanca_svg = (f'<g id="kanca"><g filter="url(#golge2)"><rect x="84" y="{ky}" width="912" height="300" rx="36" fill="#0A2F6B"/></g>'
+                     f'<text class="o9" x="540" y="{ky + 128}" font-size="{p1}" fill="#FFFFFF" text-anchor="middle">{e(kn["s1"])}</text>'
+                     f'<text class="o9" x="540" y="{ky + 128 + int(max(p1, p2) * 1.08)}" font-size="{p2}" fill="#F97316" text-anchor="middle">{e(kn["s2"])}</text>'
+                     f'<g filter="url(#golgeK)" transform="translate(960 {ky + 14})"><circle r="48" fill="#F7B32B"/><text class="n9" x="0" y="24" font-size="68" fill="#1E293B" text-anchor="middle">?</text></g></g>')
+    else:
+        kanca_svg = ""
     rozet = cfg.get("rozet")
     logo = cfg.get("logo")
     kc = cfg.get("kart")
@@ -81,6 +92,7 @@ def main() -> None:
   {kart}
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
   {f'<image id="sonLogo" opacity="0" href="../marka/logo-{logo}.svg" x="460" y="{cfg.get("logoY", 1330)}" width="160" height="84"/>' if logo else ''}
+  {kanca_svg}
   <g id="bant">
     <g filter="url(#golge2)">
       <rect id="sekme" x="60" y="146" width="420" height="76" rx="18" fill="#0A2F6B"/>
@@ -115,6 +127,7 @@ const {{ seg, ease, zipla }} = K;
 const S = K.kur($('c'), {{ bg: {json.dumps(cfg.get("bg", "#EEF2F6"))} }});
 const HAP = {json.dumps(cfg["hap"], ensure_ascii=False)};
 const KART = {json.dumps(kc)};
+const KANCA_T = {(cfg.get("kanca") or {}).get("t1", 2.5)}, KANCA_Y = {(cfg.get("kanca") or {}).get("y", 1120)};
 const SORU_T = {cfg["soruT"]}, SON_T = {cfg.get("sonT", cfg["soruT"])}, ROZET = {json.dumps(rozet)};
 const etk = $('etk'), pills = new Map();
 const E = {{
@@ -146,6 +159,9 @@ window.setT = t => {{
   $('sekme').setAttribute('width', $('sekmeYazi').getComputedTextLength() + 60);
   $('imzaIsaret').setAttribute('x', 980 - $('imzaYazi').getComputedTextLength() - 44);
   hap(t);
+  const kc = $('kanca'); if (kc) {{ const c = KANCA_T, o = 1 - seg(t, c, c + .35), cik = ease(seg(t, c, c + .35));
+    kc.setAttribute('opacity', o); kc.style.display = o > 0 ? '' : 'none';
+    kc.setAttribute('transform', `translate(540 ${{KANCA_Y + 150 + cik * 60}}) scale(${{1 + .025 * Math.sin(t * 7)}}) translate(-540 ${{-(KANCA_Y + 150)}})`); }}
   const so = seg(t, SORU_T, SORU_T + .4);
   $('bantBaslik').setAttribute('opacity', 1 - so); $('bantSoru').setAttribute('opacity', so);
   if (ROZET) {{ const r = ease(seg(t, SON_T + .4, SON_T + .8)); $('sonRozet').setAttribute('opacity', r > 0 ? 1 : 0);

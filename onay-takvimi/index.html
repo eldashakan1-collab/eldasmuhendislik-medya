@@ -249,7 +249,7 @@ function kindOf(it){const n=(it.medya||[]).length;if(it.tur==="STORY")return["ST
 function addMin(t,m){const[h,mm]=t.split(":").map(Number);const x=h*60+mm+m;return pad(Math.floor(x/60)%24)+":"+pad(x%60)}
 function assetsFor(it,i){
   const m=it.medya||[];const sel=it.tur==="STORY"?[m[i]]:(it.tur==="REEL"?[m[0]]:m);
-  return sel.map(x=>x.tip==="video"?{video:{url:x.raw}}:{image:{url:x.raw,metadata:{altText:x.alt||""}}});
+  return sel.map(x=>x.tip==="video"?{video:Object.assign({url:x.raw},typeof x.kapakMs==="number"?{metadata:{thumbnailOffset:x.kapakMs}}:{})}:{image:{url:x.raw,metadata:{altText:x.alt||""}}});
 }
 function postFor(it,i){
   const story=it.tur==="STORY",time=story?addMin(it.saat,5*i):it.saat;
