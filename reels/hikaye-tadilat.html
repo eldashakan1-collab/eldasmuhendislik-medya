@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="sure" content="29">
+<title>Hikâye · Bölüm 3 · Boya bitti, şimdi duvar kırılıyor! (tadilatta sıra)</title>
+<link rel="stylesheet" href="../fontlar/fontlar.css">
+<style>
+  /* Seri: HİKÂYE · Bölüm 3 — iki daire, iki yol: tadilatta tesisatı sona bırakmak / önce tesisat. Daireler kurgusal örnektir; rakip, müşteri, rakam yok.
+     Görsel dil: bölünmüş ev kesiti (üst kat / alt kat), Termo ev sahibi yüzü. Dopamin döngüsü (kural 60): 0 sn çıplak iki daire, 3 sn boya-parke süpürmesi,
+     7 sn kırılan duvar ve fırlayan parçalar (ikinci kanca), 14 sn alt katta tesisat çizilir, 18 sn tertemiz bitiş (tatmin), 21,5 sn sıra kartı, 24,6 sn soru. 1080×1920, 29 sn. */
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F8FAFC; }
+  svg { display: block; }
+  .n9 { font-family: 'Nunito', sans-serif; font-weight: 900; }
+  .o9 { font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: -2px; }
+  .o7 { font-family: 'Outfit', sans-serif; font-weight: 700; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+</style>
+</head>
+<body>
+<svg id="sahne" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="golge" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#5A4630" flood-opacity=".22"/></filter>
+    <filter id="golgeK" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5A4630" flood-opacity=".22"/></filter>
+    <clipPath id="pencere"><rect x="44" y="478" width="992" height="1000" rx="36"/></clipPath>
+    <clipPath id="boyaUstK"><rect id="boyaUstR" x="84" y="600" width="0" height="372"/></clipPath>
+    <clipPath id="boyaAltK"><rect id="boyaAltR" x="84" y="1028" width="0" height="372"/></clipPath>
+    <pattern id="toprak" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="18" stroke="#BFA97F" stroke-width="3"/></pattern>
+    <pattern id="parkeDesen" width="120" height="28" patternUnits="userSpaceOnUse"><rect width="120" height="28" fill="#C8935F"/><rect x="0" y="0" width="118" height="13" fill="#D4A06C"/><rect x="60" y="14" width="118" height="13" fill="#BE8752"/><rect x="-60" y="14" width="118" height="13" fill="#BE8752"/></pattern>
+    <g id="termoSekil">
+      <circle r="58" fill="#FFFFFF" filter="url(#golge)"/>
+      <circle r="44" fill="none" stroke="#E6EAEE" stroke-width="7"/>
+      <path d="M-30 -22 A38 38 0 0 1 30 -22" fill="none" stroke="#9AA3AD" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <image href="zemin-acik.png" x="0" y="0" width="1080" height="1920"/>
+  <rect x="44" y="478" width="992" height="1000" rx="36" fill="#FFFFFF" filter="url(#golge)"/>
+  <g clip-path="url(#pencere)">
+  <g id="dunya">
+    <rect x="-200" y="1452" width="1480" height="300" fill="#D2BE98"/>
+    <rect x="-200" y="1452" width="1480" height="300" fill="url(#toprak)" opacity=".45"/>
+    <rect x="-200" y="1446" width="1480" height="12" fill="#9CC48A"/>
+    <path d="M60 600 L540 488 L1020 600 Z" fill="#EADBC2"/>
+    <path d="M28 586 L540 466 L1052 586 L1052 612 L540 492 L28 612 Z" fill="#D9604A" filter="url(#golgeK)"/>
+    <rect x="60" y="600" width="24" height="852" fill="#D3BC96"/><rect x="996" y="600" width="24" height="852" fill="#D3BC96"/>
+    <g id="katlar"></g>
+    <rect x="60" y="1000" width="960" height="28" fill="#B9AE9A"/>
+    <rect x="60" y="1428" width="960" height="24" fill="#B9AE9A"/>
+  </g>
+  </g>
+  <g id="sira" opacity="0">
+    <rect x="44" y="478" width="992" height="1000" rx="36" fill="#FFFFFF" opacity=".92"/>
+    <g id="sira0"><rect x="-300" y="-56" width="600" height="112" rx="56" fill="#0A2F6B"/><text class="o9" x="0" y="20" font-size="56" fill="#FFFFFF" text-anchor="middle">1 · Tesisat</text></g>
+    <g id="sira1"><rect x="-300" y="-56" width="600" height="112" rx="56" fill="#F97316"/><text class="o9" x="0" y="20" font-size="56" fill="#FFFFFF" text-anchor="middle">2 · Sıva, boya</text></g>
+    <g id="sira2"><rect x="-300" y="-56" width="600" height="112" rx="56" fill="#3E9B57"/><text class="o9" x="0" y="20" font-size="56" fill="#FFFFFF" text-anchor="middle">3 · Parke</text></g>
+  </g>
+  <!-- kapanış: büyük Termo, soru rozeti ve logo -->
+  <g id="son" opacity="0">
+    <image href="zemin-acik.png" x="0" y="0" width="1080" height="1920"/>
+    <rect x="44" y="478" width="992" height="1000" rx="36" fill="#FFFFFF" filter="url(#golge)"/>
+    <ellipse cx="540" cy="1262" rx="160" ry="22" fill="#5A4630" opacity=".12"/>
+    <g id="sonTermo" transform="translate(540 980) scale(2.6)">
+      <use href="#termoSekil"/>
+      <path d="M0 -6 L0 -30" stroke="#F97316" stroke-width="6" stroke-linecap="round" transform="rotate(10)"/>
+      <ellipse id="sonGozS" cx="-17" cy="8" rx="6.5" ry="9.5" fill="#1E293B"/>
+      <ellipse id="sonGozD" cx="17" cy="8" rx="6.5" ry="9.5" fill="#1E293B"/>
+      <path d="M-12 30 Q0 40 12 30" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <g id="sonSoru" filter="url(#golgeK)"><circle cx="0" cy="0" r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
+    <image href="../marka/logo-siyah.svg" x="460" y="1330" width="160" height="84"/>
+  </g>
+
+  <!-- sabit katmanlar: başlık kartı (r4), alt hap -->
+  <g id="bant">
+    <g filter="url(#golge)">
+      <rect id="sekme" x="60" y="146" width="420" height="76" rx="18" fill="#0A2F6B"/>
+      <rect x="60" y="200" width="960" height="270" rx="30" fill="#0A2F6B"/>
+      <rect x="60" y="200" width="44" height="44" fill="#0A2F6B"/>
+    </g>
+    <text id="sekmeYazi" class="mono" x="90" y="190" font-size="24" fill="#FFFFFF" letter-spacing="3">HİKÂYE · BÖLÜM 3</text>
+    <g id="bantBaslik">
+      <text class="o9" x="102" y="308" font-size="98" fill="#FFFFFF">Boya bitti, şimdi</text>
+      <text class="o9" x="102" y="406" font-size="98" fill="#F97316">duvar kırılıyor!</text>
+    </g>
+    <g id="bantSoru" opacity="0">
+      <text class="o9" x="102" y="302" font-size="80" fill="#FFFFFF">Siz tadilatta neyi</text>
+      <text class="o9" x="102" y="398" font-size="80" fill="#F97316">önce yaptırdınız?</text>
+    </g>
+    <g id="imza" opacity=".85">
+      <image id="imzaIsaret" href="../marka/isaret-beyaz.svg" x="0" y="420" width="32" height="32"/>
+      <text id="imzaYazi" class="o7" x="980" y="445" font-size="25" fill="#FFFFFF" text-anchor="end">eldaş mühendislik</text>
+    </g>
+  </g>
+  <g id="hap" opacity="0" filter="url(#golge)">
+    <rect id="hapZemin" x="0" y="1516" height="92" rx="46" fill="#F97316"/>
+    <text id="hapYazi" class="n9" x="540" y="1577" font-size="44" fill="#FFFFFF" text-anchor="middle"></text>
+  </g>
+</svg>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const mix = (a, b, k) => `rgb(${a.map((c, j) => Math.round(lerp(c, b[j], k))).join(',')})`;
+const zipla = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.pow(1 - k, 3) + Math.sin(k * Math.PI) * .18;
+const ALEV = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 26 c-22 -10 -24 -34 -6 -52 c0 13 7 18 12 19 c2 -12 10 -19 18 -24 c-6 16 6 25 2 40 c-3 10 -14 18 -26 17 z" fill="#F97316"/></g>`;
+function kat(dy, ad, etiket) {
+  const y = v => v + dy, ust = ad === 'Ust';
+  const boru = `<g id="boru${ad}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="b${ad}" pathLength="1" d="M128 ${y(760)} V${y(984)} H890 V${y(960)}" stroke="#F97316" stroke-width="10"/><path class="b${ad}" pathLength="1" d="M152 ${y(760)} V${y(994)} H930 V${y(960)}" stroke="#3C8BD9" stroke-width="10"/></g>`;
+  let s = `<g id="kat${ad}">`;
+  s += `<rect x="84" y="${y(600)}" width="912" height="372" fill="#D6D0C6"/>`;
+  for (let i = 0; i < 14; i++) s += `<circle cx="${110 + (i * 131) % 880}" cy="${y(630 + (i * 71) % 320)}" r="${3 + i % 3}" fill="#C7C0B4"/>`;
+  s += `<rect x="84" y="${y(972)}" width="912" height="28" fill="#CFC3AE"/>`;
+  if (!ust) s += boru;
+  s += `<g clip-path="url(#boya${ad}K)"><rect x="84" y="${y(600)}" width="912" height="372" fill="${ust ? '#E3F1EC' : '#F7F0E3'}"/><rect x="84" y="${y(958)}" width="912" height="14" fill="${ust ? '#CBE3DA' : '#E9DCC6'}"/></g>`;
+  s += `<g id="leke${ad}" opacity="0" fill="#9C9488">`;
+  for (let i = 0; i < 9; i++) s += `<ellipse cx="${200 + (i * 97) % 640}" cy="${y(650 + (i * 53) % 260)}" rx="${18 + (i % 3) * 10}" ry="${10 + (i % 2) * 6}" opacity=".45"/>`;
+  s += `</g>`;
+  s += `<rect id="parke${ad}" x="84" y="${y(972)}" width="0" height="28" fill="url(#parkeDesen)"/>`;
+  // pencere
+  s += `<g filter="url(#golgeK)"><rect x="850" y="${y(650)}" width="120" height="170" rx="6" fill="#C9A27E"/></g><rect x="860" y="${y(660)}" width="100" height="150" fill="#CFE2F3"/><line x1="910" y1="${y(660)}" x2="910" y2="${y(810)}" stroke="#C9A27E" stroke-width="5"/>`;
+  if (ust) {
+    s += `<g id="kirik${ad}" opacity="0"><path id="kirikDik${ad}" d="M116 ${y(752)} l10 6 l-6 8 l8 10 l-7 12 l9 14 l-8 16 l7 18 l-6 20 l8 22 l-7 24 l6 30 l-6 34 l8 26 H170 l-7 -26 l8 -34 l-6 -30 l7 -24 l-8 -22 l6 -20 l-7 -18 l8 -16 l-9 -14 l7 -12 l-8 -10 l6 -8 z" fill="#6B6257"/>`;
+    s += `<rect id="kirikYer${ad}" x="116" y="${y(974)}" width="0" height="26" fill="#6B6257"/></g>` + boru;
+  }
+  s += `<g id="kombi${ad}" transform="translate(140 ${y(700)})"><rect x="-38" y="-62" width="76" height="124" rx="12" fill="#FBFAF7" filter="url(#golgeK)"/><rect x="-28" y="-50" width="56" height="16" rx="5" fill="#253445"/><circle cx="-18" cy="-42" r="4" fill="#3FD07A"/><rect x="-20" y="-18" width="40" height="40" rx="9" fill="#2A2F36"/>${ALEV(0, 6, .52)}</g>`;
+  s += `<g id="petek${ad}" transform="translate(910 ${y(918)})"><rect x="-62" y="-6" width="124" height="12" rx="6" fill="#BE462A"/><rect x="-62" y="62" width="124" height="12" rx="6" fill="#BE462A"/>`;
+  for (let k = 0; k < 6; k++) s += `<rect x="${-58 + k * 20}" y="-12" width="16" height="92" rx="8" fill="#E35D3B"/>`;
+  s += `</g>`;
+  s += `<g id="parca${ad}"></g><g id="toz${ad}" fill="#BDB4A6"></g>`;
+  s += `<g id="termo${ad}" transform="translate(560 ${y(800)}) scale(.62)"><use href="#termoSekil"/><path d="M0 -6 L0 -30" stroke="#F97316" stroke-width="6" stroke-linecap="round"/><ellipse cx="-17" cy="8" rx="6.5" ry="9.5" fill="#1E293B"/><ellipse cx="17" cy="8" rx="6.5" ry="9.5" fill="#1E293B"/><path id="agiz${ad}" d="M-12 30 Q0 38 12 30" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/></g>`;
+  s += `<g id="etiket${ad}"><rect x="420" y="${y(616)}" width="158" height="40" rx="20" fill="#0A2F6B"/><text class="mono" x="499" y="${y(643)}" font-size="20" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">${etiket}</text></g>`;
+  s += `<g id="cipler${ad}" class="mono" font-size="20" letter-spacing="2">`;
+  ['BOYA', 'PARKE'].forEach((w, i) => s += `<g id="cip${ad}${i}" opacity="0" transform="translate(${640 + i * 150} ${y(636)})"><rect x="0" y="-20" width="${w.length * 14 + 64}" height="40" rx="20" fill="#3E9B57"/><path d="M14 0 l6 7 l12 -13" fill="none" stroke="#FFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="7" fill="#FFFFFF">${w}</text></g>`);
+  s += `</g>`;
+  return s + `</g>`;
+}
+$('katlar').innerHTML = kat(0, 'Ust', 'ÜST KAT') + kat(428, 'Alt', 'ALT KAT');
+(() => { let p = ''; for (let i = 0; i < 18; i++) p += `<path class="pc" d="M0 -9 L9 -2 L5 9 L-7 7 L-9 -4 Z" fill="${i % 3 ? '#8C8174' : '#C8935F'}"/>`; $('parcaUst').innerHTML = p;
+  let z = ''; for (let i = 0; i < 10; i++) z += `<circle class="tz" r="20"/>`; $('tozUst').innerHTML = z; })();
+function hapOlcu() {
+  $('sekme').setAttribute('width', $('sekmeYazi').getComputedTextLength() + 60);
+  $('imzaIsaret').setAttribute('x', 980 - $('imzaYazi').getComputedTextLength() - 44);
+}
+const MERKEZ_Y = 978, YARI_Y = 500;
+const SABIT = [[0, .92, 540, 1012], [6.9, .92, 540, 1012], [7.6, 1.1, 540, 800], [13.4, 1.1, 540, 800], [14.1, 1.1, 540, 1228], [21.0, 1.1, 540, 1228], [21.6, .92, 540, 1012], [30, .92, 540, 1012]];
+function kamera(t) {
+  for (let i = 1; i < SABIT.length; i++) if (t <= SABIT[i][0]) {
+    const [t0, s0, x0, y0] = SABIT[i - 1], [t1, s1, x1, y1] = SABIT[i], k = ease(seg(t, t0, t1));
+    let s = lerp(s0, s1, k), x = lerp(x0, x1, k), y = lerp(y0, y1, k);
+    const hw = 540 / s, hh = YARI_Y / s;
+    if (s > 1) x = clamp(x, hw, 1080 - hw);
+    const ya = 410 + hh, yb = 1676 - hh; if (ya < yb) y = clamp(y, ya, yb);
+    return { s, x, y };
+  }
+  return { s: .92, x: 540, y: 1012 };
+}
+const ETIKETLER = [[0, 2.8, 'İki komşu, aynı gün tadilat', '#F97316'], [2.9, 6.9, 'Üst kat: önce boya, parke', '#0A2F6B'], [7.0, 10.7, 'Sonra duvar kırıldı', '#E30613'],
+  [10.8, 13.6, 'İş yeniden başladı', '#E30613'], [13.7, 17.8, 'Alt kat: önce tesisat', '#3E9B57'], [17.9, 21.3, 'Sonra sıva, boya, parke', '#3E9B57'],
+  [21.4, 24.5, 'Önce tesisat, sonra boya', '#F97316'], [24.6, 30, 'Yorumlara yazın', '#F97316']];
+function pop(id, x, y, k) { $(id).setAttribute('opacity', k > 0 ? 1 : 0); $(id).setAttribute('transform', `translate(${x} ${y}) scale(${Math.max(.001, k)})`); }
+function setT(t) {
+  hapOlcu();
+  const c = kamera(t);
+  $('dunya').setAttribute('transform', `translate(540 ${MERKEZ_Y}) scale(${c.s}) translate(${-c.x} ${-c.y})`);
+  // üst kat: boya, parke, kırılma, borular, toz
+  $('boyaUstR').setAttribute('width', 912 * ease(seg(t, 3.2, 4.4)));
+  $('parkeUst').setAttribute('width', 912 * ease(seg(t, 4.6, 5.8)));
+  const cu0 = zipla(seg(t, 4.4, 4.75)) * (1 - seg(t, 7.2, 7.5)), cu1 = zipla(seg(t, 5.8, 6.15)) * (1 - seg(t, 7.2, 7.5));
+  pop('cipUst0', 640, 636, cu0); pop('cipUst1', 790, 636, cu1);
+  const kd = seg(t, 7.4, 8.2), ky = seg(t, 8.2, 9.4);
+  $('kirikUst').setAttribute('opacity', kd > 0 ? 1 : 0);
+  $('kirikDikUst').setAttribute('transform', `translate(0 ${972 - 220 * kd}) scale(1 ${Math.max(.001, kd)}) translate(0 ${-752})`);
+  $('kirikDikUst').setAttribute('transform', `translate(0 752) scale(1 ${Math.max(.001, kd)}) translate(0 -752)`);
+  $('kirikYerUst').setAttribute('width', 800 * ky);
+  // kırık noktasında fırlayan parçalar
+  const uc = ky > 0 ? [116 + 800 * ky, 986] : [140, 752 + 220 * kd];
+  document.querySelectorAll('#parcaUst .pc').forEach((p, i) => {
+    const f = ((t * 1.6 + i * .137) % 1), aktif = t > 7.4 && t < 9.6;
+    const vx = (i % 2 ? 1 : -1) * (40 + (i * 23) % 90), vy = -(120 + (i * 37) % 140);
+    p.setAttribute('transform', `translate(${uc[0] + vx * f} ${uc[1] + vy * f + 260 * f * f}) rotate(${f * 360 + i * 40})`);
+    p.setAttribute('opacity', aktif ? 1 - f : 0);
+  });
+  document.querySelectorAll('.bUst').forEach(p => { p.setAttribute('stroke-dasharray', '1 1'); p.setAttribute('stroke-dashoffset', 1 - ease(seg(t, 9.4, 10.4))); });
+  document.querySelectorAll('.bAlt').forEach(p => { p.setAttribute('stroke-dasharray', '1 1'); p.setAttribute('stroke-dashoffset', 1 - ease(seg(t, 14.0, 15.2))); });
+  $('boruUst').setAttribute('opacity', seg(t, 9.4, 9.5));
+  pop('kombiUst', 140, 700, zipla(seg(t, 9.8, 10.2))); pop('petekUst', 910, 918, zipla(seg(t, 10.2, 10.6)));
+  pop('kombiAlt', 140, 1128, zipla(seg(t, 15.3, 15.7))); pop('petekAlt', 910, 1346, zipla(seg(t, 15.9, 16.3)));
+  const tz = seg(t, 7.6, 8.0) * (1 - seg(t, 13.0, 13.6));
+  document.querySelectorAll('#tozUst .tz').forEach((z, i) => {
+    const f = ((t * .35 + i * .1) % 1);
+    z.setAttribute('cx', 160 + (i * 89) % 720 + 30 * Math.sin(t + i)); z.setAttribute('cy', 940 - f * 300);
+    z.setAttribute('r', 24 + f * 40); z.setAttribute('opacity', tz * (1 - f) * .55);
+  });
+  $('lekeUst').setAttribute('opacity', seg(t, 10.9, 12.0));
+  // üst kat Termo: mutlu → şaşkın → üzgün
+  const sok = seg(t, 7.5, 7.8), uz = seg(t, 10.9, 11.3);
+  $('agizUst').setAttribute('d', sok > .5 && uz < .5 ? 'M-9 30 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0' : `M-12 ${lerp(30, 36, uz)} Q0 ${lerp(38, 24, uz)} 12 ${lerp(30, 36, uz)}`);
+  const sars = t > 7.5 && t < 9.5 ? Math.sin(t * 50) * 3 : 0;
+  $('termoUst').setAttribute('transform', `translate(${560 + sars} 800) scale(.62)`);
+  // alt kat: boya ve parke en sonda
+  $('boyaAltR').setAttribute('width', 912 * ease(seg(t, 17.9, 19.0)));
+  $('parkeAlt').setAttribute('width', 912 * ease(seg(t, 19.1, 20.1)));
+  const ca0 = zipla(seg(t, 19.0, 19.35)), ca1 = zipla(seg(t, 20.1, 20.45));
+  pop('cipAlt0', 640, 1064, ca0); pop('cipAlt1', 790, 1064, ca1);
+  $('agizAlt').setAttribute('d', `M-12 30 Q0 ${lerp(34, 42, seg(t, 20.2, 20.6))} 12 30`);
+  // sıra kartı
+  const sk = seg(t, 21.5, 21.8) * (1 - seg(t, 24.4, 24.7));
+  $('sira').setAttribute('opacity', sk);
+  [0, 1, 2].forEach(i => { const k = zipla(seg(t, 21.8 + i * .55, 22.2 + i * .55)); pop('sira' + i, 540, 820 + i * 150, k); });
+  // alt hap
+  let et = null; for (const e of ETIKETLER) if (t >= e[0] - .25 && t < e[1]) et = e;
+  if (et) {
+    const g = (et[0] <= 0 ? 1 : seg(t, et[0] - .25, et[0])) * (1 - seg(t, et[1] - .2, et[1]));
+    $('hapYazi').textContent = et[2];
+    const w = $('hapYazi').getComputedTextLength() + 100;
+    $('hapZemin').setAttribute('x', 540 - w / 2); $('hapZemin').setAttribute('width', w); $('hapZemin').setAttribute('fill', et[3]);
+    $('hap').setAttribute('opacity', g);
+    $('hap').setAttribute('transform', `translate(0 ${(1 - g) * 18})`);
+  } else $('hap').setAttribute('opacity', 0);
+  // kapanış
+  const son = seg(t, 24.6, 25.0);
+  $('son').setAttribute('opacity', son);
+  $('bantBaslik').setAttribute('opacity', 1 - son);
+  $('bantSoru').setAttribute('opacity', son);
+  $('sonTermo').setAttribute('transform', `translate(540 ${1000 + Math.sin(t * 5) * 10}) scale(2.6) rotate(${Math.sin(t * 6) * 4})`);
+  const bak = Math.sin(t * 2.2) * 4;
+  $('sonGozS').setAttribute('cx', -17 + bak); $('sonGozD').setAttribute('cx', 17 + bak);
+  $('sonSoru').setAttribute('transform', `translate(780 ${760 + Math.sin(t * 4) * 6}) scale(${ease(seg(t, 25.1, 25.5))})`);
+}
+window.setT = setT;
+setT(0);
+</script>
+</body>
+</html>

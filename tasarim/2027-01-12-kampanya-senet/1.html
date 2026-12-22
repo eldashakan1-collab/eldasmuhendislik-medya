@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="boyut" content="1080x1350">
+<link rel="stylesheet" href="../../fontlar/fontlar.css">
+<link rel="stylesheet" href="../../sablon/temel.css">
+<style>
+  /* Kampanya serisi · 12 Oca: "Senetli satış" + "kombi, petek, ısı pompası" (havuzdan aynen). Ürün: Vaillant üretici fotoğrafı (stok/kombi/vaillant-1.jpg), çevrilmeden, ölçek < 1. */
+  body { background: #0A2F6B; }
+  .kart { position: absolute; left: 56px; top: 230px; width: 520px; height: 640px; border-radius: 34px; overflow: hidden; box-shadow: 0 30px 50px rgba(0,0,0,.4); border: 8px solid #fff; }
+  .kart img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .rozet { position: absolute; left: 56px; top: 80px; background: #E30613; color: #fff; font-family: 'League Gothic', sans-serif; font-size: 52px; letter-spacing: .06em; padding: 10px 26px 6px; border-radius: 12px; transform: rotate(-4deg); }
+  .sag { position: absolute; left: 620px; top: 250px; width: 420px; color: #fff; }
+  .sag .el { font-family: var(--el); font-weight: 700; font-size: 58px; color: #FDBA74; transform: rotate(-3deg); display: inline-block; }
+  .sag .dev { font-family: 'League Gothic', sans-serif; font-size: 180px; line-height: .86; margin-top: 8px; }
+  .sag .dev em { font-style: normal; color: #F97316; }
+  .sag ul { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 16px; }
+  .sag li { display: flex; align-items: center; gap: 16px; font-family: var(--baslik); font-weight: 800; font-size: 44px; }
+  .sag li i { width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .not { position: absolute; left: 620px; top: 960px; width: 420px; font-size: 28px; color: #BFDBFE; }
+  .tecrube { position: absolute; left: 64px; top: 960px; font-family: var(--el); font-weight: 700; font-size: 60px; color: #fff; transform: rotate(-2deg); }
+  .cagri { position: absolute; left: 0; top: 1124px; width: 1080px; height: 98px; background: #F97316; display: flex; align-items: center; padding-left: 64px; font-family: var(--baslik); font-weight: 800; font-size: 40px; color: #fff; }
+</style>
+</head>
+<body>
+<div class="rozet">KAMPANYA</div>
+<div class="kart"><img src="../../stok/kombi/vaillant-1.jpg" alt=""></div>
+<div class="sag">
+  <span class="el">ödemeyi bölün</span>
+  <div class="dev">SENETLİ<br><em>SATIŞ</em></div>
+  <ul>
+    <li><i><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#0A2F6B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Kombi</li>
+    <li><i><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#0A2F6B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Petek</li>
+    <li><i><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#0A2F6B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Isı pompası</li>
+  </ul>
+</div>
+<div class="not">Senet koşulları için bize sorun.</div>
+<div class="tecrube">+15 yıllık tecrübe</div>
+<div class="cagri">› Ücretsiz keşif için arayın.</div>
+<div class="marka-serit"><img src="../../marka/isaret-siyah.svg" alt=""><span>eldaş mühendislik</span><div class="iletisim"><em>eldasmuhendislik.com.tr</em><b>0507 670 14 07</b></div></div>
+</body>
+</html>
