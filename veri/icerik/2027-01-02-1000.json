@@ -7,8 +7,8 @@
  "aciklama": "Kombinizin içinde gizli bir balon var: genleşme tankı. 🎈\n\nSu ısınınca genleşir; kapalı tesisatta bu fazla suyun gidecek bir yeri olmalı. Tankın içindeki zarın bir yanında su, öbür yanında basınçlı hava var. Su genleşince zarı iter, hava sıkışır, basınç dengede kalır; su soğuyunca hava zarı geri iter.\n\nBasınç sık sık inip çıkıyorsa tank kontrol edilmeli; servise haber verin. Sizin kombinizin basıncı sabit mi? Yorumlara yazın 👇\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #kombibakımı #ısıtma #tesisat #eldaşmühendislik",
  "medya": [
   {
-   "alt": "3D animasyon (21 sn, seslendirmeli): kapalı kombi ve soru rozeti; kapak açılır, eşanjör, pompa ve parlayan kırmızı genleşme tankı etiketli. Kapalı tesisat döngüsünde Damla ısınınca büyür, \"Fazla su nereye?\". Tank kesiti: SU / ZAR / HAVA etiketleri; su ısınınca zar sağa kayar, \"DENGE\"; soğuyunca geri döner. Arızada basınç göstergesi kırmızı uçlar arasında oynar, \"!\" ve \"SERVİS\". Kapanış: \"Kombinizin basıncı sabit mi?\" Damla, soru rozeti, logo. Rakam yok. İlk 2,5 sn ve kapak: \"Bu parça bozulursa basınç oynar!\" Açılışta ve kapanışta baretli robot maskot.",
-   "id": "e9ced84495aaeab65d1618d5e64f7f24",
+   "alt": "3D animasyon (21 sn, seslendirmeli): kapalı kombi ve soru rozeti; kapak açılır, eşanjör, pompa ve parlayan kırmızı genleşme tankı etiketli. Kapalı tesisat döngüsünde Damla ısınınca büyür, \"Fazla su nereye?\". Tank kesiti: SU / ZAR / HAVA etiketleri; su ısınınca zar sağa kayar, \"DENGE\"; soğuyunca geri döner. Arızada basınç göstergesi kırmızı uçlar arasında oynar, \"!\" ve \"SERVİS\". Kapanış: \"Kombinizin basıncı sabit mi?\" Damla, soru rozeti, logo. Rakam yok. İlk 2,5 sn ve kapak: \"Basınç neden inip çıkıyor?\" Açılışta ve kapanışta baretli robot maskot.",
+   "id": "68330d105e4aae1dede59145af7f28e1",
    "kapakMs": 1000,
    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-genlesme-3d.mp4",
    "tip": "video"

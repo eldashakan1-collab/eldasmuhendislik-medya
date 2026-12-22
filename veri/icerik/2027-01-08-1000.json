@@ -7,43 +7,43 @@
  "aciklama": "Kombiniz size işaret veriyor olabilir. 🚨\n\nSık tekrar eden hata kodu, eskisi gibi ısınmayan ev, bulunması zorlaşan yedek parça: gösterge panelindeki 3 uyarı lambasına ve değiştirmeden önce bakılacaklara 6 karede baktık. Kaydırın 👉\n\nKombinizin durumuna birlikte bakalım. Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #kombideğişimi #doğalgaz #eldaşmühendislik #ısıtma",
  "medya": [
   {
-   "alt": "Kapak: kombi gösterge paneli biçiminde kart. \"Kombiniz size işaret veriyor olabilir. Değiştirme zamanı geldi mi?\" 3 uyarı lambası, kaydırın. Baretli robot maskot.",
-   "id": "5521e21dbf22167a95be138da64f6fd0",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-1-r2.png",
+   "alt": "Kapak: kombi gösterge paneli biçiminde kart. \"Kombiniz size işaret veriyor olabilir. Değiştirme zamanı geldi mi?\" 3 uyarı lambası, kaydırın.",
+   "id": "3ff3236998f38382026b62c48cc6e33f",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-1-r3.png",
    "tip": "image"
   },
   {
    "alt": "Uyarı lambası 1: sık arıza, tekrar eden hata kodu. Aynı kod tekrar tekrar çıkıyorsa ve servisi sık çağırıyorsanız cihaz bir şey söylüyor olabilir. Kodu not alın, servise iletin.",
-   "id": "ef4999b9a890251ca1f9bb7c3e4445fc",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-2-r2.png",
+   "id": "46308bc8b7ce668c837516613781506c",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-2-r3.png",
    "tip": "image"
   },
   {
    "alt": "Uyarı lambası 2: ısınma eskisi gibi değil. Ev geç ısınıyor ya da sıcak su dengesizse neden yalnızca kombi olmayabilir; kombi ve tesisat birlikte bakılır.",
-   "id": "6b802c14cb3093af78cbb2855ae4bf74",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-3-r2.png",
+   "id": "9bf84ff3ad9dc13c551074a5bcc04caf",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-3-r3.png",
    "tip": "image"
   },
   {
    "alt": "Uyarı lambası 3: parça bulmak zorlaşıyor. Eski cihazlarda bazı yedek parçaları bulmak zorlaşabilir; kışın ortasında değil, önceden planlayın.",
-   "id": "d35eb5b583ee3460aac5e967b9554b2e",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-4-r2.png",
+   "id": "53cd8c9ac855bffad8dac9321fb2fed6",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-4-r3.png",
    "tip": "image"
   },
   {
    "alt": "Değiştirmeden önce bakılacaklar: evin ihtiyacına uygun kapasite; kombinin yeri, baca ve havalandırma uygunluğu; peteklerin ve tesisatın durumu; marka ve model seçenekleri.",
-   "id": "d595233a72708c986ed03f8aedc82dbd",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-5-r2.png",
+   "id": "7844aecb13c80e27990972b0e68f7fde",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-5-r3.png",
    "tip": "image"
   },
   {
    "alt": "Kapanış: \"Kombinizin durumuna birlikte bakalım.\" +15 yıl tecrübe, 1000+ mutlu müşteri, 10+ marka ve ürün; \"Ücretsiz keşif için arayın.\" Baretli robot maskot.",
-   "id": "7fe273ba138b4aaba9e34e478db44cc0",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-6-r2.png",
+   "id": "21c15e8e8e280cbac0de242091ebe248",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-kombi-degisim-6-r3.png",
    "tip": "image"
   }
  ],
- "not": "Revize yapıldı: başlık, yazılar ve logo şeridi güvenli alanın içine alındı; profil ızgarasında hiçbir şey kesilmez. İlk ve son kareye maskot eklendi.",
+ "not": "Revize yapıldı: bütün içerik küçültülüp kenarlardan daha içeri alındı; üstte ve altta güvenli alan sınırına ek boşluk bırakıldı.",
  "id": "2027-01-08-1000",
  "durum": "bekliyor"
 }
