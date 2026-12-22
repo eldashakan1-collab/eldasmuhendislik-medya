@@ -23,6 +23,7 @@ Kullanıcı başka bir hesabın Reels ızgarasının ekran görüntüsünü örn
 - Kapanış (son ~3 sn): başlık kartının metni soruya döner (2. satır tek renk turuncu), çizim kartında büyük Damla + sarı "?" rozeti + küçük siyah logo, alt hap "Yorumlara yazın" (turuncu).
 - Güvenli alan: kritik öğeler y 128–1610 arasında; alt 300 px boş, sağ kenarda (x>960) önemli öğe yok.
 - Yazı tipi: Nunito 800/900 (`fontlar/`, OFL). Şablon: `reels/duvarin-arkasi-bolum-1-r4.html` (setT(t) ile kare kare çizim). Önizleme ve video: `araclar/reel_build.py`; ses miksi `araclar/reel_ses.py` (sure / miks).
+- **3D (22.12'den itibaren varsayılan):** sahne `reels/3d/<ad>.js` (three.js kiti `reels/3d/kit.js`: Damla, Termo, Hava, Vana başlığı, kombi, petek, oda nesneleri), ayar `reels/3d/<ad>.json`, kabuk `araclar/reel3d.py`, video `araclar/reel3d_video.sh <ad>` → `reels/<ad>-3d.mp4` (ses 2D miksinden). Reklam Arası sahneleri `reels/3d/reklam-ortak.js`.
 
 ## Karakterler (görünüşleri sabit)
 - **Damla** — su damlası; ısıyı taşır. Damla biçimi, çizgisiz (r2), alt yarıda hafif koyu gölge, beyaz göz + lacivert göz bebeği (hareket yönüne bakar), küçük gülümseme, sol üstte parlama. Renk ısıya göre: soğuk #3C8BD9 → açık mavi (132,181,229) → açık turuncu (247,170,110) → sıcak #EE6E28 (çamur kahvesi ara ton YOK).

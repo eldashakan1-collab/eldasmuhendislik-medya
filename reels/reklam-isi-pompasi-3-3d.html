@@ -80,7 +80,7 @@ const E = {
     let d = pills.get(k); if (!d) { d = document.createElement('div'); d.className = 'pill'; etk.append(d); pills.set(k, d); }
     const q = p.isVector3 ? S.ekran(p) : p;
     d.textContent = metin; d.style.background = renk; d.style.fontSize = px + 'px'; d.style.color = o.yazi || '#fff';
-    d.style.fontFamily = o.font === 'lg' ? "'League Gothic', sans-serif" : o.font === 'n9' ? "'Nunito', sans-serif" : ''; d.style.fontWeight = o.font === 'n9' ? 900 : ''; d.style.letterSpacing = o.font ? (o.font === 'lg' ? '3px' : '0') : '';
+    d.style.fontFamily = o.font === 'lg' ? "'League Gothic', sans-serif" : o.font === 'n9' ? "'Nunito', sans-serif" : o.font === 'o9' ? "'Outfit', sans-serif" : ''; d.style.fontWeight = (o.font === 'n9' || o.font === 'o9') ? 900 : ''; d.style.letterSpacing = o.font ? (o.font === 'lg' ? '3px' : o.font === 'o9' ? '-2px' : '0') : '';
     d.style.borderRadius = o.kose != null ? o.kose + 'px' : ''; d.style.padding = o.dolgu || ''; d.style.transform = `translate(-50%, -50%) scale(${o.olcek ?? 1}) rotate(${o.don || 0}deg)`; if (o.css) Object.assign(d.style, o.css);
     d.style.top = q.y + 'px';
     if (o.sol) { d.style.transform = `translate(0, -50%) scale(${o.olcek ?? 1})`; d.style.transformOrigin = 'left center'; d.style.left = q.x + 'px'; }

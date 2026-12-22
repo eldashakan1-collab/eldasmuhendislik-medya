@@ -406,5 +406,11 @@
   "metin": "Çizimler gerektiğinde 3D yapılabilir: three.js sahnesi tarayıcıda (WebGL) kare kare çizilir, kredi harcanmaz. Hangi seride 3D kullanılacağı kullanıcıya sorulur; karar verilmeden mevcut 2D serilerin dili değiştirilmez.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "69. Çizimler 3D (22.12)",
+  "metin": "Kullanıcının sözü: \"Hepsini 3d ye çevir\". Animasyonlu (çizim) Reels artık 3D yapılır: sahne reels/3d/<ad>.js (three.js kiti reels/3d/kit.js), ayar reels/3d/<ad>.json, kabuk araclar/reel3d.py, video araclar/reel3d_video.sh <ad>. Seslendirme ve zamanlama 2D ile aynı kalır; ses mevcut miksin üstüne kopyalanır. Gerçek fotoğraflı kampanya görselleri ve yazı ağırlıklı story/karuseller değişmez; yayınlanmış içerikler kullanıcı istemedikçe ellenmez.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-22"
  }
 ]

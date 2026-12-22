@@ -52,7 +52,7 @@ export function kur3(K, S) {
   const XS = 60;
   const sonDuvar = kutu(14, 12, .3, R.lac, { r: .02, o: { roughness: .8 } }); sonDuvar.position.set(XS, 3, -2); sc.add(sonDuvar);
   const sonZ = kutu(14, .2, 8, '#0D3A80', { r: .02 }); sonZ.position.set(XS, -.1, 1.5); sc.add(sonZ);
-  const sonD = K.damla('#EE6E28', 1.9); sonD.position.set(XS, 1.4, 0); sc.add(sonD); sonD.agiz(.9);
+  const sonD = K.damla('#EE6E28', 1.7); sonD.position.set(XS, 1.4, 0); sc.add(sonD); sonD.agiz(.9);
   // 2D dünya px → 3D
   const px = x => (x - 545) / 690 * N * AR, py = y => Y0 + (1260 - y) / 570 * H;
   const SABIT = [[0, -.7, 2.7, 16.2], [4.8, -.7, 2.7, 16.2], [5.4, .1, 3.3, 11.2], [9.9, .1, 3.3, 11.2], [10.6, -.7, 2.7, 16.2],
@@ -62,7 +62,7 @@ export function kur3(K, S) {
     if (t >= 21.9) {
       sc.background.set(R.lac);
       S.cam.position.set(XS, 2.9, 10.4); S.cam.lookAt(XS, 2.75, 0); S.cam.updateMatrixWorld();
-      sonD.position.y = .95 + Math.sin(t * 5) * .08; sonD.rotation.z = Math.sin(t * 6) * .06; sonD.bak(Math.sin(t * 2) * .8);
+      sonD.position.y = 1.97 + Math.sin(t * 5) * .08; sonD.rotation.z = Math.sin(t * 6) * .06; sonD.bak(Math.sin(t * 2) * .8);
       E.etiket('son1', 'Emin değilseniz', 'transparent', { x: 496, y: 222 }, 1, 76, { font: 'o9', css: { padding: '0', boxShadow: 'none' } });
       E.etiket('son2', 'servise bırakın.', 'transparent', { x: 496, y: 312 }, 1, 76, { font: 'o9', yazi: R.tur, css: { padding: '0', boxShadow: 'none' } });
       return;
