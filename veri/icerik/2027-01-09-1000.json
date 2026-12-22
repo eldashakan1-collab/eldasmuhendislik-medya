@@ -7,11 +7,11 @@
  "aciklama": "Peteğin altı sıcak, üstü soğuk mu? 🤔\n\nDamla her zamanki gibi peteğe giriyor ama yukarıda biri yolu kesmiş: Hava. Hava peteğin üstünde toplanır, sıcak su oraya ulaşamaz.\n\nÇözüm hava alma vanası: kombi kapalıyken, petek soğuyunca açılır; hava çıkar, su gelince kapatılır. Sonra kombinin basıncına bakılır, düştüyse tamamlanır. Emin değilseniz servise bırakın.\n\nSizin peteğinizin üstü sıcak mı? Yorumlara yazın 👇\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#petek #kombi #ısıtma #tesisat #eldaşmühendislik",
  "medya": [
   {
-   "alt": "3D animasyon (25,5 sn, seslendirmeli): kesitli petek, \"ÜSTÜ SOĞUK / ALTI SICAK\" ve soru rozeti. Damla alttan girer, yükselir; gri kabarcık karakter Hava yolu keser, Damla çarpıp üzülür; \"HAVA CEBİ\" etiketi. Kombi kapanır (\"KAPALI\"), petek soğur; anahtar hava alma vanasını açar, hava fıslayarak çıkar, su yükselir, damla gelince vana kapanır. Basınç göstergesi kırmızıdan yeşile, onay. Petek baştan sona ısınır. Kapanış: \"Emin değilseniz servise bırakın.\" Damla, soru rozeti, logo; başlık \"Sizin peteğinizin üstü sıcak mı?\" Rakam yok. İlk 2,5 sn ve kapak: \"Peteğin içinde biri saklanıyor!\"",
-   "id": "881ed45b95040c8c6684f62b73cb1c3a",
+   "alt": "3D animasyon (20 sn, seslendirmeli): kesitli petek, \"ÜSTÜ SOĞUK / ALTI SICAK\" ve soru rozeti. Damla alttan girer, yükselir; gri kabarcık karakter Hava yolu keser, Damla çarpıp üzülür; \"HAVA CEBİ\" etiketi. Kombi kapanır (\"KAPALI\"), petek soğur; anahtar hava alma vanasını açar, hava fıslayarak çıkar, su yükselir, damla gelince vana kapanır. Basınç göstergesi kırmızıdan yeşile, onay. Petek baştan sona ısınır. Kapanış: \"Emin değilseniz servise bırakın.\" Damla, soru rozeti, logo; başlık \"Sizin peteğinizin üstü sıcak mı?\" Rakam yok. İlk 2,5 sn ve kapak: \"Peteğin içinde biri saklanıyor!\" Açılışta ve kapanışta baretli robot maskot.",
+   "id": "0a685f90f1a303b2a51cbbc46678a2c2",
+   "kapakMs": 1000,
    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/duvarin-arkasi-hava-3d.mp4",
-   "tip": "video",
-   "kapakMs": 1000
+   "tip": "video"
   }
  ],
  "not": "Duvarın Arkası Bölüm 3 (BOLUMLER fikri: petekteki hava). 2 Oca Tahmin et story'si aynı konuyu soruyor; Reels cevabı gösterir. Ses: Speko · Emre.",

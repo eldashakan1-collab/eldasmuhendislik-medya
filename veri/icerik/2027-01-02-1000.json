@@ -7,11 +7,11 @@
  "aciklama": "Kombinizin içinde gizli bir balon var: genleşme tankı. 🎈\n\nSu ısınınca genleşir; kapalı tesisatta bu fazla suyun gidecek bir yeri olmalı. Tankın içindeki zarın bir yanında su, öbür yanında basınçlı hava var. Su genleşince zarı iter, hava sıkışır, basınç dengede kalır; su soğuyunca hava zarı geri iter.\n\nBasınç sık sık inip çıkıyorsa tank kontrol edilmeli; servise haber verin. Sizin kombinizin basıncı sabit mi? Yorumlara yazın 👇\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #kombibakımı #ısıtma #tesisat #eldaşmühendislik",
  "medya": [
   {
-   "alt": "3D animasyon (27 sn, seslendirmeli): kapalı kombi ve soru rozeti; kapak açılır, eşanjör, pompa ve parlayan kırmızı genleşme tankı etiketli. Kapalı tesisat döngüsünde Damla ısınınca büyür, \"Fazla su nereye?\". Tank kesiti: SU / ZAR / HAVA etiketleri; su ısınınca zar sağa kayar, \"DENGE\"; soğuyunca geri döner. Arızada basınç göstergesi kırmızı uçlar arasında oynar, \"!\" ve \"SERVİS\". Kapanış: \"Kombinizin basıncı sabit mi?\" Damla, soru rozeti, logo. Rakam yok. İlk 2,5 sn ve kapak: \"Bu parça bozulursa basınç oynar!\"",
-   "id": "62fe0a5048a64b7d7a537fc7b64e0517",
+   "alt": "3D animasyon (21 sn, seslendirmeli): kapalı kombi ve soru rozeti; kapak açılır, eşanjör, pompa ve parlayan kırmızı genleşme tankı etiketli. Kapalı tesisat döngüsünde Damla ısınınca büyür, \"Fazla su nereye?\". Tank kesiti: SU / ZAR / HAVA etiketleri; su ısınınca zar sağa kayar, \"DENGE\"; soğuyunca geri döner. Arızada basınç göstergesi kırmızı uçlar arasında oynar, \"!\" ve \"SERVİS\". Kapanış: \"Kombinizin basıncı sabit mi?\" Damla, soru rozeti, logo. Rakam yok. İlk 2,5 sn ve kapak: \"Bu parça bozulursa basınç oynar!\" Açılışta ve kapanışta baretli robot maskot.",
+   "id": "e9ced84495aaeab65d1618d5e64f7f24",
+   "kapakMs": 1000,
    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-genlesme-3d.mp4",
-   "tip": "video",
-   "kapakMs": 1000
+   "tip": "video"
   }
  ],
  "not": "Teknik serisi Bölüm 2. Ses: Speko · Emre.",
