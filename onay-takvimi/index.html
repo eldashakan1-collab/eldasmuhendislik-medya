@@ -98,6 +98,15 @@ header p{margin:6px 0 0;opacity:.8;max-width:56ch}
 .note.rev{background:color-mix(in srgb,var(--red) 11%,transparent)}
 .note a,.golink{font-weight:700;color:var(--blue)}
 .hist{font-size:13px;color:var(--mute)}
+.begeni{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--mute) 8%,transparent)}
+.begeni .bust{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.begeni .bust b{font-size:14px}.begeni .puan{font-weight:800;font-size:16px;min-width:3ch;text-align:right}
+.begeni input[type=range]{width:100%;height:30px;margin:0;cursor:pointer}
+.begeni.bos input[type=range]{opacity:.55}
+.begeni .uclar{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.sayac{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.sayac span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--mute) 12%,transparent)}
+.sayac span.pay{background:color-mix(in srgb,var(--blue) 16%,transparent);color:light-dark(#1d4ed8,#93c5fd)}
+
 .actions{display:flex;flex-wrap:wrap;gap:10px}.post .actions{gap:8px}.post .actions .btn{padding:10px 14px}
 .kact{gap:6px;align-items:center}.kact{flex-wrap:wrap}.kact>*{flex:none}.kact .btn,.kact select{font-size:13px;padding:7px 9px;min-height:36px;border-radius:10px;white-space:nowrap}.kact select{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;width:96px;flex:none;padding-right:2px}.kact .msg{flex-basis:100%}
 .btn{font-weight:700;font-size:15px;border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid transparent}
@@ -482,6 +491,30 @@ function serAdi(it){
   const s=[...seri,...gseri,...yseri].find(x=>x._id===it.seri);
   return s&&s.baslik?s.baslik:(it.seri==="kampanya"?"Kampanya":"");
 }
+
+const PUAN_RENK=v=>v==null?"var(--mute)":v<=3?"#E30613":v<=6?"#F97316":"#3E9B57";
+function begeniCubugu(it){
+  const w=el("div","begeni"),ust=el("div","bust"),pu=el("span","puan");
+  ust.append(el("b","","Ne kadar beğendiniz?"),pu);
+  const r=document.createElement("input");r.type="range";r.min="0";r.max="10";r.step="1";r.setAttribute("aria-label","Beğeni puanı, 0 ile 10 arası");
+  const msg=el("div","hist");
+  const goster=v=>{const bos=v==null;w.classList.toggle("bos",bos);pu.textContent=bos?"—":v+"/10";pu.style.color=PUAN_RENK(v);r.style.accentColor=bos?"":PUAN_RENK(v)};
+  const v0=it.begeni&&typeof it.begeni.puan==="number"?it.begeni.puan:null;r.value=v0==null?"5":String(v0);goster(v0);
+  r.oninput=()=>goster(+r.value);
+  r.onchange=async()=>{const v=+r.value;msg.textContent="Kaydediliyor…";
+    try{const b={puan:v,t:nowIso()};await db.collection("icerik").doc(it._id).update({begeni:b});it.begeni=b;msg.textContent="Kaydedildi. Claude bir sonraki çalışmada puanlarınızdan öğrenir."}
+    catch(e){msg.textContent="Kaydedilemedi: "+errText(e)}};
+  const uc=el("div","uclar");uc.append(el("span","","0 · hiç"),el("span","","10 · çok"));
+  w.append(ust,r,uc,msg);return w;
+}
+function seriSayac(s){
+  const ic=items.filter(it=>it.seri===s._id||(s.kaynak==="kampanya"&&it.seri==="kampanya"));
+  const pay=ic.filter(it=>it.durum==="yayinlandi").length,sira=ic.filter(it=>it.durum==="onaylandi").length,bek=ic.filter(it=>it.durum==="bekliyor"||it.durum==="revize").length;
+  const pu=ic.filter(it=>it.begeni&&typeof it.begeni.puan==="number").map(it=>it.begeni.puan);
+  const w=el("div","sayac");w.append(el("span","pay","Bugüne kadar paylaşılan: "+pay),el("span","","Sırada: "+sira),el("span","","Onay bekleyen: "+bek));
+  if(pu.length)w.append(el("span","","Ortalama beğeni: "+(pu.reduce((a,b)=>a+b,0)/pu.length).toFixed(1).replace(".",",")+"/10 ("+pu.length+")"));
+  return w;
+}
 function card(it){
   const [k,kname,ksub]=kindOf(it);
   const c=el("article","post t-"+k);c.id="c-"+it._id;
@@ -525,6 +558,7 @@ function card(it){
   if(it.durum==="yayinlandi"&&typeof it.link==="string"&&it.link.startsWith("https://")){const a=el("a","golink","Instagram'da gör ↗");a.href=it.link;a.target="_blank";a.rel="noopener";tx.append(a)}
   {const wa=el("a","btn wa","Gönder");wa.href=waLink(waMetin(it));wa.target="_blank";wa.rel="noopener";const ex=tx.querySelector(".actions");if(ex)ex.append(wa);else{const pay=el("div","actions");pay.append(wa);tx.append(pay)}}
   if((it.gecmis||[]).length){const h=it.gecmis[it.gecmis.length-1];const d=new Date(h.t);if(!isNaN(d))tx.append(el("div","hist","Son işlem: "+(h.olay||"")+" · "+pad(d.getDate())+"."+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes())+(serAdi(it)?" · Seri: "+serAdi(it):"")))}
+  tx.append(begeniCubugu(it));
   body.append(tx);c.append(body);
   return c;
 }
@@ -640,7 +674,7 @@ function renderKampSeri(){
   lst.forEach(([kind,s])=>{
     const c=el("div","item"),ust=el("div","ust"),[dl,dc]=sDurum(s),sk=(SIKLIK.find(x=>x[0]===hf(s))||[0,""])[1];
     ust.append(el("h3","",s.baslik||"Adsız seri"),el("span","durum "+dc,dl));
-    c.append(ust,el("div","kucuk",ad[kind]+" serisi · "+sk+(s.kaynak==="kampanya"?" · Kampanya sekmesinden":"")));
+    c.append(ust,el("div","kucuk",ad[kind]+" serisi · "+sk+(s.kaynak==="kampanya"?" · Kampanya sekmesinden":"")),seriSayac(s));
     const ic=kampSeriIcerik(kind,s),kl=el("div","kicerik");
     if(!ic.length)kl.append(el("div","kucuk","Henüz hazırlanan içerik yok."));
     ic.forEach(it=>{
@@ -664,7 +698,7 @@ function renderSeri(kind){
     const ik=el("button","duz-ikon","✎");ik.type="button";ik.title="Düzenle";ik.setAttribute("aria-label","Seriyi düzenle");
     const sag=el("div","ust-sag");sag.append(el("span","durum "+dc,dl),ik);
     ust.append(el("h3","",s.baslik||"Adsız seri"),sag);
-    c.append(ust);
+    c.append(ust,seriSayac(s));
     if(kampanya){c.append(el("span","rozet","KAMPANYA SEKMESİNDEN"));const g=gecerliKamp();c.append(el("div","kucuk",g.length?"Şu an geçerli "+g.length+" kampanya kaydı var.":"Şu an geçerli kampanya kaydı yok; seri, Kampanya sekmesine geçerli bir cümle girilince üretir."))}
     else if(s.kampanya===true)c.append(el("span","rozet","KAMPANYA"));
     if(kind==="gonderi"&&!kampanya)c.append(el("div","kucuk","Kullanım: "+(TUR_ADI[s.tur]||(s.tur==="story"?"Story":TUR_ADI.hepsi))));

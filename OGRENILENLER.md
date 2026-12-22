@@ -309,3 +309,6 @@ Nasıl çalışır:
 
 - **65 (21.12)**: Ayarlar: Kampanya bilgileri firma bilgilerinin hemen altına, Hizmet başlangıç tarihi en alta taşındı. Maskot yükleme alanı eklendi (ayar/sistem.maskot); maskot varsa içeriklerde kullanılır.
 - **22.12 (1 aylık üretim)**: Speko aynı anda en fazla 3 seslendirme isteğini kabul ediyor (4.'sü "Too Many Requests"); replikler 3'erli gönderilir, her partiden sonra dosyalar sırayla kopyalanır. Reels ses miksi artık `araclar/reel_ses.py` ile: önce `sure` ile kırpılmış replik sürelerine bakılır, sahne zamanlaması bu sürelere göre kurulur, sonra `miks` (loudnorm −17, sidechain efekt, AAC 48 kHz). Riskli replikler (rakam, marka adı) audio_transcribe ile doğrulanır.
+- **66 (22.12)**: Panelde her içeriğin altına 0–10 beğeni çubuğu eklendi (icerik.begeni). Her çalışmada puanlar okunur; seri/tür/görsel dil/konu ortalamalarından ders çıkarılır (en az 3 içerik), buraya ve rapora yazılır.
+- **67 (22.12)**: Seri kartlarında paylaşılan / sırada / onay bekleyen sayıları ve ortalama beğeni görünür.
+- **68 (22.12)**: 3D mümkün (three.js + WebGL, ücretsiz); hangi seride kullanılacağı kullanıcıya sorulur. Deneme: tasarim/3d/deneme.html → gorseller/3d-deneme-1.png.

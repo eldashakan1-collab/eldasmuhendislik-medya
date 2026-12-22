@@ -388,5 +388,23 @@
   "metin": "Ayarlar > Firma bilgileri'nde maskot yüklenir (ayar/sistem.maskot, /_blob/ adresi). Claude her çalışmada bu alanı okur; maskot varsa uygun içeriklerde kullanır: Reels sunucusu/anlatıcısı, kapanış kartı, story ve kampanya görselleri. Maskotun çizimi değiştirilmez, yeni poz yapay zekâyla üretilecekse kullanıcıya sorulur.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-21"
+ },
+ {
+  "baslik": "66. Beğeni çubuğu (22.12)",
+  "metin": "Panelde her içeriğin altında 0–10 beğeni çubuğu var (icerik/<id>.begeni = {puan, t}). Claude her çalışmada puanları okur; seri, tür (Reels/karusel/gönderi/story), görsel dil, kanca ve konu başına ortalamaları çıkarır. 8 ve üstü alanlar çoğaltılır, 4 ve altı alanlar yeniden düşünülür; çıkarılan ders OGRENILENLER.md'ye ve rapora 'Öğrenilen kural' olarak yazılır. Tek puandan genelleme yapılmaz (en az 3 içerik).",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "67. Seri sayaçları (22.12)",
+  "metin": "Seriler bölümündeki her seri kartında 'Bugüne kadar paylaşılan', 'Sırada', 'Onay bekleyen' sayıları ve varsa ortalama beğeni görünür (panel bunları içerik kayıtlarından kendisi hesaplar).",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "68. 3D çizim (22.12)",
+  "metin": "Çizimler gerektiğinde 3D yapılabilir: three.js sahnesi tarayıcıda (WebGL) kare kare çizilir, kredi harcanmaz. Hangi seride 3D kullanılacağı kullanıcıya sorulur; karar verilmeden mevcut 2D serilerin dili değiştirilmez.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-22"
  }
 ]
