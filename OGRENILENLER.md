@@ -323,3 +323,4 @@ Nasıl çalışır:
 - **76 (22.12)**: Reklam Reels'lerinde kanca paneli ve maskot yok. Diğerlerinde kanca cevabı vermez ("Suçlu kombi değil!" cevabı söylüyordu). Güvenli alanda içerik sınıra yapışmaz, ek pay bırakılır (`.ic` scale .9).
 - **77 (23.12)**: Reels tam ekran (reel3d.py UST=430; kit `kur(..., {tam})` eski 992x1000 kadrajı setViewOffset ile uzatır; etiket koordinatları değişmez). Tek başlık üst bantta 3 sn. Alt kanca paneli yok. Ev sahnelerinde `K.gokyuzu()`.
 - **Panel hatası (23.12)**: KARUSEL görselleri panelde 9:16 çerçevede kesiliyordu; "güvenli alanda değil" revizelerinin asıl nedeni buydu. Artık 4:5 çerçeve + object-fit contain.
+- **78 (23.12)**: Reels hızı iki sürümün ortası: `reel_hiz.py plan <ad> 1.1 .2 .8` (bilgi, 22-26 sn), reklam `1.0 .22 2.5` (18-19 sn). 30 sn aşılmaz.

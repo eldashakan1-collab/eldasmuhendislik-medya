@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="17.267">
+<meta name="sure" content="18.667">
 <title>Reklam Arası · Isı pompası · Bölüm 2 (3D)</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -97,7 +97,7 @@ function hap(t) {
   $('hap').setAttribute('opacity', g); $('hap').setAttribute('transform', `translate(0 ${(1 - g) * 18})`);
 }
 const guncelle = kur3(K, S);
-const KN = [[0, 0], [0.2, 0.26], [2.552, 2.73], [2.672, 3.0], [5.12, 5.57], [5.24, 6.21], [7.583, 8.67], [7.703, 9.21], [9.208, 10.79], [9.328, 10.76], [11.07, 12.59], [11.19, 13.01], [12.686, 14.58], [12.806, 15.3], [14.863, 17.46], [17.267, 19.6]], SURE = 17.267;
+const KN = [[0, 0], [0.2, 0.26], [2.67, 2.73], [2.89, 3.0], [5.46, 5.57], [5.68, 6.21], [8.14, 8.67], [8.36, 9.21], [9.94, 10.79], [10.16, 10.76], [11.99, 12.59], [12.21, 13.01], [13.78, 14.58], [14.0, 15.3], [16.16, 17.46], [18.667, 19.6]], SURE = 18.667;
 let U = 0;
 const W = u => { if (!KN) return u; for (let i = 1; i < KN.length; i++) { const [a, x] = KN[i - 1], [b, y] = KN[i]; if (u <= b) return x + (y - x) * Math.max(0, u - a) / Math.max(1e-6, b - a); } return KN[KN.length - 1][1]; };
 window.setT = u => {
