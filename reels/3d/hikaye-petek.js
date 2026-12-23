@@ -3,8 +3,7 @@ export function kur3(K, S) {
   const { THREE, R, M, kutu, seg, ease, zipla, lerp, renkKar } = K, sc = S.scene;
   const H = 3.2, D = 4.6, W = 8.2, UST = 3.75;
   // zemin, toprak, çatı
-  const top = kutu(14, 1, 9, '#D2BE98', { r: .05 }); top.position.set(0, -.9, 0); sc.add(top);
-  const cim = kutu(14, .08, 9, '#9CC48A', { r: .02 }); cim.position.set(0, -.36, 0); sc.add(cim);
+  const gok = K.gokyuzu(sc, { y: -.32, bulutY: 10.2 });
   const cati = new THREE.Mesh(new THREE.CylinderGeometry(.01, 5.4, 1.7, 4, 1, false, Math.PI / 4), M('#D9604A'));
   cati.scale.set(1.12, 1, .62); cati.position.set(0, UST + H + .55 + .85, -.1); cati.castShadow = true; sc.add(cati);
   const kat = (y0, ust) => {
@@ -51,12 +50,13 @@ export function kur3(K, S) {
   const kac = []; for (let i = 0; i < 4; i++) { const d = K.dalga(R.tur, 1, 0, .7); d.position.set(2.15 + i * .3, UST + 1.0, -D / 2 + .62); sc.add(d); kac.push(d); }
   // kapanış: büyük Termo
   const sonG = new THREE.Group(); sonG.position.set(40, 0, 0); sc.add(sonG);
-  const zem = K.silindir(2.2, 2.2, .2, '#FFFFFF'); zem.position.y = -.1; sonG.add(zem);
+  const zem = K.silindir(18, 18, .2, '#FFFFFF', { seg: 96 }); zem.position.y = -.1; sonG.add(zem);
   const bt = K.termo(); bt.scale.setScalar(1.6); bt.position.set(0, 1.3, 0); sonG.add(bt); bt.agiz(.9);
   const KAM = [[0, [0, 4.6, 17.5], [0, 3.5, 0]], [6.0, [0, 4.6, 17.5], [0, 3.5, 0]], [6.8, [1.1, 6.2, 7.4], [1.1, 5.05, -1.4]], [14.4, [1.1, 6.2, 7.4], [1.1, 5.05, -1.4]],
     [15.2, [.6, 2.5, 7.9], [.5, 1.35, -1]], [20.6, [.6, 2.5, 7.9], [.5, 1.35, -1]], [21.4, [0, 4.6, 17.5], [0, 3.5, 0]], [24, [0, 4.6, 17.5], [0, 3.5, 0]]];
   const tmp = new THREE.Vector3();
   return (t, E) => {
+    gok.faz(t); gok.visible = t < 24.0; sc.background.set(t < 24.0 ? '#BFE0F5' : '#E3EDF6');
     if (t >= 24.0) { S.cam.position.set(40, 1.9, 7.2); S.cam.lookAt(40, 1.5, 0); }
     else K.kameraYolu(S.cam, KAM, t);
     bt.position.y = 1.3 + Math.sin(t * 5) * .08; bt.rotation.z = Math.sin(t * 6) * .07;

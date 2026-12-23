@@ -2,8 +2,8 @@
 export function kur3(K, S) {
   const { THREE, R, M, kutu, seg, ease, zipla, lerp, renkKar } = K, sc = S.scene;
   const odaKur = (x0, duvarRenk = R.krem) => {
-    const d = kutu(12, 8, .3, duvarRenk, { r: .02 }); d.position.set(x0, 3.2, -1.4); sc.add(d);
-    const z = kutu(12, .2, 7, R.parke, { r: .02 }); z.position.set(x0, -.1, 2); sc.add(z);
+    const d = kutu(18, 30, .3, duvarRenk, { r: .02 }); d.position.set(x0, 12, -1.4); sc.add(d);
+    const z = kutu(18, .2, 18, R.parke, { r: .02 }); z.position.set(x0, -.1, 7.4); sc.add(z);
     const s = kutu(12, .22, .1, '#E2D6C2', { r: .02 }); s.position.set(x0, .11, -1.2); sc.add(s); return d;
   };
   const petekVana = (x0) => {
@@ -20,7 +20,7 @@ export function kur3(K, S) {
   const halkalar = [0, 1, 2].map(() => { const h = new THREE.Mesh(new THREE.TorusGeometry(1, .025, 8, 64), halkaMat.clone()); h.position.copy(A.v.position); sc.add(h); return h; });
   // --- S2: vananın kesiti ---
   const X2 = 40;
-  { const z = K.silindir(6, 6, .2, '#E9EEF3'); z.position.set(X2, -.1, 0); sc.add(z); }
+  { const z = K.silindir(18, 18, .2, '#E9EEF3', { seg: 96 }); z.position.set(X2, -.1, 0); sc.add(z); }
   const cam = M('#E8F1F8', { transparent: true, opacity: .25, roughness: .1, depthWrite: false });
   const govde = K.silindir(.95, .95, 2.4, null, { mat: cam }); govde.position.set(X2 - 1.6, 3.0, 0); govde.castShadow = false; sc.add(govde);
   const kapak = K.silindir(.98, .98, .12, '#F8FAFC'); kapak.position.set(X2 - 1.6, 4.25, 0); sc.add(kapak);
@@ -49,8 +49,8 @@ export function kur3(K, S) {
   const hapis = K.dalga(R.tur, 3, .3, .8); hapis.position.set(X3 - 1.0, 2.2, -.6); sc.add(hapis);
   // --- kapanış ---
   const X4 = 120;
-  { const z = K.silindir(5, 5, .2, '#FFFFFF'); z.position.set(X4, -.1, 0); sc.add(z); }
-  const sd = kutu(14, 10, .3, '#F8FAFC', { r: .02 }); sd.position.set(X4, 3, -2.2); sc.add(sd);
+  { const z = K.silindir(18, 18, .2, '#FFFFFF'); z.position.set(X4, -.1, 0); sc.add(z); }
+  const sd = kutu(34, 40, .3, '#E3EDF6', { r: .02 }); sd.position.set(X4, 3, -2.2); sc.add(sd);
   const sb = K.vanaBas(); sb.scale.setScalar(1.45); sb.position.set(X4, 1.7, 0); sc.add(sb);
   const v = new THREE.Vector3();
   return (t, E) => {

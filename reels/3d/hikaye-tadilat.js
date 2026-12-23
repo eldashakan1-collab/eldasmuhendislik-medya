@@ -2,7 +2,7 @@
 export function kur3(K, S) {
   const { THREE, R, M, kutu, seg, ease, zipla, lerp } = K, sc = S.scene;
   const W = 8.2, D = 4.0, H = 2.6, UST = 3.0;
-  const cimen = kutu(30, .2, 14, '#BFD8A8', { r: .02 }); cimen.position.set(0, -.25, 0); sc.add(cimen);
+  const gok = K.gokyuzu(sc, { y: -.31, bulutY: 7.6 });
   const cati = kutu(W + .7, .28, D + .1, '#E07A5F', { r: .04 }); cati.position.set(0, UST + H + .14, 0); sc.add(cati);
   // boru çizimi: TubeGeometry'yi uzunluk boyunca açar
   const borular = (pts, c) => { const b = K.boru(pts, c, .075); b.geometry.setDrawRange(0, 0); sc.add(b); return k => b.geometry.setDrawRange(0, Math.floor(b.geometry.index.count * k / 6) * 6); };
@@ -37,15 +37,15 @@ export function kur3(K, S) {
   const lekeler = [[-2.95, UST + 1.2, -D / 2 + .32, .5, 2.3, .03], [0, UST + .08, -D / 2 + .85, 6.7, .03, .42], [1.6, UST + 1.7, -D / 2 + .32, .7, .5, .03]].map(([x, y, z, w, h, d]) => { const l = kutu(w, h, d, null, { r: .01, mat: lekeMat }); l.position.set(x, y, z); sc.add(l); return l; });
   // kapanış: büyük Termo
   const XS = 60;
-  const sz = K.silindir(5, 5, .2, '#FFFFFF'); sz.position.set(XS, -.1, 0); sc.add(sz);
-  const sd = kutu(14, 10, .3, '#F8FAFC', { r: .02 }); sd.position.set(XS, 3, -2.2); sc.add(sd);
+  const sz = K.silindir(40, 40, .2, '#FFFFFF'); sz.position.set(XS, -.1, 0); sc.add(sz);
+  const sd = kutu(40, 40, .3, '#E3EDF6', { r: .02 }); sd.position.set(XS, 3, -2.2); sc.add(sd);
   const st = K.termo(); st.scale.setScalar(2.3); st.position.set(XS, 1.5, 0); st.ibre(10); st.agiz(.9); sc.add(st);
   const KAM = [[0, 0, 2.95, 17.2], [6.9, 0, 2.95, 17.2], [7.6, -.15, 4.3, 11.6], [13.4, -.15, 4.3, 11.6], [14.1, -.15, 1.3, 11.6], [21.0, -.15, 1.3, 11.6], [21.6, 0, 2.95, 17.2], [30, 0, 2.95, 17.2]];
   const v = new THREE.Vector3();
   const cip = (k, ad, x, y, op) => E_.etiket(k, '✓ ' + ad, R.yes, v.set(x, y, -D / 2 + .5), op, 22);
   let E_;
   return (t, E) => {
-    E_ = E;
+    E_ = E; gok.faz(t);
     if (t >= 24.6) {
       S.cam.position.set(XS, 2.0, 8.6); S.cam.lookAt(XS, 1.65, 0); S.cam.updateMatrixWorld();
       st.position.y = 1.55 + Math.sin(t * 5) * .09; st.rotation.z = Math.sin(t * 6) * .06; return;
@@ -87,7 +87,7 @@ export function kur3(K, S) {
     A.termo.agiz(lerp(.4, 1, seg(t, 20.2, 20.6)));
     // sıra kartı
     const sk = seg(t, 21.5, 21.8) * (1 - seg(t, 24.4, 24.7));
-    E.etiket('siraZ', '', 'rgba(15, 23, 42, .45)', { x: 0, y: 500 }, sk, 10, { sol: true, css: { width: '992px', height: '1000px', padding: '0', borderRadius: '0', boxShadow: 'none' } });
+    E.etiket('siraZ', '', 'rgba(15, 23, 42, .45)', { x: 0, y: 500 }, sk, 10, { sol: true, css: { width: '992px', height: '1800px', padding: '0', borderRadius: '0', boxShadow: 'none' } });
     ['1 · Tesisat', '2 · Sıva, boya', '3 · Parke'].forEach((m, i) => { const k = zipla(seg(t, 21.8 + i * .55, 22.2 + i * .55));
       E.etiket('sira' + i, m, '#FFFFFF', { x: 496, y: 342 + i * 150 }, k > 0 ? sk : 0, 50, { yazi: [R.yes, R.tur, R.lac][i], font: 'n9', kose: 30, dolgu: '24px 48px', olcek: Math.max(.001, k) }); });
   };

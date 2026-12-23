@@ -16,19 +16,22 @@ export const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ c
 export const MB = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
 
 // --- sahne ---
-export function kur(canvas, { bg = '#EEF2F6', gen = 992, yuk = 1000 } = {}) {
+export function kur(canvas, { bg = '#EEF2F6', gen = 992, yuk = 1000, tam = null } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-  renderer.setSize(gen, yuk, false); renderer.setPixelRatio(1);
+  renderer.setSize(tam ? 1080 : gen, tam ? 1920 : yuk, false); renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(bg);
   const cam = new THREE.PerspectiveCamera(32, gen / yuk, .1, 200);
+  // tam ekran: eski 992x1000 kadraj aynen kalır, üstü ve altı aynı perspektifle uzatılır (tam = kadrajın ekrandaki üst kenarı, px)
+  const olc = 1080 / gen, vy = tam ? -tam / olc : 0, vh = tam ? 1920 / olc : yuk;
+  if (tam) cam.setViewOffset(gen, yuk, 0, vy, gen, vh);
   const hemi = new THREE.HemisphereLight('#ffffff', '#cdbb9c', 1.35); scene.add(hemi);
   const gunes = new THREE.DirectionalLight('#fff4e6', 2.3); gunes.position.set(6, 11, 8); gunes.castShadow = true;
   gunes.shadow.mapSize.set(2048, 2048); gunes.shadow.radius = 5; gunes.shadow.bias = -.0004;
   Object.assign(gunes.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: .5, far: 40 }); scene.add(gunes);
   const v = new THREE.Vector3();
-  const ekran = p => { cam.updateMatrixWorld(); v.copy(p).project(cam); return { x: (v.x + 1) / 2 * gen, y: (1 - v.y) / 2 * yuk, z: v.z }; };
+  const ekran = p => { cam.updateMatrixWorld(); v.copy(p).project(cam); return { x: (v.x + 1) / 2 * gen, y: vy + (1 - v.y) / 2 * vh, z: v.z }; };
   const bak = (pos, hedef) => { cam.position.set(...pos); cam.lookAt(...hedef); };
   return { renderer, scene, cam, gunes, hemi, ekran, bak, ciz: () => renderer.render(scene, cam) };
 }
@@ -207,3 +210,14 @@ export function rozet(c = R.yes, r = .25) { // yeşil onay rozeti
   return g;
 }
 export function goster(o, k) { o.visible = k > .001; o.scale.setScalar(Math.max(.001, k)); }
+
+// tam ekran sahneler: gökyüzü rengi, geniş çimen, bulutlar (.faz(t) yavaş kayma)
+export function gokyuzu(sc, { y = -.42, cim = '#A9CF8E', bulutY = 9 } = {}) {
+  sc.background = new THREE.Color('#BFE0F5');
+  const z = new THREE.Mesh(new THREE.BoxGeometry(160, .1, 90), M(cim)); z.position.set(0, y - .05, -14); z.receiveShadow = true; sc.add(z);
+  const g = new THREE.Group(), m = M('#FFFFFF', { roughness: 1, emissive: '#FFFFFF', emissiveIntensity: .35 }); sc.add(g);
+  [[-3.6, 0, 1], [3.4, 1.7, .8], [.2, 3.6, 1.1], [-5.5, 4.6, .8]].forEach(([x, dy, o]) => { const b = new THREE.Group();
+    [[0, 0, .62], [.7, -.08, .48], [-.7, -.1, .45], [.25, .32, .46], [1.2, -.2, .3], [-1.15, -.2, .28]].forEach(([a, c, r]) => { const k = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), m); k.position.set(a, c, 0); k.scale.z = .6; b.add(k); });
+    b.position.set(x, bulutY + dy, -5); b.scale.setScalar(o); g.add(b); });
+  g.faz = t => { g.position.x = t * .06; }; return g;
+}

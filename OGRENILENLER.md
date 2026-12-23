@@ -321,3 +321,5 @@ Nasıl çalışır:
 - **75 (22.12)**: Marka + fiyat yazan görselde başka markanın fotoğrafı kullanılmaz.
 - Panel: `render()` değişmeyen kartları yeniden kurmaz ve ekran konumunu korur (kartBellek).
 - **76 (22.12)**: Reklam Reels'lerinde kanca paneli ve maskot yok. Diğerlerinde kanca cevabı vermez ("Suçlu kombi değil!" cevabı söylüyordu). Güvenli alanda içerik sınıra yapışmaz, ek pay bırakılır (`.ic` scale .9).
+- **77 (23.12)**: Reels tam ekran (reel3d.py UST=430; kit `kur(..., {tam})` eski 992x1000 kadrajı setViewOffset ile uzatır; etiket koordinatları değişmez). Tek başlık üst bantta 3 sn. Alt kanca paneli yok. Ev sahnelerinde `K.gokyuzu()`.
+- **Panel hatası (23.12)**: KARUSEL görselleri panelde 9:16 çerçevede kesiliyordu; "güvenli alanda değil" revizelerinin asıl nedeni buydu. Artık 4:5 çerçeve + object-fit contain.

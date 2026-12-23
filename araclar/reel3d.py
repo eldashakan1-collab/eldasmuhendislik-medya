@@ -14,6 +14,7 @@ import pathlib
 import sys
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
+UST = 430  # 992x1000 sahne kadrajının tam ekrandaki üst kenarı (px)
 
 
 def main() -> None:
@@ -45,22 +46,20 @@ def main() -> None:
             x = x if x >= 0 else 1036 + x - en
             return (f'<g id="{id_}" data-x="{x + en / 2:.0f}" data-y="{alt}"><image href="../marka/maskot/{poz}.png" x="{x:.0f}" y="{alt - boy}" width="{en:.0f}" height="{boy}"/></g>')
         ky2 = (kn or {}).get("y", 1120)
-        maskot_svg = ('<clipPath id="kartK"><rect x="44" y="478" width="992" height="1000" rx="36"/></clipPath><g clip-path="url(#kartK)">'
-                      + gor("maskotAc", mk["ac"], 100 if mk["yan"] == "sol" else -80, 1490 if rk else ky2 + 14, 400 if rk else 370)
-                      + gor("maskotSon", mk["son"], 60, 1490, 335 if rk else 430) + '</g>')
+        maskot_svg = gor("maskotAc", mk["ac"], 40 if mk["yan"] == "sol" else -10, 1500, 560) + gor("maskotSon", mk["son"], 40, 1500, 520)
     rozet = cfg.get("rozet")
     logo = cfg.get("logo")
     kc = cfg.get("kart")
     kart = ""
     if kc and kc.get("tip") == "reklam":
-        kart = (f'<g id="kartSon" opacity="0"><rect x="44" y="478" width="992" height="1000" rx="36" fill="#0B0F19"/>'
+        kart = (f'<g id="kartSon" opacity="0"><rect x="0" y="0" width="1080" height="1920" fill="#0B0F19"/>'
                 f'<text class="lg" x="540" y="830" font-size="210" fill="#FFFFFF" text-anchor="middle" letter-spacing="6">{e(kc["s1"])}</text>'
                 f'<text class="n9" x="540" y="930" font-size="52" fill="#F97316" text-anchor="middle">{e(kc["s2"])}</text>'
                 f'<g id="kartCagri" filter="url(#golgeK)"><rect x="150" y="990" width="780" height="150" rx="30" fill="#F97316"/>'
                 f'<text class="n9" x="540" y="1084" font-size="54" fill="#FFFFFF" text-anchor="middle">{e(kc["cagri"])}</text></g>'
                 f'<image href="../marka/logo-beyaz.svg" x="440" y="1330" width="200" height="105"/></g>')
     elif kc:
-        kart = (f'<g id="kartSon" opacity="0"><rect x="44" y="478" width="992" height="1000" rx="36" fill="#0A2F6B"/>'
+        kart = (f'<g id="kartSon" opacity="0"><rect x="0" y="0" width="1080" height="1920" fill="#0A2F6B"/>'
                 f'<text class="o9" x="540" y="860" font-size="{kc.get("px", 76)}" fill="#FFFFFF" text-anchor="middle">{e(kc["s1"])}</text>'
                 f'<text class="o9" x="540" y="960" font-size="{kc.get("px2", 50)}" fill="#F97316" text-anchor="middle">{e(kc["s2"])}</text>'
                 f'<g id="kartCagri" filter="url(#golgeK)"><rect x="220" y="1050" width="640" height="104" rx="52" fill="#F97316"/>'
@@ -84,20 +83,15 @@ def main() -> None:
   .o7 {{ font-family: 'Outfit', sans-serif; font-weight: 700; }}
   .mono {{ font-family: 'JetBrains Mono', monospace; font-weight: 500; }}
   #arka, #ust {{ position: absolute; left: 0; top: 0; }}
-  #kart {{ position: absolute; left: 44px; top: 478px; width: 992px; height: 1000px; border-radius: 36px; overflow: hidden; }}
-  #c {{ width: 992px; height: 1000px; display: block; }}
-  #etk {{ position: absolute; inset: 0; pointer-events: none; }}
+  #kart {{ position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }}
+  #c {{ width: 1080px; height: 1920px; display: block; }}
+  #etk {{ position: absolute; left: 0; top: {UST}px; width: 992px; height: 1000px; transform: scale({1080/992:.5f}); transform-origin: 0 0; pointer-events: none; }}
   .pill {{ position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: #fff; border-radius: 999px;
           font-family: 'JetBrains Mono', monospace; font-weight: 500; letter-spacing: 2px; padding: 8px 20px; box-shadow: 0 4px 10px rgba(30,41,59,.18); }}
 </style>
 </head>
 <body>
-<svg id="arka" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-  <defs><filter id="golge" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E293B" flood-opacity=".16"/></filter></defs>
-  <image href="zemin-acik.png" x="0" y="0" width="1080" height="1920"/>
-  <rect x="44" y="478" width="992" height="1000" rx="36" fill="#FFFFFF" filter="url(#golge)"/>
-</svg>
-<div id="kart"><canvas id="c" width="992" height="1000"></canvas><div id="etk"></div></div>
+<div id="kart"><canvas id="c" width="1080" height="1920"></canvas><div id="etk"></div></div>
 <svg id="ust" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <filter id="golge2" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E293B" flood-opacity=".16"/></filter>
@@ -105,13 +99,14 @@ def main() -> None:
   </defs>
   {kart}
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
-  {f'<image id="sonLogo" opacity="0" href="../marka/logo-{logo}.svg" x="460" y="{cfg.get("logoY", 1330)}" width="160" height="84"/>' if logo else ''}
+  {f'<image id="sonLogo" opacity="0" href="../marka/logo-{logo}.svg" x="460" y="1360" width="160" height="84"/>' if logo else ''}
   {maskot_svg}
   {kanca_svg}
+  <g id="imza" opacity="0"><rect id="imzaZ" x="60" y="256" height="60" rx="30" fill="#0A2F6B" fill-opacity=".88"/><image href="../marka/isaret-beyaz.svg" x="80" y="270" width="32" height="32"/><text id="imzaY" class="o7" x="124" y="295" font-size="26" fill="#FFFFFF">eldaş mühendislik</text></g>
   <g id="bant">
     <g filter="url(#golge2)">
       <rect id="sekme" x="60" y="146" width="420" height="76" rx="18" fill="#0A2F6B"/>
-      <rect x="60" y="200" width="960" height="270" rx="30" fill="#0A2F6B"/>
+      <rect x="60" y="200" width="960" height="292" rx="30" fill="#0A2F6B"/>
       <rect x="60" y="200" width="44" height="44" fill="#0A2F6B"/>
     </g>
     <text id="sekmeYazi" class="mono" x="90" y="190" font-size="24" fill="#FFFFFF" letter-spacing="3">{e(cfg["sekme"])}</text>
@@ -124,13 +119,13 @@ def main() -> None:
       <text class="o9" x="102" y="{302 + int(sp * 1.15)}" font-size="{sp}" fill="#F97316">{e(s2)}</text>
     </g>
     <g opacity=".85">
-      <image id="imzaIsaret" href="../marka/isaret-beyaz.svg" x="0" y="420" width="32" height="32"/>
-      <text id="imzaYazi" class="o7" x="980" y="445" font-size="25" fill="#FFFFFF" text-anchor="end">eldaş mühendislik</text>
+      <image id="imzaIsaret" href="../marka/isaret-beyaz.svg" x="0" y="442" width="32" height="32"/>
+      <text id="imzaYazi" class="o7" x="980" y="467" font-size="25" fill="#FFFFFF" text-anchor="end">eldaş mühendislik</text>
     </g>
   </g>
   <g id="hap" opacity="0" filter="url(#golge2)">
-    <rect id="hapZemin" x="0" y="1516" height="92" rx="46" fill="#F97316"/>
-    <text id="hapYazi" class="n9" x="540" y="1577" font-size="44" fill="#FFFFFF" text-anchor="middle"></text>
+    <rect id="hapZemin" x="0" y="1480" height="92" rx="46" fill="#F97316"/>
+    <text id="hapYazi" class="n9" x="540" y="1541" font-size="44" fill="#FFFFFF" text-anchor="middle"></text>
   </g>
 </svg>
 <script type="module">
@@ -139,10 +134,10 @@ import * as K from './3d/kit.js';
 import {{ kur3 }} from './3d/{ad}.js';
 const $ = id => document.getElementById(id);
 const {{ seg, ease, zipla }} = K;
-const S = K.kur($('c'), {{ bg: {json.dumps(cfg.get("bg", "#EEF2F6"))} }});
+const S = K.kur($('c'), {{ bg: {json.dumps(cfg.get("bg", "#EEF2F6"))}, tam: {UST} }});
 const HAP = {json.dumps(cfg["hap"], ensure_ascii=False)};
 const KART = {json.dumps(kc)};
-const KANCA_T = {(cfg.get("kanca") or {}).get("t1", 2.5)}, KANCA_Y = {(cfg.get("kanca") or {}).get("y", 1120)};
+const KANCA_T = 3, KANCA_Y = {(cfg.get("kanca") or {}).get("y", 1120)};
 const SORU_T = {cfg["soruT"]}, SON_T = {cfg.get("sonT", cfg["soruT"])}, ROZET = {json.dumps(rozet)};
 const etk = $('etk'), pills = new Map();
 const E = {{
@@ -181,10 +176,12 @@ window.setT = u => {{
   const kc = $('kanca'); if (kc) {{ const t = U, c = KANCA_T, o = 1 - seg(t, c, c + .35), cik = ease(seg(t, c, c + .35));
     kc.setAttribute('opacity', o); kc.style.display = o > 0 ? '' : 'none';
     kc.setAttribute('transform', `translate(540 ${{KANCA_Y + 150 + cik * 60}}) scale(${{1 + .025 * Math.sin(t * 7)}}) translate(-540 ${{-(KANCA_Y + 150)}})`); }}
-  const so = seg(t, SORU_T, SORU_T + .4);
-  $('bantBaslik').setAttribute('opacity', 1 - so); $('bantSoru').setAttribute('opacity', so);
+  const so = seg(t, SORU_T, SORU_T + .4), bg = Math.max(1 - seg(u, 3, 3.3), so), pop = 1 + .035 * Math.max(0, Math.sin(Math.min(1, u / .5) * Math.PI)) + (so < .01 ? .008 * Math.sin(u * 6) : 0);
+  $('bant').setAttribute('opacity', bg); $('bant').setAttribute('transform', `translate(540 ${{445 - (1 - bg) * 40}}) scale(${{pop}}) translate(-540 -335)`);
+  $('imza').setAttribute('opacity', KART && KART.tip === 'reklam' && t >= KART.t0 ? 0 : 1 - bg); $('imzaZ').setAttribute('width', $('imzaY').getComputedTextLength() + 92);
+  $('bantBaslik').setAttribute('opacity', u < 3.3 ? 1 : 0); $('bantSoru').setAttribute('opacity', so);
   if (ROZET) {{ const r = ease(seg(t, SON_T + .4, SON_T + .8)); $('sonRozet').setAttribute('opacity', r > 0 ? 1 : 0);
-    $('sonRozet').setAttribute('transform', `translate(${{ROZET[0]}} ${{ROZET[1] + Math.sin(t * 4) * 6}}) scale(${{Math.max(.001, r)}})`); }}
+    $('sonRozet').setAttribute('transform', `translate(${{540 + (ROZET[0] - 540) * 1.0887}} ${{ {UST} + (ROZET[1] - 478) * 1.0887 + Math.sin(t * 4) * 6}}) scale(${{Math.max(.001, r)}})`); }}
   if (KART) {{ $('kartSon').setAttribute('opacity', seg(t, KART.t0, KART.t0 + .3) * (1 - seg(t, KART.t1, KART.t1 + .3)));
     if (KART.cagriT != null) {{ const c = seg(t, KART.cagriT, KART.cagriT + .35), z = c <= 0 ? 0 : 1 + Math.sin(c * Math.PI) * .12;
       $('kartCagri').setAttribute('opacity', c > 0 ? 1 : 0); $('kartCagri').setAttribute('transform', `translate(540 1065) scale(${{Math.max(.001, c >= 1 ? 1 : z * c)}}) translate(-540 -1065)`); }}
@@ -192,9 +189,9 @@ window.setT = u => {{
   const lg = $('sonLogo'); if (lg) lg.setAttribute('opacity', seg(t, SON_T, SON_T + .4));
   const ma = $('maskotAc'), ms = $('maskotSon');
   if (ma) {{ const c = ease(seg(u, KANCA_T, KANCA_T + .3)); ma.style.display = c < 1 ? '' : 'none';
-    ma.setAttribute('transform', `translate(0 ${{c * 520 + Math.abs(Math.sin(u * 5)) * -10}}) rotate(${{Math.sin(u * 5) * 2}} ${{ma.dataset.x}} ${{ma.dataset.y}})`); }}
+    ma.setAttribute('transform', `translate(0 ${{c * 1100 + Math.abs(Math.sin(u * 5)) * -10}}) rotate(${{Math.sin(u * 5) * 2}} ${{ma.dataset.x}} ${{ma.dataset.y}})`); }}
   if (ms) {{ const c = ease(seg(t, SON_T + .1, SON_T + .7)); ms.style.display = c > 0 ? '' : 'none';
-    ms.setAttribute('transform', `translate(0 ${{(1 - c) * 480}}) rotate(${{Math.sin(u * 5) * 2}} ${{ms.dataset.x}} ${{ms.dataset.y}})`); }}
+    ms.setAttribute('transform', `translate(0 ${{(1 - c) * 1100}}) rotate(${{Math.sin(u * 5) * 2}} ${{ms.dataset.x}} ${{ms.dataset.y}})`); }}
   E._kul.clear();
   guncelle(t, E);
   for (const [k, d] of pills) if (!E._kul.has(k)) d.style.display = 'none';

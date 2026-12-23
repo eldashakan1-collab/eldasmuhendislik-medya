@@ -3,7 +3,7 @@ export function kur3(K, S) {
   const { THREE, R, M, kutu, seg, ease, zipla, lerp, renkKar } = K, sc = S.scene;
   const W = 3.0, D = 3.8, H = 3.2, X = [-3.0, 0, 3.0];
   const z0 = kutu(9.6, .3, D, R.parke, { r: .02 }); z0.position.set(0, -.15, 0); sc.add(z0);
-  const alt = kutu(9.6, 1.2, D + 3, '#E4D5B8', { r: .02 }); alt.position.set(0, -.9, 1.5); sc.add(alt);
+  const gok = K.gokyuzu(sc, { y: -.3, bulutY: 7.2 });
   const cati = new THREE.Mesh(new THREE.CylinderGeometry(.01, 6.2, 1.3, 4, 1, false, Math.PI / 4), M('#D9604A')); cati.scale.set(1.15, 1, .42); cati.position.set(0, H + 1.05, -.2); cati.castShadow = true; sc.add(cati);
   const tav = kutu(9.4, .3, D, '#B9AE9A', { r: .02 }); tav.position.set(0, H + .15, 0); sc.add(tav);
   const odalar = X.map((x, i) => {
@@ -40,7 +40,7 @@ export function kur3(K, S) {
     [20.4, [3.1, 2.2, 6.6], [3.1, 1.6, -1]], [29, [3.1, 2.2, 6.6], [3.1, 1.6, -1]]];
   const ADLAR = ['SALON', 'YATAK ODASI', 'ÇOCUK ODASI'], v = new THREE.Vector3();
   return (t, E) => {
-    K.kameraYolu(S.cam, KAM, t);
+    K.kameraYolu(S.cam, KAM, t); gok.faz(t);
     const h = isilar(t), pay = paylar(t);
     odalar.forEach((o, i) => {
       o.pt.sicak(h[i]); o.dl.faz(t, h[i] > .25 ? (h[i] - .25) / .75 : 0);

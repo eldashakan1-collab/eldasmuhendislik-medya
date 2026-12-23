@@ -9,12 +9,12 @@ export function reklamSahnesi(cfg) {
     const renkler = ['#E2E8F0', '#F7B32B', '#38BDF8', '#3E9B57', '#C026D3', '#E30613', '#1F4FA3'];
     if (cfg.acilis === 'reklam') renkler.forEach((c, i) => { const b = kutu(1.1, 3.2, .4, c, { r: .05 }); b.position.set(-3.3 + i * 1.1, 4.0, 0); A.add(b); });
     else { const b = kutu(7.6, 3.2, .4, '#E30613', { r: .1 }); b.position.set(0, 4.0, 0); A.add(b); }
-    const zem1 = kutu(8.6, .3, 4, '#0B0F19', { r: .05 }); zem1.position.set(0, -.15, 0); A.add(zem1);
-    const arka1 = kutu(8.6, 8, .2, '#0B0F19', { r: .02 }); arka1.position.set(0, 3.6, -.4); A.add(arka1);
+    const zem1 = kutu(20, .3, 24, '#0B0F19', { r: .05 }); zem1.position.set(0, -.15, 0); A.add(zem1);
+    const arka1 = kutu(20, 40, .2, '#0B0F19', { r: .02 }); arka1.position.set(0, 3.6, -.4); A.add(arka1);
     // stüdyo
     const st = new THREE.Group(); sc.add(st);
-    const zem = K.silindir(6, 6, .3, '#0D3A80'); zem.position.y = -.15; st.add(zem);
-    const arka = kutu(16, 9, .3, '#0A2F6B', { r: .02 }); arka.position.set(0, 4.3, -4); st.add(arka);
+    const zem = K.silindir(24, 24, .3, '#0D3A80', { seg: 96 }); zem.position.y = -.15; st.add(zem);
+    const arka = kutu(50, 50, .3, '#0A2F6B', { r: .02 }); arka.position.set(0, 4.3, -4); st.add(arka);
     for (let i = 0; i < 5; i++) { const l = kutu(16, .04, .05, '#BFE3FF', { r: .01, o: { emissive: '#BFE3FF', emissiveIntensity: .3, transparent: true, opacity: .25 } }); l.position.set(0, .5 + i * .35, -3.8); st.add(l); }
     const sp1 = new THREE.SpotLight('#FFE7C2', 30, 30, .5, .6); sp1.position.set(0, 9, 6); sp1.target.position.set(0, 1, 0); st.add(sp1, sp1.target);
     const unite = K.disUnite(); const uG = new THREE.Group(); uG.add(unite); uG.position.set(0, 1.1, 0); st.add(uG);
@@ -61,8 +61,8 @@ export function reklamSahnesi(cfg) {
       const bg = seg(t, 12.6, 12.8) * (1 - seg(t, 16.75, 16.8));
       const by = 870, kay1 = (1 - ease(seg(t, 12.7, 13.1))) * 700, kay2 = (1 - ease(seg(t, 14.75, 15.15))) * 700;
       const sifir = { padding: '0', borderRadius: '0', lineHeight: '150px', height: '150px', boxShadow: 'none' };
-      E.etiket('bandZ', '', '#FFFFFF', { x: 0, y: by }, bg, 10, { sol: true, css: { ...sifir, width: '992px' } });
-      E.etiket('bandK', 'KAMPANYA', '#E30613', { x: 0, y: by }, bg, 62, { font: 'lg', sol: true, css: { ...sifir, width: '250px', textAlign: 'center' } });
+      E.etiket('bandZ', '', 'linear-gradient(90deg,#E30613 250px,#FFFFFF 250px)', { x: 0, y: by }, bg, 10, { sol: true, css: { ...sifir, width: '992px' } });
+      E.etiket('bandK', 'KAMPANYA', 'transparent', { x: 0, y: by }, bg, 62, { font: 'lg', sol: true, css: { ...sifir, width: '250px', textAlign: 'center' } });
       const bpx = m => Math.min(100, Math.floor(680 / (m.length * .43)));
       E.etiket('band1', cfg.bant[0], 'transparent', { x: 285 + kay1, y: by + 4 }, bg * (1 - seg(t, 14.7, 14.8)), bpx(cfg.bant[0]), { yazi: R.lac, font: 'lg', sol: true, css: { padding: '0', boxShadow: 'none', clipPath: 'inset(0 0 0 0)' } });
       E.etiket('band2', cfg.bant[1], 'transparent', { x: 285 + kay2, y: by + 4 }, bg * seg(t, 14.75, 14.85), bpx(cfg.bant[1]), { yazi: R.lac, font: 'lg', sol: true, css: { padding: '0', boxShadow: 'none' } });

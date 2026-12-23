@@ -3,9 +3,9 @@
 export function kur3(K, S) {
   const { THREE, R, M, kutu, seg, ease, zipla, lerp, renkKar, clamp } = K, sc = S.scene;
   // oda: arka duvar + zemin
-  const duvar = kutu(16, 9, .3, R.krem, { r: .02 }); duvar.position.set(-1, 3.8, -1.1); sc.add(duvar);
-  const sup = kutu(16, .25, .12, '#E2D6C2', { r: .02 }); sup.position.set(-1, .12, -.9); sc.add(sup);
-  const zemin = kutu(16, .2, 8, R.parke, { r: .02 }); zemin.position.set(-1, -.1, 2.6); sc.add(zemin);
+  const duvar = kutu(26, 30, .3, R.krem, { r: .02 }); duvar.position.set(-1, 12, -1.1); sc.add(duvar);
+  const sup = kutu(26, .25, .12, '#E2D6C2', { r: .02 }); sup.position.set(-1, .12, -.9); sc.add(sup);
+  const zemin = kutu(26, .2, 18, R.parke, { r: .02 }); zemin.position.set(-1, -.1, 7.6); sc.add(zemin);
   // petek (8 dilim, x -2.8…2.8, y .6…4.6)
   const Y0 = .6, H = 4, N = 8, AR = .7, X = i => (i - (N - 1) / 2) * AR;
   const cam = M('#EAF2F8', { transparent: true, opacity: .28, roughness: .1, depthWrite: false });
@@ -50,8 +50,8 @@ export function kur3(K, S) {
   const dlg = K.dalga(R.tur, 3, .35, .8); dlg.position.set(0, Y0 + H + .35, .2); sc.add(dlg);
   // kapanış: lacivert sahne, büyük turuncu Damla
   const XS = 60;
-  const sonDuvar = kutu(14, 12, .3, R.lac, { r: .02, o: { roughness: .8 } }); sonDuvar.position.set(XS, 3, -2); sc.add(sonDuvar);
-  const sonZ = kutu(14, .2, 8, '#0D3A80', { r: .02 }); sonZ.position.set(XS, -.1, 1.5); sc.add(sonZ);
+  const sonDuvar = kutu(30, 40, .3, R.lac, { r: .02, o: { roughness: .8 } }); sonDuvar.position.set(XS, 3, -2); sc.add(sonDuvar);
+  const sonZ = kutu(30, .2, 18, '#0D3A80', { r: .02 }); sonZ.position.set(XS, -.1, 6.5); sc.add(sonZ);
   const sonD = K.damla('#EE6E28', 1.7); sonD.position.set(XS, 1.4, 0); sc.add(sonD); sonD.agiz(.9);
   // 2D dünya px → 3D
   const px = x => (x - 545) / 690 * N * AR, py = y => Y0 + (1260 - y) / 570 * H;
@@ -63,8 +63,8 @@ export function kur3(K, S) {
       sc.background.set(R.lac);
       S.cam.position.set(XS, 2.9, 10.4); S.cam.lookAt(XS, 2.75, 0); S.cam.updateMatrixWorld();
       sonD.position.y = 1.97 + Math.sin(t * 5) * .08; sonD.rotation.z = Math.sin(t * 6) * .06; sonD.bak(Math.sin(t * 2) * .8);
-      E.etiket('son1', 'Emin değilseniz', 'transparent', { x: 496, y: 222 }, 1, 76, { font: 'o9', css: { padding: '0', boxShadow: 'none' } });
-      E.etiket('son2', 'servise bırakın.', 'transparent', { x: 496, y: 312 }, 1, 76, { font: 'o9', yazi: R.tur, css: { padding: '0', boxShadow: 'none' } });
+      E.etiket('son1', 'Emin değilseniz', 'transparent', { x: 496, y: 205 }, 1, 76, { font: 'o9', css: { padding: '0', boxShadow: 'none' } });
+      E.etiket('son2', 'servise bırakın.', 'transparent', { x: 496, y: 288 }, 1, 76, { font: 'o9', yazi: R.tur, css: { padding: '0', boxShadow: 'none' } });
       return;
     }
     sc.background.set('#EEF2F6');

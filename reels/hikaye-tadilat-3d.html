@@ -15,20 +15,15 @@
   .o7 { font-family: 'Outfit', sans-serif; font-weight: 700; }
   .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
   #arka, #ust { position: absolute; left: 0; top: 0; }
-  #kart { position: absolute; left: 44px; top: 478px; width: 992px; height: 1000px; border-radius: 36px; overflow: hidden; }
-  #c { width: 992px; height: 1000px; display: block; }
-  #etk { position: absolute; inset: 0; pointer-events: none; }
+  #kart { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { width: 1080px; height: 1920px; display: block; }
+  #etk { position: absolute; left: 0; top: 430px; width: 992px; height: 1000px; transform: scale(1.08871); transform-origin: 0 0; pointer-events: none; }
   .pill { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: #fff; border-radius: 999px;
           font-family: 'JetBrains Mono', monospace; font-weight: 500; letter-spacing: 2px; padding: 8px 20px; box-shadow: 0 4px 10px rgba(30,41,59,.18); }
 </style>
 </head>
 <body>
-<svg id="arka" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-  <defs><filter id="golge" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E293B" flood-opacity=".16"/></filter></defs>
-  <image href="zemin-acik.png" x="0" y="0" width="1080" height="1920"/>
-  <rect x="44" y="478" width="992" height="1000" rx="36" fill="#FFFFFF" filter="url(#golge)"/>
-</svg>
-<div id="kart"><canvas id="c" width="992" height="1000"></canvas><div id="etk"></div></div>
+<div id="kart"><canvas id="c" width="1080" height="1920"></canvas><div id="etk"></div></div>
 <svg id="ust" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <filter id="golge2" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E293B" flood-opacity=".16"/></filter>
@@ -36,32 +31,33 @@
   </defs>
   
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
-  <image id="sonLogo" opacity="0" href="../marka/logo-siyah.svg" x="460" y="1340" width="160" height="84"/>
-  <clipPath id="kartK"><rect x="44" y="478" width="992" height="1000" rx="36"/></clipPath><g clip-path="url(#kartK)"><g id="maskotAc" data-x="263" data-y="1134"><image href="../marka/maskot/isaret.png" x="100" y="764" width="325" height="370"/></g><g id="maskotSon" data-x="196" data-y="1490"><image href="../marka/maskot/yakin.png" x="60" y="1060" width="272" height="430"/></g></g>
-  <g id="kanca"><g filter="url(#golge2)"><rect x="84" y="1120" width="912" height="300" rx="36" fill="#0A2F6B"/></g><text class="o9" x="540" y="1248" font-size="80" fill="#FFFFFF" text-anchor="middle">Tadilatta bu hatayı</text><text class="o9" x="540" y="1351" font-size="96" fill="#F97316" text-anchor="middle">sakın yapmayın!</text><g filter="url(#golgeK)" transform="translate(960 1134)"><circle r="48" fill="#F7B32B"/><text class="n9" x="0" y="24" font-size="68" fill="#1E293B" text-anchor="middle">?</text></g></g>
+  <image id="sonLogo" opacity="0" href="../marka/logo-siyah.svg" x="460" y="1360" width="160" height="84"/>
+  <g id="maskotAc" data-x="197" data-y="1500"><image href="../marka/maskot/tam-isaret.png" x="40" y="940" width="314" height="560"/></g><g id="maskotSon" data-x="197" data-y="1500"><image href="../marka/maskot/tam-onay.png" x="40" y="980" width="313" height="520"/></g>
+  
+  <g id="imza" opacity="0"><rect id="imzaZ" x="60" y="256" height="60" rx="30" fill="#0A2F6B" fill-opacity=".88"/><image href="../marka/isaret-beyaz.svg" x="80" y="270" width="32" height="32"/><text id="imzaY" class="o7" x="124" y="295" font-size="26" fill="#FFFFFF">eldaş mühendislik</text></g>
   <g id="bant">
     <g filter="url(#golge2)">
       <rect id="sekme" x="60" y="146" width="420" height="76" rx="18" fill="#0A2F6B"/>
-      <rect x="60" y="200" width="960" height="270" rx="30" fill="#0A2F6B"/>
+      <rect x="60" y="200" width="960" height="292" rx="30" fill="#0A2F6B"/>
       <rect x="60" y="200" width="44" height="44" fill="#0A2F6B"/>
     </g>
     <text id="sekmeYazi" class="mono" x="90" y="190" font-size="24" fill="#FFFFFF" letter-spacing="3">HİKÂYE · BÖLÜM 3</text>
     <g id="bantBaslik">
-      <text class="o9" x="102" y="308" font-size="86" fill="#FFFFFF">Boya bitti, şimdi</text>
-      <text class="o9" x="102" y="397" font-size="86" fill="#F97316">duvar kırılıyor!</text>
+      <text class="o9" x="102" y="308" font-size="93" fill="#FFFFFF">Boya bitti, şimdi</text>
+      <text class="o9" x="102" y="404" font-size="93" fill="#F97316">duvar kırılıyor!</text>
     </g>
     <g id="bantSoru" opacity="0">
       <text class="o9" x="102" y="302" font-size="84" fill="#FFFFFF">Siz tadilatta neyi</text>
       <text class="o9" x="102" y="398" font-size="84" fill="#F97316">önce yaptırdınız?</text>
     </g>
     <g opacity=".85">
-      <image id="imzaIsaret" href="../marka/isaret-beyaz.svg" x="0" y="420" width="32" height="32"/>
-      <text id="imzaYazi" class="o7" x="980" y="445" font-size="25" fill="#FFFFFF" text-anchor="end">eldaş mühendislik</text>
+      <image id="imzaIsaret" href="../marka/isaret-beyaz.svg" x="0" y="442" width="32" height="32"/>
+      <text id="imzaYazi" class="o7" x="980" y="467" font-size="25" fill="#FFFFFF" text-anchor="end">eldaş mühendislik</text>
     </g>
   </g>
   <g id="hap" opacity="0" filter="url(#golge2)">
-    <rect id="hapZemin" x="0" y="1516" height="92" rx="46" fill="#F97316"/>
-    <text id="hapYazi" class="n9" x="540" y="1577" font-size="44" fill="#FFFFFF" text-anchor="middle"></text>
+    <rect id="hapZemin" x="0" y="1480" height="92" rx="46" fill="#F97316"/>
+    <text id="hapYazi" class="n9" x="540" y="1541" font-size="44" fill="#FFFFFF" text-anchor="middle"></text>
   </g>
 </svg>
 <script type="module">
@@ -70,10 +66,10 @@ import * as K from './3d/kit.js';
 import { kur3 } from './3d/hikaye-tadilat.js';
 const $ = id => document.getElementById(id);
 const { seg, ease, zipla } = K;
-const S = K.kur($('c'), { bg: "#EEF2F6" });
+const S = K.kur($('c'), { bg: "#EEF2F6", tam: 430 });
 const HAP = [[0, 2.8, "İki komşu, aynı gün tadilat", "#F97316"], [2.9, 6.9, "Üst kat: önce boya, parke", "#0A2F6B"], [7.0, 10.7, "Sonra duvar kırıldı", "#E30613"], [10.8, 13.6, "İş yeniden başladı", "#E30613"], [13.7, 17.8, "Alt kat: önce tesisat", "#3E9B57"], [17.9, 21.3, "Sonra sıva, boya, parke", "#3E9B57"], [21.4, 24.5, "Önce tesisat, sonra boya", "#F97316"], [24.6, 30, "Yorumlara yazın", "#F97316"]];
 const KART = null;
-const KANCA_T = 2.5, KANCA_Y = 1120;
+const KANCA_T = 3, KANCA_Y = 1120;
 const SORU_T = 24.6, SON_T = 24.7, ROZET = [780, 760];
 const etk = $('etk'), pills = new Map();
 const E = {
@@ -112,10 +108,12 @@ window.setT = u => {
   const kc = $('kanca'); if (kc) { const t = U, c = KANCA_T, o = 1 - seg(t, c, c + .35), cik = ease(seg(t, c, c + .35));
     kc.setAttribute('opacity', o); kc.style.display = o > 0 ? '' : 'none';
     kc.setAttribute('transform', `translate(540 ${KANCA_Y + 150 + cik * 60}) scale(${1 + .025 * Math.sin(t * 7)}) translate(-540 ${-(KANCA_Y + 150)})`); }
-  const so = seg(t, SORU_T, SORU_T + .4);
-  $('bantBaslik').setAttribute('opacity', 1 - so); $('bantSoru').setAttribute('opacity', so);
+  const so = seg(t, SORU_T, SORU_T + .4), bg = Math.max(1 - seg(u, 3, 3.3), so), pop = 1 + .035 * Math.max(0, Math.sin(Math.min(1, u / .5) * Math.PI)) + (so < .01 ? .008 * Math.sin(u * 6) : 0);
+  $('bant').setAttribute('opacity', bg); $('bant').setAttribute('transform', `translate(540 ${445 - (1 - bg) * 40}) scale(${pop}) translate(-540 -335)`);
+  $('imza').setAttribute('opacity', KART && KART.tip === 'reklam' && t >= KART.t0 ? 0 : 1 - bg); $('imzaZ').setAttribute('width', $('imzaY').getComputedTextLength() + 92);
+  $('bantBaslik').setAttribute('opacity', u < 3.3 ? 1 : 0); $('bantSoru').setAttribute('opacity', so);
   if (ROZET) { const r = ease(seg(t, SON_T + .4, SON_T + .8)); $('sonRozet').setAttribute('opacity', r > 0 ? 1 : 0);
-    $('sonRozet').setAttribute('transform', `translate(${ROZET[0]} ${ROZET[1] + Math.sin(t * 4) * 6}) scale(${Math.max(.001, r)})`); }
+    $('sonRozet').setAttribute('transform', `translate(${540 + (ROZET[0] - 540) * 1.0887} ${ 430 + (ROZET[1] - 478) * 1.0887 + Math.sin(t * 4) * 6}) scale(${Math.max(.001, r)})`); }
   if (KART) { $('kartSon').setAttribute('opacity', seg(t, KART.t0, KART.t0 + .3) * (1 - seg(t, KART.t1, KART.t1 + .3)));
     if (KART.cagriT != null) { const c = seg(t, KART.cagriT, KART.cagriT + .35), z = c <= 0 ? 0 : 1 + Math.sin(c * Math.PI) * .12;
       $('kartCagri').setAttribute('opacity', c > 0 ? 1 : 0); $('kartCagri').setAttribute('transform', `translate(540 1065) scale(${Math.max(.001, c >= 1 ? 1 : z * c)}) translate(-540 -1065)`); }
@@ -123,9 +121,9 @@ window.setT = u => {
   const lg = $('sonLogo'); if (lg) lg.setAttribute('opacity', seg(t, SON_T, SON_T + .4));
   const ma = $('maskotAc'), ms = $('maskotSon');
   if (ma) { const c = ease(seg(u, KANCA_T, KANCA_T + .3)); ma.style.display = c < 1 ? '' : 'none';
-    ma.setAttribute('transform', `translate(0 ${c * 520 + Math.abs(Math.sin(u * 5)) * -10}) rotate(${Math.sin(u * 5) * 2} ${ma.dataset.x} ${ma.dataset.y})`); }
+    ma.setAttribute('transform', `translate(0 ${c * 1100 + Math.abs(Math.sin(u * 5)) * -10}) rotate(${Math.sin(u * 5) * 2} ${ma.dataset.x} ${ma.dataset.y})`); }
   if (ms) { const c = ease(seg(t, SON_T + .1, SON_T + .7)); ms.style.display = c > 0 ? '' : 'none';
-    ms.setAttribute('transform', `translate(0 ${(1 - c) * 480}) rotate(${Math.sin(u * 5) * 2} ${ms.dataset.x} ${ms.dataset.y})`); }
+    ms.setAttribute('transform', `translate(0 ${(1 - c) * 1100}) rotate(${Math.sin(u * 5) * 2} ${ms.dataset.x} ${ms.dataset.y})`); }
   E._kul.clear();
   guncelle(t, E);
   for (const [k, d] of pills) if (!E._kul.has(k)) d.style.display = 'none';

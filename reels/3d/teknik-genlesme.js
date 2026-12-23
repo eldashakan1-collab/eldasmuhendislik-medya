@@ -1,10 +1,10 @@
 // Teknik · Bölüm 2 (3D): Kombinin içindeki gizli balon (genleşme tankı) — 2D zaman çizelgesiyle aynı.
 export function kur3(K, S) {
   const { THREE, R, M, kutu, seg, ease, zipla, lerp, renkKar } = K, sc = S.scene;
-  const zemin = (x, c = '#E9EEF3') => { const z = K.silindir(5, 5, .2, c); z.position.set(x, -.1, 0); sc.add(z); };
+  const zemin = (x, c = '#E9EEF3') => { const z = K.silindir(18, 18, .2, c, { seg: 96 }); z.position.set(x, -.1, 0); sc.add(z); };
   // --- S1: kombi ve kapak ---
   zemin(0);
-  const duv = kutu(12, 8, .3, '#EEF2F6', { r: .02 }); duv.position.set(0, 3, -1.4); sc.add(duv);
+  const duv = kutu(18, 30, .3, '#DCE6EF', { r: .02 }); duv.position.set(0, 8, -1.4); sc.add(duv);
   const g1 = new THREE.Group(); g1.position.set(0, 2.4, 0); sc.add(g1);
   const govde = kutu(2.4, 3.6, 1.1, '#E2E8F0', { r: .14 }); govde.position.z = -.55; g1.add(govde);
   const ic = kutu(2.1, 3.3, .1, '#334155', { r: .08 }); ic.position.z = .02; g1.add(ic);
@@ -94,7 +94,7 @@ export function kur3(K, S) {
       E.etiket('servis', 'SERVİS', R.lac, v.set(X3 + 1.5, .55, 1.6), zipla(seg(t, 21.2, 21.6)) * (1 - seg(t, 23.0, 23.3)), 26);
     } else {
       S.cam.position.set(X4, 2.1, 7.4); S.cam.lookAt(X4, 1.5, 0); S.cam.updateMatrixWorld();
-      d4.position.y = 1.4 + Math.sin(t * 5) * .08; d4.rotation.z = Math.sin(t * 6) * .07; d4.bak(Math.sin(t * 2.2));
+      d4.position.y = 1.12 + Math.sin(t * 5) * .08; d4.rotation.z = Math.sin(t * 6) * .07; d4.bak(Math.sin(t * 2.2));
     }
   };
   function clamp01(x) { return Math.max(.04, Math.min(.96, x)); }

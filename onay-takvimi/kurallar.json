@@ -454,5 +454,11 @@
   "metin": "Kullanıcının sözü: \"Reels olan reklamda da kullanma\". Reklam Arası Reels'lerinde açılıştaki merak paneli ve maskot kullanılmaz; açılışı kendi kartı (REKLAM ARASI, SON DAKİKA) ve üst başlık taşır. Diğer Reels'lerde kanca başlığı cevabı söylemez; merak uyandıran bir soru ya da uyarı olur (ör. \"Peteğin ısısı nereye kaçıyor?\").",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-22"
+ },
+ {
+  "baslik": "77. Reels tam ekran, başlık 3 saniye (23.12)",
+  "metin": "Kullanıcının sözü: \"Dikkat çeksin diye koyduğumuz başlığı kaldır … kombi aynı ama bu oda hep soğuk başlığı olan kısım tüm reelslerde dikkat çekici başlık olsun ve 3 saniye kalsın ekranda. Reelsler tam ekranda olsun\". Sahne 1080x1920'nin tamamını kaplar, kart ve çerçeve yoktur. Alttaki ikinci merak paneli hiç kullanılmaz. Tek ve dikkat çekici başlık üstteki lacivert banttadır, 3 saniye durur ve kaybolur; yerine küçük eldaş mühendislik işareti gelir. Kapanış sorusu son saniyelerde aynı bantta çıkar. Yazılar y 256–1572 arasında kalır (Instagram düğmeleri kapatmasın). 70. kuralın panel kısmı geçersizdir; kapak yine 1. saniyedir.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-23"
  }
 ]
