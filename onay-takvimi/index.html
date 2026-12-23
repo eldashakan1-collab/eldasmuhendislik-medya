@@ -340,7 +340,17 @@ function ayarAc(){
   lf.onchange=async()=>{const f=lf.files&&lf.files[0];lf.value="";if(!f)return;lm.textContent="Hazırlanıyor…";try{logo=await logoKucult(f);lgoster();lm.textContent="Kaydet'e basınca kaydedilir."}catch(e){lm.textContent=e.message}};
   ls.append(lo,lb,lk,lf);ll.append(ls,lm);lgoster();k.append(ll);
   const tl=el("label","","Telefon numarası"),ti=document.createElement("input");ti.type="tel";ti.inputMode="tel";ti.autocomplete="tel";ti.placeholder="0532 123 45 67";ti.value=s.telefon||"";tl.append(ti);k.append(tl);
-  k.append(el("div","ayar-not","Bu numara girilirse \"Gönder\" düğmeleri WhatsApp'ı doğrudan bu numarayla açar."));
+  k.append(el("div","ayar-not","Bu numara girilirse \"Gönder\" düğmeleri WhatsApp'ı doğrudan bu numarayla açar. WhatsApp özeti de bu numaraya gider."));
+  k.append(el("h3","ayar-baslik","WhatsApp özeti"));
+  const wo=Object.assign({siklik:"kapali",gun:"Pazartesi",icerik:"ikisi"},s.waOzet||{}),wSec=(ad,l,v)=>{const lb=el("label","",ad),se=document.createElement("select");l.forEach(([a,b])=>{const o=document.createElement("option");o.value=a;o.textContent=b;o.selected=a===v;se.append(o)});lb.append(se);k.append(lb);return se};
+  const wS=wSec("Ne sıklıkla gönderilsin?",[["kapali","Kapalı"],["hafta1","Haftada bir"],["hafta2","2 haftada bir"],["hafta3","3 haftada bir"],["ay1","Ayda bir"]],wo.siklik);
+  const wG=wSec("Hangi gün?",GUNLER.map(g=>[g,g]),wo.gun);
+  const wI=wSec("Ne gönderilsin?",[["paylasilacak","Paylaşılacak onaylı içerikler"],["onaysiz","Onay bekleyen içerikler"],["ikisi","İkisi birden"]],wo.icerik);
+  const wN=el("div","ayar-not","");k.append(wN);
+  const wYaz=()=>{const kp=wS.value==="kapali";wG.disabled=wI.disabled=kp;const sure={hafta1:"sonraki 7 günün",hafta2:"sonraki 14 günün",hafta3:"sonraki 21 günün",ay1:"sonraki 30 günün"}[wS.value];
+    wN.textContent=(kp?"Kapalı: otomatik mesaj gönderilmez.":(wS.value==="ay1"?"Her ayın ilk "+wG.value+" günü":({hafta1:"Her hafta ",hafta2:"2 haftada bir ",hafta3:"3 haftada bir "}[wS.value]+wG.value+" günü"))+" saat 10:00 civarında "+sure+" özeti gönderilir.")+(waHazir?"":" WhatsApp bağlantısı henüz tamamlanmadı; seçiminiz kaydedilir, gönderim bağlantı kurulunca başlar.")};
+  let waHazir=false;[wS,wG].forEach(x=>x.addEventListener("change",wYaz));wYaz();
+  if(db)db.collection("ayar").doc("waDurum").get().then(d=>{const v=d&&d.exists?(typeof d.data==="function"?d.data():d.data):null;if(v){waHazir=v.hazir===true;wYaz();if(v.son)wN.textContent+=" Son gönderim: "+trTarih(String(v.son).slice(0,10))+"."}}).catch(()=>{});
   let maskot=maskotOk(s.maskot);
   const ml=el("div","");ml.style.display="grid";ml.style.gap="6px";ml.append(el("b","","Maskot"));
   const ms=el("div","logo-sat"),mo=document.createElement("img");mo.className="maskot-on";mo.alt="Maskot önizleme";
@@ -398,7 +408,7 @@ function ayarAc(){
     const renkler={};let rHata="";k.querySelectorAll(".renk-blok").forEach(b=>{renkler[b.dataset.k]=[...b.querySelectorAll(".renk-s input[type=text]")].map(t=>{let v=t.value.trim().toUpperCase();if(v&&v[0]!=="#")v="#"+v;return v}).filter(v=>{if(!v)return false;if(!hexOk(v)){rHata=v;return false}return true})});
     if(rHata)return{hata:"Renk kodu hatalı: "+rHata+" (ör. #0A2F6B)"};
     const tel=ti.value.trim(),td=tel.replace(/\D/g,"");if(tel&&(td.length<10||td.length>15))return{hata:"Telefon numarası eksik ya da hatalı görünüyor."};
-    return{veri:{firma:fi.value.trim(),logo,telefon:tel,baslangic:bi.value||"",maskot,renkler,pencereler:pen,not:nt.value.trim()}};
+    return{veri:{firma:fi.value.trim(),logo,telefon:tel,baslangic:bi.value||"",maskot,renkler,pencereler:pen,not:nt.value.trim(),waOzet:{siklik:wS.value,gun:wG.value,icerik:wI.value}}};
   };
   const ilk=JSON.stringify(topla().veri||null);
   ayarKaydet=async()=>{
