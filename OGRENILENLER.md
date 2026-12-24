@@ -341,3 +341,4 @@ Nasıl çalışır:
 - **3D yeşil düğmeler (24.12, "canlı düğmeler" renklerinin yerine geçer)**: tüm düğmeler 3D ve tek renk yeşil; her düğmeye ayrı renk verilmez.
 - **Ayarlar firma alanları (24.12)**: firma adı, telefon, hizmet tarihi aynı: küçük gri başlık, ince kutu, aynı genişlik.
 - **Düğme renkleri (24.12, son hâli)**: tıklanmayan tüm düğmeler dolu yeşil, seçili olan turuncu; siyah/koyu düğme yok.
+- **Performans dönem düğmeleri (24.12)**: 30 gün, 90 gün, 1 yıl, Tümü, Yenile tek sırada.
