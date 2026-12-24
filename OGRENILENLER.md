@@ -334,3 +334,4 @@ Nasıl çalışır:
 - **Ayarlar kaydı (24.12)**: değişiklikler yazarken kendiliğinden kaydedilir (0,9 sn), ayrıca üstte Kaydet düğmesi ve durum yazısı var; sayfa aniden kapanınca da kaydeder. "+ Gün ekle" boş olan ilk günü önerir (eskiden Cumartesi ekleyip çakışma hatası veriyordu).
 - **80 Beğeniler sayfası (24.12)**: Performans'ın yanında; ortalamalar + "Yanlış, sil" notları. İçerik üretmeden önce ayar/begeniler okunur, silinen notlar uygulanmaz.
 - **Beğeni notunda Doğru (24.12)**: "Yanlış, sil" yanında "Doğru"; basınca not en alta gider, kesin tercih sayılır ve yeni puanlarda korunur.
+- **Ayarlar düzeni (24.12)**: üstte firma adı + telefon, altında logo + maskot yan yana, altında küçük hizmet başlangıç tarihi; sonra dört düğme: Kampanya (içinde Kampanya bilgileri / serileri, seriler açık gelir), Marka renkleri, Çalışma saatleri (WhatsApp özeti de burada), Kurallar.
