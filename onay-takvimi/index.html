@@ -477,13 +477,13 @@ function begeniCubugu(it){
 }
 function seriBegeni(s){
   const pu=items.filter(it=>(it.seri===s._id||(s.kaynak==="kampanya"&&it.seri==="kampanya"))&&it.begeni&&typeof it.begeni.puan==="number").map(it=>it.begeni.puan);
-  return pu.length?"Beğeni: "+(pu.reduce((a,b)=>a+b,0)/pu.length).toFixed(1).replace(".",",")+"/10 ("+pu.length+")":"";
+  return pu.length?"Beğeni: "+(pu.reduce((a,b)=>a+b,0)/pu.length).toFixed(1).replace(".",",")+"/10 ("+pu.length+")":"Beğeni: –";
 }
 function seriSayac(s){
   const ic=items.filter(it=>it.seri===s._id||(s.kaynak==="kampanya"&&it.seri==="kampanya"));
-  const pay=ic.filter(it=>it.durum==="yayinlandi").length,sira=ic.filter(it=>siradaMi(it)).length,bek=ic.filter(it=>it.durum==="revize").length;
-  const w=el("div","sayac");w.append(el("span","pay","Paylaşılan: "+pay),el("span","","Sırada: "+sira),...(bek?[el("span","","Revizede: "+bek)]:[]));
-  const bg=sDurum(s)[2]?"":seriBegeni(s);if(bg)w.append(el("span","",bg));
+  const w=el("div","sayac");
+  w.append(el("span","pay","Paylaşılan: "+ic.filter(it=>it.durum==="yayinlandi").length),el("span","","Sırada: "+ic.filter(siradaMi).length),el("span","",seriBegeni(s)));
+  const u=sUyari(s);if(u){const b=el("div","kucuk",u);b.style.flexBasis="100%";w.append(b)}
   return w;
 }
 function card(it){
@@ -639,7 +639,9 @@ function renderOzet(){
     if(buf>10)o.append(el("div","uyar","Buffer'ın ücretsiz planı aynı anda en çok 10 planlı gönderi tutar; bu sıklıkta içerikler sıraya gün gün eklenir."));
   });
 }
-function sDurum(s){if(s.aktif===false)return["Pasif","d-pasif"];if(s.kaynak==="kampanya")return gecerliKamp().length?["Kullanımda","d-aktif"]:["Geçerli kampanya yok","d-bekler"];if(s.durum==="guncellendi")return["Güncellendi, Claude'u bekliyor","d-bekler"];if(s.durum!=="islendi")return["Claude'u bekliyor","d-bekler"];if(s.kampanya===true&&!gecerliKamp().length)return["Geçerli kampanya yok","d-bekler"];return[seriBegeni(s)||"Beğeni: henüz yok","d-aktif",true]}
+function sDurum(s){return s.aktif===false?["Pasif","d-pasif"]:["Aktif","d-aktif"]}
+function sUyari(s){const l=[];if(s.aktif!==false){if(s.durum==="guncellendi")l.push("Güncellendi, Claude'u bekliyor.");else if(s.durum!=="islendi"&&s.kaynak!=="kampanya")l.push("Claude'u bekliyor.");if(s.kampanya===true&&s.kaynak!=="kampanya"&&!gecerliKamp().length)l.push("Şu an geçerli kampanya kaydı yok.")}
+  const rv=items.filter(it=>it.seri===s._id&&it.durum==="revize").length;if(rv)l.push("Revizede: "+rv+" içerik.");return l.join(" ")}
 function turSecici(deger){const se=document.createElement("select");se.setAttribute("aria-label","Nerede kullanılsın");Object.entries(TUR_ADI).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v;if(k===(deger||"hepsi"))o.selected=true;se.append(o)});return se}
 const SERI={reels:{col:"reels_seri",kutu:"sList",bos:"Henüz seri fikri yok.",sik:"Haftada kaç bölüm?"},gonderi:{col:"gonderi_seri",kutu:"gList",bos:"Henüz gönderi serisi yok.",sik:"Haftada kaç paylaşım?"},story:{col:"story_seri",kutu:"yList",bos:"Henüz Story serisi yok.",sik:"Haftada kaç paylaşım?"}};
 const seriListe=kind=>kind==="reels"?seri:kind==="gonderi"?gseri:yseri;
