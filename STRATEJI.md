@@ -67,6 +67,7 @@ Her gönderinin ve karusel karesinin (reklam dahil) en altında 112 px beyaz şe
 | El sıkışma | eşanjör: ısı alışverişi | |
 | Gardırop değişimi | mevsim geçişi: ısıtma ↔ soğutma | |
 | Nefes alan ev | havalandırma, klima | |
+| Yerden kalkmayan kedi (sıcağın ipucu) | yerden ısıtma: ısı zeminden, eşit | 23 Oca 2027 Reels |
 | Boks maçı (5 raunt, skor tabelası, hakem maskot) | klima mı, kombi mi karşılaştırması | 22 Oca 2027 karusel |
 | Çay demleyen kombi (çaydanlık) | kombiden kaynama sesi: eşanjörde kireç, düşük basınç, pompa | 10 Oca 2027 Story |
 

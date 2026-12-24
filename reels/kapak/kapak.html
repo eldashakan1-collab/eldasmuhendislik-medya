@@ -18,6 +18,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#071a3d
 <div id="img"><img src="../../marka/isaret-beyaz.svg">eldaş mühendislik</div>
 <script type="module">
 import * as K from '../3d/kit.js';
+import * as N from '../3d/esya.js';
 const {THREE,R,M,kutu,kure,silindir}=K, ad=new URLSearchParams(location.search).get('ad');
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(1080,1920,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -109,6 +110,16 @@ const S={
   for(let i=0;i<3;i++){const q=new THREE.Mesh(new THREE.TorusGeometry(2.0+i*.75,.035,10,90),K.MB('#58c4ff',{transparent:true,opacity:.75-i*.2}));ekle(q,[-.95,2.6,.2])}
   spot('#dfeaff',300,[-4,9,9],[-.8,2.2,.5],.3);nokta('#ff5a1f',70,[2.2,1.8,1],8);nokta('#38b6ff',60,[-4.5,3.5,2],10);kam([0,3.4,16.2],[0,3.45,0]);
   baslik(['PETEĞİ GİZLİCE'],['KİM','v'],['KISIYOR?','v'])},
+ kedi(){ // parke aralarından ışık sızar, kedi tek gözüyle bakar
+  sc.background=new THREE.Color('#0b1730');ekle(kutu(40,40,.4,'#22365c',{r:.02}),[0,18,-4.4]);ekle(kutu(40,.5,.3,'#1a2b4d',{r:.02}),[0,.2,-4.1]);
+  const isk=new THREE.Mesh(new THREE.PlaneGeometry(40,30),K.MB('#FF5A0A',{toneMapped:false}));ekle(isk,[0,-.3,6],1,[-Math.PI/2,0,0]);
+  const cv=document.createElement('canvas');cv.width=8;cv.height=256;const g2=cv.getContext('2d'),gr=g2.createLinearGradient(0,0,0,256);gr.addColorStop(0,'rgba(255,70,0,0)');gr.addColorStop(1,'rgba(255,80,8,.42)');g2.fillStyle=gr;g2.fillRect(0,0,8,256);const tx=new THREE.CanvasTexture(cv);
+  const hz=new THREE.MeshBasicMaterial({map:tx,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:2,toneMapped:false});
+  for(let r=0;r<13;r++){const z=-3.9+r*1.02;for(let c=0;c<7;c++){const u=((r*7+c*13)%10)/10,q=kutu(2.98,.2,.86,['#7a4e2c','#8a5a34','#6d4527'][(r+c)%3],{r:.05,o:{roughness:.55}});ekle(q,[(c-3)*3.1+(r%2?1.55:0),-.1+u*.09,z],1,[(u-.5)*.07,0,(u-.5)*.03])}
+   const h=new THREE.Mesh(new THREE.PlaneGeometry(14,.8+((r*3)%4)*.25),hz);ekle(h,[0,.38+((r*3)%4)*.125,z+.51]).castShadow=false}
+  const k=ekle(N.kedi(),[.15,.04,.6],1.86,[0,-.14,0]);k.goz(0,1);k.kulak(.15);k.kuyruk(1.1);
+  spot('#fff3df',300,[-3.5,10,10],[0,1.6,.6],.34);nokta('#ff6a1a',42,[-3.1,.5,3.6],8);nokta('#ff6a1a',42,[3.3,.5,3.4],8);nokta('#ff8a2a',12,[0,.35,5.4],6);nokta('#4aa3ff',50,[4.6,4.4,-1.5],11);kam([0,4.3,16.2],[0,3.3,0]);
+  baslik(['BU KEDİ'],['YERDEN NEDEN','v'],['KALKMIYOR?','v'])},
  haber(){ // son dakika stüdyosu
   zemin('#5c0710','#8c0a16');sc.background=new THREE.Color('#3a040b');
   for(let i=0;i<9;i++)ekle(kutu(.5,40,.1,i%2?'#a80d1b':'#74060f',{r:.02}),[-6+i*1.5,14,-2.7],1,[0,0,.35]);

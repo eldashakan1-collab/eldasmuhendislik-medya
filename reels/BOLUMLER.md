@@ -32,11 +32,13 @@ Kullanıcı başka bir hesabın Reels ızgarasının ekran görüntüsünü örn
 - **Buhar** — baca gazındaki su buharı (Teknik serisi, 19 Ara 2026): üç daireli beyaz bulut, çizgisiz, iki lacivert oval göz ve küçük gülümseme; sıcakken arkasında turuncu hale, soğurken mavi hale; serin yüzeye değince küçülüp Damla'ya dönüşür.
 - **Hava** (DA-3, 9 Oca 2027): petekte yol kesen açık gri kabarcık, gri kenar çizgisi, kızgın kaşlar; vana açılınca şaşırıp küçülerek çıkar.
 - **Vana** (TK-3): beyaz yüzlü termostatik vana başlığı, pirinç bağlantı.
+- **Kedi** (DA-4, 23 Oca 2027): yere yayılmış gri tekir; uyur, şaşırınca tek gözünü açar (`reels/3d/esya.js` `kedi()`: nefes, kuyruk, göz, kulak). Sıcak yeri gösteren "ipucu" karakteri.
+- **Yüzlü kombi ve klima** (`kombiYuz()`, `klimaYuz()`): karusel ve Story'lerde konuşan cihazlar; Reels'te uyuyan klima = kapalı.
 - Gerektiğinde yeni yan karakter aynı çizim dilinde eklenir ve buraya yazılır (ör. **Hava**: petekte yol kesen gri kabarcık; **Pervane**: ısı pompası dış ünitesinin pervanesi).
 
 ## 1. "Duvarın Arkası" (ana seri)
 Sistemlerin içini Damla'nın gözünden anlatır. Bölüm fikirleri (kullanıldıkça düş):
-- Yerden ısıtma: Damla zeminin altında, düşük sıcaklıkta uzun bir yolculuk
+- ~~Yerden ısıtma: Damla zeminin altında, düşük sıcaklıkta uzun bir yolculuk (23 Oca)~~
 - Isı pompası: dışarıdaki havadan ısıyı toplayan kurye (Pervane ile)
 - Klima: yazın odanın sıcağını dışarı taşıyan yolculuk
 - ~~Petekteki hava: Hava kabarcığı Damla'nın yolunu kesiyor (9 Oca)~~
@@ -94,6 +96,7 @@ KURAL: Tabloda tarihi bir Reels slotuna (Çarşamba ya da Cumartesi) denk gelen 
 | TK-3 | 16 Oca 2027 | Teknik · Bu vana odayı nasıl hissediyor? | Termostatik vana kesiti: dolgu, mil, tıkaç; oda ısınınca kısılır, su öteki odalara; perdeyle kapatılırsa yanlış ölçer | Sizin peteklerinizde bu vana var mı? | Speko · Emre (reels/ses/teknik-termostatik) | reels/teknik-termostatik.mp4 (26 sn) |
 | RA-3 | 19 Oca 2027 | Reklam Arası · Bölüm 3 (son dakika) | Isı pompası; SON DAKİKA kartı, "AYRINTI" rozeti; havuzdan: karta 12 taksit, +15 yıllık tecrübe | — (çağrı) | Speko · Emre (reels/ses/reklam-isi-pompasi-3) | reels/reklam-isi-pompasi-3.mp4 (19 sn) |
 | DA-2 | 26 Ara 2026 | Duvarın Arkası · Kombi aynı, ama bu oda hep soğuk! | Balans ayarı: üç oda kesiti, yakın petek suyu kapar, uzaktaki soğuk; "Suçlu kombi değil" damgası; vanalar ayarlanır, her oda payını alır | Sizin evde hangi oda hep soğuk? | Speko · Emre (reels/ses/duvarin-arkasi-balans; 8 reklam-isi-pompasi-1/8) | reels/duvarin-arkasi-balans.mp4 (28 sn) |
+| DA-4 | 23 Oca 2027 | Duvarın Arkası · Kedi yerden neden hiç kalkmıyor? | Yerden ısıtma: petek, soba yok, klima kapalı, oda sıcacık; parkeler kalkar, su spiral boruyu dolaşır, kedi parke adasında uyur; su petektekinden serin ama bütün zemin ısıtır; geç ısınır geç soğur | Sizin evde en sıcak köşe neresi? | Speko · Emre (reels/ses/duvarin-arkasi-zemin) | reels/duvarin-arkasi-zemin-3d-k1.mp4 (21,3 sn, kapak gömülü) |
 
 ### 7. "Reklam ısı pompası" (panel: `s-mxd49yw055f1` · kampanya · işlendi 10 Aralık 2026)
 - Biçim: ~27 sn "Reklam Arası": TV çerçeveli çizim kartı, renk çubuklu açılış, parazit geçişi, Termo ifadesiz spiker, Damla ünitenin yanında, kırmızı KAMPANYA alt bandında havuz maddesi kelimesi kelimesine, siyah kapanış kartı ve slogan "Isı pompası, eldaş mühendislik ile." Başlık sekmesi "REKLAM ARASI · BÖLÜM N". Şablon: `reels/reklam-isi-pompasi-1.html`.

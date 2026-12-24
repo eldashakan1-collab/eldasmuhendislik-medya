@@ -4,7 +4,7 @@ Kullanım: python3 araclar/sfx.py reels/<ad>.cue.json /tmp/<ad>-sfx.wav
 cue.json: {"duration": 30, "events": [{"t": 1.0, "type": "click", "gain": 1.0}, ...],
            "ambient": [[0, 30]]}
 Türler: click (termostat), ignite (kombi ateşleme), flow (borudan su akışı, 1,5 sn),
-        hum (pompa uğultusu, 2 sn), drip (damla), whoosh, pop, chime, tick, ding
+        hum (pompa uğultusu, 2 sn), drip (damla), whoosh, pop, chime, tick, ding, purr (kedi mırıltısı, 2,6 sn)
 "ambient": oda tonu (çok hafif) açık olacak aralıklar.
 """
 import json
@@ -72,6 +72,11 @@ def sound(kind):
         return a
     if kind == "chime":
         return sum(tone(f, 1.8, 0.07, 0.04, 1.4) for f in (523.25, 659.25, 783.99, 1046.5))
+    if kind == "purr":
+        n = noise(2.6, 0.5, 0.05)
+        t = np.arange(len(n)) / SR
+        nefes = 0.55 + 0.45 * np.sin(2 * np.pi * 0.75 * t - 1.2)
+        return n * (0.5 + 0.5 * np.sin(2 * np.pi * 25 * t)) ** 2 * nefes * env(len(n), 0.3, 0.5)
     if kind == "ding":
         return tone(1318.5, 0.6, 0.12, 0.002, 0.5, (1, 2))
     raise ValueError(kind)
