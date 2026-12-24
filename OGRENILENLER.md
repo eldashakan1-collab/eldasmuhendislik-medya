@@ -325,3 +325,4 @@ Nasıl çalışır:
 - **Panel hatası (23.12)**: KARUSEL görselleri panelde 9:16 çerçevede kesiliyordu; "güvenli alanda değil" revizelerinin asıl nedeni buydu. Artık 4:5 çerçeve + object-fit contain.
 - **78 (23.12)**: Reels hızı iki sürümün ortası: `reel_hiz.py plan <ad> 1.1 .2 .8` (bilgi, 22-26 sn), reklam `1.0 .22 2.5` (18-19 sn). 30 sn aşılmaz.
 - **WhatsApp özeti (23.12, kuruluyor)**: ayar/sistem.waOzet = {siklik: kapali|hafta1|hafta2|hafta3|ay1, gun, icerik: paylasilacak|onaysiz|ikisi}; ayar/waDurum = {hazir, son}. Alıcı: ayar/sistem.telefon. Akış: günlük zamanlanmış görev paneli okur, zamanı geldiyse Make senaryosunu çalıştırır, Make onaylı WhatsApp şablonunu gönderir. Make ekip 4114604, bağlantı isteği 18e61f24-716c-4b87-86ce-1e64b8de62ff.
+- **Seri kartı etiketi (24.12)**: "Seriye çevrildi" yazmaz; aynı yeşil etikette "Beğeni: 3,0/10 (1)" durur, puan yoksa "Beğeni: henüz yok". Pasif, Claude bekliyor ve kampanya uyarıları kalır.
