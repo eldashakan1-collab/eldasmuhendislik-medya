@@ -350,3 +350,4 @@ Nasıl çalışır:
 - **Maskot onaylandı (24.12)**: kullanıcı "Maskotu onayladım gerekli gördüğüm içeriklere ekle" dedi. marka/maskot artık yeni maskot (kırpılmış PNG); eskisi marka/maskot-eski, kullanılmaz. Tahmin et story'lerinde 1. karede tam-dusun, 2. karede tam-saskin (YANLIŞ) / tam-kutla (DOĞRU).
 - **Reels kısaltma (24.12)**: 6 bilgi Reels'inde zayıf birer replik çıkarıldı (json `silinenReplik`), boşluk .1, kuyruk .35 sn → 19-22 sn; 6.-8. saniyede soru biçiminde alt yazı; son yazı "Yorum yaz ya da gönder". Repliklerin metni faster-whisper ile yerelde okunabilir (ses ffmpeg ile 16 kHz numpy verilir).
 - **Boş günler (24.12)**: günü geçen boş gün (ayar/plan.bosluk) panel açılınca silinir, seriye ileride yeni gün ayrılır (`bosYenile`). Kartta "N gün sonra" yazar.
+- **Instagram + web alanı (24.12, kural 84)**: Ayarlar sol sütunda ayar/sistem.instagram (@ yok) ve ayar/sistem.web; gerektiğinde veri buradan çekilir, sitedeki fiyat/iddia onaysız kullanılmaz.

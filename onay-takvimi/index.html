@@ -427,6 +427,8 @@ function ayarAc(ac){
   kt4.forEach(([q,ad])=>{const d=el("div","ayar-bolum"),b=el("button","chip",ad);d.hidden=true;d.id="ab-"+q;b.type="button";b.id="ad-"+q;b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls",d.id);b.onclick=()=>bAc(q);d.b=b;blm[q]=d;dg.append(b)});
   const fl=el("label","","Firma adı"),fi=document.createElement("input");fi.value=s.firma||"";fl.append(fi);iki1.append(fl);
   const tl=el("label","","Telefon numarası"),ti=document.createElement("input");ti.type="tel";ti.inputMode="tel";ti.autocomplete="tel";ti.placeholder="0532 123 45 67";ti.value=s.telefon||"";tl.append(ti);iki1.append(tl);
+  const kisa=(ad,ph,v,tip)=>{const l=el("label","",ad),i=document.createElement("input");i.type="text";i.inputMode=tip;i.autocapitalize="none";i.spellcheck=false;i.autocomplete="off";i.placeholder=ph;i.value=v||"";i.style.letterSpacing="-.035em";i.style.paddingInline="7px";l.append(i);iki1.append(l);return i};
+  const igi=kisa("Instagram adresi","@firmaadi",s.instagram?"@"+s.instagram:"","text"),wbi=kisa("Web sitesi","firma.com.tr",s.web,"url");
   const wk=el("div","ayar-bolum");wk.append(el("h3","ayar-baslik","WhatsApp özeti"));
   const wo=Object.assign({siklik:"kapali",gun:"Pazartesi"},s.waOzet||{}),wSec=(ad,l,v)=>{const lb=el("label","",ad),se=document.createElement("select");l.forEach(([a,b])=>{const o=document.createElement("option");o.value=a;o.textContent=b;o.selected=a===v;se.append(o)});lb.append(se);wk.append(lb);return se};
   const wS=wSec("Ne sıklıkla gönderilsin?",[["kapali","Kapalı"],["hafta1","Haftada bir"],["hafta2","2 haftada bir"],["hafta3","3 haftada bir"],["ay1","Ayda bir"]],wo.siklik);
@@ -491,14 +493,16 @@ function ayarAc(ac){
     const renkler={};let rHata="";k.querySelectorAll(".renk-blok").forEach(b=>{renkler[b.dataset.k]=[...b.querySelectorAll(".renk-s input[type=text]")].map(t=>{let v=t.value.trim().toUpperCase();if(v&&v[0]!=="#")v="#"+v;return v}).filter(v=>{if(!v)return false;if(!hexOk(v)){rHata=v;return false}return true})});
     if(rHata)return{hata:"Renk kodu hatalı: "+rHata+" (ör. #0A2F6B)"};
     const tel=ti.value.trim(),td=tel.replace(/\D/g,"");if(tel&&(td.length<10||td.length>15))return{hata:"Telefon numarası eksik ya da hatalı görünüyor."};
-    return{veri:{firma:fi.value.trim(),telefon:tel,baslangic:bi.value||"",maskot,renkler,pencereler:pen,not:nt.value.trim(),waOzet:{siklik:wS.value,gun:wG.value,icerik:"paylasilacak"}}};
+    const ig=igi.value.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,"").replace(/^@/,"").replace(/[/?#].*$/,"").toLowerCase();if(ig&&!/^[a-z0-9._]{1,30}$/.test(ig))return{hata:"Instagram adresi hatalı görünüyor (ör. @firmaadi)."};
+    const web=wbi.value.trim().replace(/^https?:\/\//i,"").replace(/\/+$/,"");if(web&&!/^[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/.test(web))return{hata:"Web sitesi adresi hatalı görünüyor (ör. firma.com.tr)."};
+    return{veri:{firma:fi.value.trim(),telefon:tel,instagram:ig,web,baslangic:bi.value||"",maskot,renkler,pencereler:pen,not:nt.value.trim(),waOzet:{siklik:wS.value,gun:wG.value,icerik:"paylasilacak"}}};
   };
   let ilk=JSON.stringify(topla().veri||null),kayitSira=Promise.resolve(true);
   const kaydetBir=async sessiz=>{
     const r=topla();
     if(r.hata){msg.className="msg ayar-msg hata";msg.textContent="Kaydedilmedi: "+r.hata;return false}
     const yeni=JSON.stringify(r.veri);
-    if(yeni===ilk){if(!sessiz)msg.textContent="✓ Kaydedildi";return true}
+    if(yeni===ilk){msg.className="msg ayar-msg";if(!sessiz||/^Kayded(ilmedi|ilemedi)/.test(msg.textContent))msg.textContent="✓ Kaydedildi";return true}
     if(!db){msg.className="msg ayar-msg hata";msg.textContent="Kaydedilemedi: panele erişilemiyor.";return false}
     msg.className="msg ayar-msg";msg.textContent="Kaydediliyor…";
     const veri=Object.assign({},sistem||{},r.veri,{guncelleme:nowIso()});delete veri._id;
@@ -1056,7 +1060,7 @@ async function raporCiz(cf){
   const lg=logoOk(sistem&&sistem.logo);
   if(lg){const im=new Image();im.src=lg;try{await im.decode();const s=120/Math.max(im.width,im.height);x.fillStyle="#fff";x.beginPath();x.roundRect(M,M-10,140,140,20);x.fill();x.drawImage(im,M+70-im.width*s/2,M+60-im.height*s/2,im.width*s,im.height*s);lx=M+170}catch(e){}}
   x.fillStyle="#fff";font(52,800,"Outfit");x.fillText(cf.baslik,lx,M+46);
-  font(26,600);x.fillStyle="#d6d3cd";x.fillText(((sistem&&sistem.firma)||"eldaş mühendislik")+" · @eldasmuhendislikk",lx,M+92);
+  font(26,600);x.fillStyle="#d6d3cd";x.fillText(((sistem&&sistem.firma)||"eldaş mühendislik")+(sistem&&sistem.instagram?" · @"+sistem.instagram:""),lx,M+92);
   font(22,400);x.fillText("Hazırlanma: "+tarihY(now)+"   ·   "+cf.satir1,lx,M+132);
   x.fillText("Karşılaştırma: "+donemAd+" ↔ "+bAd,lx,M+168);
   y=380;
