@@ -200,6 +200,16 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
 .kutu.kart{font-weight:600!important;font-size:14px!important}
 .bul-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:-4px}.tek{gap:6px;align-items:center}.tek>*{flex:none}.tek .bul-satir{margin-top:0}.tek .btn{font-size:13px;padding:7px 12px;min-height:36px;border-radius:10px}.tek .sik-sec{width:94px;font-size:13px;font-weight:700;padding:7px 4px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.tek .kutu{font-size:13px!important;gap:6px!important}.tek .msg{flex-basis:100%}.tek .msg:empty{display:none}.bul-btn{font-size:14px;padding:7px 16px;min-height:36px;border-radius:10px}
 @media(max-width:520px){.dates{grid-template-columns:1fr}}
+/* canlı düğmeler */
+.btn,.chip,.tab{transition:transform .12s,filter .12s,box-shadow .12s}.btn:active,.chip:active,.tab:active{transform:scale(.96)}
+.tabs .tab{background:rgba(255,255,255,.12);border-color:transparent}.tabs .tab[aria-selected=true],#t-akis[aria-expanded=true]{background:#F97316;border-color:#F97316;color:#111}
+.btn.dark{background:#1D4ED8;border-color:#1D4ED8;color:#fff;box-shadow:0 3px 10px #1D4ED840}
+.chip[aria-pressed=true]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.btn.rev{background:color-mix(in srgb,#1D4ED8 10%,var(--bg));border-color:color-mix(in srgb,#1D4ED8 30%,var(--bg))}
+.ayar-dug .chip{--c:#1D4ED8;background:color-mix(in srgb,var(--c) 14%,var(--bg));border-color:color-mix(in srgb,var(--c) 45%,var(--bg));font-weight:700}
+#ad-kampanya{--c:#C2410C}#ad-renk{--c:#7C3AED}#ad-saat{--c:#1D4ED8}#ad-kural{--c:#15803D}
+.ayar-dug .chip[aria-expanded=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent)}
+.ayar-alt .chip{background:color-mix(in srgb,#C2410C 10%,var(--bg));border-color:color-mix(in srgb,#C2410C 35%,var(--bg))}.ayar-alt .chip[aria-expanded=true]{background:#F97316;border-color:#F97316;color:#111}
 </style>
   <section id="v-reels" class="panel" aria-labelledby="t-reels" hidden>
     <div class="ozet" id="sOzet"></div>
@@ -1030,7 +1040,7 @@ const logoYaz=async v=>{if(!db){$("logoMsg").textContent="Panele erişilemiyor."
 $("logoBtn").onclick=()=>logoAc($("logoMenu").hidden);$("logoDeg").onclick=()=>$("logoDosya").click();
 $("logoKal").onclick=()=>{const b=$("logoKal");if(b.dataset.on)logoYaz("");else{b.dataset.on="1";b.textContent="Kaldırılsın mı?"}};
 $("logoDosya").onchange=async()=>{const i=$("logoDosya"),f=i.files&&i.files[0];i.value="";if(!f)return;$("logoMsg").textContent="Hazırlanıyor…";try{await logoYaz(await logoKucult(f))}catch(e){$("logoMsg").textContent=e.message}};
-$("ayarBtn").onclick=()=>{logoAc(false);kpAc(false);ayarAc()};$("ayarPanel").addEventListener("click",e=>{if(e.target.id==="ayarPanel")ayarKapat()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ayarPanel").hidden)ayarKapat()});renderFirma();
+$("ayarBtn").onclick=()=>{logoAc(false);kpAc(true);ayarAc("kampanya")};$("ayarPanel").addEventListener("click",e=>{if(e.target.id==="ayarPanel")ayarKapat()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ayarPanel").hidden)ayarKapat()});renderFirma();
 addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));
 const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
 const timer=setTimeout(()=>{$("fresh").classList.add("hata");$("fresh").textContent="Takvim yüklenemedi. Claude uygulamasında, oturum açıkken açın."},12000);
