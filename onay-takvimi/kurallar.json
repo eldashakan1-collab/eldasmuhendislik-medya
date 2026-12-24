@@ -472,5 +472,11 @@
   "metin": "Kullanıcının sözü: \"Onay bekleyenler kaldır onay istemesin artık sırası geleni paylaşsın\". Hazır olan her içerik saatinde kendiliğinden yayınlanır: Claude yaklaşan içerikleri tarih sırasıyla Buffer'da zamanlar (aynı anda en çok 10). Revize istenen, dosyası eksik ya da kampanyası o tarihte geçerli olmayan içerik paylaşılmaz. Saati geçmiş içerik geç paylaşılmaz, kullanıcıya yazılır. Panelde Onayla düğmesi, Onay bekleyenler ve Onaylananlar yok; tek liste Sıradakiler. Durdurmak için Revize iste kullanılır. İçerik kontrol edilmeden sıraya konmaz.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-24"
+ },
+ {
+  "baslik": "80. Beğeniler sayfası (24.12)",
+  "metin": "Panelde Performans'ın yanında Beğeniler sekmesi var: seri ve tür başına ortalama puan ile puanlardan çıkarılan notlar (ayar/begeniler: notlar [{id, etiket, metin}], silinen, okunan). Notları panel, sayfa açıldığında yeni puan varsa kendisi günceller. Claude her içerik üretiminden önce ayar/begeniler belgesini okur: Seviyorsun notları çoğaltılır, Sevmiyorsun notlarından kaçınılır, İlk izlenim yalnızca ipucudur. silinen listesindeki notlar yanlıştır; uygulanmaz ve bir daha yazılmaz.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-24"
  }
 ]
