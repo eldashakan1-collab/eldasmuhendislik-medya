@@ -203,6 +203,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
 /* firma alanları: üçü aynı */
 .ayar-kutu .ayar-sol label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}.ayar-kutu .ayar-sol label input{zoom:.8;font:500 16px/1.2 Inter,sans-serif;letter-spacing:0;width:100%;min-width:0;height:38px;padding:4px 9px;box-sizing:border-box;justify-self:stretch;text-align:left;-webkit-appearance:none;appearance:none;color:var(--ink)}.ayar-sol input::-webkit-date-and-time-value{text-align:left}.ayar-iki>div>b{font-size:12px;font-weight:600;color:var(--mute)}
 .ayar-iki .logo-sat img.maskot-on{height:224px}
+.tk-yen{width:100%;margin-top:10px}
 .ayar-kutu .ayar-sol{gap:6px;align-content:start}.ayar-kutu .ayar-sol label,.ayar-kutu .ayar-sol .ayar-tarih{gap:2px;line-height:14px;font-size:11.5px}.ayar-kutu .ayar-sol label input,.ayar-kutu .ayar-sol .ayar-tarih input{height:34px;padding-block:2px}.ayar-iki>div:last-child{gap:2px!important}.ayar-iki>div:last-child>b{font-size:11.5px;line-height:14px;font-weight:600;color:var(--mute)}
 .tek-sira{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:560px}.tek-sira .filters{display:contents}.tek-sira .chip{padding:10px 2px;font-size:14px;white-space:nowrap;width:100%}
 .kapakli{position:relative}.kapak-et{position:absolute;left:10px;top:10px;background:#000a;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;pointer-events:none}
@@ -219,7 +220,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
 .btn:disabled{opacity:.55;transform:none}
 </style>
   <section id="v-reels" class="panel" aria-labelledby="t-reels" hidden>
-    <div class="ozet" id="sOzet"></div><div class="msg" id="sPlan" role="status"></div>
+    <div class="ozet" id="sOzet"></div><button class="btn dark tk-yen" type="button">Paylaşım tarihlerini yenile</button><div class="msg" id="sPlan" role="status"></div>
     <form class="form" id="sForm">
       <label>Seri adı ya da konusu<input type="text" id="sBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="sAciklama"></textarea></label>
@@ -229,7 +230,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
   </section>
 
   <section id="v-gonderi" class="panel" aria-labelledby="t-gonderi" hidden>
-    <div class="ozet" id="gOzet"></div><div class="msg" id="gPlan" role="status"></div>
+    <div class="ozet" id="gOzet"></div><button class="btn dark tk-yen" type="button">Paylaşım tarihlerini yenile</button><div class="msg" id="gPlan" role="status"></div>
     <form class="form" id="gForm">
       <label>Seri adı ya da konusu<input type="text" id="gBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="gAciklama"></textarea></label>
@@ -240,7 +241,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
   </section>
 
   <section id="v-story" class="panel" aria-labelledby="t-story" hidden>
-    <div class="ozet" id="yOzet"></div><div class="msg" id="yPlan" role="status"></div>
+    <div class="ozet" id="yOzet"></div><button class="btn dark tk-yen" type="button">Paylaşım tarihlerini yenile</button><div class="msg" id="yPlan" role="status"></div>
     <form class="form" id="yForm">
       <label>Seri adı ya da konusu<input type="text" id="yBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="yAciklama"></textarea></label>
@@ -343,10 +344,21 @@ function postFor(it,i){
   const p={channelId:CHANNEL,schedulingType:"automatic",mode:"customScheduled",dueAt:story?due(it.tarih,it.saat,i):due(it.tarih,it.saat,0),assets:sel.map(x=>x.tip==="video"?{video:Object.assign({url:x.raw},typeof x.kapakMs==="number"?{metadata:{thumbnailOffset:x.kapakMs}}:{})}:{image:{url:x.raw,metadata:{altText:x.alt||""}}}),metadata:{instagram:{type:story?"story":it.tur==="REEL"?"reel":"post",shouldShareToFeed:true,isAiGenerated:it.yapayZeka===true}}};
   if(!story)p.text=it.aciklama||"";return p}
 /* Günü geçen boş gün silinir; seriye ileride yeni gün ayrılır, hazır içeriklere dokunulmaz */
-async function bosYenile(S){
-  const bg=iso(new Date());if(!(planDoc.bosluk||[]).some(b=>b.tarih<=bg))return;planIs=true;
+async function bosYenile(S,zorla){
+  const bg=iso(new Date());if(!zorla&&!(planDoc.bosluk||[]).some(b=>b.tarih<=bg))return;planIs=true;
   try{const p=planla({items,seriler:S,degisen:new Set(),simdi:new Date()}),v={imza:planDoc.imza,bosluk:p.bosluk,guncelleme:nowIso()};await db.collection("ayar").doc("plan").set(v);planDoc=Object.assign({_id:"plan"},v);render()}catch(e){}finally{planIs=false}}
 let planGun=iso(new Date());setInterval(()=>{const g=iso(new Date());if(g!==planGun){planGun=g;render();planKontrol()}},6e4);
+/* Elle yenileme: değişiklik varsa hemen uygular; yoksa yalnızca boş günleri yeniden hesaplar, hazır içerikleri oynatmaz */
+const planDugme=v=>document.querySelectorAll(".tk-yen").forEach(b=>{b.disabled=v;b.textContent=v?"Yenileniyor…":"Paylaşım tarihlerini yenile"});
+const ilkGun=k=>{const bg=iso(new Date()),l=items.filter(it=>planAnahtar(it)===k&&it.tarih>=bg&&["bekliyor","onaylandi","revize"].includes(it.durum)).map(it=>it.tarih).concat(((planDoc&&planDoc.bosluk)||[]).filter(b=>b.akis+"/"+b.seri===k).map(b=>b.tarih)).sort();return l[0]||""};
+async function planElle(){
+  if(planIs)return;clearTimeout(planZ);
+  if(!db||!planHazir.i||!planHazir.a||!(planHazir.reels&&planHazir.gonderi&&planHazir.story)||!planDoc||!planDoc.imza){planYaz2("Panel hâlâ yükleniyor, birkaç saniye sonra yeniden dokunun.");return}
+  planDugme(true);try{const S=tumSeri(),y=planImza(S),e=planDoc.imza,ks=[...new Set([...Object.keys(y),...Object.keys(e)])];
+    if(ks.some(k=>y[k]!==e[k])){const bos=Object.keys(e).filter(k=>!(k in y)).length>2;if(bos)planYaz2("Seriler eksik yüklendi; sayfayı yenileyip yeniden dokunun.");else await planYurut();return}
+    planYaz2("Takvim yeniden hesaplanıyor…");await bosYenile(S,true);const n=((planDoc&&planDoc.bosluk)||[]).length;planYaz2("✓ Takvim güncel. Hazır içeriklerin tarihi değişmedi"+(n?"; "+n+" yeni içerik için gün ayrılmış durumda":"")+".")
+  }catch(x){planYaz2("Takvim yenilenemedi: "+errText(x))}finally{planDugme(false)}}
+document.querySelectorAll(".tk-yen").forEach(b=>b.onclick=planElle);
 async function planYurut(){
   if(planIs||!db||!planHazir.i||!planHazir.a||!(planHazir.reels&&planHazir.gonderi&&planHazir.story)||!planDoc||!planDoc.imza)return;
   const S=tumSeri(),yeni=planImza(S),eski=planDoc.imza,deg=new Set([...new Set([...Object.keys(yeni),...Object.keys(eski)])].filter(k=>yeni[k]!==eski[k]));if(!deg.size)return bosYenile(S);if(Object.keys(eski).filter(k=>!(k in yeni)).length>2)return;
@@ -365,7 +377,7 @@ async function planYurut(){
     if(mcp){const e=await bufferEsitle();if(e){uy.push(e)}}
     const son=planla({items,seriler:S,degisen:new Set(),simdi:new Date()});
     const v={imza:tamam?yeni:eski,bosluk:son.bosluk,guncelleme:nowIso()};await db.collection("ayar").doc("plan").set(v);planDoc=Object.assign({_id:"plan"},v);
-    const ozet=(tasindi?tasindi+" içeriğin tarihi değişti":"Hazır içeriklerin tarihi aynı kaldı")+(cikan?", "+cikan+" içerik sıradan çıktı":"")+(son.bosluk.length?"; "+son.bosluk.length+" yeni içerik için gün ayrıldı":"")+".";
+    const ozet=(tasindi?tasindi+" içeriğin tarihi değişti":"Hazır içeriklerin tarihi aynı kaldı")+(cikan?", "+cikan+" içerik sıradan çıktı":"")+(son.bosluk.length?"; "+son.bosluk.length+" yeni içerik için gün ayrıldı":"")+"."+S.filter(x=>deg.has(x.key)&&x.aktif!==false).slice(0,3).map(x=>{const g=ilkGun(x.key);return g?" "+x.baslik+": sıradaki paylaşım "+trTarih(g)+".":""}).join("");
     planYaz2("✓ Takvim yenilendi: "+ozet+(uy.length?" Dikkat: "+uy.join(" "):""));bildir("✓ Takvim yenilendi");render();
   }catch(e){tamam=false;planYaz2("Takvim yenilenemedi: "+errText(e))}
   finally{planIs=false;if(tamam)planKontrol()}
