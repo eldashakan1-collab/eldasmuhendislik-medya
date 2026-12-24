@@ -330,3 +330,4 @@ Nasıl çalışır:
 - **Seri kartı**: "Paylaşılan: N" yazar ("Bugüne kadar" yok).
 - **Seri kartı standart (24.12, öncekilerin yerine geçer)**: üst etiket yalnızca Aktif/Pasif; altında her kartta aynı sırada Paylaşılan · Sırada · Beğeni (puan yoksa "Beğeni: –"); uyarılar altta küçük yazı.
 - **Seri kartı ikonları (24.12)**: ✎ düzenle ikonunun yanında çöp kutusu ikonu; silmek için iki dokunuş ("Sil?"). Alttaki yazılı Sil düğmesi yok.
+- **Mesajlar kısa (24.12, önceki rapor biçiminin yerine geçer)**: Kullanıcının sözü: "bu kadar ayrıntılı cevap vermene gerek yok her cevapta firma yönetim paneli olsun". 1-3 cümle: ne yapıldı, varsa kullanıcıdan beklenen. Öğrenilen kural ve paylaşım takvimi yazılmaz (kullanıcı isterse yazılır). Son satır her zaman: "Firma Yönetim Paneli: https://claude.ai/artifact/SNMGUj4rrdLn2r7L9ovS7T".
