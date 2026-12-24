@@ -1,0 +1,36 @@
+{
+ "id": "2027-01-10-1900",
+ "aciklama": "",
+ "baslik": "Kombiniz çay mı demliyor?",
+ "buffer": [],
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-24T15:42:57Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T15:42:57Z",
+ "link": "",
+ "medya": [
+  {
+   "alt": "Story 1: \"Kombiniz çay mı demliyor?\" Başında iki katlı çaydanlık taşıyan, şaşkın yüzlü 3D kombi; çaydanlıktan buhar çıkıyor, yanında \"fokur fokur…\" yazıyor. \"Kaynama sesi geliyorsa bir nedeni var. Cevap bir sonraki karede →\"",
+   "id": "059aec994b47258dae1bb721e37f95fe",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-10-kombi-sesi-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2: \"Su, içeride fazla ısınıyor olabilir.\" Alttan alevle ısınan bakır eşanjör borusunun 3D kesiti: dipte kireç tabakası, üstünde kabarcıklar. Olası nedenler: 1 eşanjörde kireç ya da tortu birikmesi, 2 tesisatta düşük su basıncı, 3 suyu yeterince dolaştıramayan pompa. Uyarı: \"Kapağı açmayın; yetkili servis baksın.\" Çağrı: \"Sizinki nasıl ses çıkarıyor? Mesajla yazın.\"",
+   "id": "e94f74ba7c486ab8ac30cbed5036d814",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-10-kombi-sesi-2.png",
+   "tip": "image"
+  }
+ ],
+ "metricool": [],
+ "not": "Belirti: kombiden kaynama (fokurdama) sesi. Nedenler Bosch, Vaillant ve Viessmann bilgi sayfalarından doğrulandı.",
+ "saat": "19:00",
+ "seri": "belirti-neden",
+ "tarih": "2027-01-10",
+ "tur": "STORY"
+}
