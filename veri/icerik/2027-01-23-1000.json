@@ -1,0 +1,37 @@
+{
+ "id": "2027-01-23-1000",
+ "aciklama": "Kedi yerden neden hiç kalkmıyor? 🐈\n\nOdada petek yok, soba yok, klima da kapalı; ama oda sıcacık. Sır parkenin altında: yerden ısıtma.\n\nSıcak su, bütün zemini dolaşan bir borudan geçer. Bütün zemin ısıttığı için suyun petekteki kadar sıcak olması gerekmez. Geç ısınır, geç soğur; bu yüzden sık sık açıp kapatmak yerine sabit çalıştırmak genellikle daha rahattır.\n\nSizin evde en sıcak köşe neresi? Yorumlara yazın 👇\n\nKedisi olan birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#yerdenısıtma #ısıtma #kedi #mersin #eldaşmühendislik",
+ "baslik": "Kedi yerden neden hiç kalkmıyor?",
+ "buffer": [],
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-24T16:10:30Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T16:10:30Z",
+ "kapakMs": 21016,
+ "link": "",
+ "medya": [
+  {
+   "alt": "3D animasyon (21 sn, seslendirmeli): karlı bir günde salonda yere yayılmış uyuyan gri tekir kedi, yanında şaşkın maskot; başlık \"Kedi yerden neden hiç kalkmıyor?\" Petek, soba ve klimanın üstüne sırayla çarpı konur: \"Petek yok\", \"Soba yok\", \"Klima kapalı\". Duvardaki yüzlü termostat \"SICACIK\" gösterir. Parkeler kalkar, altından bütün zemini dolaşan boru çıkar; Damla borunun üstünde ilerledikçe boru turuncuya döner, kedi parke adasında uyumayı sürdürür. İki termometre: petek suyu yüksek, zemin suyu daha düşük. Parkeler kapanır, bütün zeminden ısı yükselir. Pencerede akşam olur: \"Geç ısınır, geç soğur\", \"Sık sık açıp kapatmayın\". Kapanış: \"Sizin evde en sıcak köşe neresi?\", \"Kedisi olana gönder\", maskot, Damla, logo. Son yarım saniye kapak: \"BU KEDİ YERDEN NEDEN KALKMIYOR?\"",
+   "id": "e0b9c5896b54ee9fc3f9925ddc2276e9",
+   "kapak": {
+    "alt": "Reels kapağı: BU KEDİ YERDEN NEDEN KALKMIYOR?",
+    "id": "47672eaf56b96bdc42e6c516fb613535",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/duvarin-arkasi-zemin-kapak.jpg"
+   },
+   "kapakMs": 21016,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/duvarin-arkasi-zemin-3d-k1.mp4",
+   "tip": "video"
+  }
+ ],
+ "metricool": [],
+ "not": "Yerden ısıtma; kedi, sıcağın ipucu. Bilgiler Schlüter ve Wavin sayfalarından doğrulandı. Ses: Speko · Emre.",
+ "saat": "10:00",
+ "seri": "duvarin-arkasi",
+ "tarih": "2027-01-23",
+ "tur": "REEL"
+}
