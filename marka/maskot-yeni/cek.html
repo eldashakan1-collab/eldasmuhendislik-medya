@@ -4,6 +4,6 @@ const W=1000,H=1250,r=new THREE.WebGLRenderer({canvas:document.getElementById('c
 const sc=new THREE.Scene();studyo(r,sc);const cam=new THREE.PerspectiveCamera(24,W/H,.1,100);
 const im=new Image();im.src='../isaret-beyaz.svg';await im.decode();const cv=document.createElement('canvas');cv.width=830;cv.height=784;cv.getContext('2d').drawImage(im,0,0,830,784);const lt=new THREE.CanvasTexture(cv);lt.colorSpace=THREE.SRGBColorSpace;lt.anisotropy=8;
 const m=maskot(lt);sc.add(m.kok);
-window.cek=({poz='durus',t=0,aci=0,yakin=0,yuz=null,zemin=null})=>{m.poz(poz,t);if(yuz)m.yuz(yuz);m.kok.rotation.y=aci*Math.PI/180;sc.background=zemin?new THREE.Color(zemin):null;if(yakin){cam.position.set(0,3.6,9.4);cam.lookAt(0,3.42,0)}else{cam.position.set(0,2.9,14.2);cam.lookAt(0,2.6,0)}r.render(sc,cam)};
+window.cek=({poz='durus',t=0,aci=0,yakin=0,yuz=null,zemin=null})=>{m.poz(poz,t);if(yuz)m.yuz(yuz);m.kok.rotation.y=aci*Math.PI/180;sc.background=zemin?new THREE.Color(zemin):null;if(yakin){cam.position.set(0,2.75,8);cam.lookAt(0,2.55,0)}else{cam.position.set(0,2.4,11.6);cam.lookAt(0,2.03,0)}r.render(sc,cam)};
 cek({});window.HAZIR=true;
 </script></body></html>
