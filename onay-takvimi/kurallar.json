@@ -478,5 +478,11 @@
   "metin": "Panelde Performans'ın yanında Beğeniler sekmesi var: seri ve tür başına ortalama puan ile puanlardan çıkarılan notlar (ayar/begeniler: notlar [{id, etiket, metin}], silinen, okunan). Notları panel, sayfa açıldığında yeni puan varsa kendisi günceller. Claude her içerik üretiminden önce ayar/begeniler belgesini okur: Seviyorsun notları çoğaltılır, Sevmiyorsun notlarından kaçınılır, İlk izlenim yalnızca ipucudur. \"Doğru\" denen notlar (dogru alanı dolu) kullanıcının onayladığı kesin tercihtir: önce onlar uygulanır, silinmez, değiştirilmez. silinen listesindeki notlar yanlıştır; uygulanmaz ve bir daha yazılmaz.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-24"
+ },
+ {
+  "baslik": "81. Her Reels'e özel kapak (24.12)",
+  "metin": "Kullanıcının sözü: \"Her reels için bir kapak düzenle … panelde göreyim … dikkat çekici, keşfette tıklamaya sevk eden, merak uyandıran kapak olsun, kanca başlıklar da kullan\". Kapaksız Reels sıraya konmaz. Kapak 1080x1920 ayrı 3D sahnedir (reels/kapak/kapak.html, araclar/kapak_yap.py): koyu zemin, tek büyük kahraman nesne/karakter, 2-3 satır dev soru başlığı (beyaz + sarı), cevabı söylemez. Yazı ve kahraman profil ızgarasının gösterdiği y 240-1680 alanında kalır. Başlık yalnızca videoda karşılığı olan bir merak sorusu olur; rakam ve iddia yok. Buffer ayrı kapak dosyası almadığı için kapak videonun son 0,5 saniyesine gömülür (kapak_yap.py gom), medya[0].kapakMs bu ana, medya[0].kapak = {id, raw, alt} panelde sola kaydırınca görünen görsele işaret eder; paylaşırken thumbnailOffset = kapakMs.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-24"
  }
 ]

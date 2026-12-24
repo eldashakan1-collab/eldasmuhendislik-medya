@@ -120,7 +120,11 @@ def main():
                 if not hedef.exists() or hedef.stat().st_size != kaynak.stat().st_size:
                     shutil.copy2(kaynak, hedef)
                 kp = MEDYA / (kaynak.stem + "-kapak.webp")
-                kapak(kaynak, kp)
+                kr = (m.get("kapak") or {}).get("raw", "")
+                if kr.startswith(RAW) and (KOK / kr[len(RAW):]).exists():
+                    webp(KOK / kr[len(RAW):], kp)
+                else:
+                    kapak(kaynak, kp)
                 kullanilan.update({hedef.name, kp.name})
                 md.append({"src": "medya/" + hedef.name, "kapak": "medya/" + kp.name, "tip": "video", "alt": m.get("alt", "")})
             else:

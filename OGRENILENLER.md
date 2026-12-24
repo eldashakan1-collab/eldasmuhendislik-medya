@@ -342,3 +342,4 @@ Nasıl çalışır:
 - **Ayarlar firma alanları (24.12)**: firma adı, telefon, hizmet tarihi aynı: küçük gri başlık, ince kutu, aynı genişlik.
 - **Düğme renkleri (24.12, son hâli)**: tıklanmayan tüm düğmeler dolu yeşil, seçili olan turuncu; siyah/koyu düğme yok.
 - **Performans dönem düğmeleri (24.12)**: 30 gün, 90 gün, 1 yıl, Tümü, Yenile tek sırada.
+- **81 Her Reels'e özel kapak (24.12)**: `python3 araclar/kapak_yap.py <sahne> <jpg>` + `gom`; sahneler reels/kapak/kapak.html. thumbnailOffset = medya[0].kapakMs (artık son 0,5 sn; 70. kuraldaki 1. sn karesinin yerine geçer). Panelde medya[0].kapak ikinci kare olarak görünür, paylaşılacak dosya değildir.
