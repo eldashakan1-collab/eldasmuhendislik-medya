@@ -1,6 +1,6 @@
 {
  "id": "2027-01-22-1000",
- "aciklama": "Klima mı, kombi mi? 5 raunt, tek soru: sizin eviniz hangisini istiyor? 🥊\n\nHız, bütün ev, sıcak su, yaz ve fatura: kışın evi ısıtan iki cihazı raunt raunt karşılaştırdık. Skoru önce tahmin edin, sonra kaydırın 👉\n\nSiz hangi köşedesiniz: klima mı, kombi mi? Yorumlara yazın 👇\n\nBu kış ikisi arasında kalan birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#klima #kombi #ısıtma #mersin #eldaşmühendislik",
+ "aciklama": "Klima mı, kombi mi? 5 raunt, tek soru: kışın evi hangisi ısıtsın? 🥊\n\nBütün ev, yaz, sıcak su, fatura ve sessizlik: iki cihazı raunt raunt karşılaştırdık. Skoru önce tahmin edin, sonra kaydırın 👉\n\nSiz hangi köşedesiniz: klima mı, kombi mi? Yorumlara yazın 👇\n\nBu kış ikisi arasında kalan birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#klima #kombi #ısıtma #mersin #eldaşmühendislik",
  "baslik": "Karar rehberi: Klima mı, kombi mi?",
  "buffer": [],
  "durum": "bekliyor",
@@ -9,64 +9,84 @@
    "not": "",
    "olay": "eklendi",
    "t": "2026-12-24T15:48:36Z"
+  },
+  {
+   "not": "Kombi yensin ısıtmada",
+   "olay": "revize istendi",
+   "t": "2026-12-24T16:36:28.377Z"
+  },
+  {
+   "not": "Kombi yensin ısıtmada",
+   "olay": "revize uygulandı",
+   "t": "2026-12-24T16:54:21Z"
   }
  ],
- "guncelleme": "2026-12-24T15:48:36Z",
+ "guncelleme": "2026-12-24T16:54:21Z",
  "link": "",
  "medya": [
   {
    "alt": "Kapak: \"Klima mı, kombi mi? Kışın evi hangisi ısıtsın? 5 rauntta karar verin.\" 3D boks ringi: solda mavi eldivenli klima, sağda kırmızı eldivenli kombi, ortada hakem olarak alev maskot. Kaydırın.",
-   "id": "924d6b60c72944df94a4fc55a03b49d0",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-1.png",
+   "id": "5c5758e5f5eae15e801679ea30dc65d1",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-1-r2.png",
    "tip": "image"
   },
   {
-   "alt": "Raunt 1, \"Tek oda çabuk ısınsın?\" Koltuğa sıcak hava üfleyen klima ve kronometre. \"Raunt klimanın. Klima sıcak havayı doğrudan odaya üfler. Kombi önce suyu, sonra peteği ısıtır.\" Skor: klima 1, kombi 0.",
-   "id": "b97c9d20a038a9b1fc11057a17046b6c",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-2.png",
+   "alt": "Raunt 1, \"Bütün ev sıcak olsun?\" Dört peteğe borularla bağlı kombi. \"Raunt kombinin. Petekler ısıyı her odaya taşır. Klima yalnızca bulunduğu odayı ısıtır.\" Skor: klima 0, kombi 1.",
+   "id": "9b4a300c6e76db29fbe8e96fc262dd65",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-2-r2.png",
    "tip": "image"
   },
   {
-   "alt": "Raunt 2, \"Bütün ev sıcak olsun?\" Dört peteğe borularla bağlı kombi. \"Raunt kombinin. Petekler ısıyı her odaya taşır. Klima yalnızca bulunduğu odayı ısıtır.\" Skor: 1-1.",
-   "id": "f26dac64f1765ecdca146ec83c18a0f8",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-3.png",
+   "alt": "Raunt 2, \"Yazın da işe yarasın?\" Güneş gözlüklü klima serin üflüyor, kombi terliyor. \"Raunt klimanın. Aynı klima yazın odayı serinletir. Kombi yazın yalnızca sıcak su verir.\" Skor: 1-1.",
+   "id": "dc3d66f6a251eff97558cb6fed9caca4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-3-r2.png",
    "tip": "image"
   },
   {
    "alt": "Raunt 3, \"Duştan sıcak su aksın?\" Kombi, duş başlığı ve lastik ördek. \"Raunt kombinin. Kombi, ısıtmanın yanında musluğa ve duşa da sıcak su verir. Klima vermez.\" Skor: klima 1, kombi 2.",
-   "id": "8db57b8c915f27846ecb3b2902d7aeee",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-4.png",
+   "id": "0a618f2fe1bcb26c0225c8a40a2c89aa",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-4-r2.png",
    "tip": "image"
   },
   {
-   "alt": "Raunt 4, \"Yazın da işe yarasın?\" Güneş gözlüklü klima serin üflüyor, kombi terliyor. \"Raunt klimanın. Aynı klima yazın odayı serinletir. Kombi yazın yalnızca sıcak su verir.\" Skor: 2-2.",
-   "id": "53a9fcba7da33a870f8cfa910f240c18",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-5.png",
+   "alt": "Raunt 4, \"Faturası az gelsin?\" Klima ve kombi aralarındaki faturaya bakıyor. \"Raunt berabere. Faturayı cihaz tek başına belirlemez: kaç oda, kaç saat, nasıl bir yalıtım, hangi tarife?\" Skor: klima 1, kombi 2.",
+   "id": "d1987ff7c37a419d12849ec59b74ea0a",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-5-r2.png",
    "tip": "image"
   },
   {
-   "alt": "Raunt 5, \"Faturası az gelsin?\" Klima ve kombi aralarındaki faturaya bakıyor. \"Raunt berabere. Faturayı cihaz tek başına belirlemez: kaç oda, kaç saat, nasıl bir yalıtım, hangi tarife?\" Skor: 2-2.",
-   "id": "f5a44c204d67f75094cef51e48a907ea",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-6.png",
+   "alt": "Raunt 5, \"Sessizce, üflemeden ısıtsın?\" Solda klima \"vuuu\" diye üflüyor, kâğıtlar uçuşuyor; sağda sıcak peteğin önünde kedi uyuyor, kombi \"şşş…\" diyor. \"Raunt kombinin. Petekte fan yok: hava üflemez, sessizce ısıtır. Klima sıcak havayı fanla üfler.\" Skor: klima 1, kombi 3.",
+   "id": "1301b5493e56bf958c4d15529de7b651",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-6-r2.png",
    "tip": "image"
   },
   {
-   "alt": "Hakem kararı: \"Skor 2–2. Kazananı eviniz belirler.\" Tek oda, kısa süreli ısınma: klima. Bütün ev ve sıcak su: kombi. Kışın sıcak, yazın serin: ikisi birlikte. Doğalgaz yoksa: ısı pompası da olur. Elinde kontrol listesiyle alev maskot.",
-   "id": "a7735ae4c97a8081073500b2ffe29c1e",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-7.png",
+   "alt": "Sonuç: \"Maç bitti! Isıtmada kazanan: kombi!\" Kombi alev armalı şampiyonluk kemeriyle kürsüde, alev maskot kutluyor, klima alkışlıyor, konfeti yağıyor. \"Kemer kombinin. Bütün odaları ısıtır, duşa sıcak su verir, bunu hava üflemeden yapar.\" Skor: klima 1, kombi 3.",
+   "id": "f0f310e0c2a01bfdc778c2a62fbaaf4d",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-7-r2.png",
    "tip": "image"
   },
   {
-   "alt": "Kapanış: \"Son sözü eviniz söylesin. Kaç oda, hangi altyapı, hangi ihtiyaç? Yerinde bakalım, birlikte karar verelim.\" +15 yıl tecrübe, 1000+ mutlu müşteri, 10+ marka ve ürün; \"Ücretsiz keşif için arayın.\" Alev maskot.",
-   "id": "5e39c1cd50e698e2822216c81011555b",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-8.png",
+   "alt": "Hakemin notu: \"Peki sizin eve hangisi?\" Bütün ev ve sıcak su: kombi. Tek oda, kısa süreli ısınma: klima yeter. Kışın sıcak, yazın serin: ikisi birlikte. Doğalgaz yoksa: ısı pompası da olur. Elinde kontrol listesiyle alev maskot.",
+   "id": "ab939ce5864c0dc26c5d5706236369bf",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-8-r2.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Kapanış: \"Kombi kazandı. Ama hangi kombi? Kaç oda, kaç banyo, hangi altyapı? Yerinde bakalım, doğru kombiyi birlikte seçelim.\" +15 yıl tecrübe, 1000+ mutlu müşteri, 10+ marka ve ürün; \"Ücretsiz keşif için arayın.\" Alev maskot.",
+   "id": "9e77ee070cc7136702c9e3fdc8ce12bf",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-9-r2.png",
    "tip": "image"
   }
  ],
  "metricool": [],
- "not": "5 rauntluk maç: skor 2-2, karar evin ihtiyacına göre. Fiyat ve tasarruf iddiası yok.",
+ "not": "",
  "saat": "10:00",
  "seri": "karar-rehberi",
  "tarih": "2027-01-22",
- "tur": "KARUSEL"
+ "tur": "KARUSEL",
+ "begeni": {
+  "puan": 7,
+  "t": "2026-12-24T16:35:40.157Z"
+ }
 }
