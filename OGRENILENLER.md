@@ -339,3 +339,4 @@ Nasıl çalışır:
 - **Ayarlar düzeni 2 (24.12, öncekinin yerine geçer)**: solda alt alta firma adı, telefon, küçük hizmet tarihi; sağda maskot. Logo Ayarlarda yok, yalnızca üst başlıktaki logoya dokunarak değişir.
 - **Canlı düğmeler (24.12)**: seçili sekme turuncu, ana düğmeler mavi, Ayarlardaki dört düğme ayrı renkte. Ayarlar, Kampanya > Kampanya bilgileri açık olarak gelir.
 - **3D yeşil düğmeler (24.12, "canlı düğmeler" renklerinin yerine geçer)**: tüm düğmeler 3D ve tek renk yeşil; her düğmeye ayrı renk verilmez.
+- **Ayarlar firma alanları (24.12)**: firma adı, telefon, hizmet tarihi aynı: küçük gri başlık, ince kutu, aynı genişlik.
