@@ -354,3 +354,4 @@ Nasıl çalışır:
 - **Ayarlar sol sütun sıkı (24.12)**: 5 alan maskotla aynı yükseklikte (239 px, maskot 224 px); yeni alan eklenirse aralık açılmaz, maskot yüksekliği eşitlenir.
 - **Panel düğmesi (24.12)**: yanıtların en altında panel linki metin olarak değil, yeşil düğme (show_widget, tek <a>, https://claude.ai/artifact/SNMGUj4rrdLn2r7L9ovS7T) olarak gönderilir.
 - **Panel düğmesi yeri (24.12)**: düğme her yanıtın EN SONUNDA olur; metin önce (SendUserMessage) yazılır, düğmeden sonra metin eklenmez.
+- **Panel kartı (24.12, deneniyor)**: yeşil düğme uygulamada "aç/iptal" sorduğu için yerine open_artifact kartı gönderilir (mesajın en sonunda). Kart da sorarsa kalın yazı linkine dönülür.
