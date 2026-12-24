@@ -351,3 +351,4 @@ Nasıl çalışır:
 - **Reels kısaltma (24.12)**: 6 bilgi Reels'inde zayıf birer replik çıkarıldı (json `silinenReplik`), boşluk .1, kuyruk .35 sn → 19-22 sn; 6.-8. saniyede soru biçiminde alt yazı; son yazı "Yorum yaz ya da gönder". Repliklerin metni faster-whisper ile yerelde okunabilir (ses ffmpeg ile 16 kHz numpy verilir).
 - **Boş günler (24.12)**: günü geçen boş gün (ayar/plan.bosluk) panel açılınca silinir, seriye ileride yeni gün ayrılır (`bosYenile`). Kartta "N gün sonra" yazar.
 - **Instagram + web alanı (24.12, kural 84)**: Ayarlar sol sütunda ayar/sistem.instagram (@ yok) ve ayar/sistem.web; gerektiğinde veri buradan çekilir, sitedeki fiyat/iddia onaysız kullanılmaz.
+- **Ayarlar sol sütun sıkı (24.12)**: 5 alan maskotla aynı yükseklikte (239 px, maskot 224 px); yeni alan eklenirse aralık açılmaz, maskot yüksekliği eşitlenir.
