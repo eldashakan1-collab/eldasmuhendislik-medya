@@ -87,7 +87,7 @@ Akış:
 **Her seri kartında:**
 
 - Ad, durum etiketi ("Claude'u bekliyor", "Güncellendi, Claude'u bekliyor", "Pasif"; işlenmiş seride etiketin yerinde ortalama beğeni: "Beğeni: 3,0/10 (1)") ve ✎ düzenle ikonu
-- Sayaçlar: **Bugüne kadar paylaşılan · Sırada · Onay bekleyen**
+- Sayaçlar: **Paylaşılan · Sırada · Onay bekleyen**
 - "Son: … · Sıradaki: ~… · aralık N gün (en az M gün)"
 - Açıklama ve Claude'un notu iki satır görünür, dokununca açılır
 - Düzenle'de seri adı, açıklama ve Claude'un yazdığı seri planı değiştirilebilir

@@ -1,3 +1,5 @@
+> **24 Aralık 2026: ONAY ADIMI KALDIRILDI (OGRENILENLER.md 79).** Aşağıda "Onayla", "onay bekleyen" ya da "Claude Buffer'a yazmaz" diyen yerler geçersizdir; `bekliyor` = sırada, henüz Buffer'da değil; `onaylandi` = Buffer'da zamanlandı.
+
 # Eldaş Mühendislik — Otomasyon akışı (5 Aralık 2026'dan itibaren)
 
 Kullanıcı kararı: Hazırlanan içerik önce **onay takvimimizde** durur. Kullanıcı orada onaylar ya da revize ister. **Onaylandığı anda sayfa içeriği Buffer'a kendisi gönderir** (zamanlanmış, otomatik yayın). **Claude Buffer'a (ve Metricool'a) ASLA kendiliğinden içerik göndermez**; yayına giden her şey kullanıcının onayından geçer. İçerikler bugünden en fazla **30 gün ilerisine** kadar üretilir ve takvimde "bekliyor" durumunda onay bekler. OpusClip'ten asla paylaşım/zamanlama yapılmaz.

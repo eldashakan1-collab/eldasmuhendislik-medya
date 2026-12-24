@@ -8,7 +8,7 @@ Girdi:
   veri/musteri.json       {"wa": "<sizin WhatsApp numaranız, ülke koduyla>", "hesap": "...", "slug": "...", "url": "..."}
   musteri-onay/sablon.html
 
-Seçim: bugünden (Europe/Istanbul) itibaren durumu "bekliyor" ya da "revize" olanlar.
+Seçim: bugünden (Europe/Istanbul) itibaren henüz yayınlanmamış ve saati geçmemiş bütün içerikler.
 --onaysiz verilirse aynadaki durum yerine bu kimlikler esas alınır (DB'den okunan onaysız liste).
 
 Çıktı: .musteri-onay/index.html ve .musteri-onay/medya/* (git'e girmez).
@@ -100,7 +100,7 @@ def main():
         if onaysiz is not None:
             if it["id"] not in onaysiz:
                 continue
-        elif it.get("durum") not in ("bekliyor", "revize"):
+        elif it.get("durum") == "yayinlandi" or it["tarih"] + it.get("saat", "") < f"{simdi:%Y-%m-%d%H:%M}":
             continue
         secilen.append(it)
     secilen.sort(key=lambda x: x["tarih"] + x.get("saat", ""))

@@ -34,7 +34,7 @@ header .ipucu{margin-top:10px}
 <header>
   <div class="sar">
     <div class="marka"><svg aria-hidden="true"><use href="#logo"/></svg>eldaş mühendislik</div>
-    <h1>Instagram içerik onayı</h1>
+    <h1>Sıradaki Instagram içerikleri</h1>
     <p id="ozet"></p>
     <p class="ipucu">Değişiklik istediğiniz içeriğin altındaki "Revize iste" düğmesine basın; mesajınız WhatsApp'ta hazır açılır.</p>
   </div>
@@ -201,8 +201,8 @@ function kartKur(it){
   return{kart,M};
 }
 const liste=$("liste"),icerik=(V.icerik||[]).slice().sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
-$("ozet").textContent=(icerik.length?"Onayınızı bekleyen "+icerik.length+" içerik":"Onay bekleyen içerik yok")+" · "+V.guncelleme;
-if(!icerik.length)liste.append(el("p","bosliste","Şu an onayınızı bekleyen içerik yok. Teşekkürler!"));
+$("ozet").textContent=(icerik.length?"Sırada "+icerik.length+" içerik":"Sırada içerik yok")+" · "+V.guncelleme;
+if(!icerik.length)liste.append(el("p","bosliste","Şu an sırada içerik yok."));
 const kurulan=icerik.map(it=>{const r=kartKur(it);liste.append(r.kart);r.M.yenile();return r});
 const kisalt=()=>kurulan.forEach(r=>{if(!r.kart._devam)return;const[p,dv]=r.kart._devam;if(!p.classList.contains("acik"))dv.hidden=p.scrollHeight<=p.clientHeight+2});
 requestAnimationFrame(kisalt);
