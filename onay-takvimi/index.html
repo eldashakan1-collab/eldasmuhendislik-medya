@@ -166,7 +166,8 @@ textarea{min-height:96px;line-height:1.4}
 .items{display:grid;gap:12px}
 .item{border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
 .item .ust{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
-.ust-sag{display:flex;align-items:center;gap:8px}.duz-ikon.sil-ikon[data-on]{padding:0;color:#fff;background:#E30613;border-color:#E30613;font-size:13px;font-weight:700}.duz-ikon{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer;line-height:1}.duz-ikon:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.ust-sag{display:flex;align-items:center;gap:8px}.ayar-ust{flex-wrap:wrap}.ayar-ust h2{flex:1}.ayar-ust .btn.dark{width:auto;padding:0 16px;font-size:15px}.ayar-ust .ayar-msg{flex-basis:100%;margin:0}
+.duz-ikon.sil-ikon[data-on]{padding:0;color:#fff;background:#E30613;border-color:#E30613;font-size:13px;font-weight:700}.duz-ikon{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer;line-height:1}.duz-ikon:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .item h3{margin:0;font:800 22px/1.15 Outfit,sans-serif}
 .item .metin{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
 .durum{font-size:13px;font-weight:800;border-radius:999px;padding:6px 12px;white-space:nowrap}
@@ -295,8 +296,8 @@ function ayarAc(){
   const lf=document.createElement("input");lf.type="file";lf.accept="image/*";lf.hidden=true;
   const lb=el("button","btn rev","Logo seç"),lk=el("button","btn rev","Kaldır"),lm=el("span","msg");lb.type=lk.type="button";
   const lgoster=()=>{lo.hidden=!logo;if(logo)lo.src=logo;else lo.removeAttribute("src");lk.hidden=!logo;lb.textContent=logo?"Değiştir":"Logo seç"};
-  lb.onclick=()=>lf.click();lk.onclick=()=>{logo="";lgoster();lm.textContent="Kaydet'e basınca kaldırılır."};
-  lf.onchange=async()=>{const f=lf.files&&lf.files[0];lf.value="";if(!f)return;lm.textContent="Hazırlanıyor…";try{logo=await logoKucult(f);lgoster();lm.textContent="Kaydet'e basınca kaydedilir."}catch(e){lm.textContent=e.message}};
+  lb.onclick=()=>lf.click();lk.onclick=()=>{logo="";lgoster();lm.textContent="Kaldırıldı."};
+  lf.onchange=async()=>{const f=lf.files&&lf.files[0];lf.value="";if(!f)return;lm.textContent="Hazırlanıyor…";try{logo=await logoKucult(f);lgoster();lm.textContent="Seçildi."}catch(e){lm.textContent=e.message}};
   ls.append(lo,lb,lk,lf);ll.append(ls,lm);lgoster();k.append(ll);
   const tl=el("label","","Telefon numarası"),ti=document.createElement("input");ti.type="tel";ti.inputMode="tel";ti.autocomplete="tel";ti.placeholder="0532 123 45 67";ti.value=s.telefon||"";tl.append(ti);k.append(tl);
   k.append(el("div","ayar-not","Bu numara girilirse \"Gönder\" düğmeleri WhatsApp'ı doğrudan bu numarayla açar. WhatsApp özeti de bu numaraya gider."));
@@ -315,7 +316,7 @@ function ayarAc(){
   const mf=document.createElement("input");mf.type="file";mf.accept="image/png,image/webp,image/jpeg,image/svg+xml";mf.hidden=true;
   const mb=el("button","btn rev","Maskot yükle"),mk=el("button","btn rev","Kaldır"),mm=el("span","msg");mb.type=mk.type="button";
   const mgoster=()=>{mo.hidden=!maskot;if(maskot)mo.src=maskot;else mo.removeAttribute("src");mk.hidden=!maskot;mb.textContent=maskot?"Değiştir":"Maskot yükle"};
-  mb.onclick=()=>mf.click();mk.onclick=()=>{maskot="";mgoster();mm.textContent="Kaydet'e basınca kaldırılır."};
+  mb.onclick=()=>mf.click();mk.onclick=()=>{maskot="";mgoster();mm.textContent="Kaldırıldı."};
   mf.onchange=async()=>{const f=mf.files&&mf.files[0];mf.value="";if(!f)return;mm.textContent="Yükleniyor…";mb.disabled=true;
     try{const as=await claude.use("assets");if(!as)throw new Error("Yükleme bu görünümde kullanılamıyor.");const r=await as.upload(f);maskot="/_blob/"+r.id;mgoster();if(db){await db.collection("ayar").doc("sistem").update({maskot,guncelleme:nowIso()});if(sistem)sistem.maskot=maskot;mm.textContent="✓ Yüklendi ve kaydedildi."}else mm.textContent="Yüklendi. Pencereyi kapatınca kaydedilir."}catch(e){mm.textContent=errText(e)}finally{mb.disabled=false}};
   ms.append(mo,mb,mk,mf);ml.append(ms,mm,el("div","ayar-not","Arka planı şeffaf (PNG) bir görsel en iyisidir. Claude maskotu uygun gördüğü içeriklerde kullanır: Reels sunucusu, kapanış kartı, story ve kampanya görselleri."));mgoster();k.append(ml);
@@ -340,7 +341,7 @@ function ayarAc(){
     const kr=document.createElement("textarea");kr.className="pen-kural";kr.value=p.kural||"";kr.placeholder="Bu günün kuralları";kr.setAttribute("aria-label",(p.gun||"")+" kuralları");
     blk.append(r,kr);pl.append(blk)};
   (Array.isArray(s.pencereler)?s.pencereler:[]).forEach(satir);
-  const ek=el("button","btn rev","+ Gün ekle");ek.type="button";ek.onclick=()=>satir({gun:"Cumartesi",bas:"02:00",bit:"04:00"});
+  const ek=el("button","btn rev","+ Gün ekle");ek.type="button";ek.onclick=()=>{const dolu=[...pl.querySelectorAll(".pen select")].map(g=>g.value);satir({gun:GUNLER.find(g=>!dolu.includes(g))||"Pazartesi",bas:"02:00",bit:"04:00"})};
   k.append(pl,ek);
   k.append(el("div","ayar-not","Claude her çalışmada bu saatleri okur, pencere dışındaysa çalışmaz; aynı gün çakışan saatler kaydedilmez. Yeni bir gün ya da saat eklerseniz Claude'a \"çalışma saatlerini güncelle\" yazın, zamanlanmış görevleri buna göre ayarlar."+(s.senkron?" Son eşitleme: "+s.senkron:"")));
   const nl=el("label","","Genel kurallar"),nt=document.createElement("textarea");nt.value=s.not||"";nl.append(nt);k.append(nl);
@@ -356,28 +357,34 @@ function ayarAc(){
   k.append(el("h3","ayar-baslik","Hizmet başlangıç tarihi"));
   const bl=el("label","","Başlangıç tarihi"),bi=document.createElement("input");bi.type="date";bi.value=s.baslangic||"";bl.append(bi);k.append(bl);
   k.append(el("div","ayar-not","Performans raporu bu tarihten önceki ve sonraki paylaşımları karşılaştırır. Boş bırakılırsa paneldeki ilk içeriğin tarihi kullanılır."));
-  const msg=el("div","msg ayar-msg");msg.setAttribute("role","status");ust.after(msg);
-  k.append(el("div","ayar-not","Değişiklikler, pencereyi kapattığınızda (× ya da dışarıya dokununca) kendiliğinden kaydedilir."));
+  const msg=el("div","msg ayar-msg");msg.setAttribute("role","status");
+  const kd=el("button","btn dark","Kaydet");kd.type="button";kd.onclick=()=>ayarKaydet&&ayarKaydet();x.before(kd);ust.append(msg);
+  k.append(el("div","ayar-not","Değişiklikler siz yazarken kendiliğinden kaydedilir; yukarıda ✓ Kaydedildi yazar. İsterseniz Kaydet düğmesine de basabilirsiniz."));
   const topla=()=>{
     msg.className="msg ayar-msg";const pen=[...pl.querySelectorAll(".pen-blok")].map(bk=>{const[g,b1,b2]=bk.querySelectorAll(".pen select,.pen input");return{gun:g.value,bas:b1.value,bit:b2.value,kural:bk.querySelector(".pen-kural").value.trim()}});
     for(const p of pen){if(!p.bas||!p.bit||p.bas>=p.bit)return{hata:p.gun+": bitiş saati başlangıçtan sonra olmalı."}}
-    for(let i=0;i<pen.length;i++)for(let j=i+1;j<pen.length;j++){const a=pen[i],b=pen[j];if(a.gun===b.gun&&a.bas<b.bit&&b.bas<a.bit)return{hata:a.gun+" günü iki saat aralığı çakışıyor."}}
+    for(let i=0;i<pen.length;i++)for(let j=i+1;j<pen.length;j++){const a=pen[i],b=pen[j];if(a.gun===b.gun&&a.bas<b.bit&&b.bas<a.bit)return{hata:a.gun+" günü iki saat aralığı çakışıyor ("+a.bas+"–"+a.bit+" ile "+b.bas+"–"+b.bit+"). Birini değiştirin."}}
     pen.sort((a,b)=>GUNLER.indexOf(a.gun)-GUNLER.indexOf(b.gun)||a.bas.localeCompare(b.bas));
     const renkler={};let rHata="";k.querySelectorAll(".renk-blok").forEach(b=>{renkler[b.dataset.k]=[...b.querySelectorAll(".renk-s input[type=text]")].map(t=>{let v=t.value.trim().toUpperCase();if(v&&v[0]!=="#")v="#"+v;return v}).filter(v=>{if(!v)return false;if(!hexOk(v)){rHata=v;return false}return true})});
     if(rHata)return{hata:"Renk kodu hatalı: "+rHata+" (ör. #0A2F6B)"};
     const tel=ti.value.trim(),td=tel.replace(/\D/g,"");if(tel&&(td.length<10||td.length>15))return{hata:"Telefon numarası eksik ya da hatalı görünüyor."};
     return{veri:{firma:fi.value.trim(),logo,telefon:tel,baslangic:bi.value||"",maskot,renkler,pencereler:pen,not:nt.value.trim(),waOzet:{siklik:wS.value,gun:wG.value,icerik:"paylasilacak"}}};
   };
-  const ilk=JSON.stringify(topla().veri||null);
-  ayarKaydet=async()=>{
-    const r=topla();if(r.hata){msg.className="msg ayar-msg hata";msg.textContent="Kaydedilmedi: "+r.hata;$("ayarPanel").scrollTop=0;return false}
-    if(JSON.stringify(r.veri)===ilk)return true;
-    if(!db){msg.className="msg ayar-msg hata";msg.textContent="Takvime erişilemiyor; değişiklikler kaydedilemedi.";return false}
+  let ilk=JSON.stringify(topla().veri||null),kayitSira=Promise.resolve(true);
+  const kaydetBir=async sessiz=>{
+    const r=topla();
+    if(r.hata){msg.className="msg ayar-msg hata";msg.textContent="Kaydedilmedi: "+r.hata;return false}
+    const yeni=JSON.stringify(r.veri);
+    if(yeni===ilk){if(!sessiz)msg.textContent="✓ Kaydedildi";return true}
+    if(!db){msg.className="msg ayar-msg hata";msg.textContent="Kaydedilemedi: panele erişilemiyor.";return false}
     msg.className="msg ayar-msg";msg.textContent="Kaydediliyor…";
     const veri=Object.assign({},sistem||{},r.veri,{guncelleme:nowIso()});delete veri._id;
-    try{await db.collection("ayar").doc("sistem").set(veri);sistem=Object.assign({},veri);renderFirma();bildir("✓ Ayarlar kaydedildi");return true}
-    catch(e){msg.className="msg ayar-msg hata";msg.textContent="Kaydedilemedi: "+errText(e);$("ayarPanel").scrollTop=0;return false}
+    try{await db.collection("ayar").doc("sistem").set(veri);ilk=yeni;sistem=Object.assign({},veri,{_id:"sistem"});renderFirma();msg.textContent="✓ Kaydedildi";return true}
+    catch(e){msg.className="msg ayar-msg hata";msg.textContent="Kaydedilemedi: "+errText(e);return false}
   };
+  ayarKaydet=sessiz=>(kayitSira=kayitSira.then(()=>kaydetBir(sessiz),()=>kaydetBir(sessiz)));
+  let kz=null;const otomatik=()=>{clearTimeout(kz);kz=setTimeout(()=>{if(ayarKaydet&&!$("ayarPanel").hidden)ayarKaydet(true)},900)};
+  k.oninput=k.onchange=otomatik;k.onclick=e=>{if(e.target.closest("button"))otomatik()};
   $("ayarPanel").hidden=false;$("ayarBtn").setAttribute("aria-expanded","true");const ak=document.querySelector("#ayarPanel .ayar-kutu");ak.tabIndex=-1;ak.focus({preventScroll:true});$("ayarPanel").scrollTop=0;
 }
 let ayarKaydet=null,ayarKapaniyor=false;
@@ -960,6 +967,8 @@ function show(v){if(v==="kampanya"){ayarAc();v="icerikler"}if(v==="akis")v=sonAk
 $("t-akis").onclick=()=>{const ac=$("akisAlt").hidden;if(ac){location.hash="reels";show("reels")}else{$("akisAlt").hidden=true;$("t-akis").setAttribute("aria-expanded","false")}};
 VIEWS.forEach(v=>$("t-"+v).onclick=()=>{location.hash=v==="icerikler"?"":v;show(v)});
 {const ki=document.querySelector("#v-kampanya .intro");if(ki)kisaYap(ki)}
+const ayarBirak=()=>{if(ayarKaydet&&!$("ayarPanel").hidden)ayarKaydet(true)};
+addEventListener("pagehide",ayarBirak);document.addEventListener("visibilitychange",()=>{if(document.hidden)ayarBirak()});
 $("ayarBtn").onclick=ayarAc;$("ayarPanel").addEventListener("click",e=>{if(e.target.id==="ayarPanel")ayarKapat()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ayarPanel").hidden)ayarKapat()});renderFirma();
 addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));
 const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
