@@ -67,6 +67,7 @@ Her gönderinin ve karusel karesinin (reklam dahil) en altında 112 px beyaz şe
 | El sıkışma | eşanjör: ısı alışverişi | |
 | Gardırop değişimi | mevsim geçişi: ısıtma ↔ soğutma | |
 | Nefes alan ev | havalandırma, klima | |
+| Çay demleyen kombi (çaydanlık) | kombiden kaynama sesi: eşanjörde kireç, düşük basınç, pompa | 10 Oca 2027 Story |
 
 ## Gönderi serileri (sıklık, tür ve aç/kapa takvimin panelinden)
 Takvimin "Gönderi serileri" panelindeki (`gonderi_seri`) kayıtlar burada yaşar; her serinin haftalık sayısı paneldeki sıklıktır (`haftalik`), pasif seri üretilmez, günler OTOMASYON.md "Haftalık plan" tablosundan gelir. Aynı seri art arda iki slotta kullanılmaz (kullanıcı aksini yazmadıysa).
@@ -87,7 +88,7 @@ Eski not: Eklendikçe: panel kaydı kimliği · seri adı · kullanıcının aç
 Story serileri gönderi serilerinden ayrıldı. Her serinin haftalık sayısı paneldeki sıklıktır; günler OTOMASYON.md slot tablosunun Story satırından. Story 1–2 kare, metin karede, çağrı "mesajla yazın".
 | Seri | Kaynak | Durum | Fikirler |
 | --- | --- | --- | --- |
-| Belirti → Neden | Claude | Pasif (kullanıcı, 6 Ara); 7 Ara'da gönderi serilerinden buraya taşındı | ~~Peteğin üstü soğuk (10 Ara)~~ · Kombi basıncı sık düşüyor · Klima su damlatıyor · Bir oda hep soğuk · Kombiden ses geliyor |
+| Belirti → Neden | Claude | Aktif, ayda 1 (panel, 24 Ara) | ~~Peteğin üstü soğuk (10 Ara)~~ · ~~Kombiden kaynama sesi geliyor (10 Oca)~~ · Kombi basıncı sık düşüyor · Bir oda hep soğuk · Musluktan sıcak su geç geliyor · Banyo peteği ısınmıyor |
 
 ## Kampanya serisi (kullanıcı kararı, 6 Aralık 2026)
 **Güncelleme (7 Aralık 2026, OGRENILENLER.md 16–17):** Kampanya içeriği iki yoldan gelir: sistemdeki "Kampanya" kartları ve formda/kartta **Kampanya kutucuğu** işaretlenmiş her seri (Reels, gönderi ya da Story; `kampanya: true`). Kampanya sekmesi bir **havuzdur**: her içerikte uygun madde(ler) seçilir, hepsi zorunlu değildir. Kampanya içeriğinde Claude reklam ajansı gibi çalışır ve önce kısa bir **kreatif brief** yazar (takvim notuna):
@@ -126,6 +127,7 @@ Takvimin Kampanya sekmesindeki cümlelerle, YALNIZCA kampanya içeriği üreten 
 12. Bilet: lacivert bilet + turuncu koçan (Isı pompası kampanya serisi) — 13 Ara
 13. Tahmin kartı: lacivert iddia + açık zeminde damgalı cevap (Tahmin Et Story serisi) — 16 Ara'dan
 14. Ev karakteri + yapışkan not (Ev Ne Diyor? Story serisi) — 25 Ara
+15. Amber zemin + 3D nesne: yüzlü kombi, teknik kesit (Belirti → Neden Story serisi) — 10 Oca. Nesneler `reels/3d/esya.js`, saydam PNG `araclar/sahne_cek.py`
 Yeni içerikten önce `gorseller/` ve `tasarim/` arşivine bak; benzer kalıp varsa değiştir.
 
 ## Haftalık plan

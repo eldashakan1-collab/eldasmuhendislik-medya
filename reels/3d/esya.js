@@ -1,0 +1,118 @@
+// eldaş mühendislik — ek 3D nesneler (kit.js'in devamı): yüzlü kombi, klima iç ünitesi, boks eldiveni, çaydanlık, buhar,
+// eşanjör kesiti, kedi, soba. Hepsi markasızdır; yüzler kit'teki karakterlerle aynı dildedir (koyu göz, basit ağız).
+import * as K from './kit.js';
+const { THREE, R, M, kutu, silindir, kure } = K;
+const golge = m => { m.castShadow = m.receiveShadow = true; return m; };
+export const P = (c, o = {}) => new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: .4, clearcoat: .4, clearcoatRoughness: .35 }, o));
+export const CELIK = () => P('#D3DAE2', { metalness: .92, roughness: .2, clearcoat: .6, clearcoatRoughness: .1 });
+export const BAKIR = () => P('#D98A55', { metalness: .75, roughness: .3, clearcoat: .3 });
+
+// kalınlığı değişen boru: r0 → r1
+export function konikBoru(pts, r0, r1, mat, n = 60, k = 20) {
+  const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), g = new THREE.TubeGeometry(c, n, 1, k), p = g.attributes.position, m = new THREE.Vector3(), v = new THREE.Vector3();
+  for (let i = 0; i <= n; i++) { c.getPointAt(i / n, m); const r = r0 + (r1 - r0) * (i / n); for (let j = 0; j <= k; j++) { const q = i * (k + 1) + j; v.fromBufferAttribute(p, q).sub(m).multiplyScalar(r).add(m); p.setXYZ(q, v.x, v.y, v.z); } }
+  g.computeVertexNormals(); const o = golge(new THREE.Mesh(g, mat)); o.userData.egri = c; return o;
+}
+export function torna(prof, mat, n = 72) { return golge(new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(prof.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(80), n), mat)); }
+
+// --- yüz ---  .bak(x, y) .goz('acik'|'kapali'|'iri') .kas(k: -1 kızgın … 0 düz … 1 üzgün) .agiz('gulen'|'uzgun'|'titrek'|'saskin'|'duz')
+export function yuzEkle(g, { y = 0, z = 0, goz = .2, ayr = .27, kasY = .36, agizY = -.36, agizR = .17 } = {}) {
+  const ak = P('#FFFFFF', { roughness: .12, clearcoat: 1 }), kara = P(R.koyu, { roughness: .2, clearcoat: 1 }), koyu = M(R.koyu, { roughness: .5 });
+  const gozler = [-1, 1].map(s => { const b = new THREE.Group(); b.position.set(s * ayr, y, z); const w = golge(new THREE.Mesh(new THREE.SphereGeometry(goz, 36, 28), ak)); w.scale.set(1, 1.12, .5); b.add(w);
+    const ir = new THREE.Group(); const p = new THREE.Mesh(new THREE.SphereGeometry(goz * .58, 28, 20), kara); p.scale.set(1, 1.1, .4); p.position.z = goz * .36; const h = new THREE.Mesh(new THREE.SphereGeometry(goz * .17, 14, 10), new THREE.MeshBasicMaterial({ color: '#fff' })); h.position.set(-goz * .18, goz * .24, goz * .58); ir.add(p, h); b.add(ir);
+    const kp = golge(new THREE.Mesh(new THREE.TorusGeometry(goz * .8, goz * .14, 10, 28, Math.PI), koyu)); kp.rotation.z = Math.PI; kp.position.z = goz * .1; kp.scale.y = .55; b.add(kp); kp.visible = false;
+    g.add(b); return { b, w, ir, kp }; });
+  const kaslar = [-1, 1].map(s => { const k = golge(new THREE.Mesh(new THREE.CapsuleGeometry(goz * .19, goz * 1.35, 8, 16), koyu)); g.add(k); return [k, s]; });
+  const agizlar = {};
+  const yay = (rr, bas, uzn, kal) => golge(new THREE.Mesh(new THREE.TorusGeometry(rr, kal, 12, 36, uzn), koyu));
+  { const a = yay(agizR, 0, Math.PI, agizR * .2); a.rotation.z = Math.PI; a.position.set(0, agizY + agizR * .5, z); agizlar.gulen = a; }
+  { const a = yay(agizR, 0, Math.PI, agizR * .2); a.position.set(0, agizY - agizR * .4, z); agizlar.uzgun = a; }
+  { const pts = []; for (let i = 0; i <= 8; i++) pts.push([(i - 4) * agizR * .36, agizY + (i % 2 ? 1 : -1) * agizR * .22, z]); agizlar.titrek = konikBoru(pts, agizR * .2, agizR * .2, koyu, 80, 12); }
+  { const a = golge(new THREE.Mesh(new THREE.SphereGeometry(agizR * .75, 24, 18), koyu)); a.scale.set(.85, 1.1, .35); a.position.set(0, agizY, z); agizlar.saskin = a; }
+  { const a = golge(new THREE.Mesh(new THREE.CapsuleGeometry(agizR * .2, agizR * 1.2, 8, 14), koyu)); a.rotation.z = Math.PI / 2; a.position.set(0, agizY, z); agizlar.duz = a; }
+  Object.values(agizlar).forEach(a => g.add(a));
+  const Y = {
+    bak(x, yy) { gozler.forEach(o => o.ir.position.set(x * goz * .3, yy * goz * .34, 0)); return Y; },
+    goz(ad, yalniz) { gozler.forEach((o, i) => { const kpl = ad === 'kapali' || (ad === 'kirp' && i === (yalniz ?? 1)); o.w.visible = o.ir.visible = !kpl; o.kp.visible = kpl; o.b.scale.setScalar(ad === 'iri' ? 1.18 : 1); }); return Y; },
+    kas(k, yuk = 0) { kaslar.forEach(([m, s]) => { m.position.set(s * ayr, y + kasY + yuk, z + goz * .3); m.rotation.z = Math.PI / 2 + s * -k * .42; }); return Y; },
+    agiz(ad) { for (const n in agizlar) agizlar[n].visible = n === ad; return Y; },
+    kasGor(v) { kaslar.forEach(([m]) => m.visible = v); return Y; } };
+  return Y.bak(0, 0).goz('acik').kas(0).agiz('gulen');
+}
+
+// --- kombi (yüzlü, bağlantı borulu) --- gövde 2 x 2.8 x 1; merkez gövde ortası
+export function kombiYuz({ borular = true } = {}) {
+  const g = new THREE.Group(), bey = P('#FCFBF8', { roughness: .28, clearcoat: .7 });
+  const gv = kutu(2, 2.8, 1, null, { r: .2, mat: bey }); g.add(gv);
+  const cz = kutu(1.86, .025, .03, '#D5DBE3', { r: .01 }); cz.position.set(0, -.98, .5); g.add(cz);
+  const ek = kutu(.72, .24, .04, '#16263C', { r: .06, o: { roughness: .2 } }); ek.position.set(-.38, -1.19, .5); g.add(ek);
+  const led = kure(.045, '#3FD07A', { o: { emissive: '#3FD07A', emissiveIntensity: 1.3 } }); led.position.set(-.62, -1.19, .53); g.add(led);
+  for (const x of [.32, .66]) { const d = silindir(.1, .1, .07, '#E3E8EE'); d.rotation.x = Math.PI / 2; d.position.set(x, -1.19, .52); g.add(d); const c = kutu(.025, .1, .02, R.koyu, { r: .005 }); c.position.set(x, -1.16, .56); g.add(c); }
+  if (borular) [[-.72, '#F2B632'], [-.36, '#E2553A'], [0, '#3C8BD9'], [.36, '#E2553A'], [.72, '#3C8BD9']].forEach(([x, c]) => { const b = silindir(.065, .065, .62, null, { mat: BAKIR() }); b.position.set(x, -1.68, 0); g.add(b); const s = silindir(.1, .1, .13, null, { mat: CELIK() }); s.position.set(x, -1.5, 0); g.add(s); const h = kutu(.2, .06, .09, c, { r: .02 }); h.position.set(x, -1.78, .1); g.add(h); });
+  g.yuz = yuzEkle(g, { y: .34, z: .5, goz: .33, ayr: .42, kasY: .56, agizY: -.4, agizR: .25 }); g.led = led; return g;
+}
+// --- klima iç ünitesi --- gövde 3.6 x 1.15 x .85
+export function klimaYuz() {
+  const g = new THREE.Group(), bey = P('#FCFDFE', { roughness: .22, clearcoat: .8 });
+  g.add(kutu(3.6, 1.15, .85, null, { r: .24, mat: bey }));
+  const yar = kutu(2.9, .13, .1, '#2A3B52', { r: .05 }); yar.position.set(0, -.44, .4); g.add(yar);
+  const kan = new THREE.Group(), k1 = kutu(2.9, .05, .3, null, { r: .02, mat: P('#EEF3F8') }); k1.position.z = .13; kan.add(k1); kan.position.set(0, -.5, .4); kan.rotation.x = .75; g.add(kan);
+  const cz = kutu(3.3, .02, .03, '#D5DBE3', { r: .008 }); cz.position.set(0, -.3, .425); g.add(cz);
+  const led = kure(.04, '#3FD07A', { o: { emissive: '#3FD07A', emissiveIntensity: 1.3 } }); led.position.set(1.5, -.18, .43); g.add(led);
+  g.yuz = yuzEkle(g, { y: .16, z: .43, goz: .235, ayr: .34, kasY: .36, agizY: -.16, agizR: .13 }); g.kanat = kan; g.led = led; return g;
+}
+// --- boks eldiveni --- yumruk +y yönünde, bilek aşağıda; yaklaşık 1 x 1.6
+export function eldiven(c = '#E30613', s = 1) {
+  const g = new THREE.Group(), m = P(c, { roughness: .28, clearcoat: .9, clearcoatRoughness: .2 }), b = P('#FFFFFF', { roughness: .5 });
+  const y = golge(new THREE.Mesh(new THREE.SphereGeometry(.5, 40, 30), m)); y.scale.set(1.02, 1, .92); y.position.y = .32; g.add(y);
+  const y2 = golge(new THREE.Mesh(new THREE.SphereGeometry(.42, 36, 26), m)); y2.scale.set(1, .9, .9); y2.position.y = -.06; g.add(y2);
+  const bp = golge(new THREE.Mesh(new THREE.CapsuleGeometry(.15, .3, 10, 20), m)); bp.position.set(-s * .42, .14, .2); bp.rotation.set(.1, 0, s * -.35); g.add(bp);
+  const bl = golge(new THREE.Mesh(new THREE.CylinderGeometry(.33, .36, .42, 40), m)); bl.position.y = -.42; g.add(bl);
+  const bt = golge(new THREE.Mesh(new THREE.CylinderGeometry(.352, .372, .2, 40), b)); bt.position.y = -.5; g.add(bt);
+  const dk = golge(new THREE.Mesh(new THREE.TorusGeometry(.3, .02, 8, 40, Math.PI), M('#FFFFFF'))); dk.position.set(0, .2, .43); dk.rotation.z = Math.PI; dk.scale.set(1, .4, 1); g.add(dk);
+  return g;
+}
+// --- iki katlı çaydanlık --- taban y=0, boy ≈ 2.2, emzik +x
+export function caydanlik() {
+  const g = new THREE.Group(), ce = CELIK(), sy = P('#17191F', { roughness: .3, clearcoat: .8 });
+  const kap = (r, h, y, emz) => { const k = new THREE.Group(); k.position.y = y;
+    k.add(torna([[0, 0], [r * .8, 0], [r * .93, h * .06], [r * 1.02, h * .32], [r * .98, h * .62], [r * .8, h * .9], [r * .66, h], [0, h]], ce));
+    const hl = golge(new THREE.Mesh(new THREE.TorusGeometry(r * .7, r * .045, 12, 60), ce)); hl.rotation.x = Math.PI / 2; hl.position.y = h * .98; k.add(hl);
+    k.add(konikBoru([[r * .86, h * .3, 0], [r * 1.22, h * .42, 0], [r * 1.42, h * .72, 0], [r * 1.66, h * .98, 0]], r * .21, r * .1, ce));
+    const sp = golge(new THREE.Mesh(new THREE.TorusGeometry(r * .5, r * .105, 16, 40, Math.PI), sy)); sp.position.set(-r * .84, h * .55, 0); sp.rotation.z = Math.PI / 2; sp.scale.set(.92, 1.05, 1); k.add(sp); return k; };
+  g.add(kap(.86, .98, 0)); const u = kap(.6, .72, 1.0); g.add(u);
+  const kpk = torna([[0, .2], [.12, .19], [.3, .13], [.43, .04], [.44, 0], [0, 0]], ce); kpk.position.y = 1.72; g.add(kpk);
+  const tp = golge(new THREE.Mesh(new THREE.SphereGeometry(.1, 24, 18), sy)); tp.position.y = 1.99; g.add(tp); g.kapak = kpk; g.topuz = tp; return g;
+}
+// --- buhar öbeği --- yol boyunca büyüyüp sonda küçülen dolgun bulut topları
+export function buhar(yol, n = 9, r0 = .12, r1 = .42, { op = 1, c = '#FFFFFF' } = {}) {
+  const g = new THREE.Group(), cu = new THREE.CatmullRomCurve3(yol.map(p => new THREE.Vector3(...p))), m = new THREE.MeshStandardMaterial({ color: c, roughness: 1, emissive: c, emissiveIntensity: .3, transparent: op < 1, opacity: op });
+  for (let i = 0; i < n; i++) { const u = i / (n - 1), r = (r0 + (r1 - r0) * Math.sin(Math.min(1, u * 1.25) * Math.PI / 2)) * (u > .8 ? 1 - (u - .8) * 1.6 : 1), q = cu.getPointAt(u);
+    for (let k = 0; k < 3; k++) { const t = new THREE.Mesh(new THREE.SphereGeometry(r * (k ? .72 : 1), 30, 22), m); t.castShadow = false; t.receiveShadow = true; t.position.set(q.x + (k ? Math.cos(i * 2.1 + k * 2.6) * r * .72 : 0), q.y + (k ? Math.sin(i * 1.7 + k * 2.6) * r * .5 : 0), q.z + (k ? .1 * r : 0)); g.add(t); } }
+  return g;
+}
+// --- alev --- taban y=0, boy ≈ 1.25·s
+export function alev(s = 1, { ic = '#FFE08A', dis = '#F97316' } = {}) {
+  const g = new THREE.Group(), pr = (w, h) => [[0, 0], [w * .55, h * .06], [w * .5 + w * .35, h * .28], [w * .62, h * .55], [w * .25, h * .83], [0, h]];
+  const d = torna(pr(.36, 1.25), new THREE.MeshStandardMaterial({ color: dis, emissive: dis, emissiveIntensity: .38, roughness: .5 }), 40); d.castShadow = false; g.add(d);
+  const i = torna(pr(.2, .72), new THREE.MeshStandardMaterial({ color: ic, emissive: ic, emissiveIntensity: .7, roughness: .5 }), 32); i.castShadow = false; i.position.set(0, .04, .2); g.add(i); g.scale.setScalar(s); return g;
+}
+// --- eşanjör borusu kesiti --- x ekseni boyunca; uçlarda tam boru, ortada öne açılan pencere; içinde su, altta kireç, kabarcıklar
+export function esanjorKesit({ L = 5.2, uc = 1.3, r = 1.15, kal = .17, kirec = true } = {}) {
+  const g = new THREE.Group(), a0 = Math.PI * 1.30, a1 = Math.PI * 2.54; // açı a: z = -cos a, y = sin a; açık ağız kameraya ve hafif yukarı bakar
+  const yuzZ = y => .59 * r - .2556 * (y + .81 * r), bm = BAKIR(); // yuzZ: suyun ön yüzü
+  const uzat = (sh, d, x, m) => { const o = golge(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 220 }), m)); o.rotation.y = Math.PI / 2; o.position.x = x; g.add(o); return o; };
+  const sh = new THREE.Shape(); sh.absarc(0, 0, r + kal, a0, a1, false); sh.absarc(0, 0, r, a1, a0, true); sh.closePath(); uzat(sh, L, -L / 2, bm);
+  const hl = new THREE.Shape(); hl.absarc(0, 0, r + kal, 0, Math.PI * 2, false); const dl = new THREE.Path(); dl.absarc(0, 0, r, 0, Math.PI * 2, true); hl.holes.push(dl); uzat(hl, uc, -L / 2 - uc, bm); uzat(hl, uc, L / 2, bm);
+  for (const x of [-L / 2 - .72, L / 2 + .72]) { const b = golge(new THREE.Mesh(new THREE.TorusGeometry(r + kal, .07, 14, 72), bm)); b.rotation.y = Math.PI / 2; b.position.x = x; g.add(b); }
+  const sm = P('#3FA3F0', { transparent: true, opacity: .74, roughness: .08, clearcoat: 1 });
+  const su = new THREE.Shape(); su.absarc(0, 0, r * .995, a0, a1, false); su.closePath(); uzat(su, L * .998, -L / 2, sm).castShadow = false;
+  const td = new THREE.Shape(); td.absarc(0, 0, r * .99, 0, Math.PI * 2, false); uzat(td, uc * .98, -L / 2 - uc, sm).castShadow = false; uzat(td, uc * .98, L / 2, sm).castShadow = false;
+  const rs = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  if (kirec) { const km = P('#F6EFE2', { roughness: .95, clearcoat: 0 }), km2 = P('#E2D6C1', { roughness: .95, clearcoat: 0 }), km3 = P('#CDBFA6', { roughness: .95, clearcoat: 0 });
+    for (let i = 0; i < 260; i++) { const x = (rs(i, 4) - .5) * L * .985, tep = -.80 * r + (.30 + .16 * Math.sin(x * 2.1 + 1) + .1 * Math.sin(x * 5.3)) * r, y = -.74 * r + rs(i, 1) * (tep + .74 * r), b = golge(new THREE.Mesh(new THREE.IcosahedronGeometry(.1 + rs(i, 3) * .12, 1), [km, km, km2, km, km3][i % 5]));
+      b.position.set(x, y, yuzZ(y) + .02 - rs(i, 2) * .12); b.scale.set(1.3, .85, .9); b.rotation.set(rs(i, 5) * 3, rs(i, 6) * 3, 0); g.add(b); } }
+  const kb = new THREE.Group(); g.add(kb); const bb = P('#FFFFFF', { transparent: true, opacity: .95, roughness: .05, clearcoat: 1, emissive: '#FFFFFF', emissiveIntensity: .3 });
+  for (let i = 0; i < 40; i++) { const u = rs(i, 8), b = new THREE.Mesh(new THREE.SphereGeometry(.045 + rs(i, 7) * .12 * (.4 + u), 24, 18), bb), y = -r * .28 + u * r * 1.05; b.position.set((rs(i, 9) - .5) * L * .92, y, yuzZ(y) + .01); kb.add(b); }
+  g.kabarcik = kb; return g;
+}

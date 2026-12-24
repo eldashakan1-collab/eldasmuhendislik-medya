@@ -1,0 +1,10 @@
+/* Belirti → Neden · görsel dil: sıcak amber zemin + 3D nesne (yüzlü kombi, çaydanlık, eşanjör kesiti). Metafor: çay demleyen kombi.
+   Story 1080×1920: yazılar y 200–1660 ve x 64–1016 arasında; çıkartma yok. */
+body { background: radial-gradient(90% 60% at 50% 46%, #FFD48C 0%, #FDB256 52%, #F98F33 100%); color: #0A2F6B; }
+.etiket { position: absolute; left: 70px; top: 210px; display: flex; align-items: center; gap: 18px; font-size: 25px; font-weight: 700; color: #0A2F6B; }
+.etiket img { width: 54px; height: auto; }
+h1 { position: absolute; left: 66px; width: 960px; font-family: var(--baslik); font-weight: 900; letter-spacing: -.035em; line-height: .98; color: #0A2F6B; }
+.nesne { position: absolute; display: block; }
+.el { position: absolute; font-family: var(--el); font-weight: 700; color: #0A2F6B; line-height: .9; }
+.kart { position: absolute; left: 60px; width: 960px; background: #fff; border-radius: 40px; box-shadow: 0 20px 50px rgba(122,52,0,.22); }
+svg.cizgi { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
