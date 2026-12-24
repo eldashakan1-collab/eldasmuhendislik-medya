@@ -345,3 +345,5 @@ Nasıl çalışır:
 - **81 Her Reels'e özel kapak (24.12)**: `python3 araclar/kapak_yap.py <sahne> <jpg>` + `gom`; sahneler reels/kapak/kapak.html. thumbnailOffset = medya[0].kapakMs (artık son 0,5 sn; 70. kuraldaki 1. sn karesinin yerine geçer). Panelde medya[0].kapak ikinci kare olarak görünür, paylaşılacak dosya değildir.
 - **Yeni maskot adayı (24.12, onay bekliyor)**: alev başlı 3D usta, marka/maskot-yeni (maskot.js eklemli model: poz(ad,t), yuz(); araclar/maskot_cek.py PNG çeker). Panelde ayar/maskotPoz belgesinden Marka renkleri altında görünür. Kullanıcı onaylamadan eski maskot DEĞİŞTİRİLMEZ; onaydan sonra eskisi panelden ve sıradaki içeriklerden çıkarılır, hepsinde yenisi kullanılır.
 - **Maskot minyon (24.12)**: kullanıcı "minyon tipli olsun" dedi; maskot.js BOY .74, INCE .84, KAFA .8. İçeriklerde deneme gösterildi, kesin onay bekleniyor.
+- **82 Otomatik takvim (24.12)**: planla() panelde (TAKVIM-PLANLA), test: araclar/takvim_test.js. ayar/plan {imza, bosluk}. Üretim sırası bosluk listesinden.
+- **83 Keşfet ölçütleri (24.12)**: kurallar.json 83; ölçüm rakamları orada.

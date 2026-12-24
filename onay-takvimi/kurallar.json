@@ -484,5 +484,17 @@
   "metin": "Kullanıcının sözü: \"Her reels için bir kapak düzenle … panelde göreyim … dikkat çekici, keşfette tıklamaya sevk eden, merak uyandıran kapak olsun, kanca başlıklar da kullan\". Kapaksız Reels sıraya konmaz. Kapak 1080x1920 ayrı 3D sahnedir (reels/kapak/kapak.html, araclar/kapak_yap.py): koyu zemin, tek büyük kahraman nesne/karakter, 2-3 satır dev soru başlığı (beyaz + sarı), cevabı söylemez. Yazı ve kahraman profil ızgarasının gösterdiği y 240-1680 alanında kalır. Başlık yalnızca videoda karşılığı olan bir merak sorusu olur; rakam ve iddia yok. Buffer ayrı kapak dosyası almadığı için kapak videonun son 0,5 saniyesine gömülür (kapak_yap.py gom), medya[0].kapakMs bu ana, medya[0].kapak = {id, raw, alt} panelde sola kaydırınca görünen görsele işaret eder; paylaşırken thumbnailOffset = kapakMs.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-24"
+ },
+ {
+  "baslik": "82. Akış değişince takvim kendiliğinden yenilenir (24.12)",
+  "metin": "Kullanıcının sözü: \"akış kısmında gönderi paylaşma sıklığını değiştirdiğimde ya da yeni seri eklediğimde paylaşım takvimi tekrardan tümü paylaşılmayanlar güncellensin\". Panel, seri eklenince/silinince, sıklığı, türü ya da Aktif/Pasif durumu değişince paylaşılmamış içerikleri yeniden dağıtır (Buffer'dakiler dahil; 24 saatten yakın olanlar sabit). Pasif ya da silinen serinin içerikleri `durum: pasif` olur, paylaşılmaz; seri açılınca geri döner. Hazır içeriği olmayan günler ayar/plan.bosluk listesinde durur: Claude yeni içerikleri önce BU günlere ve serilere üretir (plan.py yerine bu liste geçerlidir). İçeriğin tarihi belge kimliğinden değil `tarih`/`saat` alanından okunur. `enGec` alanı olan içerik (kampanya bitişi) o tarihten sonraya konmaz.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-24"
+ },
+ {
+  "baslik": "83. Keşfet için içerik ölçütleri (24.12)",
+  "metin": "Kullanıcının sözü: \"İçeriklerin kalitesini arttır izlenmeler az … keşfete düşmesini sağla\". Ölçüm (12-19 Ara): Reels'ler 30-36 sn, ortalama izlenme 7,7-8,1 sn, üç Reels'te toplam 1 paylaşma, 890-1.692 izlenme; kampanya görselleri 125-275, karuseller 404-749 izlenme. Bu yüzden: (1) Bilgi Reels'i 15-22 sn, reklam 15-18 sn; ilk karede sorun ya da çarpıcı görüntü, selamlama ve seri tanıtımı yok; (2) cevap ilk 8 saniyede açılmaz, 7.-8. saniyede ikinci merak anı (yeni soru, ters köşe, sahne değişimi); her 2-3 sn'de görüntü değişir; (3) sonda uzun kapanış kartı yok, son kare başa bağlanır; (4) her içerikte belirli bir kişiye gönderme çağrısı (\"evinde hep soğuk kalan odası olan birine gönderin\"); (5) açıklamada Mersin ve konunun arama kelimesi geçer, #mersin dahil en çok 5 hashtag; (6) kampanya gönderisinde gerçek ürün, tek teklif, büyük fiyat/taksit; (7) her hafta izlenme süresi, paylaşma/erişim ve kaydetme okunur; en iyi üç konu çoğaltılır, en zayıf biçim değiştirilir. Keşfet garanti edilmez, kullanıcıya söz verilmez.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-24"
  }
 ]
