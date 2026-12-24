@@ -335,3 +335,4 @@ Nasıl çalışır:
 - **80 Beğeniler sayfası (24.12)**: Performans'ın yanında; ortalamalar + "Yanlış, sil" notları. İçerik üretmeden önce ayar/begeniler okunur, silinen notlar uygulanmaz.
 - **Beğeni notunda Doğru (24.12)**: "Yanlış, sil" yanında "Doğru"; basınca not en alta gider, kesin tercih sayılır ve yeni puanlarda korunur.
 - **Ayarlar düzeni (24.12)**: üstte firma adı + telefon, altında logo + maskot yan yana, altında küçük hizmet başlangıç tarihi; sonra dört düğme: Kampanya (içinde Kampanya bilgileri / serileri, seriler açık gelir), Marka renkleri, Çalışma saatleri (WhatsApp özeti de burada), Kurallar.
+- **Logo/maskot düğmeleri (24.12)**: Değiştir ve Kaldır sürekli görünmez; görsele (ya da üstteki logoya) dokununca çıkar. Panel başlığı tek satır, logo solunda.
