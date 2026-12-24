@@ -204,7 +204,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
 /* firma alanları: üçü aynı */
 .ayar-kutu .ayar-sol label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}.ayar-kutu .ayar-sol label input{zoom:.8;font:500 16px/1.2 Inter,sans-serif;letter-spacing:0;width:100%;min-width:0;height:38px;padding:4px 9px;box-sizing:border-box;justify-self:stretch;text-align:left;-webkit-appearance:none;appearance:none;color:var(--ink)}.ayar-sol input::-webkit-date-and-time-value{text-align:left}.ayar-iki>div>b{font-size:12px;font-weight:600;color:var(--mute)}
 .ayar-iki .logo-sat img.maskot-on{height:224px}
-.ur-kutu{margin-top:14px;display:grid;gap:8px}.ur-kutu[hidden]{display:none}.ur-dug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ur-dug .btn{padding:6px 2px;font-size:13px;line-height:1.2;min-height:50px}
+.ur-kutu{margin-top:14px;display:grid;gap:8px}.ur-kutu[hidden],.ur-dur[hidden],.ur-msg[hidden]{display:none}.ur-dur{width:100%}.ur-dug .btn[aria-pressed=true]{background:linear-gradient(180deg,var(--s1),var(--s2));border-color:var(--s2);box-shadow:inset 0 2px 4px #0004,0 1px 0 var(--s3);transform:translateY(3px);opacity:1}.ur-dug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ur-dug .btn{padding:6px 2px;font-size:13px;line-height:1.2;min-height:50px}
 .ayar-kutu .ayar-sol{gap:6px;align-content:start}.ayar-kutu .ayar-sol label,.ayar-kutu .ayar-sol .ayar-tarih{gap:2px;line-height:14px;font-size:11.5px}.ayar-kutu .ayar-sol label input,.ayar-kutu .ayar-sol .ayar-tarih input{height:34px;padding-block:2px}.ayar-iki>div:last-child{gap:2px!important}.ayar-iki>div:last-child>b{font-size:11.5px;line-height:14px;font-weight:600;color:var(--mute)}
 .tek-sira{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:560px}.tek-sira .filters{display:contents}.tek-sira .chip{padding:10px 2px;font-size:14px;white-space:nowrap;width:100%}
 .kapakli{position:relative}.kapak-et{position:absolute;left:10px;top:10px;background:#000a;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;pointer-events:none}
@@ -221,7 +221,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
 .btn:disabled{opacity:.55;transform:none}
 </style>
   <section id="v-reels" class="panel" aria-labelledby="t-reels" hidden>
-    <div class="ozet" id="sOzet"></div><div class="ur-kutu"><b>İçerik üret</b><div class="ur-dug"><button class="btn dark" type="button" data-gun="7">1 haftalık</button><button class="btn dark" type="button" data-gun="14">2 haftalık</button><button class="btn dark" type="button" data-gun="21">3 haftalık</button><button class="btn dark" type="button" data-gun="30">1 aylık</button></div><div class="msg ur-msg" role="status"></div></div><div class="msg" id="sPlan" role="status"></div>
+    <div class="ozet" id="sOzet"></div><div class="ur-kutu"><b>İçerik üret</b><div class="ur-dug"><button class="btn dark" type="button" data-gun="7">1 haftalık</button><button class="btn dark" type="button" data-gun="14">2 haftalık</button><button class="btn dark" type="button" data-gun="21">3 haftalık</button><button class="btn dark" type="button" data-gun="30">1 aylık</button></div><button class="btn dark ur-dur" type="button" hidden>Durdur</button><div class="msg ur-msg" role="status"></div></div><div class="msg" id="sPlan" role="status"></div>
     <form class="form" id="sForm">
       <label>Seri adı ya da konusu<input type="text" id="sBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="sAciklama"></textarea></label>
@@ -231,7 +231,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
   </section>
 
   <section id="v-gonderi" class="panel" aria-labelledby="t-gonderi" hidden>
-    <div class="ozet" id="gOzet"></div><div class="ur-kutu"><b>İçerik üret</b><div class="ur-dug"><button class="btn dark" type="button" data-gun="7">1 haftalık</button><button class="btn dark" type="button" data-gun="14">2 haftalık</button><button class="btn dark" type="button" data-gun="21">3 haftalık</button><button class="btn dark" type="button" data-gun="30">1 aylık</button></div><div class="msg ur-msg" role="status"></div></div><div class="msg" id="gPlan" role="status"></div>
+    <div class="ozet" id="gOzet"></div><div class="ur-kutu"><b>İçerik üret</b><div class="ur-dug"><button class="btn dark" type="button" data-gun="7">1 haftalık</button><button class="btn dark" type="button" data-gun="14">2 haftalık</button><button class="btn dark" type="button" data-gun="21">3 haftalık</button><button class="btn dark" type="button" data-gun="30">1 aylık</button></div><button class="btn dark ur-dur" type="button" hidden>Durdur</button><div class="msg ur-msg" role="status"></div></div><div class="msg" id="gPlan" role="status"></div>
     <form class="form" id="gForm">
       <label>Seri adı ya da konusu<input type="text" id="gBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="gAciklama"></textarea></label>
@@ -242,7 +242,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
   </section>
 
   <section id="v-story" class="panel" aria-labelledby="t-story" hidden>
-    <div class="ozet" id="yOzet"></div><div class="ur-kutu"><b>İçerik üret</b><div class="ur-dug"><button class="btn dark" type="button" data-gun="7">1 haftalık</button><button class="btn dark" type="button" data-gun="14">2 haftalık</button><button class="btn dark" type="button" data-gun="21">3 haftalık</button><button class="btn dark" type="button" data-gun="30">1 aylık</button></div><div class="msg ur-msg" role="status"></div></div><div class="msg" id="yPlan" role="status"></div>
+    <div class="ozet" id="yOzet"></div><div class="ur-kutu"><b>İçerik üret</b><div class="ur-dug"><button class="btn dark" type="button" data-gun="7">1 haftalık</button><button class="btn dark" type="button" data-gun="14">2 haftalık</button><button class="btn dark" type="button" data-gun="21">3 haftalık</button><button class="btn dark" type="button" data-gun="30">1 aylık</button></div><button class="btn dark ur-dur" type="button" hidden>Durdur</button><div class="msg ur-msg" role="status"></div></div><div class="msg" id="yPlan" role="status"></div>
     <form class="form" id="yForm">
       <label>Seri adı ya da konusu<input type="text" id="yBaslik" required></label>
       <label>Ne anlatsın, nasıl olsun?<textarea id="yAciklama"></textarea></label>
@@ -356,14 +356,20 @@ let uretim=null,uretIs=false;
 const urYaz=t=>document.querySelectorAll(".ur-msg").forEach(e=>{e.textContent=t});
 const urKilit=v=>document.querySelectorAll(".ur-dug .btn").forEach(b=>{b.disabled=v});
 const urSaat=t=>{const d=new Date(t);return isNaN(d)?"":pad(d.getDate())+"."+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes())};
-const urSurer=()=>!!uretim&&((uretim.durum==="istendi"&&Date.now()-new Date(uretim.t)<18e5)||(uretim.durum==="calisiyor"&&Date.now()-new Date(uretim.basladi||uretim.t)<216e5));
+const urSurer=()=>!!uretim&&((uretim.durum==="istendi"&&Date.now()-new Date(uretim.t)<18e5)||(uretim.durum==="calisiyor"&&Date.now()-new Date(uretim.basladi||uretim.t)<216e5)||(uretim.durum==="durdur"&&Date.now()-new Date(uretim.durT||uretim.t)<9e5));
+/* Üretim sürerken yalnızca Durdur görünür; seçilen süre turuncu kalır */
+function urDurum(){const v=urSurer(),d=v&&uretim.durum==="durdur";document.querySelectorAll(".ur-dur").forEach(b=>{b.hidden=!v;b.disabled=d;b.textContent=d?"Durduruluyor…":"Durdur"});document.querySelectorAll(".ur-msg").forEach(e=>{e.hidden=v});document.querySelectorAll(".ur-dug .btn").forEach(b=>{b.disabled=v;b.setAttribute("aria-pressed",String(v&&+b.dataset.gun===uretim.gun))})}
 let urIz="";
-function urCiz(){if(uretIs)return;const u=uretim,iz=JSON.stringify(u);if(iz===urIz)return;urIz=iz;if(!u||!u.durum){urYaz("");return}const ad=URET_AD[u.gun]||"";
-  urYaz(u.durum==="istendi"?(urSurer()?"⏳ "+ad+" içerik istendi ("+urSaat(u.t)+"): "+[u.bos?u.bos+" yeni içerik":"",u.revize?u.revize+" revize":""].filter(Boolean).join(" ve ")+". Claude başlıyor.":"Son istek ("+ad+", "+urSaat(u.t)+") başlamadı. Yeniden dokunabilirsiniz."):u.durum==="calisiyor"?(urSurer()?"⏳ Claude "+ad+" içeriği hazırlıyor. Biten içerikler takvime tek tek düşer.":"Son üretim yarım kaldı. Yeniden dokunabilirsiniz."):u.durum==="bitti"?"✓ "+ad+" içerik tamamlandı ("+urSaat(u.bitti||u.t)+"). "+(u.ozet||""):"Üretim tamamlanamadı. "+(u.ozet||""))}
+function urCiz(){if(uretIs)return;urDurum();const u=uretim,iz=JSON.stringify(u);if(iz===urIz)return;urIz=iz;if(!u||!u.durum||urSurer()){urYaz("");return}const ad=URET_AD[u.gun]||"";
+  urYaz(u.durum==="bitti"?"✓ "+ad+" içerik tamamlandı ("+urSaat(u.bitti||u.t)+"). "+(u.ozet||""):u.durum==="durduruldu"||u.durum==="durdur"?"Üretim durduruldu. "+(u.ozet||""):u.durum==="hata"?"Üretim tamamlanamadı. "+(u.ozet||""):"Son üretim yarım kaldı. Yeniden dokunabilirsiniz.")}
+async function uretDur(){if(!db||!urSurer()||uretim.durum==="durdur")return;const v=Object.assign({},uretim,{durum:uretim.durum==="istendi"?"durduruldu":"durdur",durT:nowIso(),ozet:""});delete v._id;
+  try{await db.collection("ayar").doc("uretim").set(v);uretim=v;urCiz()}catch(x){document.querySelectorAll(".ur-msg").forEach(e=>{e.hidden=false});urYaz("Durdurulamadı: "+errText(x)+". Yeniden dokunun.")}}
+document.querySelectorAll(".ur-dur").forEach(b=>b.onclick=uretDur);
+setInterval(()=>{if(uretim&&!uretIs)urCiz()},6e4);
 async function uret(gun){
-  if(uretIs||planIs)return;if(urSurer()){urYaz("Zaten bir üretim sürüyor ("+(URET_AD[uretim.gun]||"")+"). Bitince yeniden dokunun.");return}
+  if(uretIs||planIs)return;if(urSurer())return;
   if(!db||!planHazir.i||!planHazir.a||!(planHazir.reels&&planHazir.gonderi&&planHazir.story)||!planDoc||!planDoc.imza){urYaz("Panel hâlâ yükleniyor, birkaç saniye sonra yeniden dokunun.");return}
-  uretIs=true;urKilit(true);urYaz("Takvim kontrol ediliyor…");clearTimeout(planZ);
+  uretIs=true;urKilit(true);document.querySelectorAll(".ur-msg").forEach(e=>{e.hidden=false});urYaz("Takvim kontrol ediliyor…");clearTimeout(planZ);
   try{const S=tumSeri(),y=planImza(S),e=planDoc.imza;
     if([...new Set([...Object.keys(y),...Object.keys(e)])].some(k=>y[k]!==e[k]))await planYurut();else await bosYenile(S,true);
     const bg=iso(new Date()),son=gunYaz(gunNo(bg)+gun),bos=bosGecerli().filter(b=>b.tarih<=son).length,rv=items.filter(it=>it.durum==="revize"&&it.tarih<=son).length;
@@ -372,8 +378,7 @@ async function uret(gun){
     if(!mcp){try{mcp=await use("mcp")}catch(x){}}
     try{if(!mcp)throw{message:"bağlantı yok"};await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:URET_GOREV,text:"Panel düğmesi: "+URET_AD[gun]+" ("+gun+" gün), istek zamanı "+v.t})}
     catch(x){const h=Object.assign({},v,{durum:"hata",ozet:"Claude'a ulaşılamadı: "+errText(x)});await db.collection("ayar").doc("uretim").set(h);uretim=h;urYaz("Başlatılamadı ("+errText(x)+"). İzin sorusu çıktıysa onaylayıp yeniden dokunun.");return}
-    urYaz("✓ Başladı: "+[bos?bos+" yeni içerik":"",rv?rv+" revize":""].filter(Boolean).join(" ve ")+" hazırlanacak. Biten içerikler takvime tek tek düşer.")
-  }catch(x){urYaz("Başlatılamadı: "+errText(x))}finally{uretIs=false;urIz=JSON.stringify(uretim);urKilit(false)}}
+  }catch(x){urYaz("Başlatılamadı: "+errText(x))}finally{uretIs=false;urIz=JSON.stringify(uretim);urKilit(false);urDurum()}}
 document.querySelectorAll(".ur-dug .btn").forEach(b=>b.onclick=()=>uret(+b.dataset.gun));
 async function planYurut(){
   if(planIs||!db||!planHazir.i||!planHazir.a||!(planHazir.reels&&planHazir.gonderi&&planHazir.story)||!planDoc||!planDoc.imza)return;
