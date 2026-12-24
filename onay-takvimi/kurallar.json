@@ -514,5 +514,11 @@
   "metin": "Kullanıcının sözü: \"her iş bir önceki otomatik çalıştırmadan ya da benim işimden eksik kalan varsa önce onu tamamlasın\". Her otomatik çalışma, gün sayısı dolu olsa bile, önce ayar/yarim belgesindeki işlere bakar. sahip \"pencere\" olanlar yeni içerikten önce bitirilir ve listeden çıkarılır; \"ayri-gorev\" ve \"kullanici\" olanlara dokunulmaz. Süre, token ya da limit yüzünden biten her çalışma ve sohbette yarım kalan her iş, nerede kaldığı yazılarak listeye eklenir (yarım dosyalar depoya kaydedilir). Bu tamamlama da yalnızca çalışma saatlerinde yapılır.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-24"
+ },
+ {
+  "baslik": "87. Isıtmada kombi kazanır (24.12)",
+  "metin": "Kullanıcının sözü: \"Kombi yensin ısıtmada\". Klima ile kombi ısıtmada karşılaştırılınca sonuç berabere ya da \"eviniz belirler\" diye bırakılmaz; kazanan açıkça kombidir ve bu ayrı bir karede kutlanır. Klima puanı yalnızca yaz/serinletme konusunda alır. Klimanın gerçek üstünlüğü (tek odayı kısa sürede ısıtma) saklanmaz, karar karesinde kısa not olarak yazılır. Kombiye yazılan her üstünlük doğru ve kaynaktan bakılmış olur; faturada ya da tasarrufta kombi üstün denmez. Kural ısı pompası karşılaştırmasına kendiliğinden uygulanmaz.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-24"
  }
 ]

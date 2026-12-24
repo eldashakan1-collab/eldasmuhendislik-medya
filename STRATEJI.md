@@ -68,7 +68,7 @@ Her gönderinin ve karusel karesinin (reklam dahil) en altında 112 px beyaz şe
 | Gardırop değişimi | mevsim geçişi: ısıtma ↔ soğutma | |
 | Nefes alan ev | havalandırma, klima | |
 | Yerden kalkmayan kedi (sıcağın ipucu) | yerden ısıtma: ısı zeminden, eşit | 23 Oca 2027 Reels |
-| Boks maçı (5 raunt, skor tabelası, hakem maskot) | klima mı, kombi mi karşılaştırması | 22 Oca 2027 karusel |
+| Boks maçı (5 raunt, skor tabelası, hakem maskot) | klima mı, kombi mi karşılaştırması (kombi 3-1 kazanır, kural 87) | 22 Oca 2027 karusel |
 | Çay demleyen kombi (çaydanlık) | kombiden kaynama sesi: eşanjörde kireç, düşük basınç, pompa | 10 Oca 2027 Story |
 
 ## Gönderi serileri (sıklık, tür ve aç/kapa takvimin panelinden)
@@ -130,7 +130,7 @@ Takvimin Kampanya sekmesindeki cümlelerle, YALNIZCA kampanya içeriği üreten 
 13. Tahmin kartı: lacivert iddia + açık zeminde damgalı cevap (Tahmin Et Story serisi) — 16 Ara'dan
 14. Ev karakteri + yapışkan not (Ev Ne Diyor? Story serisi) — 25 Ara
 15. Amber zemin + 3D nesne: yüzlü kombi, teknik kesit (Belirti → Neden Story serisi) — 10 Oca. Nesneler `reels/3d/esya.js`, saydam PNG `araclar/sahne_cek.py`
-16. Boks ringi + kazanana göre renk değişen raunt kareleri, üstte skor tabelası (Karar Rehberi) — 22 Oca. Kaynak `tasarim/2027-01-22-klima-mi-kombi-mi/` (`sahne.html`, `yap.py`)
+16. Boks ringi + kazanana göre renk değişen raunt kareleri, üstte skor tabelası, sonda güneş ışınlı şampiyon karesi (Karar Rehberi) — 22 Oca. Kaynak `tasarim/2027-01-22-klima-mi-kombi-mi/` (`sahne.html`, `yap.py`)
 Yeni içerikten önce `gorseller/` ve `tasarim/` arşivine bak; benzer kalıp varsa değiştir.
 
 ## Haftalık plan

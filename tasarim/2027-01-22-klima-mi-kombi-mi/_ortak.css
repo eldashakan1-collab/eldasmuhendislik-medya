@@ -18,3 +18,4 @@ h2 { top: 262px; font-size: 84px; }
 .marka-serit { left: 129px !important; right: 129px !important; bottom: 190px !important; height: 94px !important; padding: 0 28px !important; z-index: 4; }
 .marka-serit img { width: 52px; } .marka-serit span { font-size: 29px; } .marka-serit em { font-size: 21px; } .marka-serit b { font-size: 25px; }
 .kaydir { position: absolute; right: 129px; font-family: var(--el); font-weight: 700; z-index: 4; }
+.ses { position: absolute; font-family: var(--el); font-weight: 700; font-style: normal; line-height: 1; color: #fff; z-index: 2; } .ses.z { font-family: var(--baslik); font-weight: 900; transform: rotate(-8deg); }
