@@ -438,10 +438,10 @@
   "tarih": "2026-12-22"
  },
  {
-  "baslik": "74. Maskot (22.12)",
-  "metin": "Kullanıcının sözü: \"maskot yükledim gerekli görürsen kullan\". Baretli robot maskotun pozları marka/maskot/ klasöründedir (onay, isaret, anahtar, pano, tablet, tamam, yakin). Reels'te açılış kancasında ve kapanışta, karusellerde ilk ve son karede, kampanyalarda ürünün yanında kullanılır. Logosu ters dönmesin diye yatay çevrilmez; yazıyı ve ürün logosunu kapatmaz.",
+  "baslik": "74. Maskot (24.12)",
+  "metin": "Kullanıcının sözü: \"Maskotu onayladım gerekli gördüğüm içeriklere ekle\". Tek maskot alev başlı 3D ustadır; eski baretli robot kullanılmaz (marka/maskot-eski). Kırpılmış pozlar marka/maskot/ klasöründe: onay, isaret, anahtar, pano, yakin ve tam-<poz> (selam, sunum, dusun, saskin, kutla, usuyor, yuru, açılar); asılları marka/maskot-yeni/pozlar, panelde Marka renkleri altında. Kullanım: bilgi Reels'inde açılış ve kapanış, karuselde ilk ve son kare, kampanyada ürünün yanı, \"Tahmin et\" story'sinde 1. kare düşünen, 2. kare YANLIŞ ise şaşkın, DOĞRU ise kutlama. Reklam Reels'inde kullanılmaz (kural 76). Yatay çevrilmez, yazıyı ve ürün logosunu kapatmaz. Yeni poz maskot.js ile çizilir, yapay zekâyla üretilmez.",
   "kaynak": "kullanıcı",
-  "tarih": "2026-12-22"
+  "tarih": "2026-12-24"
  },
  {
   "baslik": "75. Fiyatlı üründe doğru marka (22.12)",

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="23.433">
+<meta name="sure" content="20.5">
 <title>Teknik · Kombinin içindeki gizli balon (3D)</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -32,7 +32,7 @@
   
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
   <image id="sonLogo" opacity="0" href="../marka/logo-siyah.svg" x="460" y="1360" width="160" height="84"/>
-  <g id="maskotAc" data-x="197" data-y="1500"><image href="../marka/maskot/tam-isaret.png" x="40" y="940" width="314" height="560"/></g><g id="maskotSon" data-x="197" data-y="1500"><image href="../marka/maskot/tam-onay.png" x="40" y="980" width="313" height="520"/></g>
+  <g id="maskotAc" data-x="189" data-y="1500"><image href="../marka/maskot/tam-isaret.png" x="40" y="940" width="297" height="560"/></g><g id="maskotSon" data-x="173" data-y="1500"><image href="../marka/maskot/tam-onay.png" x="40" y="980" width="266" height="520"/></g>
   
   <g id="imza" opacity="0"><rect id="imzaZ" x="60" y="256" height="60" rx="30" fill="#0A2F6B" fill-opacity=".88"/><image href="../marka/isaret-beyaz.svg" x="80" y="270" width="32" height="32"/><text id="imzaY" class="o7" x="124" y="295" font-size="26" fill="#FFFFFF">eldaş mühendislik</text></g>
   <g id="bant">
@@ -67,7 +67,7 @@ import { kur3 } from './3d/teknik-genlesme.js';
 const $ = id => document.getElementById(id);
 const { seg, ease, zipla } = K;
 const S = K.kur($('c'), { bg: "#EEF2F6", tam: 430 });
-const HAP = [[0, 2.6, "Kombide gizli bir parça var", "#1E293B"], [2.7, 4.2, "Genleşme tankı", "#E30613"], [4.3, 8.9, "Su ısınınca genleşir", "#F97316"], [9.0, 12.8, "Bir yanı su, öbür yanı hava", "#0A2F6B"], [12.9, 16.9, "Zar esner, basınç dengede", "#3E9B57"], [17.0, 19.1, "Soğuyunca geri döner", "#3C8BD9"], [19.2, 23.3, "Basınç sık oynuyorsa: servis", "#E30613"], [23.4, 28, "Yorumlara yazın", "#F97316"]];
+const HAP = [[0, 2.6, "Kombide gizli bir parça var", "#1E293B"], [2.7, 4.2, "Genleşme tankı", "#E30613"], [4.3, 6.6, "Su ısınınca genleşir", "#F97316"], [6.7, 8.9, "Fazla su nereye gider?", "#F97316"], [9.0, 12.8, "Bir yanı su, öbür yanı hava", "#0A2F6B"], [12.9, 16.9, "Zar esner, basınç dengede", "#3E9B57"], [19.2, 23.3, "Basınç sık oynuyorsa: servis", "#E30613"], [23.4, 28, "Yorum yaz ya da gönder", "#F97316"]];
 const KART = null;
 const KANCA_T = 3, KANCA_Y = 1120;
 const SORU_T = 23.3, SON_T = 23.3, ROZET = [770, 770];
@@ -97,7 +97,7 @@ function hap(t) {
   $('hap').setAttribute('opacity', g); $('hap').setAttribute('transform', `translate(0 ${(1 - g) * 18})`);
 }
 const guncelle = kur3(K, S);
-const KN = [[0, 0], [0.2, 0.3], [2.218, 2.52], [2.418, 2.81], [3.382, 3.87], [3.582, 4.31], [7.555, 8.68], [7.755, 9.11], [10.955, 12.63], [11.155, 13.01], [14.482, 16.67], [14.682, 17.01], [16.373, 18.87], [16.573, 19.3], [19.945, 23.01], [20.145, 23.57], [22.636, 26.31], [23.433, 27]], SURE = 23.433;
+const KN = [[0, 0], [0.2, 0.3], [2.218, 2.52], [2.318, 2.81], [3.282, 3.87], [3.382, 4.31], [7.355, 8.68], [7.455, 9.11], [10.655, 12.63], [10.755, 13.01], [14.082, 16.67], [14.182, 19.3], [17.555, 23.01], [17.655, 23.57], [20.145, 26.31], [20.5, 27]], SURE = 20.5;
 let U = 0;
 const W = u => { if (!KN) return u; for (let i = 1; i < KN.length; i++) { const [a, x] = KN[i - 1], [b, y] = KN[i]; if (u <= b) return x + (y - x) * Math.max(0, u - a) / Math.max(1e-6, b - a); } return KN[KN.length - 1][1]; };
 window.setT = u => {

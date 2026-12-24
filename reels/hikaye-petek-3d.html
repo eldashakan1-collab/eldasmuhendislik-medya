@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="23.267">
+<meta name="sure" content="19.967">
 <title>Hikâye · Petek yanıyor, oda ısınmıyor! (3D)</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -32,7 +32,7 @@
   
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
   <image id="sonLogo" opacity="0" href="../marka/logo-siyah.svg" x="460" y="1360" width="160" height="84"/>
-  <g id="maskotAc" data-x="197" data-y="1500"><image href="../marka/maskot/tam-isaret.png" x="40" y="940" width="314" height="560"/></g><g id="maskotSon" data-x="197" data-y="1500"><image href="../marka/maskot/tam-onay.png" x="40" y="980" width="313" height="520"/></g>
+  <g id="maskotAc" data-x="189" data-y="1500"><image href="../marka/maskot/tam-isaret.png" x="40" y="940" width="297" height="560"/></g><g id="maskotSon" data-x="173" data-y="1500"><image href="../marka/maskot/tam-onay.png" x="40" y="980" width="266" height="520"/></g>
   
   <g id="imza" opacity="0"><rect id="imzaZ" x="60" y="256" height="60" rx="30" fill="#0A2F6B" fill-opacity=".88"/><image href="../marka/isaret-beyaz.svg" x="80" y="270" width="32" height="32"/><text id="imzaY" class="o7" x="124" y="295" font-size="26" fill="#FFFFFF">eldaş mühendislik</text></g>
   <g id="bant">
@@ -67,7 +67,7 @@ import { kur3 } from './3d/hikaye-petek.js';
 const $ = id => document.getElementById(id);
 const { seg, ease, zipla } = K;
 const S = K.kur($('c'), { bg: "#EEF2F6", tam: 430 });
-const HAP = [[0, 3.3, "İki komşu, aynı kombi", "#F97316"], [3.4, 6.0, "Biri hep üşüyor", "#3C8BD9"], [6.1, 9.9, "Üst kat: peteğin önü kapalı", "#0A2F6B"], [10.0, 14.6, "Isı perdenin arkasında kalıyor", "#E30613"], [14.75, 17.95, "Alt kat: peteğin önü açık", "#3E9B57"], [18.05, 20.8, "Sıcak hava odayı dolaşıyor", "#3E9B57"], [20.95, 23.9, "Peteğin önünü açık bırakın", "#F97316"], [24.05, 29, "Yorumlara yazın", "#F97316"]];
+const HAP = [[0, 3.3, "İki komşu, aynı kombi", "#F97316"], [3.4, 6.0, "Biri hep üşüyor", "#3C8BD9"], [6.1, 9.9, "Üst kat: peteğin önü kapalı", "#0A2F6B"], [10.0, 12.0, "Peki ısı nereye gidiyor?", "#E30613"], [12.1, 14.6, "Perdenin arkasında kalıyor", "#E30613"], [14.75, 17.95, "Alt kat: peteğin önü açık", "#3E9B57"], [20.95, 23.9, "Peteğin önünü açık bırakın", "#F97316"], [24.05, 29, "Yorum yaz ya da gönder", "#F97316"]];
 const KART = null;
 const KANCA_T = 3, KANCA_Y = 1120;
 const SORU_T = 24.0, SON_T = 24.0, ROZET = [790, 760];
@@ -97,7 +97,7 @@ function hap(t) {
   $('hap').setAttribute('opacity', g); $('hap').setAttribute('transform', `translate(0 ${(1 - g) * 18})`);
 }
 const guncelle = kur3(K, S);
-const KN = [[0, 0], [0.2, 0.31], [2.718, 3.08], [2.918, 3.45], [5.055, 5.8], [5.255, 6.21], [8.445, 9.72], [8.645, 10.01], [12.591, 14.35], [12.791, 15.01], [15.409, 17.89], [15.609, 18.25], [17.664, 20.51], [17.864, 21.01], [20.0, 23.36], [20.2, 24.16], [22.464, 26.65], [23.267, 27.5]], SURE = 23.267;
+const KN = [[0, 0], [0.2, 0.31], [2.718, 3.08], [2.818, 3.45], [4.955, 5.8], [5.055, 6.21], [8.245, 9.72], [8.345, 10.01], [12.291, 14.35], [12.391, 15.01], [15.009, 17.89], [15.109, 21.01], [17.245, 23.36], [17.345, 24.16], [19.609, 26.65], [19.967, 27.5]], SURE = 19.967;
 let U = 0;
 const W = u => { if (!KN) return u; for (let i = 1; i < KN.length; i++) { const [a, x] = KN[i - 1], [b, y] = KN[i]; if (u <= b) return x + (y - x) * Math.max(0, u - a) / Math.max(1e-6, b - a); } return KN[KN.length - 1][1]; };
 window.setT = u => {
