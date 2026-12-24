@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="25.467">
+<meta name="sure" content="21.633">
 <title>Duvarın Arkası · Kombi aynı, ama bu oda hep soğuk! (3D)</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -32,7 +32,7 @@
   <g id="kartSon" opacity="0"><rect x="0" y="0" width="1080" height="1920" fill="#0A2F6B"/><text class="o9" x="540" y="860" font-size="82" fill="#FFFFFF" text-anchor="middle">Hep soğuk bir oda mı var?</text><text class="o9" x="540" y="960" font-size="50" fill="#F97316" text-anchor="middle">Nedeni yerinde bakılarak bulunur.</text><g id="kartCagri" filter="url(#golgeK)"><rect x="220" y="1050" width="640" height="104" rx="52" fill="#F97316"/><text class="n9" x="540" y="1118" font-size="44" fill="#FFFFFF" text-anchor="middle">Ücretsiz keşif için arayın</text></g><image href="../marka/isaret-beyaz.svg" x="420" y="1240" width="48" height="48"/><text class="o7" x="480" y="1276" font-size="36" fill="#FFFFFF">eldaş mühendislik</text></g>
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
   
-  <g id="maskotAc" data-x="197" data-y="1500"><image href="../marka/maskot/tam-isaret.png" x="40" y="940" width="314" height="560"/></g><g id="maskotSon" data-x="197" data-y="1500"><image href="../marka/maskot/tam-onay.png" x="40" y="980" width="313" height="520"/></g>
+  <g id="maskotAc" data-x="189" data-y="1500"><image href="../marka/maskot/tam-isaret.png" x="40" y="940" width="297" height="560"/></g><g id="maskotSon" data-x="173" data-y="1500"><image href="../marka/maskot/tam-onay.png" x="40" y="980" width="266" height="520"/></g>
   
   <g id="imza" opacity="0"><rect id="imzaZ" x="60" y="256" height="60" rx="30" fill="#0A2F6B" fill-opacity=".88"/><image href="../marka/isaret-beyaz.svg" x="80" y="270" width="32" height="32"/><text id="imzaY" class="o7" x="124" y="295" font-size="26" fill="#FFFFFF">eldaş mühendislik</text></g>
   <g id="bant">
@@ -67,7 +67,7 @@ import { kur3 } from './3d/duvarin-arkasi-balans.js';
 const $ = id => document.getElementById(id);
 const { seg, ease, zipla } = K;
 const S = K.kur($('c'), { bg: "#EEF2F6", tam: 430 });
-const HAP = [[0, 3.7, "Çocuk odası hep soğuk", "#3C8BD9"], [4.0, 6.9, "Sıcak su yola çıkar", "#F97316"], [7.1, 9.2, "Yakın petek kapar", "#E30613"], [9.2, 11.4, "Uzaktaki petek bekler", "#3C8BD9"], [11.6, 14.6, "Asıl sorun: dağılım", "#0A2F6B"], [14.85, 19.3, "Balans ayarı", "#F97316"], [19.55, 22.6, "Her oda payını alır", "#3E9B57"], [24.4, 28.5, "Yorumlara yazın", "#F97316"]];
+const HAP = [[0, 3.7, "Çocuk odası hep soğuk", "#3C8BD9"], [7.1, 9.2, "Yakın petek kapar", "#E30613"], [9.2, 11.4, "Peki suçlu kombi mi?", "#3C8BD9"], [11.6, 14.6, "Asıl sorun: dağılım", "#0A2F6B"], [14.85, 19.3, "Balans ayarı", "#F97316"], [19.55, 22.6, "Her oda payını alır", "#3E9B57"], [24.4, 28.5, "Yorum yaz ya da gönder", "#F97316"]];
 const KART = {"t0": 22.6, "t1": 24.2, "s1": "Hep so\u011fuk bir oda m\u0131 var?", "px": 82, "s2": "Nedeni yerinde bak\u0131larak bulunur.", "cagri": "\u00dccretsiz ke\u015fif i\u00e7in aray\u0131n"};
 const KANCA_T = 3, KANCA_Y = 1120;
 const SORU_T = 24.2, SON_T = 24.2, ROZET = [860, 690];
@@ -97,7 +97,7 @@ function hap(t) {
   $('hap').setAttribute('opacity', g); $('hap').setAttribute('transform', `translate(0 ${(1 - g) * 18})`);
 }
 const guncelle = kur3(K, S);
-const KN = [[0, 0], [0.2, 0.1], [3.5, 3.73], [3.7, 4.0], [6.282, 6.84], [6.482, 7.11], [10.336, 11.35], [10.536, 11.61], [13.236, 14.58], [13.436, 14.86], [17.464, 19.29], [17.664, 19.55], [20.355, 22.51], [20.555, 22.91], [21.773, 24.25], [21.973, 24.46], [24.673, 27.43], [25.467, 28]], SURE = 25.467;
+const KN = [[0, 0], [0.2, 0.1], [3.5, 3.73], [3.6, 7.11], [7.455, 11.35], [7.555, 11.61], [10.255, 14.58], [10.355, 14.86], [14.382, 19.29], [14.482, 19.55], [17.173, 22.51], [17.273, 22.91], [18.491, 24.25], [18.591, 24.46], [21.291, 27.43], [21.633, 28]], SURE = 21.633;
 let U = 0;
 const W = u => { if (!KN) return u; for (let i = 1; i < KN.length; i++) { const [a, x] = KN[i - 1], [b, y] = KN[i]; if (u <= b) return x + (y - x) * Math.max(0, u - a) / Math.max(1e-6, b - a); } return KN[KN.length - 1][1]; };
 window.setT = u => {
