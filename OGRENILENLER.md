@@ -355,3 +355,4 @@ Nasıl çalışır:
 - **Panel düğmesi (24.12)**: yanıtların en altında panel linki metin olarak değil, yeşil düğme (show_widget, tek <a>, https://claude.ai/artifact/SNMGUj4rrdLn2r7L9ovS7T) olarak gönderilir.
 - **Panel düğmesi yeri (24.12)**: düğme her yanıtın EN SONUNDA olur; metin önce (SendUserMessage) yazılır, düğmeden sonra metin eklenmez.
 - **Panel kartı (24.12, deneniyor)**: yeşil düğme uygulamada "aç/iptal" sorduğu için yerine open_artifact kartı gönderilir (mesajın en sonunda). Kart da sorarsa kalın yazı linkine dönülür.
+- **Panel kartı kesin (24.12)**: kullanıcı "yapıt" kartını kabul etti: her yanıtta metin önce SendUserMessage ile, en sonda open_artifact kartı; altına yazı linki konmaz.
