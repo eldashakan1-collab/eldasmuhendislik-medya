@@ -166,7 +166,7 @@ textarea{min-height:96px;line-height:1.4}
 .items{display:grid;gap:12px}
 .item{border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
 .item .ust{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
-.ust-sag{display:flex;align-items:center;gap:8px}.duz-ikon{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer;line-height:1}.duz-ikon:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.ust-sag{display:flex;align-items:center;gap:8px}.duz-ikon.sil-ikon[data-on]{padding:0;color:#fff;background:#E30613;border-color:#E30613;font-size:13px;font-weight:700}.duz-ikon{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer;line-height:1}.duz-ikon:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .item h3{margin:0;font:800 22px/1.15 Outfit,sans-serif}
 .item .metin{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
 .durum{font-size:13px;font-weight:800;border-radius:999px;padding:6px 12px;white-space:nowrap}
@@ -685,6 +685,9 @@ function renderSeri(kind){
     const c=el("div","item"),ust=el("div","ust"),[dl,dc]=sDurum(s),kampanya=s.kaynak==="kampanya";
     const ik=el("button","duz-ikon","✎");ik.type="button";ik.title="Düzenle";ik.setAttribute("aria-label","Seriyi düzenle");
     const sag=el("div","ust-sag");sag.append(el("span","durum "+dc,dl),ik);
+    if(!kampanya){const si=el("button","duz-ikon sil-ikon");si.type="button";const kur=()=>{delete si.dataset.on;si.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';si.title="Sil";si.setAttribute("aria-label","Seriyi sil")};kur();
+      let tz=null;si.onclick=async()=>{if(!si.dataset.on){si.dataset.on="1";si.textContent="Sil?";si.setAttribute("aria-label","Silmek için tekrar dokunun");tz=setTimeout(kur,4000);return}clearTimeout(tz);si.disabled=true;try{await db.collection(col).doc(s._id).delete()}catch(e){si.disabled=false;kur();bildir("Silinemedi: "+errText(e))}};
+      sag.append(si)}
     ust.append(el("h3","",s.baslik||"Adsız seri"),sag);
     c.append(ust,seriSayac(s));
     if(kampanya){c.append(el("span","rozet","KAMPANYA SEKMESİNDEN"));const g=gecerliKamp();c.append(el("div","kucuk",g.length?"Şu an geçerli "+g.length+" kampanya kaydı var.":"Şu an geçerli kampanya kaydı yok; seri, Kampanya sekmesine geçerli bir cümle girilince üretir."))}
@@ -719,7 +722,7 @@ function renderSeri(kind){
     ik.onclick=()=>ed.onclick();
     const tg=el("button","btn rev",s.aktif===false?"Aktif yap":"Pasif yap");tg.type="button";
     tg.onclick=async()=>{tg.disabled=true;try{await db.collection(col).doc(s._id).update({aktif:s.aktif===false,guncelleme:nowIso()})}catch(e){tg.disabled=false;msg.textContent=errText(e)}};
-    act.classList.add("kact");if(kampanya)act.append(tg,ss,msg);else act.append(ed,tg,silButon(async()=>{try{await db.collection(col).doc(s._id).delete()}catch(e){msg.textContent=errText(e)}}),ss,msg);
+    act.classList.add("kact");if(kampanya)act.append(tg,ss,msg);else act.append(ed,tg,ss,msg);
     c.append(act);box.append(c);
   });
 }
