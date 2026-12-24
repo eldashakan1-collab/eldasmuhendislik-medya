@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Klima mı, kombi mi? · 3D sahneler</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body><canvas id="c"></canvas>
+<script type="module">
+// Karar Rehberi (22 Oca 2027): 5 rauntluk maç. Mavi köşe klima, kırmızı köşe kombi, hakem maskot. python3 araclar/sahne_cek.py ile PNG olur.
+import * as K from '../../reels/3d/kit.js';
+import * as E from '../../reels/3d/esya.js';
+import { studyo, maskot } from '../../marka/maskot-yeni/maskot.js';
+const { THREE, R, M, kutu, silindir } = K;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setClearAlpha(0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04;
+const im = new Image(); im.src = '../../marka/isaret-beyaz.svg'; await im.decode(); const cv = document.createElement('canvas'); cv.width = 830; cv.height = 784; cv.getContext('2d').drawImage(im, 0, 0, 830, 784);
+const logo = new THREE.CanvasTexture(cv); logo.colorSpace = THREE.SRGBColorSpace; logo.anisotropy = 8;
+const MAVI = '#1F6FE0', KIR = '#E30613';
+const sahne = (w, h, fov, poz, hedef, { yer = null, isik = 1 } = {}) => {
+  r.setPixelRatio(w > 1000 && h > 1200 ? 1.5 : 2); r.setSize(w, h, false); const s = new THREE.Scene(); studyo(r, s); s.environmentIntensity *= isik;
+  const c = new THREE.PerspectiveCamera(fov, w / h, .1, 100); c.position.set(...poz); c.lookAt(...hedef);
+  s.traverse(o => { if (o.isDirectionalLight && o.castShadow) Object.assign(o.shadow.camera, { left: -8, right: 8, top: 9, bottom: -6 }); });
+  if (yer != null) { const g = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .28, color: '#071533' })); g.rotation.x = -Math.PI / 2; g.position.y = yer; g.receiveShadow = true; s.add(g); }
+  return [s, c]; };
+const koy = (s, o, p, d = [0, 0, 0], b = 1) => { o.position.set(...p); o.rotation.set(...d); o.scale.setScalar(b); s.add(o); return o; };
+// eldivenler gövdeye göre konumlanır: [sol, sağ] = [[x,y,z,dönüşZ], …]
+const klima = (s, p, d, b, el, y) => { const g = E.klimaYuz(); el.forEach(([x, yy, z, rz, rx = 0], i) => { const e = E.eldiven(MAVI, i ? 1 : -1); e.position.set(x, yy, z); e.rotation.set(rx, 0, rz); e.scale.setScalar(.82); g.add(e); }); koy(s, g, p, d, b); y(g.yuz); return g; };
+const kombi = (s, p, d, b, el, y) => { const g = E.kombiYuz({ borular: false }); el.forEach(([x, yy, z, rz, rx = 0], i) => { const e = E.eldiven(KIR, i ? 1 : -1); e.position.set(x, yy, z); e.rotation.set(rx, 0, rz); e.scale.setScalar(.86); g.add(e); }); koy(s, g, p, d, b); y(g.yuz); return g; };
+const ter = (s, l) => l.forEach(([x, y, z, b]) => { const d = K.damla('#8CCBFF', b); d.children.slice(1).forEach(q => q.visible = false); koy(s, d, [x, y, z], [0, 0, .1], b); });
+const kar = (s, l, c = '#FFFFFF') => l.forEach(([x, y, z, b], i) => koy(s, K.kar(c, b), [x, y, z], [0, .2, i * .7]));
+const dalga = (s, p, n = 4, ar = .5, boy = 1.4, c = '#FF8A2A', d = [0, 0, 0]) => { const w = K.dalga(c, n, ar, boy); w.faz(.4, 1); return koy(s, w, p, d); };
+const S = {
+  kapak() {
+    const [s, c] = sahne(1080, 1350, 30, [0, 3.6, 22.4], [0, 3.05, 0]);
+    // ring
+    const ze = kutu(16, .5, 10, '#E3EAF4', { r: .05 }); koy(s, ze, [0, -.25, -1.1]); const et = kutu(16.1, 1.4, 10.1, R.lac, { r: .05 }); koy(s, et, [0, -1.2, -1.1]);
+    for (const [x, col] of [[-5.0, MAVI], [5.0, KIR]]) { koy(s, silindir(.13, .13, 4.3, '#C8D3DF', { o: { metalness: .8, roughness: .25 } }), [x, 2, -5.4]); koy(s, kutu(.62, 3.5, .5, col, { r: .16, o: { roughness: .35 } }), [x * .99, 2.0, -5.15]); }
+    [[1.0, KIR], [2.1, '#FFFFFF'], [3.2, MAVI]].forEach(([y, col]) => koy(s, silindir(.075, .075, 10, col, { o: { roughness: .4 } }), [0, y, -5.3], [0, 0, Math.PI / 2]));
+    const m = maskot(logo); m.poz('isaret', .3); m.yuz({ kas: 1, agiz: 'guluyor' }); koy(s, m.kok, [.12, .02, -1.2], [0, -.12, 0], .93);
+    klima(s, [-2.28, 1.62, 1.0], [.02, .38, .06], .82, [[-1.35, -.72, .95, .35], [1.55, -.55, 1.0, -.45]], y => y.kas(-.95).agiz('duz').bak(.8, -.05));
+    kombi(s, [2.42, 1.66, 1.0], [.02, -.38, -.05], .98, [[-1.0, -.72, 1.0, .45], [1.0, -.95, .95, -.3]], y => y.kas(-.95).agiz('duz').bak(-.8, -.05));
+    const l1 = new THREE.PointLight('#3E8BFF', 70, 14, 1.6); l1.position.set(-6, 4, 4); const l2 = new THREE.PointLight('#FF3B2A', 70, 14, 1.6); l2.position.set(6, 4, 4); s.add(l1, l2); return [s, c];
+  },
+  hiz() { // klima bir kanepeye sıcak hava üflüyor, kronometre
+    const [s, c] = sahne(1000, 600, 26, [0, 1.1, 14.5], [0, .55, 0], { yer: -1.5 });
+    klima(s, [-1.35, 2.05, 0], [.08, .18, .05], 1.08, [[-2.25, -.2, .5, .5], [2.3, .55, .5, -.35]], y => y.kas(-.2, .06).agiz('gulen').bak(.35, -.5));
+    dalga(s, [-1.45, .02, .75], 5, .55, 1.05); const kn = K.kanepe('#F7B26A'); kn.children.forEach((o, i) => o.material.color.set(['#F7B26A', '#FFC78C', '#EE9E50', '#EE9E50', '#FFFFFF'][i])); koy(s, kn, [-1.4, -1.5, -.1], [0, .14, 0], .98);
+    koy(s, E.kronometre(35), [3.35, .55, .2], [0, -.3, -.12], 1.2); return [s, c];
+  },
+  ev() { // kombi ortada, üç petek borularla bağlı
+    const [s, c] = sahne(1000, 600, 26, [0, .9, 14.5], [0, .35, 0], { yer: -2.1 });
+    const pt = [[-4.0, -1.2, -.4], [4.0, -1.2, -.4], [4.0, 1.5, -.9], [-4.0, 1.5, -.9]];
+    pt.forEach(([x, y, z], i) => { const p = K.petek(6, { yuk: 1.35, ar: .27 }); p.traverse(o => { if (o.material) { o.material.color.set('#FFF6EA'); o.material.emissive = new THREE.Color('#FFB36B'); o.material.emissiveIntensity = .12; } }); koy(s, p, [x, y, z], [0, x < 0 ? .3 : -.3, 0], 1); dalga(s, [x, y + .85, z + .1], 3, .36, .62, '#FFD089'); const bx = x < 0 ? -1 : 1; s.add(K.boru([[bx * .9, y > 0 ? .8 : -.9, -.6], [bx * 2.2, y - .5, -.8], [x - bx * .8, y - .5, z]], '#FFE3BF', .08)); });
+    kombi(s, [0, .25, .3], [.02, .06, 0], 1.12, [[-1.55, .55, .5, .45], [1.55, .85, .5, -.35]], y => y.kas(-.15, .05).agiz('gulen').bak(0, .1)); return [s, c];
+  },
+  su() { // duş, sıcak su, ördek
+    const [s, c] = sahne(1000, 600, 26, [0, 1.0, 14.5], [0, .45, 0], { yer: -1.55 });
+    kombi(s, [-2.35, .4, 0], [.02, .22, .03], 1.1, [[-1.55, .75, .5, .4], [1.5, -.2, .8, -.75]], y => y.kas(-.1, .06).agiz('gulen').bak(.9, .1));
+    koy(s, E.dus({ boy: 2.2, n: 60, c: '#FFE7C7', isi: '#FFD9A0' }), [2.0, 1.95, .2], [.12, -.35, .1], 1.05); koy(s, E.ordek(), [2.1, -1.53, .7], [0, -.4, 0], 1.12);
+    s.add(E.buhar([[3.3, -1.2, 0], [3.8, -.6, -.1], [3.6, .1, -.2], [4.1, .7, -.3]], 6, .14, .34)); s.add(E.buhar([[.85, -1.25, .2], [.6, -.75, .1], [.85, -.3, 0]], 4, .12, .26)); return [s, c];
+  },
+  yaz() { // gözlüklü klima serin üflüyor, kombi terliyor
+    const [s, c] = sahne(1000, 600, 26, [0, .9, 14.5], [0, .4, 0], { yer: -2.05 });
+    const g = klima(s, [-1.35, 1.35, .2], [.05, .2, -.04], 1.16, [[-2.2, .5, .5, .4], [2.2, -.15, .6, -.6]], y => y.kasGor(false).agiz('gulen'));
+    const gz = E.gunesGozlugu(.36, .4); gz.position.set(0, .25, .62); gz.scale.setScalar(.92); g.add(gz);
+    kar(s, [[-3.1, -.55, .8, .3], [-2.1, -1.1, .9, .2], [-1.3, -.5, .9, .26], [-.4, -1.15, .8, .32], [.35, -.55, .7, .2], [-3.7, -1.15, .6, .2], [.75, -1.2, .8, .22]]);
+    kombi(s, [3.55, -.35, -.8], [.02, -.32, -.06], .92, [[-1.35, -1.0, .5, .1], [1.35, -1.05, .5, -.1]], y => y.kas(.9).agiz('titrek').bak(-.8, .5)); ter(s, [[2.55, 1.35, .3, .3], [4.75, 1.0, .1, .36], [2.35, .55, .4, .24]]); return [s, c];
+  },
+  fatura() { // ikisi de faturaya bakıyor
+    const [s, c] = sahne(1000, 600, 26, [0, .9, 14.5], [0, .4, 0], { yer: -2.05 });
+    klima(s, [-3.0, .75, 0], [.02, .4, .06], .98, [[-1.5, -1.15, .8, .2], [1.75, -.55, .8, -.7]], y => y.kas(.85, .05).agiz('duz').bak(1, -.1));
+    kombi(s, [3.15, .15, 0], [.02, -.42, -.03], 1.0, [[-1.35, -.45, .9, .6], [1.35, -1.0, .6, -.15]], y => y.kas(.85, .05).agiz('duz').bak(-1, .1));
+    koy(s, E.kagit(1.9, 3.1), [.02, .38, .5], [-.04, .04, .05], 1.08); return [s, c];
+  },
+  hakem() { const [s, c] = sahne(520, 760, 24, [0, 2.5, 12.6], [0, 2.1, 0]); const m = maskot(logo); m.poz('pano', .3); koy(s, m.kok, [0, 0, 0], [0, -.22, 0], 1); return [s, c]; }
+};
+window.ciz = ad => { const [s, c] = S[ad](); r.render(s, c); };
+window.HAZIR = true;
+</script></body></html>

@@ -116,3 +116,44 @@ export function esanjorKesit({ L = 5.2, uc = 1.3, r = 1.15, kal = .17, kirec = t
   for (let i = 0; i < 40; i++) { const u = rs(i, 8), b = new THREE.Mesh(new THREE.SphereGeometry(.045 + rs(i, 7) * .12 * (.4 + u), 24, 18), bb), y = -r * .28 + u * r * 1.05; b.position.set((rs(i, 9) - .5) * L * .92, y, yuzZ(y) + .01); kb.add(b); }
   g.kabarcik = kb; return g;
 }
+// --- kronometre --- çap ≈ 2, ibre açısı derece
+export function kronometre(deg = 40) {
+  const g = new THREE.Group(), ce = CELIK();
+  const d = golge(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, .32, 64), ce)); d.rotation.x = Math.PI / 2; g.add(d);
+  const y = golge(new THREE.Mesh(new THREE.CylinderGeometry(.86, .86, .34, 64), P('#FFFFFF', { roughness: .3 }))); y.rotation.x = Math.PI / 2; g.add(y);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, c = kutu(i % 3 ? .04 : .07, i % 3 ? .1 : .18, .03, R.koyu, { r: .01 }); c.position.set(Math.sin(a) * .7, Math.cos(a) * .7, .18); c.rotation.z = -a; g.add(c); }
+  const ib = new THREE.Group(), i1 = kutu(.07, .62, .05, '#E30613', { r: .03 }); i1.position.y = .27; ib.add(i1); ib.position.z = .21; ib.rotation.z = -deg * Math.PI / 180; g.add(ib);
+  const gb = kure(.09, '#E30613'); gb.position.z = .22; g.add(gb);
+  const t = golge(new THREE.Mesh(new THREE.CylinderGeometry(.14, .14, .26, 24), ce)); t.position.y = 1.12; g.add(t); const t2 = golge(new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .13, 28), P('#E30613'))); t2.position.y = 1.29; g.add(t2);
+  for (const s of [-1, 1]) { const k = golge(new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .2, 20), ce)); k.position.set(s * .74, .82, 0); k.rotation.z = -s * .73; g.add(k); } g.ibre = v => { ib.rotation.z = -v * Math.PI / 180; }; return g;
+}
+// --- lastik ördek --- boy ≈ 1.3, yüzü +z
+export function ordek() {
+  const g = new THREE.Group(), s = P('#FFC928', { roughness: .3, clearcoat: .8 }), t = P('#F97316', { roughness: .35 }), k = P(R.koyu, { clearcoat: 1, roughness: .2 });
+  const gv = golge(new THREE.Mesh(new THREE.SphereGeometry(.62, 40, 30), s)); gv.scale.set(1.0, .78, 1.12); gv.position.y = .45; g.add(gv);
+  const ky = golge(new THREE.Mesh(new THREE.ConeGeometry(.26, .5, 28), s)); ky.position.set(0, .68, -.62); ky.rotation.x = -.95; g.add(ky);
+  for (const x of [-1, 1]) { const kn = golge(new THREE.Mesh(new THREE.SphereGeometry(.3, 28, 20), s)); kn.scale.set(.35, .62, 1); kn.position.set(x * .6, .5, -.05); kn.rotation.z = x * -.25; g.add(kn); }
+  const bs = golge(new THREE.Mesh(new THREE.SphereGeometry(.42, 40, 30), s)); bs.position.set(0, 1.12, .3); g.add(bs);
+  const gg = golge(new THREE.Mesh(new THREE.SphereGeometry(.17, 28, 18), t)); gg.scale.set(1.3, .5, 1.1); gg.position.set(0, 1.04, .72); g.add(gg);
+  for (const x of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.07, 18, 14), k); e.position.set(x * .17, 1.24, .65); g.add(e); } return g;
+}
+// --- duş başlığı + su --- başlık merkezi 0, su aşağı akar
+export function dus({ n = 46, boy = 2.6, c = '#FF8A3C', isi = '#F97316' } = {}) {
+  const g = new THREE.Group(), ce = CELIK();
+  g.add(torna([[0, .3], [.16, .3], [.2, .16], [.78, .04], [.84, -.04], [.8, -.1], [0, -.1]], ce)); g.add(konikBoru([[0, .25, 0], [0, .62, 0], [.1, .92, -.1], [.75, 1.06, -.2], [1.35, 1.06, -.2]], .13, .13, ce)); const fl = golge(new THREE.Mesh(new THREE.CylinderGeometry(.3, .34, .12, 40), ce)); fl.rotation.z = -Math.PI / 2; fl.position.set(1.38, 1.06, -.2); g.add(fl);
+  const dm = P(c, { roughness: .1, clearcoat: 1, emissive: isi, emissiveIntensity: .25 }), rs = i => { const x = Math.sin(i * 91.7) * 43758.5; return x - Math.floor(x); };
+  for (let i = 0; i < n; i++) { const a = rs(i) * Math.PI * 2, r = Math.sqrt(rs(i + 50)) * .7, u = rs(i + 99), d = golge(new THREE.Mesh(new THREE.CapsuleGeometry(.032, .13 + rs(i + 7) * .12, 6, 12), dm)); d.position.set(Math.cos(a) * r * (1 + u * .25), -.25 - u * boy, Math.sin(a) * r); g.add(d); } return g;
+}
+// --- güneş gözlüğü --- iki cam arası ayr, cam yarıçapı r
+export function gunesGozlugu(r = .32, ayr = .36) {
+  const g = new THREE.Group(), c = P('#0B1220', { roughness: .08, clearcoat: 1, clearcoatRoughness: .02 }), f = P('#F97316', { roughness: .3 });
+  for (const s of [-1, 1]) { const m = kutu(r * 2, r * 1.42, .1, null, { r: .045, mat: c }); m.position.set(s * ayr, 0, 0); g.add(m); const u = kutu(r * 2.12, .085, .13, null, { r: .04, mat: f }); u.position.set(s * ayr, r * .7, 0); g.add(u); const p = kutu(r * .28, r * .9, .02, '#9CC9F5', { r: .01, o: { transparent: true, opacity: .55 } }); p.position.set(s * ayr - r * .45, .02, .055); p.rotation.z = -.4; g.add(p); }
+  const kp = kutu(ayr * .5, .08, .1, null, { r: .035, mat: f }); kp.position.y = r * .55; g.add(kp); return g;
+}
+// --- fatura kâğıdı --- 1.7 x 2.4, yüzü +z; üst metin HTML katmanında yazılmaz, çizgilerle gösterilir
+export function kagit(w = 1.7, h = 2.4) {
+  const g = new THREE.Group(), sh = new THREE.Shape(), n = 9; sh.moveTo(-w / 2, h / 2); sh.lineTo(w / 2, h / 2); sh.lineTo(w / 2, -h / 2); for (let i = 0; i < n; i++) { const x = w / 2 - (i + .5) * w / n; sh.lineTo(x, -h / 2 + .12); sh.lineTo(w / 2 - (i + 1) * w / n, -h / 2); } sh.closePath();
+  g.add(golge(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .05, bevelEnabled: false }), P('#FFFFFF', { roughness: .7, clearcoat: 0 }))));
+  const ci = (x, y, ww, c, hh = .075) => { const k = kutu(ww, hh, .02, c, { r: .01 }); k.position.set(x, y, .065); g.add(k); };
+  ci(0, h * .36, w * .72, R.lac, .2); for (let i = 0; i < 4; i++) { ci(-w * .16, h * .16 - i * .27, w * .44, '#B8C4D4'); ci(w * .27, h * .16 - i * .27, w * .2, '#8FA0B8'); } ci(0, -h * .3, w * .76, '#F97316', .16); return g;
+}

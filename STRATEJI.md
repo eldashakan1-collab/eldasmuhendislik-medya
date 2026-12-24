@@ -67,6 +67,7 @@ Her gönderinin ve karusel karesinin (reklam dahil) en altında 112 px beyaz şe
 | El sıkışma | eşanjör: ısı alışverişi | |
 | Gardırop değişimi | mevsim geçişi: ısıtma ↔ soğutma | |
 | Nefes alan ev | havalandırma, klima | |
+| Boks maçı (5 raunt, skor tabelası, hakem maskot) | klima mı, kombi mi karşılaştırması | 22 Oca 2027 karusel |
 | Çay demleyen kombi (çaydanlık) | kombiden kaynama sesi: eşanjörde kireç, düşük basınç, pompa | 10 Oca 2027 Story |
 
 ## Gönderi serileri (sıklık, tür ve aç/kapa takvimin panelinden)
@@ -76,7 +77,7 @@ Takvimin "Gönderi serileri" panelindeki (`gonderi_seri`) kayıtlar burada yaşa
 | Kampanya | Kampanya sekmesi | Paneldeki tür (6 Ara: tek görsel) · haftada 1 | Kampanya maddeleri dönüşümlü (aşağıda "Kampanya serisi") |
 | Konforun Anatomisi (6 Ara: kullanıcı pasif yaptı) | Claude | Tek görsel, teknik çizim · Salı | ~~Duvarın arkası (8 Ara)~~ · Kombinin içi · Yerden ısıtmanın katmanları · Isı pompasının döngüsü · Klima iç/dış ünite |
 | Belirti → Neden (6 Ara: kullanıcı pasif yaptı) | Claude | Story 1–2 kare · Perşembe | ~~Peteğin üstü soğuk (10 Ara)~~ · Kombi basıncı sık düşüyor · Klima su damlatıyor · Bir oda hep soğuk · Kombiden ses geliyor |
-| Karar Rehberi | Claude | Karusel 5–8 kare · Cuma | ~~Yerden ısıtma mı petek mi (11 Ara)~~ · ~~Isı pompası mı kombi mi (18 Ara)~~ · ~~Tadilatta tesisat ne zaman yenilenir (25 Ara)~~ · Klima seçerken nelere bakılır |
+| Karar Rehberi | Claude | Karusel 5–8 kare · Cuma | ~~Yerden ısıtma mı petek mi (11 Ara)~~ · ~~Isı pompası mı kombi mi (18 Ara)~~ · ~~Tadilatta tesisat ne zaman yenilenir (25 Ara)~~ · ~~Klima almadan önce 5 soru (1 Oca)~~ · ~~Kombi değiştirme zamanı geldi mi (8 Oca)~~ · ~~Yeni ev, yeni ısıtma sistemi (15 Oca)~~ · ~~Klima mı, kombi mi (22 Oca)~~ · Banyoya havlupan mı petek mi · Oda termostatı seçerken · Eski evde yerden ısıtma olur mu · Klimayı bakıma verirken |
 
 ### Kullanıcı serileri (takvim panelinden)
 - `g-mxd3otql8qha` · Isı pompası (kampanya, "Çıkış Bileti") · 2 haftada 1 · ~~Bilet 1: Senetli satış (13 Ara)~~ · ~~Bilet 2: Karta 12 taksit (27 Ara)~~ · sıradakiler: ücretsiz keşif, marka seçenekleri (gerçek ürün fotoğrafıyla), kombi-petek-ısı pompası, nakit indirim.
@@ -128,6 +129,7 @@ Takvimin Kampanya sekmesindeki cümlelerle, YALNIZCA kampanya içeriği üreten 
 13. Tahmin kartı: lacivert iddia + açık zeminde damgalı cevap (Tahmin Et Story serisi) — 16 Ara'dan
 14. Ev karakteri + yapışkan not (Ev Ne Diyor? Story serisi) — 25 Ara
 15. Amber zemin + 3D nesne: yüzlü kombi, teknik kesit (Belirti → Neden Story serisi) — 10 Oca. Nesneler `reels/3d/esya.js`, saydam PNG `araclar/sahne_cek.py`
+16. Boks ringi + kazanana göre renk değişen raunt kareleri, üstte skor tabelası (Karar Rehberi) — 22 Oca. Kaynak `tasarim/2027-01-22-klima-mi-kombi-mi/` (`sahne.html`, `yap.py`)
 Yeni içerikten önce `gorseller/` ve `tasarim/` arşivine bak; benzer kalıp varsa değiştir.
 
 ## Haftalık plan
