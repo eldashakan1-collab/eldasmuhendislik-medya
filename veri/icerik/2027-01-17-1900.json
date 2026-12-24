@@ -7,19 +7,32 @@
  "aciklama": "",
  "medya": [
   {
-   "alt": "Story 1: lacivert zeminde \"Klima kışın ısıtma için de kullanılabilir.\" \"Sence?\", Doğru / Yanlış kutuları.",
-   "id": "d6ed62e330aa741060893289f8c003ec",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-17-tahmin-et-12-1.png",
+   "alt": "Story 1: lacivert zeminde \"Klima kışın ısıtma için de kullanılabilir.\" \"Sence?\", Doğru / Yanlış kutuları. Alev maskot eşlik ediyor.",
+   "id": "0460b396f7454000ff416bbc7dd69a94",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-17-tahmin-et-12-1-r2.png",
    "tip": "image"
   },
   {
-   "alt": "Story 2: DOĞRU damgası. \"Birçok klima ısıtma modunda çalışır.\" Isı pompası prensibiyle çalışan klimalar dışarıdaki havadan ısı alıp içeri taşıyabilir. Çok soğuk günlerde verimleri düşebilir; modelin ısıtma özelliği kullanım kılavuzunda yazar. Uyarı kutusu: Klimanızın ısıtmada nasıl kullanılacağını kılavuzdan kontrol edin; emin değilseniz bize sorun.",
-   "id": "de7761eb199b790f5fda1f946feb5f12",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-17-tahmin-et-12-2.png",
+   "alt": "Story 2: DOĞRU damgası. \"Birçok klima ısıtma modunda çalışır.\" Isı pompası prensibiyle çalışan klimalar dışarıdaki havadan ısı alıp içeri taşıyabilir. Çok soğuk günlerde verimleri düşebilir; modelin ısıtma özelliği kullanım kılavuzunda yazar. Uyarı kutusu: Klimanızın ısıtmada nasıl kullanılacağını kılavuzdan kontrol edin; emin değilseniz bize sorun. Alev maskot eşlik ediyor.",
+   "id": "3f8f53d8da769b0201b07997eb32a74e",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-17-tahmin-et-12-2-r2.png",
    "tip": "image"
   }
  ],
  "not": "",
  "id": "2027-01-17-1900",
- "durum": "bekliyor"
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-22T19:30:00Z"
+  },
+  {
+   "not": "Yeni maskot eklendi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T12:35:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T12:35:00Z"
 }

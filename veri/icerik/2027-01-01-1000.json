@@ -7,9 +7,9 @@
  "aciklama": "Klimayı mağazada değil, odanızda seçin. ❄️🔥\n\nKapasite, kullanım, montaj yeri, ses ve enerji, montaj ve bakım: almadan önce bakılacak 5 şeyi kontrol listesine çevirdik. Kaydırın 👉\n\nYerini ve kapasitesini birlikte belirleyelim. Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#klima #klimamontajı #ısıpompası #eldaşmühendislik #klimaservisi",
  "medya": [
   {
-   "alt": "Kapak: mağaza etiketi biçiminde kart. \"Klimayı mağazada değil, odanızda seçin.\" \"Almadan önce bakılacak 5 şey.\" KONTROL LİSTESİ, 5 soru, kaydırın. Baretli robot maskot.",
-   "id": "5d904d09e919e0cf74c9e4d4e9b888ec",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-01-klima-secimi-1-r2.png",
+   "alt": "Kapak: mağaza etiketi biçiminde kart. \"Klimayı mağazada değil, odanızda seçin.\" \"Almadan önce bakılacak 5 şey.\" KONTROL LİSTESİ, 5 soru, kaydırın. Alev maskot.",
+   "id": "e253a3b1884537500318e8534bdfa8f7",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-01-klima-secimi-1-r3.png",
    "tip": "image"
   },
   {
@@ -37,13 +37,36 @@
    "tip": "image"
   },
   {
-   "alt": "Kapanış: \"Yerini ve kapasitesini birlikte belirleyelim.\" +15 yıl tecrübe, 1000+ mutlu müşteri, 10+ marka ve ürün; \"Ücretsiz keşif için arayın.\" Baretli robot maskot.",
-   "id": "6724184b8ce8e92f93ab35ca429e140d",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-01-klima-secimi-6-r2.png",
+   "alt": "Kapanış: \"Yerini ve kapasitesini birlikte belirleyelim.\" +15 yıl tecrübe, 1000+ mutlu müşteri, 10+ marka ve ürün; \"Ücretsiz keşif için arayın.\" Alev maskot.",
+   "id": "4d9286ee35e570b157943aeaaa2bf00e",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-01-klima-secimi-6-r3.png",
    "tip": "image"
   }
  ],
  "not": "Revize yapıldı: başlık, yazılar ve logo şeridi güvenli alanın içine alındı; profil ızgarasında hiçbir şey kesilmez. İlk ve son kareye maskot eklendi.",
  "id": "2027-01-01-1000",
- "durum": "bekliyor"
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-22T19:30:00Z"
+  },
+  {
+   "not": "Gönderiler güvenli alan içinde mi kontrol et şuan benim gördüğüm güvenli alanda değil",
+   "olay": "revize istendi",
+   "t": "2026-12-22T16:43:06.735Z"
+  },
+  {
+   "not": "Revize yapıldı: başlık, yazılar ve logo şeridi güvenli alanın içine alındı; profil ızgarasında hiçbir şey kesilmez. İlk ve son kareye maskot eklendi.",
+   "olay": "revize uygulandı",
+   "t": "2026-12-22T18:24:55Z"
+  },
+  {
+   "not": "Yeni maskot eklendi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T12:35:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T12:35:00Z"
 }

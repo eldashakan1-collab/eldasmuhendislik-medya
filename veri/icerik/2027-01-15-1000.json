@@ -7,9 +7,9 @@
  "aciklama": "Yeni ev, yeni sistem: önce 5 soruyu sorun. 🏠\n\nDoğalgaz, zemin, yalıtım ve soğutma ihtiyacı, cihazların yeri, bütçe ve plan. Durakları sırayla geçince yanlış sırada verilen kararın sonradan kırıp dökmeye dönüşmesini önlersiniz. Kaydırın 👉\n\nDurakları birlikte geçelim. Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#yenievim #yerdenısıtma #ısıpompası #kombi #eldaşmühendislik",
  "medya": [
   {
-   "alt": "Kapak: metro hattı biçiminde 5 duraklı yol. \"Yeni ev, yeni sistem: önce 5 soruyu sorun.\" Başla → sıcak ev, kaydırın. Baretli robot maskot.",
-   "id": "1234bb0719d5e61f2529b86cf12042d1",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-15-yeni-ev-isitma-1-r2.png",
+   "alt": "Kapak: metro hattı biçiminde 5 duraklı yol. \"Yeni ev, yeni sistem: önce 5 soruyu sorun.\" Başla → sıcak ev, kaydırın. Alev maskot.",
+   "id": "c0265cda7900437d4f82c5eb47d43d82",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-15-yeni-ev-isitma-1-r3.png",
    "tip": "image"
   },
   {
@@ -37,13 +37,36 @@
    "tip": "image"
   },
   {
-   "alt": "Kapanış: \"Durakları birlikte geçelim.\" +15 yıl tecrübe, 1000+ mutlu müşteri, 10+ marka ve ürün; \"Ücretsiz keşif için arayın.\" Baretli robot maskot.",
-   "id": "0d2cddc78de008486348dc4c25df6a0f",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-15-yeni-ev-isitma-6-r2.png",
+   "alt": "Kapanış: \"Durakları birlikte geçelim.\" +15 yıl tecrübe, 1000+ mutlu müşteri, 10+ marka ve ürün; \"Ücretsiz keşif için arayın.\" Alev maskot.",
+   "id": "2eef9ad5ea03b7feb749a7cbc8225a0b",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-15-yeni-ev-isitma-6-r3.png",
    "tip": "image"
   }
  ],
  "not": "Revize yapıldı: başlık, yazılar ve logo şeridi güvenli alanın içine alındı; profil ızgarasında hiçbir şey kesilmez. İlk ve son kareye maskot eklendi.",
  "id": "2027-01-15-1000",
- "durum": "bekliyor"
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-22T19:30:00Z"
+  },
+  {
+   "not": "Şuan ben bunları günceli alanda değil gibi görüyorum kontrol et",
+   "olay": "revize istendi",
+   "t": "2026-12-22T17:02:49.023Z"
+  },
+  {
+   "not": "Revize yapıldı: başlık, yazılar ve logo şeridi güvenli alanın içine alındı; profil ızgarasında hiçbir şey kesilmez. İlk ve son kareye maskot eklendi.",
+   "olay": "revize uygulandı",
+   "t": "2026-12-22T18:24:55Z"
+  },
+  {
+   "not": "Yeni maskot eklendi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T12:35:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T12:35:00Z"
 }

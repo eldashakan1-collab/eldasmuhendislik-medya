@@ -7,19 +7,32 @@
  "aciklama": "",
  "medya": [
   {
-   "alt": "Story 1: lacivert zeminde \"Kombiyi kapatıp açmak, kısık bırakmaktan her zaman daha ekonomiktir.\" \"Sence?\", Doğru / Yanlış kutuları.",
-   "id": "9f19cc08d878a3210f749f87346dd11d",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-tahmin-et-9-1.png",
+   "alt": "Story 1: lacivert zeminde \"Kombiyi kapatıp açmak, kısık bırakmaktan her zaman daha ekonomiktir.\" \"Sence?\", Doğru / Yanlış kutuları. Alev maskot eşlik ediyor.",
+   "id": "a5af38a1c6b0363abc36cb57e56cc98d",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-tahmin-et-9-1-r2.png",
    "tip": "image"
   },
   {
-   "alt": "Story 2: YANLIŞ damgası. \"Her ev için aynı değil.\" Tamamen kapatınca ev soğur; tekrar açınca kombi soğuyan evi ısıtmak için uzun süre tam güçte çalışır. Hangisinin daha uygun olduğu evin yalıtımına ve kullanım alışkanlığına göre değişir. Uyarı kutusu: Uzun süre evde yoksanız kombinizin ekonomi ya da donma koruma konumunu kullanın.",
-   "id": "1ae6245bc19719fbfd0d5ee79aed8ffa",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-tahmin-et-9-2.png",
+   "alt": "Story 2: YANLIŞ damgası. \"Her ev için aynı değil.\" Tamamen kapatınca ev soğur; tekrar açınca kombi soğuyan evi ısıtmak için uzun süre tam güçte çalışır. Hangisinin daha uygun olduğu evin yalıtımına ve kullanım alışkanlığına göre değişir. Uyarı kutusu: Uzun süre evde yoksanız kombinizin ekonomi ya da donma koruma konumunu kullanın. Alev maskot eşlik ediyor.",
+   "id": "06fe9da115252c44a8afe9daf82a5bc9",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-08-tahmin-et-9-2-r2.png",
    "tip": "image"
   }
  ],
  "not": "",
  "id": "2027-01-08-2100",
- "durum": "bekliyor"
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-22T19:30:00Z"
+  },
+  {
+   "not": "Yeni maskot eklendi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T12:35:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T12:35:00Z"
 }

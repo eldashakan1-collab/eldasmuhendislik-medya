@@ -7,18 +7,36 @@
  "aciklama": "",
  "medya": [
   {
-   "alt": "Story 1: lacivert zeminde \"Kombinin basıncı ne kadar yüksekse ev o kadar çabuk ısınır.\" \"Sence?\", Doğru / Yanlış kutuları.",
-   "id": "fd2d4390082d9e161008faa9740e1061",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-27-tahmin-et-5-1.png",
+   "alt": "Story 1: lacivert zeminde \"Kombinin basıncı ne kadar yüksekse ev o kadar çabuk ısınır.\" \"Sence?\", Doğru / Yanlış kutuları. Alev maskot eşlik ediyor.",
+   "id": "6a58c864990d6e3de8b163011829c9cf",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-27-tahmin-et-5-1-r2.png",
    "tip": "image"
   },
   {
-   "alt": "Story 2: YANLIŞ damgası. \"Basınç ısıtma hızını belirlemez.\" Basınç tesisatın suyla dolu ve düzgün çalışması içindir; göstergedeki değer üreticinin önerdiği aralıkta kalmalı, fazlası emniyet ventilinden su attırabilir. Uyarı kutusu: basınç sık düşüyor ya da kendi kendine yükseliyorsa tesisata yetkili servis baksın.",
-   "id": "20f3b52e7e15e12602198f50ebd4b849",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-27-tahmin-et-5-2.png",
+   "alt": "Story 2: YANLIŞ damgası. \"Basınç ısıtma hızını belirlemez.\" Basınç tesisatın suyla dolu ve düzgün çalışması içindir; göstergedeki değer üreticinin önerdiği aralıkta kalmalı, fazlası emniyet ventilinden su attırabilir. Uyarı kutusu: basınç sık düşüyor ya da kendi kendine yükseliyorsa tesisata yetkili servis baksın. Alev maskot eşlik ediyor.",
+   "id": "b4e2d0e02e81784bcdbe0548fd05f0b0",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2026-12-27-tahmin-et-5-2-r2.png",
    "tip": "image"
   }
  ],
  "id": "2026-12-27-1900",
- "durum": "onaylandi"
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-21T22:10:00Z"
+  },
+  {
+   "not": "",
+   "olay": "otomatik sıraya alındı",
+   "t": "2026-12-24T09:49:29Z"
+  },
+  {
+   "not": "Yeni maskot eklendi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T12:35:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T12:35:00Z"
 }

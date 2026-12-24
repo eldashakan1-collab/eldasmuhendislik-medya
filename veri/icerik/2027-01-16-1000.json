@@ -8,14 +8,67 @@
  "medya": [
   {
    "alt": "3D animasyon (20 sn, seslendirmeli): petek ve yüzlü vana başlığı, algılama halkaları, \"TERMOSTATİK VANA\" etiketi. Kesit: başlık içinde sarı DOLGU, MİL, tıkaç ve boruda turuncu akış; ODA paneli karlıdan güneşliye döner, dolgu genleşir, mil tıkacı iter, akış azalır, \"KISILIR\", petek solar, \"ÖTEKİ ODALAR\" oku. Oda soğuyunca dolgu büzülür, \"AÇILIR\". Perde başlığın önüne iner, ısı hapsolur, \"YANLIŞ ÖLÇER\" damgası. Kapanış: \"Sizin peteklerinizde bu vana var mı?\" vana karakteri, soru rozeti, logo. Rakam yok. Tam ekran. İlk 3 sn başlık ve kapak: \"Elinizi sürmeden peteği kim kısıyor?\"",
-   "id": "3b81843e4e0cd6ba60ef1be697331997",
-   "kapakMs": 1000,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-termostatik-3d.mp4",
+   "id": "5a97d39aaec5a331054fc5f6a1589b8b",
+   "kapak": {
+    "alt": "Reels kapağı: PETEĞİ GİZLİCE KİM KISIYOR?",
+    "id": "4e92aad99ff79a258ca42f682a2269fe",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/teknik-termostatik-kapak.jpg"
+   },
+   "kapakMs": 18916,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-termostatik-3d-k2.mp4",
    "tip": "video"
   }
  ],
  "not": "Teknik serisi Bölüm 3. Ses: Speko · Emre.",
  "id": "2027-01-16-1000",
- "kapakMs": 1000,
- "durum": "bekliyor"
+ "kapakMs": 18916,
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-22T19:30:00Z"
+  },
+  {
+   "not": "Aynı seslendirme ve zamanlama; çizimler three.js ile 3D.",
+   "olay": "3D'ye çevrildi",
+   "t": "2026-12-22T15:19:00Z"
+  },
+  {
+   "not": "İlk 2,5 sn merak paneli; 1. sn karesi Instagram kapağı.",
+   "olay": "kanca ve kapak eklendi",
+   "t": "2026-12-22T17:43:21Z"
+  },
+  {
+   "not": "20 saniye; maskot açılışta ve kapanışta.",
+   "olay": "hızlandırıldı",
+   "t": "2026-12-22T18:24:55Z"
+  },
+  {
+   "not": "Yeni kanca başlığı: \"Elinizi sürmeden peteği kim kısıyor?\"",
+   "olay": "revize uygulandı",
+   "t": "2026-12-22T21:02:31Z"
+  },
+  {
+   "not": "Tam ekran yapıldı; alttaki ikinci başlık kaldırıldı; üst başlık 3 saniye: \"Elinizi sürmeden peteği kim kısıyor?\"",
+   "olay": "revize uygulandı",
+   "t": "2026-12-23T07:58:00Z"
+  },
+  {
+   "not": "Hız iki sürümün ortasına alındı; yeni süre 22,3 sn",
+   "olay": "revize uygulandı",
+   "t": "2026-12-23T08:41:31Z"
+  },
+  {
+   "not": "Başlık sekmesindeki \"Bölüm N\" yazısı kaldırıldı.",
+   "olay": "düzeltildi",
+   "t": "2026-12-24T10:22:40Z"
+  },
+  {
+   "not": "Yeni maskot; süre 19 sn'ye indirildi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T13:00:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T13:00:00Z"
 }

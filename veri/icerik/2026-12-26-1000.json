@@ -8,13 +8,71 @@
  "medya": [
   {
    "alt": "3D animasyon (25 sn): Kesitte üç oda (salon, yatak odası, çocuk odası); çocuk odasında titreyen termostat Termo. Kombi yanar, sıcak su yola çıkar; yakındaki petek ısınır, uzaktaki soğuk kalır. \"SUÇLU KOMBİ DEĞİL: suyun dengesiz dağılması\" damgası. Peteklerin ayar vanaları anahtarla ayarlanır, su eşit paylaşılır, bütün petekler ısınır, Termo gülümser. Kapanış: \"Hep soğuk bir oda mı var? Nedeni yerinde bakılarak bulunur. Ücretsiz keşif için arayın.\" ve logo; son soru \"Sizin evde hangi oda hep soğuk?\" Tam ekran. İlk 3 sn başlık ve kapak: \"Kombi aynı, ama bu oda hep soğuk!\"",
-   "id": "d188932eafe9fc5182d39d186f6d16c2",
-   "kapakMs": 1000,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/duvarin-arkasi-balans-3d.mp4",
+   "id": "ccb935e4fbb43e19a892d837f8872ce5",
+   "kapak": {
+    "alt": "Reels kapağı: SUÇLU KOMBİ Mİ?",
+    "id": "d0b83e2a9daed647ac300434f9fb34e2",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/duvarin-arkasi-balans-kapak.jpg"
+   },
+   "kapakMs": 21883,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/duvarin-arkasi-balans-3d-k2.mp4",
    "tip": "video"
   }
  ],
- "kapakMs": 1000,
+ "kapakMs": 21883,
  "id": "2026-12-26-1000",
- "durum": "onaylandi"
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-21T22:10:00Z"
+  },
+  {
+   "not": "Aynı seslendirme ve zamanlama; çizimler three.js ile 3D.",
+   "olay": "3D'ye çevrildi",
+   "t": "2026-12-22T14:54:47Z"
+  },
+  {
+   "not": "İlk 2,5 sn merak paneli; 1. sn karesi Instagram kapağı.",
+   "olay": "kanca ve kapak eklendi",
+   "t": "2026-12-22T17:43:21Z"
+  },
+  {
+   "not": "23 saniye; maskot açılışta ve kapanışta.",
+   "olay": "hızlandırıldı",
+   "t": "2026-12-22T18:24:55Z"
+  },
+  {
+   "not": "Yeni kanca başlığı: \"Kombiyi değiştirmeden önce bunu izleyin!\"",
+   "olay": "revize uygulandı",
+   "t": "2026-12-22T21:02:31Z"
+  },
+  {
+   "not": "Tam ekran yapıldı; alttaki ikinci başlık kaldırıldı; üst başlık 3 saniye: \"Kombi aynı, ama bu oda hep soğuk!\"",
+   "olay": "revize uygulandı",
+   "t": "2026-12-23T07:58:00Z"
+  },
+  {
+   "not": "Hız iki sürümün ortasına alındı; yeni süre 25,5 sn",
+   "olay": "revize uygulandı",
+   "t": "2026-12-23T08:41:31Z"
+  },
+  {
+   "not": "Başlık sekmesindeki \"Bölüm N\" yazısı kaldırıldı.",
+   "olay": "düzeltildi",
+   "t": "2026-12-24T10:22:40Z"
+  },
+  {
+   "not": "",
+   "olay": "otomatik sıraya alındı",
+   "t": "2026-12-24T10:22:40Z"
+  },
+  {
+   "not": "Yeni maskot; süre 22 sn'ye indirildi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T13:00:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T13:00:00Z"
 }

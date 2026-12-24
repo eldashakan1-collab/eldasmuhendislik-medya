@@ -7,13 +7,36 @@
  "aciklama": "Kombiniz bu kışı rahat çıkarır mı? 🤔\n\nEmin değilseniz ücretsiz keşifle birlikte bakalım: kombinizi ve tesisatınızı yerinde inceleyelim.\n\n✔️ Ücretsiz keşif\n✔️ +15 yıllık tecrübe\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #petek #eldaşmühendislik #ısıtma #doğalgaz",
  "medya": [
   {
-   "alt": "Krem zeminde kampanya: \"Ücretsiz keşif\", \"+15 yıllık tecrübe\". Çerçeve içinde duvara takılı gerçek Vaillant kombi fotoğrafı; önünde anahtar tutan baretli robot maskot. Çağrı: \"Ücretsiz keşif için arayın.\" Logo ve iletişim şeridi.",
-   "id": "bc8c812250357ddb1a977be00ee6a008",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-18-kampanya-kesif-1-r2.png",
+   "alt": "Krem zeminde kampanya: \"Ücretsiz keşif\", \"+15 yıllık tecrübe\". Çerçeve içinde duvara takılı gerçek Vaillant kombi fotoğrafı; önünde anahtar tutan alev maskot. Çağrı: \"Ücretsiz keşif için arayın.\" Logo ve iletişim şeridi.",
+   "id": "a089dc5b7e9e8afb9a2135c32ce047ef",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-18-kampanya-kesif-1-r3.png",
    "tip": "image"
   }
  ],
  "not": "Revize yapıldı: E.C.A. yerine gönderdiğiniz Vaillant fotoğrafı kullanıldı; maskot eklendi, yazılar güvenli alana alındı.",
  "id": "2027-01-18-1000",
- "durum": "bekliyor"
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-22T19:30:00Z"
+  },
+  {
+   "not": "Başka bir kombi görseli kullan gönderdiğim göreellerden birisi olabilir",
+   "olay": "revize istendi",
+   "t": "2026-12-22T16:59:42.115Z"
+  },
+  {
+   "not": "Revize yapıldı: E.C.A. yerine gönderdiğiniz Vaillant fotoğrafı kullanıldı; maskot eklendi, yazılar güvenli alana alındı.",
+   "olay": "revize uygulandı",
+   "t": "2026-12-22T18:24:55Z"
+  },
+  {
+   "not": "Yeni maskot eklendi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T12:35:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T12:35:00Z"
 }

@@ -8,14 +8,67 @@
  "medya": [
   {
    "alt": "3D animasyon (22 sn, seslendirmeli): iki katlı ev kesiti, çıplak sıva duvarlar. Üst katta boya ve parke süpürülerek gelir (BOYA ✓ PARKE ✓); sonra duvar ve zemin kırılır, parçalar fırlar, toz ve lekeler, Termo şaşırır ve üzülür; borular, kombi ve petek kırık kanallara yerleşir. Alt katta önce borular çizilir, kombi ve petek gelir; sonra boya ve parke üstünü kapatır, Termo gülümser. Sıra kartı: \"1 · Tesisat, 2 · Sıva, boya, 3 · Parke\". Kapanış: \"Siz tadilatta neyi önce yaptırdınız?\" Termo, soru rozeti, logo. Tam ekran. İlk 3 sn başlık ve kapak: \"Boya bitti, şimdi duvar kırılıyor!\"",
-   "id": "3275894dfe5383ef3d72749e16a0b18f",
-   "kapakMs": 1000,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-tadilat-3d.mp4",
+   "id": "248f0471391e237f06e6b4214045f991",
+   "kapak": {
+    "alt": "Reels kapağı: YENİ BOYANDI, NEDEN KIRDILAR?",
+    "id": "23e14262d30b9b3de1c9e4bee35ea063",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/hikaye-tadilat-kapak.jpg"
+   },
+   "kapakMs": 21716,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-tadilat-3d-k2.mp4",
    "tip": "video"
   }
  ],
  "not": "Hikâye serisi Bölüm 3. Not: 25 Ara karuseli de tadilat-tesisat sırasını anlatıyor; bu Reels hikâye biçiminde pekiştirir. İsterseniz konuyu değiştiririm. Ses: Speko · Emre.",
  "id": "2027-01-13-1900",
- "kapakMs": 1000,
- "durum": "bekliyor"
+ "kapakMs": 21716,
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-22T19:30:00Z"
+  },
+  {
+   "not": "Aynı seslendirme ve zamanlama; çizimler three.js ile 3D.",
+   "olay": "3D'ye çevrildi",
+   "t": "2026-12-22T15:19:00Z"
+  },
+  {
+   "not": "İlk 2,5 sn merak paneli; 1. sn karesi Instagram kapağı.",
+   "olay": "kanca ve kapak eklendi",
+   "t": "2026-12-22T17:43:21Z"
+  },
+  {
+   "not": "22 saniye; maskot açılışta ve kapanışta.",
+   "olay": "hızlandırıldı",
+   "t": "2026-12-22T18:24:55Z"
+  },
+  {
+   "not": "Yeni kanca başlığı: \"Tadilatta bu hatayı sakın yapmayın!\"",
+   "olay": "revize uygulandı",
+   "t": "2026-12-22T21:02:31Z"
+  },
+  {
+   "not": "Tam ekran yapıldı; alttaki ikinci başlık kaldırıldı; üst başlık 3 saniye: \"Boya bitti, şimdi duvar kırılıyor!\"",
+   "olay": "revize uygulandı",
+   "t": "2026-12-23T07:58:00Z"
+  },
+  {
+   "not": "Hız iki sürümün ortasına alındı; yeni süre 25,0 sn",
+   "olay": "revize uygulandı",
+   "t": "2026-12-23T08:41:31Z"
+  },
+  {
+   "not": "Başlık sekmesindeki \"Bölüm N\" yazısı kaldırıldı.",
+   "olay": "düzeltildi",
+   "t": "2026-12-24T10:22:40Z"
+  },
+  {
+   "not": "Yeni maskot; süre 22 sn'ye indirildi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T13:00:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T13:00:00Z"
 }

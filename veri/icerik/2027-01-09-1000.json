@@ -8,14 +8,67 @@
  "medya": [
   {
    "alt": "3D animasyon (20 sn, seslendirmeli): kesitli petek, \"ÜSTÜ SOĞUK / ALTI SICAK\" ve soru rozeti. Damla alttan girer, yükselir; gri kabarcık karakter Hava yolu keser, Damla çarpıp üzülür; \"HAVA CEBİ\" etiketi. Kombi kapanır (\"KAPALI\"), petek soğur; anahtar hava alma vanasını açar, hava fıslayarak çıkar, su yükselir, damla gelince vana kapanır. Basınç göstergesi kırmızıdan yeşile, onay. Petek baştan sona ısınır. Kapanış: \"Emin değilseniz servise bırakın.\" Damla, soru rozeti, logo; başlık \"Sizin peteğinizin üstü sıcak mı?\" Rakam yok. Tam ekran. İlk 3 sn başlık ve kapak: \"Petekte sıcak suyu kim durduruyor?\"",
-   "id": "0dc6fc493a14d46b94175313eca55e8c",
-   "kapakMs": 1000,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/duvarin-arkasi-hava-3d.mp4",
+   "id": "1e3d0683c842fbdc20278207a19eb3f4",
+   "kapak": {
+    "alt": "Reels kapağı: SICAK SUYU KİM DURDURUYOR?",
+    "id": "5a5c53470e04d867711b3298272d6bd4",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/duvarin-arkasi-hava-kapak.jpg"
+   },
+   "kapakMs": 21383,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/duvarin-arkasi-hava-3d-k2.mp4",
    "tip": "video"
   }
  ],
  "not": "Duvarın Arkası Bölüm 3 (BOLUMLER fikri: petekteki hava). 2 Oca Tahmin et story'si aynı konuyu soruyor; Reels cevabı gösterir. Ses: Speko · Emre.",
  "id": "2027-01-09-1000",
- "kapakMs": 1000,
- "durum": "bekliyor"
+ "kapakMs": 21383,
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-22T19:30:00Z"
+  },
+  {
+   "not": "Aynı seslendirme ve zamanlama; çizimler three.js ile 3D.",
+   "olay": "3D'ye çevrildi",
+   "t": "2026-12-22T15:19:00Z"
+  },
+  {
+   "not": "İlk 2,5 sn merak paneli; 1. sn karesi Instagram kapağı.",
+   "olay": "kanca ve kapak eklendi",
+   "t": "2026-12-22T17:43:21Z"
+  },
+  {
+   "not": "20 saniye; maskot açılışta ve kapanışta.",
+   "olay": "hızlandırıldı",
+   "t": "2026-12-22T18:24:55Z"
+  },
+  {
+   "not": "Yeni kanca başlığı: \"Petekte sıcak suyu kim durduruyor?\"",
+   "olay": "revize uygulandı",
+   "t": "2026-12-22T21:02:31Z"
+  },
+  {
+   "not": "Tam ekran yapıldı; alttaki ikinci başlık kaldırıldı; üst başlık 3 saniye: \"Petekte sıcak suyu kim durduruyor?\"",
+   "olay": "revize uygulandı",
+   "t": "2026-12-23T07:58:00Z"
+  },
+  {
+   "not": "Hız iki sürümün ortasına alındı; yeni süre 22,3 sn",
+   "olay": "revize uygulandı",
+   "t": "2026-12-23T08:41:31Z"
+  },
+  {
+   "not": "Başlık sekmesindeki \"Bölüm N\" yazısı kaldırıldı.",
+   "olay": "düzeltildi",
+   "t": "2026-12-24T10:22:40Z"
+  },
+  {
+   "not": "Yeni maskot; süre 21 sn'ye indirildi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T13:00:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T13:00:00Z"
 }
