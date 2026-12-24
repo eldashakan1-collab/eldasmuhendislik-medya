@@ -502,5 +502,11 @@
   "metin": "Kullanıcının sözü: \"instagram adresi ve web sitesi kısmı ekle buraları gerekli olduğunda veri çekmek için kullansın\". Ayarlarda girilen ayar/sistem.instagram (@ olmadan) ve ayar/sistem.web alanları firmanın resmi kaynağıdır. Hesap sonuçları, hizmet, ürün ve iletişim bilgisi gerektiğinde önce buradaki adreslerden okunur; tasarım ve açıklamadaki adresler de bu alanlardan yazılır. Sitede yazan fiyat, kampanya ve iddialar kullanıcı onaylamadan içeriğe girmez; kampanyada yalnızca panel ifadeleri geçerlidir. Alan boşsa adres tahmin edilmez.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-24"
+ },
+ {
+  "baslik": "85. İçerik yalnızca çalışma saatlerinde üretilir (24.12)",
+  "metin": "Kullanıcının sözü: \"Benim amacım şu o saatler dışında içerik üretmek için token harcamasın\". Yeni içerik üretimi ve görsel/video/metin revizesi yalnızca Ayarlar'daki çalışma saatlerinde yapılır. Her pencerede tek başlangıç vardır; önce o günün kuralı okunur, kuralın istediği gün sayısı doluysa ve revize yoksa hemen bitirilir. Limit ya da token yüzünden başarısız olan iş yeniden denenmez, ek görev kurulmaz, sonraki pencere beklenir. Paylaşım saati/günü değiştirme, takvimi sıralama, Buffer'da zamanlama ve yayın durumunu okuma saat sınırına girmez. Kullanıcının sohbette o an istediği iş bu kuralın dışındadır.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-24"
  }
 ]

@@ -356,3 +356,4 @@ Nasıl çalışır:
 - **Panel düğmesi yeri (24.12)**: düğme her yanıtın EN SONUNDA olur; metin önce (SendUserMessage) yazılır, düğmeden sonra metin eklenmez.
 - **Panel kartı (24.12, deneniyor)**: yeşil düğme uygulamada "aç/iptal" sorduğu için yerine open_artifact kartı gönderilir (mesajın en sonunda). Kart da sorarsa kalın yazı linkine dönülür.
 - **Panel kartı kesin (24.12)**: kullanıcı "yapıt" kartını kabul etti: her yanıtta metin önce SendUserMessage ile, en sonda open_artifact kartı; altına yazı linki konmaz.
+- **85 (24.12) İçerik yalnızca çalışma saatlerinde**: "o saatler dışında içerik üretmek için token harcamasın". Pencere başına tek başlangıç (Cmt/Paz/Pzt 02:21, Cuma 04:21, Pazar 12:21); hedef gün sayısı ayar/sistem.pencereler[].kural içinden (Pzt 7, Cuma 10, Cmt 20, Paz 30), OTOMASYON.md içindeki sabit "30 gün" yerine geçer; limitte yeniden deneme ve ek görev yok. Tarih/saat taşıma ve Buffer zamanlama her saatte yapılabilir.
