@@ -508,5 +508,11 @@
   "metin": "Kullanıcının sözü: \"Benim amacım şu o saatler dışında içerik üretmek için token harcamasın\". Yeni içerik üretimi ve görsel/video/metin revizesi yalnızca Ayarlar'daki çalışma saatlerinde yapılır. Her pencerede tek başlangıç vardır; önce o günün kuralı okunur, kuralın istediği gün sayısı doluysa ve revize yoksa hemen bitirilir. Limit ya da token yüzünden başarısız olan iş yeniden denenmez, ek görev kurulmaz, sonraki pencere beklenir. Paylaşım saati/günü değiştirme, takvimi sıralama, Buffer'da zamanlama ve yayın durumunu okuma saat sınırına girmez. Kullanıcının sohbette o an istediği iş bu kuralın dışındadır.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-24"
+ },
+ {
+  "baslik": "86. Önce yarım kalan iş (24.12)",
+  "metin": "Kullanıcının sözü: \"her iş bir önceki otomatik çalıştırmadan ya da benim işimden eksik kalan varsa önce onu tamamlasın\". Her otomatik çalışma, gün sayısı dolu olsa bile, önce ayar/yarim belgesindeki işlere bakar. sahip \"pencere\" olanlar yeni içerikten önce bitirilir ve listeden çıkarılır; \"ayri-gorev\" ve \"kullanici\" olanlara dokunulmaz. Süre, token ya da limit yüzünden biten her çalışma ve sohbette yarım kalan her iş, nerede kaldığı yazılarak listeye eklenir (yarım dosyalar depoya kaydedilir). Bu tamamlama da yalnızca çalışma saatlerinde yapılır.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-24"
  }
 ]
