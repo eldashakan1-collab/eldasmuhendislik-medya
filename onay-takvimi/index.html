@@ -31,7 +31,7 @@ header .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;just
 .marka{display:flex;align-items:center;gap:16px}.marka svg{width:54px;height:auto;flex:none}
 h1{margin:0;font:800 clamp(32px,5vw,46px)/1.05 Outfit,sans-serif;letter-spacing:-.02em}
 header p{margin:6px 0 0;opacity:.8;max-width:56ch}
-.counts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);gap:10px;max-width:420px}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:420px}
 .count{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;min-width:0}
 .count b{display:block;font:800 28px/1 Outfit,sans-serif;white-space:nowrap}.count span{font-size:13px;opacity:.85}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}.tabs.alt{margin-top:10px;padding-left:10px;border-left:2px solid rgba(255,255,255,.35)}.tabs.alt .tab{font-size:14px;padding:7px 14px;min-height:38px}#t-akis[aria-expanded=true]{background:rgba(255,255,255,.18);border-color:#fff}
@@ -767,7 +767,7 @@ function render(){
 function renderIc(){
   const today=iso(new Date());
   let list=items.slice().sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
-  $("cOk").textContent=list.filter(siradaMi).length;{const sn=items.filter(siradaMi).map(p=>p.tarih).sort().pop();$("cSon").textContent=sn?+sn.slice(8,10)+" "+MON[+sn.slice(5,7)-1]:"–"}
+  $("cOk").textContent=list.filter(siradaMi).length;{const sn=items.filter(siradaMi).map(p=>p.tarih).sort().pop();$("cSon").textContent=sn?sn.slice(8,10)+"."+sn.slice(5,7):"–"}
   $("cPub").textContent=list.filter(p=>p.durum==="yayinlandi").length;
   const uy=[];if(!CHANNEL)uy.push("Buffer'da Instagram kanalı henüz bağlanmadı: kanal bağlanınca paylaşım başlar.");
   if(list.some(p=>p.durum==="bekliyor"&&!hazir(p)))uy.push("Bazı içeriklerin yayın dosyaları henüz GitHub'a yüklenmedi.");
