@@ -46,7 +46,7 @@ const S = {
   ev() { // kombi ortada, üç petek borularla bağlı
     const [s, c] = sahne(1000, 600, 26, [0, .9, 14.5], [0, .35, 0], { yer: -2.1 });
     const pt = [[-4.0, -1.2, -.4], [4.0, -1.2, -.4], [4.0, 1.5, -.9], [-4.0, 1.5, -.9]];
-    pt.forEach(([x, y, z], i) => { const p = K.petek(6, { yuk: 1.35, ar: .27 }); p.traverse(o => { if (o.material) { o.material.color.set('#FFF6EA'); o.material.emissive = new THREE.Color('#FFB36B'); o.material.emissiveIntensity = .12; } }); koy(s, p, [x, y, z], [0, x < 0 ? .3 : -.3, 0], 1); dalga(s, [x, y + .85, z + .1], 3, .36, .62, '#FFD089'); const bx = x < 0 ? -1 : 1; s.add(K.boru([[bx * .9, y > 0 ? .8 : -.9, -.6], [bx * 2.2, y - .5, -.8], [x - bx * .8, y - .5, z]], '#FFE3BF', .08)); });
+    pt.forEach(([x, y, z], i) => { const p = K.petek(6, { yuk: 1.35, ar: .27 }); p.sicak(.4); koy(s, p, [x, y, z], [0, x < 0 ? .3 : -.3, 0], 1); dalga(s, [x, y + .85, z + .1], 3, .36, .62, '#FFD089'); const bx = x < 0 ? -1 : 1; s.add(K.boru([[bx * .9, y > 0 ? .8 : -.9, -.6], [bx * 2.2, y - .5, -.8], [x - bx * .8, y - .5, z]], '#FFE3BF', .08)); });
     kombi(s, [0, .25, .3], [.02, .06, 0], 1.12, [[-1.55, .55, .5, .45], [1.55, .85, .5, -.35]], y => y.kas(-.15, .05).agiz('gulen').bak(0, .1)); return [s, c];
   },
   su() { // duş, sıcak su, ördek
@@ -73,7 +73,7 @@ const S = {
     klima(s, [-3.12, 2.18, 0], [.1, .3, .03], .86, [[-1.95, -.7, .5, .3], [2.05, .45, .5, -.4]], y => y.kas(-.35, .05).agiz('saskin').bak(.8, -.35));
     [[-4.55, .98, .5, 2.15, .27, 1], [-4.2, .42, .8, 2.6, .3, -1], [-4.75, -.3, .7, 1.45, .22, 1]].forEach(([x, y, z, b, r, yn]) => koy(s, E.ruzgar(b, r, yn, '#FFF6EA', .06), [x, y, z], [0, 0, -.1]));
     [[-4.75, .42, .4, .5, .3, .8], [-2.55, -.55, 1.0, .35, .7, 1], [-.95, -.5, .9, -.25, -.5, .8]].forEach(([x, y, z, rz, ry, b]) => { const k = kutu(.5, .68, .02, '#FFFFFF', { r: .008 }); koy(s, k, [x, y, z], [-.35, ry, rz], b); for (let i = 0; i < 3; i++) { const l = kutu(.33, .035, .012, '#9FB0C8', { r: .004 }); l.position.set(0, .18 - i * .15, .014); k.add(l); } });
-    const p = K.petek(9, { yuk: 1.75, ar: .3 }); p.traverse(o => { if (o.material) { o.material.color.set('#FFF6EA'); o.material.emissive = new THREE.Color('#FFB36B'); o.material.emissiveIntensity = .14; } }); koy(s, p, [3.55, .3, -1.0], [0, -.16, 0]); dalga(s, [3.6, 1.38, -.9], 4, .55, .85, '#FFD089');
+    const p = K.petek(9, { yuk: 1.75, ar: .3 }); p.sicak(.4); koy(s, p, [3.55, .3, -1.0], [0, -.16, 0]); dalga(s, [3.6, 1.38, -.9], 4, .55, .85, '#FFD089');
     kombi(s, [1.0, 1.3, -.7], [.02, -.1, .03], .88, [[-.02, -.62, .98, .06], [1.5, -1.0, .5, -2.3]], y => y.kas(-.22, .03).agiz('duz').bak(-.95, .1));
     const kd = E.kedi(); kd.nefes(.7); kd.kuyruk(.8); koy(s, kd, [2.65, -1.22, 1.0], [0, -.62, 0], .82); return [s, c];
   },

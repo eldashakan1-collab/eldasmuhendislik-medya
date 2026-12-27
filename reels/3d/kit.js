@@ -131,12 +131,23 @@ export function kombi() {
   g.led = on => { led.material.color.set(on ? '#3FD07A' : '#94A3B8'); led.material.emissiveIntensity = on ? 1.4 : 0; };
   return g;
 }
-export function petek(n = 7, { yuk = 1.4, ar = .2 } = {}) {
-  const g = new THREE.Group(), mat = M('#DDE4EA', { roughness: .45 }), mk = M('#C5CFD8', { roughness: .45 });
-  for (let i = 0; i < n; i++) { const d = kutu(ar * .82, yuk, .32, null, { r: .09, mat }); d.position.x = (i - (n - 1) / 2) * ar; g.add(d); }
-  for (const y of [yuk / 2 - .1, -yuk / 2 + .1]) { const k = kutu(n * ar + .05, .13, .2, null, { r: .05, mat: mk }); k.position.y = y; g.add(k); }
-  g.sicak = k => { mat.color.copy(renkKar('#DDE4EA', R.kir, k)); mk.color.copy(renkKar('#C5CFD8', '#BE462A', k)); };
-  g.genislik = n * ar; return g;
+export function petek(n = 7, { yuk = 1.4, ar = .2 } = {}) { // kurumsal: beyaz panel petek (27.12). sicak(k): renk kırmızıya dönmez, yumuşak sıcak ton + ızgarada turuncu ışık
+  const g = new THREE.Group(), W = n * ar, b = Math.min(1, yuk / 1.4), der = .3 * b;
+  const mat = M('#FAFBFC', { roughness: .32 }), mk = M('#E3E8ED', { roughness: .45 }), ic = M('#AEB8C2', { roughness: .6 }), metal = M('#C3CBD3', { metalness: .75, roughness: .25 }), isik = M('#D3DAE1', { roughness: .5 }), oluk = M('#BFC9D3', { roughness: .5 });
+  mat.emissive.set('#FFFFFF'); mat.emissiveIntensity = .14;
+  const koy = (o, x, y, z) => { o.position.set(x, y, z); g.add(o); return o; };
+  koy(kutu(W, yuk, der * .8, null, { r: .035 * b, mat: mk }), 0, 0, -der * .1);
+  koy(kutu(W - .03 * b, yuk - .11 * b, .05 * b, null, { r: .03 * b, mat: oluk }), 0, -.035 * b, der * .36);
+  const m = Math.max(5, Math.round(W / (.17 * b))), adim = (W - .16 * b) / m;
+  for (let i = 0; i < m; i++) koy(kutu(adim * .66, yuk - .32 * b, .05 * b, null, { r: .024 * b, mat }), -W / 2 + .08 * b + adim * (i + .5), -.035 * b, der * .43);
+  koy(kutu(W + .02 * b, .05 * b, der + .03 * b, null, { r: .02 * b, mat }), 0, yuk / 2 - .015 * b, 0);
+  const iz = Math.round(W / (.075 * b)); for (let i = 0; i < iz; i++) koy(kutu(.04 * b, .012 * b, der * .7, null, { r: .004, mat: ic }), -W / 2 + .06 * b + (W - .12 * b) * i / (iz - 1), yuk / 2 + .012 * b, 0);
+  const serit = koy(kutu(W - .12 * b, .022 * b, .02 * b, null, { r: .006, mat: isik }), 0, yuk / 2 - .068 * b, der * .5);
+  for (const s of [-1, 1]) koy(kutu(.022 * b, yuk - .02 * b, der, null, { r: .01, mat }), s * W / 2, 0, 0);
+  const v = koy(silindir(.055 * b, .055 * b, .17 * b, null, { mat }), W / 2 + .11 * b, -yuk / 2 + .2 * b, der * .1); v.rotation.z = Math.PI / 2;
+  koy(silindir(.03 * b, .03 * b, .2 * b, null, { mat: metal }), W / 2 + .06 * b, -yuk / 2 + .06 * b, der * .1);
+  g.sicak = k => { mat.color.copy(renkKar('#FAFBFC', '#FFF3EA', k)); mat.emissive.copy(renkKar('#FFFFFF', '#FFE9DA', k)); oluk.color.copy(renkKar('#BFC9D3', '#DDB79F', k)); mk.color.copy(renkKar('#E3E8ED', '#EFD9CB', k)); isik.color.copy(renkKar('#D3DAE1', '#F97316', k)); isik.emissive.set('#F97316'); isik.emissiveIntensity = .9 * k; serit.scale.y = 1 + .6 * k; };
+  g.genislik = W; return g;
 }
 export function oda({ w = 8, d = 7, h = 4.6, duvar = R.krem, yan = '#EFE6D6', zemin = R.parke, cizgi = true } = {}) {
   const g = new THREE.Group();

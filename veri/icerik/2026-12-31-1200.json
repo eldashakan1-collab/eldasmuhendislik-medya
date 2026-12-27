@@ -2,36 +2,41 @@
  "tarih": "2026-12-31",
  "saat": "12:00",
  "tur": "REEL",
- "seri": "kampanya",
+ "seri": "ugc-tanitim",
  "durum": "bekliyor",
  "baslik": "Kombiniz bu kış sizi üşütüyor mu?",
  "yapayZeka": true,
  "link": "",
  "buffer": [],
  "metricool": [],
- "kapakMs": 15316,
- "guncelleme": "2026-12-27T13:15:00Z",
+ "kapakMs": 15283,
+ "guncelleme": "2026-12-27T13:20:00Z",
  "aciklama": "Kombiniz bu kış sizi üşütüyor mu? 🥶\n\nEskisini söküyoruz, yenisini takıyoruz. 👇\n\n💳 Karta 12 taksit\n📝 Senetli satış\n🔧 1 günde iş teslimi\n🏅 +15 yıllık tecrübe\n\nVideo yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\nKombisi eskiyen birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #kombideğişimi #kombimontajı #mersin #eldaşmühendislik",
- "not": "UGC tarzı reklam Reels'i (ugc-1), 27 Ara revizesi: arayın çağrısı, söküm + montaj, boru yok, gerçek logo, aile kapanışı, galoş. 15,6 sn, kapak gömülü. Görüntü: vidIQ MiniMax H3 + ElevenLabs Seedream 5.5; ses: Speko · Emre. Kurulum: araclar/ugc_logo.py, ugc_yazi.py, ugc_kur.py.",
+ "not": "UGC tanıtım serisi, bölüm 1. 15,5 sn, kapak gömülü. Görüntü: MiniMax H3 + Seedream 5.5; ses: Speko · Emre. Kurulum: araclar/ugc_kenar.py, ugc_yazi.py, ugc_kur.py, ugc_kapak.py.",
  "gecmis": [
   {
    "t": "2026-12-27T13:15:00Z",
    "olay": "eklendi",
    "not": ""
+  },
+  {
+   "t": "2026-12-27T13:20:00Z",
+   "olay": "revize uygulandı",
+   "not": "Eski kombinin altındaki borular kalktı; sökülen eski kombi iş bitene kadar kenarda duruyor"
   }
  ],
  "medya": [
   {
    "tip": "video",
-   "id": "32c15135192f2c28fe51a920eaba0f6a",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/ugc-1.mp4",
-   "kapakMs": 15316,
+   "id": "825e8a7da7194994562f097d000d66cf",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/ugc-1-r2.mp4",
+   "kapakMs": 15283,
    "kapak": {
-    "id": "f545d957abf9f19f656fde8f41b085e9",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/ugc-1-kapak.jpg",
+    "id": "75fde0e7289f8c8dc6a53e8cfc547a15",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/ugc-1-kapak2.jpg",
     "alt": "Reels kapağı: KOMBİNİZ ÜŞÜTÜYOR MU? 1 günde iş teslimi. Solda paslı eski kombi, sağda yeni kombi."
    },
-   "alt": "Temsilî canlandırma (15 sn, seslendirmeli): duvarda paslı eski kombi; galoşlu usta eski kombiyi söküp yere koyuyor, yeni beyaz kombiyi yerden kaldırıp duvara asıyor; kombinin üzerinde Eldaş Mühendislik logosu. Yazılar: 1 günde iş teslimi, Karta 12 taksit, Senetli satış, +15 yıllık tecrübe. Sonda koltukta gülen bir aile, \"Ücretsiz keşif için arayın\" ve 0507 670 14 07. Son yarım saniye kapak."
+   "alt": "Temsilî canlandırma (15 sn, seslendirmeli): duvarda paslı eski kombi; galoşlu usta eski kombiyi söküp kenara koyuyor, yeni beyaz kombiyi yerden kaldırıp duvara asıyor; kombinin üzerinde Eldaş Mühendislik logosu. Yazılar: 1 günde iş teslimi, Karta 12 taksit, Senetli satış, +15 yıllık tecrübe. Sonda koltukta gülen bir aile, \"Ücretsiz keşif için arayın\" ve 0507 670 14 07. Son yarım saniye kapak."
   }
  ]
 }

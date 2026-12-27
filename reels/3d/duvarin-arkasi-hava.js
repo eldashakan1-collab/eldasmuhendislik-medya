@@ -9,17 +9,22 @@ export function kur3(K, S) {
   // petek (8 dilim, x -2.8…2.8, y .6…4.6)
   const Y0 = .6, H = 4, N = 8, AR = .7, X = i => (i - (N - 1) / 2) * AR;
   const cam = M('#EAF2F8', { transparent: true, opacity: .28, roughness: .1, depthWrite: false });
-  const suMat = M(R.kir, { roughness: .3, emissive: R.kir, emissiveIntensity: .12 });
+  const suMat = M('#F08A4B', { roughness: .28, emissive: '#F97316', emissiveIntensity: .1 });
   const havaMat = M('#F4F7FA', { transparent: true, opacity: .55, roughness: .2 });
   const dilimler = [];
   for (let i = 0; i < N; i++) {
-    const kab = kutu(.56, H, .5, null, { r: .2, mat: cam }); kab.position.set(X(i), Y0 + H / 2, 0); kab.castShadow = false; sc.add(kab);
-    const su = kutu(.44, 1, .38, null, { r: .12, mat: suMat }); sc.add(su);
-    const hv = kutu(.44, 1, .38, null, { r: .12, mat: havaMat }); hv.castShadow = false; sc.add(hv);
+    const kab = kutu(.64, H, .5, null, { r: .06, mat: cam }); kab.position.set(X(i), Y0 + H / 2, 0); kab.castShadow = false; sc.add(kab);
+    const su = kutu(.5, 1, .36, null, { r: .07, mat: suMat }); sc.add(su);
+    const hv = kutu(.5, 1, .36, null, { r: .07, mat: havaMat }); hv.castShadow = false; sc.add(hv);
     dilimler.push({ su, hv, x: X(i) });
   }
-  const kolMat = M('#C9D3DC', { roughness: .4 });
-  for (const y of [Y0, Y0 + H]) { const k = K.silindir(.24, .24, N * AR + .2, null, { mat: kolMat }); k.rotation.z = Math.PI / 2; k.position.set(0, y, 0); sc.add(k); }
+  const kolMat = M('#FAFBFC', { roughness: .32 }), gri = M('#AEB8C2', { roughness: .6 }), GW = N * AR + .3;
+  // kurumsal görünüm: beyaz panel petek gövdesi, üstte ızgara, önü kesit camı
+  const arka = kutu(GW, H + .5, .08, null, { r: .03, mat: M('#EEF2F5', { roughness: .5 }) }); arka.position.set(0, Y0 + H / 2, -.34); sc.add(arka);
+  for (const s of [-1, 1]) { const y = kutu(.12, H + .56, .72, null, { r: .04, mat: kolMat }); y.position.set(s * GW / 2, Y0 + H / 2, 0); sc.add(y); }
+  const ust = kutu(GW + .1, .12, .78, null, { r: .04, mat: kolMat }); ust.position.set(0, Y0 + H + .3, 0); sc.add(ust);
+  for (let i = 0; i < 46; i++) { const c = kutu(.05, .02, .5, null, { r: .006, mat: gri }); c.position.set(-GW / 2 + .2 + (GW - .4) * i / 45, Y0 + H + .365, 0); sc.add(c); }
+  for (const y of [Y0, Y0 + H]) { const k = kutu(GW, .3, .6, null, { r: .06, mat: kolMat }); k.position.set(0, y, 0); sc.add(k); }
   // kabarcıklar (hava cebinde)
   const kab = new THREE.Group(); sc.add(kab);
   for (let i = 0; i < 14; i++) kab.add(K.kure(.05 + (i % 4) * .025, '#FFFFFF', { o: { transparent: true, opacity: .9 } }));

@@ -520,5 +520,17 @@
   "metin": "Kullanıcının sözü: \"Kombi yensin ısıtmada\". Klima ile kombi ısıtmada karşılaştırılınca sonuç berabere ya da \"eviniz belirler\" diye bırakılmaz; kazanan açıkça kombidir ve bu ayrı bir karede kutlanır. Klima puanı yalnızca yaz/serinletme konusunda alır. Klimanın gerçek üstünlüğü (tek odayı kısa sürede ısıtma) saklanmaz, karar karesinde kısa not olarak yazılır. Kombiye yazılan her üstünlük doğru ve kaynaktan bakılmış olur; faturada ya da tasarrufta kombi üstün denmez. Kural ısı pompası karşılaştırmasına kendiliğinden uygulanmaz.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-24"
+ },
+ {
+  "baslik": "88. Petekler kurumsal (27.12)",
+  "metin": "Kullanıcının sözü: \"Tüm petekleri daha kurumsal görünümde yap\". Çizimlerde petek kırmızı, dilimli ve karikatür gibi olmaz: beyaz, modern panel petek kullanılır (reels/3d/kit.js K.petek). Sıcaklık petek kırmızıya boyanarak değil, ızgaradaki turuncu çizgi ve ısı dalgalarıyla anlatılır. Petekli Reels kapakları lacivert zeminli, normal harfli ve sade oda görünümlüdür; petek ve vanaya yüz çizilmez.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-27"
+ },
+ {
+  "baslik": "89. UGC Tanıtım serisi (27.12)",
+  "metin": "Ayda 1 tanıtım Reels'i. Kampanya cümlesi zorunlu değildir. Usta eve galoşla girer; sökülen eski kombi bir anda yok olmaz, iş bitene kadar kenarda durur; eski ve yeni kombinin altında boru görünmez; yeni kombide küçük gerçek Eldaş logosu olur; sonda kısa, mutlu aile ve \"Ücretsiz keşif için arayın\" bulunur (\"linke tıklayın\" denmez). Sahte müşteri yorumu kullanılmaz. Üretmeden önce kredi maliyeti yazılıp onay alınır.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-27"
  }
 ]
