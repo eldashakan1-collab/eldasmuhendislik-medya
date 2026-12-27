@@ -1,14 +1,15 @@
 """UGC tarzı reklam Reels'i kurar (ugc-1): sahneler + gerçek logolu yakın plan + yazılar + ses."""
 import subprocess,cv2,numpy as np,pathlib,sys
 K=pathlib.Path(__file__).resolve().parent.parent; H=K/'reels/ugc/ham'; T=pathlib.Path('/tmp/ugck'); T.mkdir(exist_ok=True)
-F="scale=1098:1920:flags=lanczos,crop=1080:1920,setsar=1"
+F="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1"
+D='/home/claude/dbw/'
 def ff(*a): subprocess.run(["ffmpeg","-y","-v","error",*map(str,a)],check=True)
 # sahne: (girdi, bas, sure(kaynak), hiz)
-S=[("s1",["-i",H/"s1.mp4"],.3,2.2,1.0),("A",["-i",H/"A.mp4"],.75,3.7,1.12),("B",["-framerate","24","-i","/tmp/bg/%03d.png"],.45,3.95,1.12),("C",None,0,2.55,1),("D",["-i",H/"D.mp4"],.3,3.5,1)]
-def yakin(n):
-    im=cv2.imread('/tmp/B1.png'); vw=cv2.VideoWriter(str(T/'C0.avi'),cv2.VideoWriter_fourcc(*'MJPG'),30,(1080,1920)); vw.set(cv2.VIDEOWRITER_PROP_QUALITY,97)
+S=[("s1",["-i",T/"S1.avi"],0,2.2,1.0),("A",["-i",H/"A2.mp4"],1.15,3.85,1.17),("B",["-framerate","24","-i","/tmp/bg/%03d.png"],.75,4.1,1.17),("C",None,0,2.55,1),("D",["-i",H/"D.mp4"],.3,3.5,1)]
+def yakin(n,src,ad,w0,w1,m0,m1):
+    im=cv2.imread(src); vw=cv2.VideoWriter(str(T/ad),cv2.VideoWriter_fourcc(*'MJPG'),30,(1080,1920)); vw.set(cv2.VIDEOWRITER_PROP_QUALITY,97)
     for i in range(n):
-        t=i/(n-1); t=t*t*(3-2*t); w=1180*(1-t)+840*t; cx=600*(1-t)+525*t; cy=1055*(1-t)+800*t; s=1080/w
+        t=i/(n-1); t=t*t*(3-2*t); w=w0*(1-t)+w1*t; cx=m0[0]*(1-t)+m1[0]*t; cy=m0[1]*(1-t)+m1[1]*t; s=1080/w
         vw.write(cv2.warpAffine(im,np.float32([[s,0,540-cx*s],[0,s,960-cy*s]]),(1080,1920),flags=cv2.INTER_AREA if s<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE))
     vw.release()
 SUR=[];t=0;BAS=[]
@@ -30,7 +31,7 @@ def yazilar():
             p0.write_text(f'<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href="../../fontlar/fontlar.css"><style>{css}</style>{ic}'); pg.goto(p0.as_uri()); pg.evaluate("Promise.all(['800 88px Outfit','900 100px Outfit'].map(f=>document.fonts.load(f,'şğİı0')))"); pg.wait_for_timeout(120)
             pg.screenshot(path=str(T/f'y{i}.png'),omit_background=True)
         b.close(); p0.unlink()
-yazilar(); yakin(round(SUR[3]*30))
+yazilar(); yakin(round(SUR[3]*30),D+'B1y.png','C0.avi',1500,1060,(768,1360),(620,1000)); yakin(75,D+'S1.png','S1.avi',1500,1300,(768,1360),(748,1250))
 gir=[];fc=[];n=0
 for i,(ad,g,b,s,h) in enumerate(S):
     gir+=[*(g or ["-i",T/'C0.avi'])]
@@ -44,7 +45,7 @@ for q in range(1,6): gir+=["-i",f"/tmp/u{q}.wav"]
 for q in range(5): fc.append(f"[{j+q}:a]aformat=channel_layouts=mono,aresample=48000,adelay={int(VO[q]*1000)}[s{q}]")
 fc.append("[s0][s1][s2][s3][s4]amix=5:normalize=0,loudnorm=I=-16:TP=-2,aresample=48000,aformat=channel_layouts=stereo,"+f"apad=whole_dur={SURE:.3f}[ses]")
 e=j+5
-gir+=["-i",H/'s1.mp4',"-i",H/'A.mp4',"-i",H/'B.mp4',"-i",H/'D.mp4']
+gir+=["-i",H/'s1.mp4',"-i",H/'A2.mp4',"-i",H/'B2.mp4',"-i",H/'D.mp4']
 for q,i in enumerate((0,1,2,4)):
     ad,g,b,s,h=S[i]; fc.append(f"[{e+q}:a]atrim={b}:{b+s},asetpts=PTS-STARTPTS,atempo={h},aresample=48000,aformat=channel_layouts=stereo,afade=in:d=0.08,afade=out:st={SUR[i]-.12:.2f}:d=0.12,adelay={int(BAS[i]*1000)}:all=1[e{q}]")
 fc.append(f"[e0][e1][e2][e3]amix=4:normalize=0,volume=0.45,apad=whole_dur={SURE:.3f}[ef];[ses][ef]amix=2:normalize=0,alimiter=limit=0.93,atrim=0:{SURE:.3f}[a]")

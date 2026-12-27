@@ -1,28 +1,12 @@
 {
- "tarih": "2026-12-30",
- "saat": "19:00",
- "tur": "REEL",
+ "aciklama": "Petek sıcak ama oda bir türlü ısınmıyor mu? 🛋️\n\nİki komşu, aynı kombi, aynı petekler. Üst katta petek kanepenin ve kalın perdenin arkasında kalmış: ısı perdenin arkasında hapsoluyor, soğuk camda kayboluyor. Alt katta peteğin önü açık, sıcak hava bütün odayı dolaşıyor.\n\nPeteğin önünü kapatmayın; ısı odaya ulaşsın. Sizin peteğinizin önünde ne var? Yorumlara yazın 👇\n\nPeteğinin önünde kanepe duran birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#petek #kombi #ısıtma #mersin #eldaşmühendislik",
  "baslik": "Petek yanıyor, oda ısınmıyor!",
- "seri": "s-mxavzczmwnsq",
- "aciklama": "Petek sıcak ama oda bir türlü ısınmıyor mu? 🛋️\n\nİki komşu, aynı kombi, aynı petekler. Üst katta petek kanepenin ve kalın perdenin arkasında kalmış: ısı perdenin arkasında hapsoluyor, soğuk camda kayboluyor. Alt katta peteğin önü açık, sıcak hava bütün odayı dolaşıyor.\n\nPeteğin önünü kapatmayın; ısı odaya ulaşsın. Sizin peteğinizin önünde ne var? Yorumlara yazın 👇\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#petek #kombi #ısıtma #evdekonfor #eldaşmühendislik",
- "medya": [
+ "buffer": [
   {
-   "alt": "3D animasyon (21 sn, seslendirmeli): iki katlı ev kesiti, aynı kombi ve petekler. Üst katta kalın perde yere iner, kanepe peteğin önüne kayar; ısı perdenin arkasında hapsolup camda maviye döner, kırmızı kesik çizgili kutu; üst kat Termo üşür. Alt katta perde pervazda biter, sıcak hava odada döngü yapar, Termo gülümser. Düzeltme: üst katta kanepe ve perde çekilir, oda ısınır. Kapanış: \"Peteğinizin önünde ne var?\" büyük Termo, soru rozeti, logo. Tam ekran. İlk 3 sn başlık ve kapak: \"Petek yanıyor, oda ısınmıyor!\"",
-   "id": "2168b3f9f1784861e4033071bb302ec1",
-   "kapak": {
-    "alt": "Reels kapağı: PETEK YANIYOR, ODA NEDEN BUZ GİBİ?",
-    "id": "de7735ed6a633e70958c0eabef7fa079",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/hikaye-petek-kapak.jpg"
-   },
-   "kapakMs": 20216,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-petek-3d-k2.mp4",
-   "tip": "video"
+   "id": "6b2dd1221190b2fe84694eae"
   }
  ],
- "not": "Hikâye serisi Bölüm 2 (iki daire, iki yol). Daireler kurgusal; rakam yok. Ses: Speko · Emre.",
- "id": "2026-12-30-1900",
- "kapakMs": 20216,
- "durum": "bekliyor",
+ "durum": "onaylandi",
  "gecmis": [
   {
    "not": "",
@@ -68,7 +52,44 @@
    "not": "Yeni maskot; süre 20 sn'ye indirildi",
    "olay": "güncellendi",
    "t": "2026-12-24T13:00:00Z"
+  },
+  {
+   "not": "",
+   "olay": "otomatik sıraya alındı",
+   "t": "2026-12-25T02:12:50Z"
+  },
+  {
+   "t": "2026-12-27T13:06:41.322Z",
+   "olay": "revize istendi",
+   "not": "Kapak biraz daha kurumsala yakın olsun"
+  },
+  {
+   "t": "2026-12-27T13:15:00Z",
+   "olay": "revize uygulandı",
+   "not": "Kapak kurumsal yapıldı: lacivert zemin, sade oda, yüzsüz petek"
   }
  ],
- "guncelleme": "2026-12-24T13:00:00Z"
+ "guncelleme": "2026-12-27T13:15:00Z",
+ "kapakMs": 20216,
+ "link": "",
+ "medya": [
+  {
+   "alt": "3D animasyon (21 sn, seslendirmeli): iki katlı ev kesiti, aynı kombi ve petekler. Üst katta kalın perde yere iner, kanepe peteğin önüne kayar; ısı perdenin arkasında hapsolup camda maviye döner, kırmızı kesik çizgili kutu; üst kat Termo üşür. Alt katta perde pervazda biter, sıcak hava odada döngü yapar, Termo gülümser. Düzeltme: üst katta kanepe ve perde çekilir, oda ısınır. Kapanış: \"Peteğinizin önünde ne var?\" büyük Termo, soru rozeti, logo. Tam ekran. İlk 3 sn başlık ve kapak: \"Petek yanıyor, oda ısınmıyor!\"",
+   "id": "0a0227fdc4c471cfdc2658534ded2901",
+   "kapak": {
+    "id": "eee2171e20301a25ec667258b19d36f6",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/hikaye-petek-kapak2.jpg",
+    "alt": "Reels kapağı: Petek yanıyor, oda neden ısınmıyor? Lacivert zemin; pencere altında beyaz petek, önünde lacivert perde ve kanepe."
+   },
+   "kapakMs": 20216,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-petek-3d-k3.mp4",
+   "tip": "video"
+  }
+ ],
+ "metricool": [],
+ "not": "Hikâye serisi. Kurumsal kapak (kapak.html?ad=petekk), 20,5 sn, kapak gömülü.",
+ "saat": "19:00",
+ "seri": "s-mxavzczmwnsq",
+ "tarih": "2026-12-30",
+ "tur": "REEL"
 }

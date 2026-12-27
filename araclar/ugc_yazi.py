@@ -6,12 +6,13 @@ L=cv2.imread(R+'marka/logo-siyah-r2.png',cv2.IMREAD_UNCHANGED)[:,:,3]
 K=.25; l=cv2.resize(L,None,fx=K,fy=K,interpolation=cv2.INTER_AREA); hs=int(1205*K)
 sem=l.copy(); sem[hs:]=0; yaz=l.copy(); yaz[:hs]=0
 S=1080/1536
-def geo(q,o):  # logo pikseli -> 1080x1890 kare
-    q=(np.array(q)+o-[0,16])*S; W,H=600,1000
+im0=cv2.imread(sorted(glob.glob(sys.argv[1]+'/*.png'))[0]);YK=round(1080*im0.shape[0]/im0.shape[1]);KY=(2720-YK/S)/2;print('kare',im0.shape,YK)
+def geo(q,o,v=.41):  # logo pikseli -> 1080x1890 kare
+    q=(np.array(q)+o-[0,KY])*S; W,H=600,1000
     M=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),np.float32(q))
     w=.48*W; h=w*L.shape[0]/L.shape[1]
-    return M@np.array([[w/l.shape[1],0,.27*W],[0,h/l.shape[0],.41*H-h/2],[0,0,1]])
-G0=geo([[165,262],[472,200],[478,990],[182,1193]],[230,1320]); G1=geo([[175,47],[515,180],[520,1004],[187,1024]],[180,240])
+    return M@np.array([[w/l.shape[1],0,.27*W],[0,h/l.shape[0],v*H-h/2],[0,0,1]])
+G0=geo([[165,455],[474,390],[480,1185],[190,1392]],[230,1120],.47); G1=geo([[175,47],[515,180],[520,1004],[187,1024]],[180,240])
 kose=np.float32([[[0,0]],[[l.shape[1],0]],[[l.shape[1],l.shape[0]]],[[0,l.shape[0]]]])
 mrk=np.float32([[[l.shape[1]*.5,hs*.5]]])
 def nok(G): 
@@ -33,18 +34,24 @@ def bul(g,c,r):
             A,B,C=m[y-py,x-px],m[y,x],m[y+py,x+px]; d[i]=.5*(A-C)/(A-2*B+C+1e-9)
     return np.array([X+p[0]+d[0]-x0+c[0],Y+p[1]+d[1]-y0+c[1]]),v
 def isle(kareler,cikti):
-    I=[cv2.resize(cv2.imread(f),(1080,1890),interpolation=cv2.INTER_LANCZOS4) for f in kareler]; N=len(I)
+    I=[cv2.resize(cv2.imread(f),(1080,YK),interpolation=cv2.INTER_LANCZOS4) for f in kareler]; N=len(I)
     G=[cv2.cvtColor(im,cv2.COLOR_BGR2GRAY) for im in I]
     def tara(sira,c):
         P={};v=np.zeros(2)
         for j,i in enumerate(sira):
             n,s=bul(G[i],c+v,9); n,s=bul(G[i],n,4)
+            if s<.72:
+                n2,s2=bul(G[i],c+v,45); n2,s2=bul(G[i],n2,4)
+                if s2>s+.08: n,s=n2,s2
             v=(n-c)*.9 if j else v; c=n; P[i]=(c,s)
         return P
     A=tara(range(N),c0);B=tara(range(N-1,-1,-1),c1)
     for i in range(0,N,6): print(i+1,A[i][0].round(1),round(float(A[i][1]),2),B[i][0].round(1),round(float(B[i][1]),2))
     P=[max(A[i],B[i],key=lambda z:z[1]) for i in range(N)]
-    print('en dusuk skor',min((round(float(s),2),i+1) for i,(c,s) in enumerate(P)))
+    iy=[i for i in range(N) if P[i][1]>=.6]
+    for i in range(N):
+        if P[i][1]<.6: P[i]=(np.array([np.interp(i,iy,[P[j][0][e] for j in iy]) for e in(0,1)]),P[i][1])
+    print('zayif',[i+1 for i in range(N) if P[i][1]<.6]);print('en dusuk skor',min((round(float(s),2),i+1) for i,(c,s) in enumerate(P)))
     for i,(im,(c,s)) in enumerate(zip(I,P)):
         M=mat(c); x0,y0=int(c[0])-130,int(c[1])-110; r=im[y0:y0+260,x0:x0+260]; T=np.array([[1,0,-x0],[0,1,-y0],[0,0,1.]])
         g=cv2.cvtColor(r,cv2.COLOR_BGR2GRAY); h=cv2.cvtColor(r,cv2.COLOR_BGR2HSV)
@@ -67,7 +74,7 @@ if __name__=='__main__':
     os.makedirs(sys.argv[2],exist_ok=True); P=isle(sorted(glob.glob(sys.argv[1]+'/*.png')),sys.argv[2])
     np.save('/tmp/logoiz.npy',np.array([c for c,_ in P]))
     W=np.zeros((1000,1800,3),np.uint8)
-    for i,n in enumerate((1,14,30,44,50,56,64,74,84,107)):
+    for i,n in enumerate((30,46,50,56,64,72,78,81,86,120)):
         c=P[n-1][0].astype(int); a=cv2.imread(f'{sys.argv[2]}/{n:03d}.png')[c[1]-90:c[1]+110,c[0]-72:c[0]+72]
         W[(i//5)*500:(i//5)*500+500,(i%5)*360:(i%5)*360+360]=cv2.resize(a,(360,500),interpolation=cv2.INTER_CUBIC)
     cv2.imwrite('/tmp/c.png',W)
