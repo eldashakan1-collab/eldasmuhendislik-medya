@@ -1,27 +1,10 @@
 {
- "tarih": "2027-01-02",
- "saat": "10:00",
- "tur": "REEL",
+ "aciklama": "Kombinizin içinde gizli bir balon var: genleşme tankı. 🎈\n\nSu ısınınca genleşir; kapalı tesisatta bu fazla suyun gidecek bir yeri olmalı. Tankın içindeki zarın bir yanında su, öbür yanında basınçlı hava var. Su genleşince zarı iter, hava sıkışır, basınç dengede kalır; su soğuyunca hava zarı geri iter.\n\nBasınç sık sık inip çıkıyorsa tank kontrol edilmeli; servise haber verin. Sizin kombinizin basıncı sabit mi? Yorumlara yazın 👇\n\nKombisinin basıncı sık düşen birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #kombibakımı #ısıtma #mersin #eldaşmühendislik",
  "baslik": "Kombinin içindeki gizli balon",
- "seri": "s-mxaw1nu0e4gh",
- "aciklama": "Kombinizin içinde gizli bir balon var: genleşme tankı. 🎈\n\nSu ısınınca genleşir; kapalı tesisatta bu fazla suyun gidecek bir yeri olmalı. Tankın içindeki zarın bir yanında su, öbür yanında basınçlı hava var. Su genleşince zarı iter, hava sıkışır, basınç dengede kalır; su soğuyunca hava zarı geri iter.\n\nBasınç sık sık inip çıkıyorsa tank kontrol edilmeli; servise haber verin. Sizin kombinizin basıncı sabit mi? Yorumlara yazın 👇\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #kombibakımı #ısıtma #tesisat #eldaşmühendislik",
- "medya": [
-  {
-   "alt": "3D animasyon (21 sn, seslendirmeli): kapalı kombi ve soru rozeti; kapak açılır, eşanjör, pompa ve parlayan kırmızı genleşme tankı etiketli. Kapalı tesisat döngüsünde Damla ısınınca büyür, \"Fazla su nereye?\". Tank kesiti: SU / ZAR / HAVA etiketleri; su ısınınca zar sağa kayar, \"DENGE\"; soğuyunca geri döner. Arızada basınç göstergesi kırmızı uçlar arasında oynar, \"!\" ve \"SERVİS\". Kapanış: \"Kombinizin basıncı sabit mi?\" Damla, soru rozeti, logo. Rakam yok. Tam ekran. İlk 3 sn başlık ve kapak: \"Kombinin içinde gizli bir balon var!\"",
-   "id": "49377fdc045d3ef6a935a72e8fe56559",
-   "kapak": {
-    "alt": "Reels kapağı: KOMBİNİN İÇİNDE BALON NE ARIYOR?",
-    "id": "deea8c365ca51f92a828c79136c031aa",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/teknik-genlesme-kapak.jpg"
-   },
-   "kapakMs": 20750,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-genlesme-3d-k2.mp4",
-   "tip": "video"
-  }
- ],
- "not": "Teknik serisi Bölüm 2. Ses: Speko · Emre.",
- "id": "2027-01-02-1000",
- "kapakMs": 20750,
+ "begeni": {
+  "puan": 7,
+  "t": "2026-12-23T21:42:47.407Z"
+ },
  "durum": "bekliyor",
  "gecmis": [
   {
@@ -68,7 +51,34 @@
    "not": "Yeni maskot; süre 21 sn'ye indirildi",
    "olay": "güncellendi",
    "t": "2026-12-24T13:00:00Z"
+  },
+  {
+   "t": "2026-12-27T13:55:00Z",
+   "olay": "güncellendi",
+   "not": "Petekler beyaz, modern panel petek oldu"
   }
  ],
- "guncelleme": "2026-12-24T13:00:00Z"
+ "guncelleme": "2026-12-27T13:55:00Z",
+ "kapakMs": 20750,
+ "link": "",
+ "medya": [
+  {
+   "alt": "3D animasyon (21 sn, seslendirmeli): kapalı kombi ve soru rozeti; kapak açılır, eşanjör, pompa ve parlayan kırmızı genleşme tankı etiketli. Kapalı tesisat döngüsünde Damla ısınınca büyür, \"Fazla su nereye?\". Tank kesiti: SU / ZAR / HAVA etiketleri; su ısınınca zar sağa kayar, \"DENGE\"; soğuyunca geri döner. Arızada basınç göstergesi kırmızı uçlar arasında oynar, \"!\" ve \"SERVİS\". Kapanış: \"Kombinizin basıncı sabit mi?\" Damla, soru rozeti, logo. Rakam yok. Tam ekran. İlk 3 sn başlık ve kapak: \"Kombinin içinde gizli bir balon var!\"",
+   "id": "b64e80b6532054929eb769525870f2ae",
+   "kapak": {
+    "alt": "Reels kapağı: KOMBİNİN İÇİNDE BALON NE ARIYOR?",
+    "id": "deea8c365ca51f92a828c79136c031aa",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/teknik-genlesme-kapak.jpg"
+   },
+   "kapakMs": 20750,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-genlesme-3d-k3.mp4",
+   "tip": "video"
+  }
+ ],
+ "metricool": [],
+ "not": "Teknik serisi Bölüm 2. Ses: Speko · Emre.",
+ "saat": "10:00",
+ "seri": "s-mxaw1nu0e4gh",
+ "tarih": "2027-01-02",
+ "tur": "REEL"
 }

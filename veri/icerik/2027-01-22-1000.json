@@ -1,7 +1,10 @@
 {
- "id": "2027-01-22-1000",
  "aciklama": "Klima mı, kombi mi? 5 raunt, tek soru: kışın evi hangisi ısıtsın? 🥊\n\nBütün ev, yaz, sıcak su, fatura ve sessizlik: iki cihazı raunt raunt karşılaştırdık. Skoru önce tahmin edin, sonra kaydırın 👉\n\nSiz hangi köşedesiniz: klima mı, kombi mi? Yorumlara yazın 👇\n\nBu kış ikisi arasında kalan birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#klima #kombi #ısıtma #mersin #eldaşmühendislik",
  "baslik": "Karar rehberi: Klima mı, kombi mi?",
+ "begeni": {
+  "puan": 7,
+  "t": "2026-12-24T16:35:40.157Z"
+ },
  "buffer": [],
  "durum": "bekliyor",
  "gecmis": [
@@ -19,9 +22,14 @@
    "not": "Kombi yensin ısıtmada",
    "olay": "revize uygulandı",
    "t": "2026-12-24T16:54:21Z"
+  },
+  {
+   "t": "2026-12-27T13:55:00Z",
+   "olay": "güncellendi",
+   "not": "Petekler beyaz, modern panel petek oldu"
   }
  ],
- "guncelleme": "2026-12-24T16:54:21Z",
+ "guncelleme": "2026-12-27T13:55:00Z",
  "link": "",
  "medya": [
   {
@@ -32,8 +40,8 @@
   },
   {
    "alt": "Raunt 1, \"Bütün ev sıcak olsun?\" Dört peteğe borularla bağlı kombi. \"Raunt kombinin. Petekler ısıyı her odaya taşır. Klima yalnızca bulunduğu odayı ısıtır.\" Skor: klima 0, kombi 1.",
-   "id": "9b4a300c6e76db29fbe8e96fc262dd65",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-2-r2.png",
+   "id": "1c368a58d4a4b24f80a48326b88a37d9",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-2-r3.png",
    "tip": "image"
   },
   {
@@ -56,8 +64,8 @@
   },
   {
    "alt": "Raunt 5, \"Sessizce, üflemeden ısıtsın?\" Solda klima \"vuuu\" diye üflüyor, kâğıtlar uçuşuyor; sağda sıcak peteğin önünde kedi uyuyor, kombi \"şşş…\" diyor. \"Raunt kombinin. Petekte fan yok: hava üflemez, sessizce ısıtır. Klima sıcak havayı fanla üfler.\" Skor: klima 1, kombi 3.",
-   "id": "1301b5493e56bf958c4d15529de7b651",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-6-r2.png",
+   "id": "8203caace1c78557d605dce593fdcad1",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-22-klima-mi-kombi-mi-6-r3.png",
    "tip": "image"
   },
   {
@@ -84,9 +92,5 @@
  "saat": "10:00",
  "seri": "karar-rehberi",
  "tarih": "2027-01-22",
- "tur": "KARUSEL",
- "begeni": {
-  "puan": 7,
-  "t": "2026-12-24T16:35:40.157Z"
- }
+ "tur": "KARUSEL"
 }

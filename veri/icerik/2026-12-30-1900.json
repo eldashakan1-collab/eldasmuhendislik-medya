@@ -59,30 +59,35 @@
    "t": "2026-12-25T02:12:50Z"
   },
   {
-   "t": "2026-12-27T13:06:41.322Z",
+   "not": "Kapak biraz daha kurumsala yakın olsun",
    "olay": "revize istendi",
-   "not": "Kapak biraz daha kurumsala yakın olsun"
+   "t": "2026-12-27T13:06:41.322Z"
   },
   {
-   "t": "2026-12-27T13:15:00Z",
+   "not": "Kapak kurumsal yapıldı: lacivert zemin, sade oda, yüzsüz petek",
    "olay": "revize uygulandı",
-   "not": "Kapak kurumsal yapıldı: lacivert zemin, sade oda, yüzsüz petek"
+   "t": "2026-12-27T13:15:00Z"
+  },
+  {
+   "t": "2026-12-27T13:55:00Z",
+   "olay": "güncellendi",
+   "not": "Petekler beyaz, modern panel petek oldu"
   }
  ],
- "guncelleme": "2026-12-27T13:15:00Z",
+ "guncelleme": "2026-12-27T13:55:00Z",
  "kapakMs": 20216,
  "link": "",
  "medya": [
   {
    "alt": "3D animasyon (21 sn, seslendirmeli): iki katlı ev kesiti, aynı kombi ve petekler. Üst katta kalın perde yere iner, kanepe peteğin önüne kayar; ısı perdenin arkasında hapsolup camda maviye döner, kırmızı kesik çizgili kutu; üst kat Termo üşür. Alt katta perde pervazda biter, sıcak hava odada döngü yapar, Termo gülümser. Düzeltme: üst katta kanepe ve perde çekilir, oda ısınır. Kapanış: \"Peteğinizin önünde ne var?\" büyük Termo, soru rozeti, logo. Tam ekran. İlk 3 sn başlık ve kapak: \"Petek yanıyor, oda ısınmıyor!\"",
-   "id": "0a0227fdc4c471cfdc2658534ded2901",
+   "id": "5fcaaad6960655739de3d0086042bb3a",
    "kapak": {
-    "id": "eee2171e20301a25ec667258b19d36f6",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/hikaye-petek-kapak2.jpg",
-    "alt": "Reels kapağı: Petek yanıyor, oda neden ısınmıyor? Lacivert zemin; pencere altında beyaz petek, önünde lacivert perde ve kanepe."
+    "alt": "Reels kapağı: Petek yanıyor, oda neden ısınmıyor? Lacivert zemin; pencere altında beyaz petek, önünde lacivert perde ve kanepe.",
+    "id": "1d1e26eafab901c7380269d2d10b767f",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/hikaye-petek-kapak3.jpg"
    },
    "kapakMs": 20216,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-petek-3d-k3.mp4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-petek-3d-k4.mp4",
    "tip": "video"
   }
  ],
