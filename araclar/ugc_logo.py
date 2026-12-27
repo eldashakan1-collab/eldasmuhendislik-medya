@@ -19,7 +19,7 @@ if __name__=='__main__':
     b0=cv2.inpaint(b0,m,9,cv2.INPAINT_TELEA)
     b0=koy(b0,np.array([[165,262],[472,200],[478,990],[182,1193]])+o)
     b1=cv2.imread('/tmp/B1ham.png')[:,:,:3]; o=np.array([180,240])
-    m=np.zeros(b1.shape[:2],np.uint8); cv2.fillPoly(m,[np.array([[188,1026],[335,1018],[523,1006],[523,1022],[335,1036],[188,1042]])+o],255); b1=cv2.inpaint(b1,m,7,cv2.INPAINT_TELEA)
+    m=np.zeros(b1.shape[:2],np.uint8); cv2.fillPoly(m,[np.array([[188,1027],[335,1020],[523,1007],[523,1022],[335,1036],[188,1042]])+o],255); al=cv2.GaussianBlur(m,(0,0),1.2)[...,None]/255.; b1=(b1*(1-al)+cv2.blur(np.roll(b1,-20,axis=0),(9,3))*.93*al).astype(np.uint8)
     b1=koy(b1,np.array([[175,47],[515,180],[520,1004],[187,1024]])+o)
     for n,b in(('B0',b0),('B1',b1)):
         cv2.imwrite('/tmp/'+n+'.png',b)
