@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kombi sesi · 3D sahneler</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body><canvas id="c"></canvas>
+<script type="module">
+// Story "Belirti → Neden" (10 Oca 2027): kombi = çaydanlık; eşanjör kesitinde kireç ve kabarcık. python3 araclar/sahne_cek.py ile PNG olur.
+import * as K from '../../reels/3d/kit.js';
+import * as E from '../../reels/3d/esya.js';
+import { studyo } from '../../marka/maskot-yeni/maskot.js';
+const { THREE, kutu } = K;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setClearAlpha(0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04;
+const sahne = (w, h, fov, poz, hedef) => { r.setPixelRatio(2); r.setSize(w, h, false); const s = new THREE.Scene(); studyo(r, s); const c = new THREE.PerspectiveCamera(fov, w / h, .1, 100); c.position.set(...poz); c.lookAt(...hedef); return [s, c]; };
+const buz = (g) => { const b = kutu(1.72, .1, .62, '#EAF5FF', { r: .05, o: { roughness: .3 } }); b.position.set(0, .66, 0); g.add(b); for (let i = 0; i < 11; i++) { const h = .12 + ((i * 7) % 4) * .05, m = new THREE.Mesh(new THREE.ConeGeometry(.035, h, 10), K.M('#D9EEFF', { roughness: .1 })); m.rotation.x = Math.PI; m.position.set(-.8 + i * .16, .62 - h / 2, .36); g.add(m); } };
+const dam = (g, l) => l.forEach(([x, y, b]) => { const d = K.damla('#3C9BEA', b); d.position.set(x, y, .2); g.add(d); });
+const S = { klima() { const [s, c] = sahne(1000, 760, 24, [0, .3, 13], [0, -.3, 0]); const k = E.klimaYuz(); k.scale.setScalar(1.35); k.position.y = .7; k.rotation.set(.05, -.25, 0); s.add(k); const w = K.dalga('#F97316', 4, .8, 1.0); w.faz(.3, 1); w.position.set(0, -.75, .5); s.add(w); return [s, c]; } };
+window.ciz = ad => { const [s, c] = S[ad](); r.render(s, c); };
+window.HAZIR = true;
+</script></body></html>

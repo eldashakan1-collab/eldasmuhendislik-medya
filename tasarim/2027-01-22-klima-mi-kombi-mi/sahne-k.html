@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Klima mı, kombi mi? · 3D sahneler</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body><canvas id="c"></canvas>
+<script type="module">
+// Karar Rehberi (22 Oca 2027): 5 rauntluk maç. Mavi köşe klima, kırmızı köşe kombi, hakem maskot. python3 araclar/sahne_cek.py ile PNG olur.
+import * as K from '../../reels/3d/kit.js';
+import * as E from '../../reels/3d/esya.js';
+import { studyo, maskot } from '../../marka/maskot-yeni/maskot.js';
+const { THREE, R, M, kutu, silindir } = K;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setClearAlpha(0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04;
+const im = new Image(); im.src = '../../marka/isaret-beyaz.svg'; await im.decode(); const cv = document.createElement('canvas'); cv.width = 830; cv.height = 784; cv.getContext('2d').drawImage(im, 0, 0, 830, 784);
+const logo = new THREE.CanvasTexture(cv); logo.colorSpace = THREE.SRGBColorSpace; logo.anisotropy = 8;
+const MAVI = '#1F6FE0', KIR = '#E30613';
+const sahne = (w, h, fov, poz, hedef, { yer = null, isik = 1 } = {}) => {
+  r.setPixelRatio(w > 1000 && h > 1200 ? 1.5 : 2); r.setSize(w, h, false); const s = new THREE.Scene(); studyo(r, s); s.environmentIntensity *= isik;
+  const c = new THREE.PerspectiveCamera(fov, w / h, .1, 100); c.position.set(...poz); c.lookAt(...hedef);
+  s.traverse(o => { if (o.isDirectionalLight && o.castShadow) Object.assign(o.shadow.camera, { left: -8, right: 8, top: 9, bottom: -6 }); });
+  if (yer != null) { const g = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .28, color: '#071533' })); g.rotation.x = -Math.PI / 2; g.position.y = yer; g.receiveShadow = true; s.add(g); }
+  return [s, c]; };
+const koy = (s, o, p, d = [0, 0, 0], b = 1) => { o.position.set(...p); o.rotation.set(...d); o.scale.setScalar(b); s.add(o); return o; };
+// kurumsal (27 Ara): cihazlar yüzsüz ve eldivensiz
+const klima = (s, p, d, b) => koy(s, E.klimaYuz(), p, d, b);
+const kombi = (s, p, d, b) => { const k = K.kombiKurumsal({ baca: false }); k.alev(1); return koy(s, k, p, d, b); };
+const kaide = (s, p, rr, c = '#F97316') => { koy(s, silindir(rr, rr * 1.03, .4, '#FFFFFF', { seg: 96, o: { roughness: .35 } }), [p[0], p[1] - .2, p[2]]); koy(s, silindir(rr * 1.045, rr * 1.045, .05, c, { seg: 96 }), [p[0], p[1] - .37, p[2]]); };
+const ter = (s, l) => l.forEach(([x, y, z, b]) => { const d = K.damla('#8CCBFF', b); d.children.slice(1).forEach(q => q.visible = false); koy(s, d, [x, y, z], [0, 0, .1], b); });
+const kar = (s, l, c = '#FFFFFF') => l.forEach(([x, y, z, b], i) => koy(s, K.kar(c, b), [x, y, z], [0, .2, i * .7]));
+const dalga = (s, p, n = 4, ar = .5, boy = 1.4, c = '#FF8A2A', d = [0, 0, 0]) => { const w = K.dalga(c, n, ar, boy); w.faz(.4, 1); return koy(s, w, p, d); };
+const S = {
+  kapak() { const [s, c] = sahne(1080, 620, 26, [0, 1.5, 14.5], [0, .45, 0], { yer: -1.75 });
+    kaide(s, [-2.75, -1.35, 0], 1.75, '#3C8BD9'); kaide(s, [2.75, -1.35, 0], 1.45);
+    klima(s, [-2.75, .75, .1], [.03, .24, 0], .92); const dk = silindir(.06, .06, 1.6, '#C9D2DB', { o: { metalness: .5, roughness: .3 } }); koy(s, dk, [-2.75, -.6, -.1]);
+    kombi(s, [2.75, .22, .1], [.02, -.3, 0], 1.45); return [s, c]; },
+  ev() { const [s, c] = sahne(1000, 600, 26, [0, .9, 14.5], [0, .35, 0], { yer: -2.1 });
+    [[-3.7, -1.15, -.4], [3.7, -1.15, -.4], [3.7, 1.4, -.9], [-3.7, 1.4, -.9]].forEach(([x, y, z]) => { const p = K.petek(9, { yuk: 1.35, ar: .24 }); p.sicak(.55); koy(s, p, [x, y, z], [0, x < 0 ? .2 : -.2, 0]); const b = x < 0 ? -1 : 1; s.add(K.boru([[b * .9, y > 0 ? .7 : -.8, -.6], [b * 1.7, y > 0 ? .7 : -.8, -.7], [b * 1.7, y - .45, -.7], [x - b * 1.0, y - .45, z]], '#F0743A', .055)); });
+    kombi(s, [0, .1, .2], [.02, .08, 0], 1.45); return [s, c]; },
+  yaz() { const [s, c] = sahne(1000, 600, 26, [0, .9, 14.5], [0, .4, 0], { yer: -2.05 });
+    klima(s, [0, 1.4, .2], [.05, .2, 0], 1.35);
+    dalga(s, [0, -.75, .75], 6, .55, 1.5, '#5AA9EC'); return [s, c]; },
+  su() { const [s, c] = sahne(1000, 600, 26, [0, 1.0, 14.5], [0, .45, 0], { yer: -1.75 });
+    kombi(s, [-2.5, .4, 0], [.02, .26, 0], 1.55); s.add(K.boru([[-1.5, -.9, -.2], [-.4, -.9, -.3], [-.4, 2.2, -.4], [1.3, 2.35, -.2]], '#F0743A', .06));
+    koy(s, E.dus({ boy: 2.6, n: 70, c: '#8CC4F0', isi: '#9FD0F5' }), [2.0, 1.95, .2], [.1, -.3, .06], 1.05); return [s, c]; },
+  fatura() { const [s, c] = sahne(1000, 600, 26, [0, .9, 14.5], [0, .4, 0], { yer: -2.05 });
+    klima(s, [-3.3, .7, 0], [.02, .35, 0], .82); kombi(s, [3.2, .3, 0], [.02, -.32, 0], 1.35); koy(s, E.kagit(1.9, 3.1), [0, .38, .5], [-.03, 0, 0], 1.08); return [s, c]; },
+  sessiz() { const [s, c] = sahne(1000, 600, 26, [0, 1.0, 14.5], [0, .45, 0], { yer: -1.6 });
+    klima(s, [-2.75, 1.75, 0], [.06, .26, 0], .95);
+    [[-4.3, .55, .5, 2.4, .24, 1], [-4.0, 0, .8, 2.7, .26, -1], [-4.4, -.6, .7, 1.9, .2, 1]].forEach(([x, y, z, b, rr, yn]) => koy(s, E.ruzgar(b, rr, yn, '#5AA9EC', .05), [x, y, z], [0, 0, -.05]));
+    const p = K.petek(12, { yuk: 2.3, ar: .29 }); p.sicak(.55); koy(s, p, [2.7, -.2, -.3], [0, -.18, 0]); dalga(s, [2.7, 1.3, -.2], 4, .7, .9, '#F97316'); return [s, c]; },
+  sampiyon() { const [s, c] = sahne(1080, 800, 26, [0, .75, 16.5], [0, .17, 0], { yer: -2.0 });
+    kaide(s, [0, -1.5, 0], 2.3); kombi(s, [0, .3, 0], [.02, -.24, 0], 1.7); return [s, c]; },
+  hakem() { const [s, c] = sahne(520, 760, 24, [0, 2.5, 12.6], [0, 2.1, 0]); const m = maskot(logo); m.poz('pano', .3); koy(s, m.kok, [0, 0, 0], [0, -.22, 0], 1); return [s, c]; }
+};
+window.ciz = ad => { const [s, c] = S[ad](); r.render(s, c); };
+window.HAZIR = true;
+</script></body></html>

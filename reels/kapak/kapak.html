@@ -36,7 +36,40 @@ const goz=(g,y,z,r,ayr,bx=0,by=0)=>{for(const s of[-1,1]){const w=kure(r,'#fff',
 const kas=(g,y,z,ayr,ac,gen=.42)=>{for(const s of[-1,1]){const k=kutu(gen,.1,.08,R.koyu,{r:.04});k.position.set(s*ayr,y,z);k.rotation.z=s*ac;g.add(k)}};
 const agiz=(g,y,z,r,yon)=>{const a=new THREE.Mesh(new THREE.TorusGeometry(r,.045,12,30,Math.PI),M(R.koyu));a.position.set(0,y,z);if(yon>0)a.rotation.z=Math.PI;g.add(a)};
 const kivilcim=(n,c,al,r)=>{for(let i=0;i<n;i++){const q=K.kar(c,r*(.5+((i*37)%10)/10));ekle(q,[((i*53)%100/100-.5)*al[0],al[1]+((i*29)%100/100)*al[2],((i*17)%100/100)*al[3]],1,[0,0,i])}};
+const kurum=(l,px)=>{ // kurumsal kapak ortak düzeni: lacivert başlık alanı, açık gri-mavi oda
+  spot('#ffffff',250,[6,10,9],[0,2,-1],.42,.8);nokta('#bcd6ff',40,[-5,5,5],16);hemi.intensity=.95;kam([0,3.5,16.2],[0,3.55,0]);
+  document.getElementById('kar').style.background='linear-gradient(180deg,#0A2F6B 0,#0A2F6B 36%,rgba(10,47,107,.0) 47%,rgba(4,12,30,0) 78%,rgba(4,12,30,.62) 100%)';
+  const b=document.getElementById('b');Object.assign(b.style,{top:'290px',fontWeight:800,letterSpacing:'-2px',lineHeight:1.14,textShadow:'none'});baslik(...l);[...b.children].forEach((q,i)=>q.style.fontSize=px[i]+'px')};
+const oda=()=>{zemin('#a58a68','#dfe6ef');sc.background=new THREE.Color('#0b1730');ekle(kutu(40,.34,.12,'#ffffff',{r:.02}),[0,.17,-2.74])};
 const S={
+ tankk(){ // kurumsal: kapağı açık kombi, içinde kırmızı genleşme tankı
+  oda();const g=new THREE.Group();[[3.2,.16,1.3,0,2.3,0],[3.2,.16,1.3,0,-2.3,0],[.16,4.7,1.3,-1.6,0,0],[.16,4.7,1.3,1.6,0,0],[3.2,4.7,.12,0,0,-.6]].forEach(([w,h,d,x,y,z],i)=>{const q=kutu(w,h,d,i==4?'#33445a':'#f7f9fb',{r:.05});q.position.set(x,y,z);g.add(q)});
+  const kr=M('#C9D2DA',{metalness:.25,roughness:.3}),ek=(o,x,y,z)=>{o.position.set(x,y,z);g.add(o);return o};
+  ek(kutu(2.3,.95,.7,'#B8733E',{r:.08,o:{metalness:.3,roughness:.35}}),0,1.45,-.1);for(let i=0;i<5;i++){const q=silindir(.05,.05,2.3,'#D9925C',{o:{metalness:.3,roughness:.3}});q.rotation.z=Math.PI/2;ek(q,0,1.12+i*.16,.28)}
+  const t=silindir(1.02,1.02,.62,'#C8202B',{seg:96,o:{roughness:.32}});t.rotation.x=Math.PI/2;ek(t,.35,-.25,.2);const h=new THREE.Mesh(new THREE.TorusGeometry(.98,.07,16,96),M('#A5161F',{roughness:.35}));ek(h,.35,-.25,.5);const h2=silindir(.2,.2,.7,null,{mat:kr});h2.rotation.x=Math.PI/2;ek(h2,.35,-.25,.24);
+  const pm=silindir(.42,.42,.6,'#64748B');pm.rotation.x=Math.PI/2;ek(pm,-.95,-1.6,.1);for(const[x,c]of[[-.35,'#3C8BD9'],[.25,'#F0743A'],[1.05,'#3C8BD9']])ek(silindir(.08,.08,1.1,c),x,-1.75,0);
+  const kp=new THREE.Group(),kq=kutu(3.2,4.7,.14,'#fbfcfd',{r:.08});kq.position.x=-1.6;kp.add(kq);kp.position.set(-1.62,0,.68);kp.rotation.y=1.15;g.add(kp);
+  ekle(g,[.55,2.75,-.9],.92,[0,-.16,0]);kurum([['Kombinin içinde'],['bu kırmızı parça'],['ne işe yarıyor?','v']],[112,112,126])},
+ unitek(){ // kurumsal: kaide üstünde dış ünite
+  oda();const kd=ekle(silindir(2.7,2.75,.5,'#fbfcfd',{seg:96}),[0,.25,.2]);ekle(silindir(2.8,2.8,.07,'#F97316',{seg:96}),[0,.05,.2]);const u=ekle(K.disUnite(),[0,2.15,.2],2.15,[0,-.26,0]);u.pervane(.05);
+  const d=ekle(K.dalga('#F97316',3,.55,1.2),[0,4.0,-.2],1);d.faz(.4,1);kurum([['Dışarısı soğuk.'],['Bu ısı'],['nereden geliyor?','v']],[120,120,118])},
+ taksitk(){
+  oda();ekle(silindir(2.7,2.75,.5,'#fbfcfd',{seg:96}),[0,.25,.2]);ekle(silindir(2.8,2.8,.07,'#F97316',{seg:96}),[0,.05,.2]);const u=ekle(K.disUnite(),[0,2.15,.2],2.15,[0,.3,0]);u.pervane(.05);kurum([['Isı pompasında'],['karta'],['12 taksit','v']],[118,118,170])},
+ tadilatk(){ // kurumsal: yarısı boyalı duvarda açılmış tesisat kanalı
+  oda();ekle(kutu(5.6,40,.1,'#BFD5EC',{r:.01}),[2.75,18,-2.76]);
+  ekle(kutu(1.7,5.0,.06,'#8E98A4',{r:.02}),[-1.1,2.75,-2.72]);ekle(kutu(1.45,4.8,.05,'#6B7683',{r:.02}),[-1.1,2.75,-2.68]);
+  for(let i=0;i<30;i++){const s=i%2?1:-1;ekle(kutu(.3+(i*7%5)*.06,.22+(i*3%4)*.07,.12,'#D3DAE2',{r:.03}),[-1.1+s*(.78+(i*5%4)*.05),.4+i*.165,-2.66],1,[0,0,i])}
+  sc.add(K.boru([[-1.4,0,-2.45],[-1.4,5.1,-2.45]],'#F0743A',.13));sc.add(K.boru([[-.8,0,-2.45],[-.8,5.1,-2.45]],'#3C8BD9',.13));for(const y of[1.2,2.9,4.5])ekle(kutu(1.1,.1,.18,'#C9D2DA',{r:.03}),[-1.1,y,-2.38]);
+  for(let i=0;i<12;i++)ekle(kutu(.3+(i%3)*.12,.22,.28,i%2?'#C5CCD4':'#AEB7C1',{r:.04}),[-2.2+((i*37)%26)/10,.12,-1.9+((i*29)%14)/10],1,[0,i,0]);
+  const kv=new THREE.Group();kv.add(silindir(.62,.55,1.0,'#F8FAFC',{seg:64}));const by=silindir(.57,.57,.04,'#BFD5EC',{seg:64});by.position.y=.5;kv.add(by);const bn=silindir(.625,.585,.4,R.lac,{seg:64});kv.add(bn);ekle(kv,[1.55,.52,.2],1.15);
+  const ru=new THREE.Group(),rr=silindir(.26,.26,1.5,'#BFD5EC',{seg:48});rr.rotation.z=Math.PI/2;ru.add(rr);ru.add(K.boru([[.78,0,0],[1.0,0,0],[1.0,-.5,0],[0,-.5,0],[0,-.8,0]],'#9AA6B2',.035));const sp=silindir(.1,.1,1.0,R.tur);sp.position.y=-1.25;ru.add(sp);ekle(ru,[1.9,4.1,-2.35],1.05,[0,0,.12]);
+  kurum([['Duvar yeni boyandı.'],['Peki neden'],['kırdılar?','v']],[96,118,156])},
+ zemink(){ // kurumsal: kalkmış parkelerin altında yerden ısıtma borusu
+  oda();ekle(kutu(40,.3,12,'#B7C7DB',{r:.02}),[0,.05,3.2]);for(let a=0;a<13;a++)for(let b=0;b<9;b++)ekle(silindir(.12,.15,.14,'#CBD8E8'),[-4.8+a*.8,.26,-1.6+b*.8]);
+  const pts=[];for(let i=0;i<5;i++){const z=-1.2+i*1.3,s=i%2?-1:1;pts.push([-2.9*s,.4,z],[2.9*s,.4,z])}sc.add(K.boru(pts,'#F0743A',.17));
+  for(let r=0;r<6;r++)for(let c=0;c<3;c++){const k=c-1;if(r>1&&k>-1&&!(r===5&&k===1&&0))continue;ekle(kutu(3.0,.16,.95,['#D3BA93','#C8AC82','#D9C29E'][(r+c)%3],{r:.04}),[k*3.05-(r>1?1.9:0),.62,-2.1+r*1.0])}
+  const d=ekle(K.dalga('#F97316',4,.8,1.6),[1.5,1.0,.8],1);d.faz(.4,1);ekle(K.pencere(2.2,2.4),[1.9,4.4,-2.72],1);ekle(K.kanepe(),[-1.7,.7,-1.9],1.15);
+  kurum([['Petek yok, soba yok.'],['Bu ev nasıl'],['ısınıyor?','v']],[94,118,156]);kam([0,6.2,15.6],[0,3.45,0])},
  suclu(){ // sorgu odası: spot altında terleyen kombi
   zemin('#26344d','#2b3d5c');sc.background=new THREE.Color('#0b1730');
   for(let i=0;i<7;i++)ekle(kutu(40,.05,.05,'#5b7298',{r:.01}),[0,1+i*1.05,-2.75]);

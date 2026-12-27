@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kombi sesi · 3D sahneler</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body><canvas id="c"></canvas>
+<script type="module">
+// Story "Belirti → Neden" (10 Oca 2027): kombi = çaydanlık; eşanjör kesitinde kireç ve kabarcık. python3 araclar/sahne_cek.py ile PNG olur.
+import * as K from '../../reels/3d/kit.js';
+import * as E from '../../reels/3d/esya.js';
+import { studyo } from '../../marka/maskot-yeni/maskot.js';
+const { THREE, kutu } = K;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setClearAlpha(0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04;
+const sahne = (w, h, fov, poz, hedef) => { r.setPixelRatio(2); r.setSize(w, h, false); const s = new THREE.Scene(); studyo(r, s); const c = new THREE.PerspectiveCamera(fov, w / h, .1, 100); c.position.set(...poz); c.lookAt(...hedef); return [s, c]; };
+const S = {
+  kombi() { const [s, c] = sahne(1080, 1000, 25, [0, 1.0, 14.4], [0, .2, 0]);
+    const k = K.kombiKurumsal({ baca: true }); k.alev(1); k.scale.setScalar(1.75); k.position.set(0, .1, 0); k.rotation.set(.03, -.26, 0); s.add(k); return [s, c]; },
+  kesit() {
+    const [s, c] = sahne(1080, 700, 24, [0, 1.75, 12.4], [0, -.5, 0]);
+    const b = E.esanjorKesit({ uc: 2.6 }); b.rotation.set(.02, -.2, 0); s.add(b);
+    const br = kutu(6.2, .1, .5, '#F97316', { r: .04, o: { emissive: '#F97316', emissiveIntensity: .5 } }); br.position.set(0, -2.25, .3); s.add(br); for (const x of [-2.2, -1.1, 0, 1.1, 2.2]) { const w = K.dalga('#F97316', 1, 0, .5); w.faz(.3, 1); w.position.set(x, -2.0, .5); s.add(w); }
+    return [s, c];
+  }
+};
+window.ciz = ad => { const [s, c] = S[ad](); r.render(s, c); };
+window.HAZIR = true;
+</script></body></html>
