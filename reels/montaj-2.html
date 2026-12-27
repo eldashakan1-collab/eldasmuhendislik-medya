@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="25">
+<meta name="sure" content="19.5">
 <title>Montaj · Bölüm 2 · Kombi ve petek montajı</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -53,32 +53,32 @@ const $ = id => document.getElementById(id);
 const cl = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
 // aşama başlangıçları (sn): reels/montaj-2.json plan ile aynı
-const BAS = [0, 2.4, 4.5, 7.45, 10.65, 14.35, 16.55];
+const BAS = [0, 1.5, 2.75, 5.42, 8.38, 11.69, 13.08];
 const ETIKET = ['Eski, sobalı oda', '1 · Söküm ve temizlik', '2 · Kombi, gaz ve su hatları', '3 · Petek boruları', '4 · Sıva, boya, parke', '5 · Petekler asıldı', '6 · Sıcacık salon'];
 const KANCA = ['Soba gidince', 'bu odaya ne oldu?'];
 const BITTI = ['Soba gitti,', 'kombi geldi.'];
-const SON = 20.0;            // kapanış kartı
+const SON = 17.5;            // kapanış kartı
 const adimlar = [...document.querySelectorAll('#adim i')];
 function setT(t) {
   let aktif = 0;
   BAS.forEach((b, i) => { if (t >= b) aktif = i; });
-  // kanca başlık: 0–2.6 sn; bitti mesajı: 18.7–20
+  // kanca başlık: 0–2.6 sn; bitti mesajı: 15.2–20
   let op = 0, metin = KANCA;
-  if (t < 3) { op = ease(t / 0.35) * (1 - ease((t - 2.3) / 0.35)); }
-  else if (t >= 18.7) { op = ease((t - 18.7) / 0.35) * (1 - ease((t - SON + 0.2) / 0.3)); metin = BITTI; }
+  if (t < 2.6) { op = 1 - ease((t - 1.9) / 0.35); }
+  else if (t >= 15.2) { op = ease((t - 15.2) / 0.35) * (1 - ease((t - SON + 0.2) / 0.3)); metin = BITTI; }
   $('b1').textContent = metin[0]; $('b2').textContent = metin[1];
-  $('b2').style.opacity = metin === KANCA ? ease((t - 0.8) / 0.3) : 1;
+  $('b2').style.opacity = metin === KANCA ? ease((t - 0.25) / 0.25) : 1;
   $('baslik').style.opacity = op; $('sekme').style.opacity = op;
   $('baslik').style.transform = `scale(${0.94 + 0.06 * op})`;
   // aşama hapı ve ilerleme
-  const hapAc = t >= 0.6 && t < SON;
-  const yerel = t - Math.max(0.6, BAS[aktif]);
-  $('hap').textContent = ETIKET[aktif];
+  const hapAc = t >= 0.3 && t < SON;
+  const yerel = t - Math.max(0.3, BAS[aktif]);
+  $('hap').textContent = aktif === 3 && t < 7.2 ? 'Peki bu borular nereye gidiyor?' : ETIKET[aktif];
   const hp = hapAc ? ease(yerel / 0.25) : 0;
   $('hap').style.opacity = hp * (1 - ease((t - SON + 0.3) / 0.3));
   $('hap').style.transform = `translateX(-50%) translateY(${(1 - hp) * 30}px)`;
-  adimlar.forEach((a, i) => a.classList.toggle('on', i <= aktif && t >= 0.6));
-  $('adim').style.opacity = t < SON ? ease((t - 0.6) / 0.3) * (1 - ease((t - SON + 0.3) / 0.3)) : 0;
+  adimlar.forEach((a, i) => a.classList.toggle('on', i <= aktif && t >= 0.3));
+  $('adim').style.opacity = t < SON ? ease((t - 0.3) / 0.3) * (1 - ease((t - SON + 0.3) / 0.3)) : 0;
   // kapanış kartı
   const s = ease((t - SON) / 0.45);
   $('son').style.opacity = s;

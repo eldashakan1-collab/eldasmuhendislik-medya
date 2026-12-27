@@ -1,30 +1,30 @@
 {
  "klasor": "reels/montaj-2",
- "sure": 25,
+ "sure": 19.5,
  "plan": [
   [
-   2.4,
-   4.3
+   1.5,
+   2.75
   ],
   [
-   4.5,
-   7.0
+   2.75,
+   5.2
   ],
   [
-   7.45,
-   10.3
+   5.42,
+   8.1
   ],
   [
-   10.65,
-   13.8
+   8.38,
+   11.4
   ],
   [
-   14.35,
-   15.9
+   11.69,
+   12.9
   ],
   [
-   16.55,
-   18.6
+   13.08,
+   14.9
   ]
  ],
  "zemin_y": 1245,
@@ -70,27 +70,26 @@
   }
  ],
  "ses": {
-  "klasor": "reels/ses/montaj-2",
+  "klasor": "reels/ses/montaj-2h",
   "zaman": [
-   0.15,
+   0.1,
    2.75,
-   4.5,
-   7.45,
-   10.65,
-   14.35,
-   16.55,
-   20.15
+   5.42,
+   8.38,
+   11.69,
+   13.08,
+   15.35
   ],
   "metin": [
    "Sobalı, eski, yıkık bir oda…",
-   "Önce söküm ve temizlik.",
    "Kombi yerine oturuyor, gaz ve su hatları çekiliyor.",
    "Petek boruları, duvar dibinden her peteğe uzanıyor.",
    "Sıva, boya, parke… Borular artık görünmüyor.",
    "Petekler yerine asılıyor.",
    "Ve oda, sıcacık bir salona dönüşüyor.",
    "Projeden montaja, Eldaş Mühendislik. Ücretsiz keşif için arayın."
-  ]
+  ],
+  "not": "tempo 1.12; \"Önce söküm ve temizlik.\" çıkarıldı (yazıda var)"
  },
  "not": "ElevenLabs ücretsiz planı UTC gününde 3 görsel üretiyor. Kareler tam çözünürlükte indirilir (ham/N-on.jpg = 1536x2720). Geçiş 4 (petekler) eşik 12.",
  "bolum": {
@@ -152,9 +151,11 @@
   },
   {
    "no": 6,
-   "durum": "bekliyor (günlük sınır, 16 Ara)",
+   "durum": "hazır",
    "prompt": "Furnish the room as a cozy, warm Turkish living room on a winter evening, without covering the boiler or the radiators: a round beige wool rug in the middle, a low wooden coffee table with a teapot and tea glasses, two cozy armchairs on either side of the table, a tall green plant in the back right corner, a warm floor lamp in the back left corner, light sheer curtains at the window, two framed pictures on the walls, a modern ceiling lamp instead of the bare bulb, warm lamp light, snow falling outside the window. Keep exactly the same: camera position, framing, perspective, walls, parquet floor, window, boiler, radiators.",
-   "node": "n8WjrQEy1HQ9PtEYO5Gd (9:16 2K ayarlı, K4UfMVNHmeIjf6AtPNTL'den)"
+   "node": "n8WjrQEy1HQ9PtEYO5Gd",
+   "not": "27 Ara, 106 kredi"
   }
- ]
+ ],
+ "akis": "am6Ak2pQjAOL2vxLH70R"
 }

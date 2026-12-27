@@ -85,13 +85,15 @@
  "kareler": [
   {
    "no": 0,
-   "durum": "bekliyor",
-   "prompt": "Photorealistic interior photo, vertical 9:16. Camera fixed at eye level in the middle of the room, looking straight at the back wall, symmetric one-point perspective: the back wall in the center with a wide opening for a glass terrace door, the left and right side walls, the ceiling and the floor all clearly visible. A very old, ruined ground-floor room of a detached house before renovation: the terrace door opening has a broken old wooden door frame with shattered glass, and through it an empty concrete terrace and a bare winter garden are visible. Crumbling plaster with patches of exposed stone and brick, damp stains and black mould, an old rusty cast-iron radiator lying on the floor, rubble, broken plaster and debris, a bare light bulb hanging from the ceiling. Cold grey winter daylight. Empty room, no furniture, no people, no text, no logos."
+   "durum": "hazır",
+   "prompt": "Photorealistic interior photo, vertical 9:16. Camera fixed at eye level in the middle of the room, looking straight at the back wall, symmetric one-point perspective: the back wall in the center with a wide opening for a glass terrace door, the left and right side walls, the ceiling and the floor all clearly visible. A very old, ruined ground-floor room of a detached house before renovation: the terrace door opening has a broken old wooden door frame with shattered glass, and through it an empty concrete terrace and a bare winter garden are visible. Crumbling plaster with patches of exposed stone and brick, damp stains and black mould, an old rusty cast-iron radiator lying on the floor, rubble, broken plaster and debris, a bare light bulb hanging from the ceiling. Cold grey winter daylight. Empty room, no furniture, no people, no text, no logos.",
+   "node": "lzdXImO5AAvzdco3czYT"
   },
   {
    "no": 1,
-   "durum": "bekliyor",
-   "prompt": "Same room after demolition and cleaning. Change: remove the broken door frame and shattered glass so the opening is clean and empty, remove the rusty radiator, rubble, debris, mould and loose plaster. Walls are bare grey cement plaster base, the floor is a clean flat grey concrete slab. The empty concrete terrace and the garden stay visible through the opening. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
+   "durum": "hazır",
+   "prompt": "Same room after demolition and cleaning. Change: remove the broken door frame and shattered glass so the opening is clean and empty, remove the rusty radiator, rubble, debris, mould and loose plaster. Walls are bare grey cement plaster base, the floor is a clean flat grey concrete slab. The empty concrete terrace and the garden stay visible through the opening. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned.",
+   "node": "SAREXjqflwdKYGP00SLC"
   },
   {
    "no": 2,
@@ -119,5 +121,6 @@
    "prompt": "Furnish the room as a cozy modern living room on a snowy winter evening, without covering the indoor unit, the hot water cylinder or the view of the outdoor unit: a light grey sofa against the left wall, a round coffee table with tea glasses, a beige rug, a tall plant, a warm floor lamp, a modern ceiling lamp instead of the bare bulb, warm lamp light inside, snow on the terrace and on top of the outdoor unit. Keep exactly the same: camera position, framing, perspective, room shape, window/door position and size, lighting, and every object not mentioned."
   }
  ],
- "not": "Satır 2, 5, 7, 8 bölüm 1'in kayıtlarından (reels/ses/montaj-1/2, 4, 7, 8). Kaynak noktaları kareler gelince düzeltilecek."
+ "not": "Satır 2, 5, 7, 8 bölüm 1'in kayıtlarından (reels/ses/montaj-1/2, 4, 7, 8). Kaynak noktaları kareler gelince düzeltilecek.",
+ "akis": "am6Ak2pQjAOL2vxLH70R"
 }
