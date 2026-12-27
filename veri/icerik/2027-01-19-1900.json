@@ -1,21 +1,75 @@
 {
- "tarih": "2027-01-19",
- "saat": "19:00",
- "tur": "REEL",
+ "aciklama": "Son dakika! Isı pompası cephesinden haber var. 📰\n\nDışarısı soğuk olsa da havada ısı vardır; ısı pompası bu ısıyı toplar, evinize taşır.\n\nHaberin ayrıntısı:\n✔️ Karta 12 taksit\n✔️ +15 yıllık tecrübe\n(Taksit koşulları için bize sorun.)\n\nIsı pompası, eldaş mühendislik ile.\n\nIsı pompası düşünen birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#ısıpompası #eldaşmühendislik #ısıtma #yerdenısıtma #mersin",
  "baslik": "Reklam arası: son dakika · ısı pompasında karta 12 taksit",
- "seri": "s-mxd49yw055f1",
- "aciklama": "Son dakika! Isı pompası cephesinden haber var. 📰\n\nDışarısı soğuk olsa da havada ısı vardır; ısı pompası bu ısıyı toplar, evinize taşır.\n\nHaberin ayrıntısı:\n✔️ Karta 12 taksit\n✔️ +15 yıllık tecrübe\n(Taksit koşulları için bize sorun.)\n\nIsı pompası, eldaş mühendislik ile.\n\nÜcretsiz keşif için arayın: 0507 670 14 07 📞\n\n#ısıpompası #eldaşmühendislik #ısıtma #yerdenısıtma #mekaniktesisat",
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-22T19:30:00Z"
+  },
+  {
+   "not": "Aynı seslendirme ve zamanlama; çizimler three.js ile 3D.",
+   "olay": "3D'ye çevrildi",
+   "t": "2026-12-22T15:19:00Z"
+  },
+  {
+   "not": "İlk 2,5 sn merak paneli; 1. sn karesi Instagram kapağı.",
+   "olay": "kanca ve kapak eklendi",
+   "t": "2026-12-22T17:43:21Z"
+  },
+  {
+   "not": "17 saniye; maskot açılışta ve kapanışta.",
+   "olay": "hızlandırıldı",
+   "t": "2026-12-22T18:24:55Z"
+  },
+  {
+   "not": "Açılıştaki merak paneli ve maskot kaldırıldı.",
+   "olay": "revize uygulandı",
+   "t": "2026-12-22T21:02:31Z"
+  },
+  {
+   "not": "Tam ekran yapıldı; alttaki ikinci başlık kaldırıldı; üst başlık 3 saniye: \"Son dakika: ısı pompasında taksit!\"",
+   "olay": "revize uygulandı",
+   "t": "2026-12-23T07:58:00Z"
+  },
+  {
+   "not": "Hız iki sürümün ortasına alındı; yeni süre 18,2 sn",
+   "olay": "revize uygulandı",
+   "t": "2026-12-23T08:41:31Z"
+  },
+  {
+   "not": "Başlık sekmesindeki \"Bölüm N\" yazısı kaldırıldı.",
+   "olay": "düzeltildi",
+   "t": "2026-12-24T10:22:40Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-27T14:40:00Z",
+   "not": "Çizimler kurumsal: yüzsüz cihazlar, sade renkler, yeni kapak"
+  }
+ ],
+ "guncelleme": "2026-12-24T12:25:00.000Z",
+ "kapakMs": 18450,
+ "link": "",
  "medya": [
   {
-   "alt": "3D animasyon (17 sn, seslendirmeli): kırmızı \"SON DAKİKA\" kartı ve kayan haber bandı; stüdyoda Termo spiker, \"ISI POMPASI\" yazısı, markasız dış ünite havadan ısıyı alır, Damla eve taşır. \"AYRINTI\" rozeti; KAMPANYA bandında \"KARTA 12 TAKSİT.\" ve \"+15 YILLIK TECRÜBE.\" Siyah kapanış: \"Isı pompası, eldaş mühendislik ile.\" \"Ücretsiz keşif için arayın\", logo. Tam ekran. İlk 3 sn başlık ve kapak: \"Son dakika: ısı pompasında taksit!\"",
-   "id": "086ac580e1f68bf2ca404290d3bd8788",
-   "kapakMs": 1000,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/reklam-isi-pompasi-3-3d.mp4",
+   "alt": "3D animasyon (19 sn, seslendirmeli): açık renk stüdyoda kaide üstünde markasız beyaz dış ünite, arkasında lacivert fon; \"Isı pompası\". Ünite havadan aldığı ısıyı borularla eve taşır. Kampanya kartı: \"Karta 12 taksit\", \"+15 yıllık tecrübe\". Kapanış: \"Ücretsiz keşif için arayın\", logo.",
+   "id": "d47b261f29024ab0ff434ba0f9fcdd8d",
+   "kapak": {
+    "alt": "Reels kapağı: Isı pompasında karta 12 taksit",
+    "id": "2741a59f9f1eced7d26b0b1adfb75528",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/reklam-isi-pompasi-3-kapak2.jpg"
+   },
+   "kapakMs": 18450,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/reklam-isi-pompasi-3-3d-k2.mp4",
    "tip": "video"
   }
  ],
+ "metricool": [],
  "not": "Kreatif brief: Reklam ısı pompası Bölüm 3 (haber bülteni). Havuzdan aynen: \"ısı pompası\", \"karta 12 taksit\", \"+15 yıllık tecrübe\". Ses: Speko · Emre.",
- "id": "2027-01-19-1900",
- "kapakMs": 1000,
- "durum": "bekliyor"
+ "saat": "19:00",
+ "seri": "s-mxd49yw055f1",
+ "tarih": "2027-01-19",
+ "tur": "REEL"
 }

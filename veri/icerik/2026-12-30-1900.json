@@ -69,9 +69,14 @@
    "t": "2026-12-27T13:15:00Z"
   },
   {
-   "t": "2026-12-27T13:55:00Z",
+   "not": "Petekler beyaz, modern panel petek oldu",
    "olay": "güncellendi",
-   "not": "Petekler beyaz, modern panel petek oldu"
+   "t": "2026-12-27T13:55:00Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-27T14:40:00Z",
+   "not": "Çizimler kurumsal: yüzsüz cihazlar, sade renkler"
   }
  ],
  "guncelleme": "2026-12-27T13:55:00Z",
@@ -79,15 +84,15 @@
  "link": "",
  "medya": [
   {
-   "alt": "3D animasyon (21 sn, seslendirmeli): iki katlı ev kesiti, aynı kombi ve petekler. Üst katta kalın perde yere iner, kanepe peteğin önüne kayar; ısı perdenin arkasında hapsolup camda maviye döner, kırmızı kesik çizgili kutu; üst kat Termo üşür. Alt katta perde pervazda biter, sıcak hava odada döngü yapar, Termo gülümser. Düzeltme: üst katta kanepe ve perde çekilir, oda ısınır. Kapanış: \"Peteğinizin önünde ne var?\" büyük Termo, soru rozeti, logo. Tam ekran. İlk 3 sn başlık ve kapak: \"Petek yanıyor, oda ısınmıyor!\"",
-   "id": "5fcaaad6960655739de3d0086042bb3a",
+   "alt": "3D animasyon (20 sn, seslendirmeli): iki katlı evin kesiti, aynı kombi ve petekler. Üst katta perde yere iner, kanepe peteğin önüne kayar; ısı perdenin arkasında kalır, akıllı termostatın halkası maviye döner. Alt katta peteğin önü açık, sıcak hava odada dolaşır. Düzeltme: üst katta perde ve kanepe çekilir, oda ısınır. Kapanış: \"Peteğinizin önünde ne var?\", termostat, maskot ve logo.",
+   "id": "dd010dc5b7050488ac4201510328132a",
    "kapak": {
     "alt": "Reels kapağı: Petek yanıyor, oda neden ısınmıyor? Lacivert zemin; pencere altında beyaz petek, önünde lacivert perde ve kanepe.",
     "id": "1d1e26eafab901c7380269d2d10b767f",
     "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/hikaye-petek-kapak3.jpg"
    },
    "kapakMs": 20216,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-petek-3d-k4.mp4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-petek-3d-k5.mp4",
    "tip": "video"
   }
  ],

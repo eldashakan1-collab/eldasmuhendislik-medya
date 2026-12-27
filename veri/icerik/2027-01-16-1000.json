@@ -49,9 +49,14 @@
    "t": "2026-12-24T13:00:00Z"
   },
   {
-   "t": "2026-12-27T13:55:00Z",
+   "not": "Petekler beyaz, modern panel petek oldu",
    "olay": "güncellendi",
-   "not": "Petekler beyaz, modern panel petek oldu"
+   "t": "2026-12-27T13:55:00Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-27T14:40:00Z",
+   "not": "Çizimler kurumsal: yüzsüz cihazlar, sade renkler"
   }
  ],
  "guncelleme": "2026-12-27T13:55:00Z",
@@ -59,15 +64,15 @@
  "link": "",
  "medya": [
   {
-   "alt": "3D animasyon (20 sn, seslendirmeli): petek ve yüzlü vana başlığı, algılama halkaları, \"TERMOSTATİK VANA\" etiketi. Kesit: başlık içinde sarı DOLGU, MİL, tıkaç ve boruda turuncu akış; ODA paneli karlıdan güneşliye döner, dolgu genleşir, mil tıkacı iter, akış azalır, \"KISILIR\", petek solar, \"ÖTEKİ ODALAR\" oku. Oda soğuyunca dolgu büzülür, \"AÇILIR\". Perde başlığın önüne iner, ısı hapsolur, \"YANLIŞ ÖLÇER\" damgası. Kapanış: \"Sizin peteklerinizde bu vana var mı?\" vana karakteri, soru rozeti, logo. Rakam yok. Tam ekran. İlk 3 sn başlık ve kapak: \"Elinizi sürmeden peteği kim kısıyor?\"",
-   "id": "22ad6cf39a0c1371abf580cc949c161f",
+   "alt": "3D animasyon (19 sn, seslendirmeli): beyaz panel petek ve termostatik vana başlığı, algılama halkaları. Kesit: dolgu ısınınca genleşir, mili iter, vana kısılır, sıcak su öteki odalara gider; oda soğuyunca yeniden açılır. Perde başlığın önüne iner: \"Yanlış ölçer\". Kapanış: \"Sizin peteklerinizde bu vana var mı?\", vana başlığı, maskot ve logo.",
+   "id": "2986a7ac16590976162ed54940f3a275",
    "kapak": {
     "alt": "Reels kapağı: Peteği kim gizlice kısıyor? Beyaz panel petek ve termostatik vana.",
     "id": "709fc354d2b6cb58ca4d8604d9297e70",
     "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/teknik-termostatik-kapak2.jpg"
    },
    "kapakMs": 18916,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-termostatik-3d-k3.mp4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-termostatik-3d-k4.mp4",
    "tip": "video"
   }
  ],

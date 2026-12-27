@@ -1,15 +1,42 @@
 {
- "tarih": "2027-01-01",
- "saat": "10:00",
- "tur": "KARUSEL",
+ "aciklama": "Klimayı mağazada değil, odanızda seçin. ❄️🔥\n\nKapasite, kullanım, montaj yeri, ses ve enerji, montaj ve bakım: almadan önce bakılacak 5 şeyi kontrol listesine çevirdik. Kaydırın 👉\n\nYerini ve kapasitesini birlikte belirleyelim.\n\nKlima alacak birine gönderin, almadan önce bakmak için kaydedin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#klima #klimamontajı #ısıpompası #eldaşmühendislik #mersin",
  "baslik": "Karar rehberi: Klima almadan önce 5 soru",
- "seri": "karar-rehberi",
- "aciklama": "Klimayı mağazada değil, odanızda seçin. ❄️🔥\n\nKapasite, kullanım, montaj yeri, ses ve enerji, montaj ve bakım: almadan önce bakılacak 5 şeyi kontrol listesine çevirdik. Kaydırın 👉\n\nYerini ve kapasitesini birlikte belirleyelim. Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#klima #klimamontajı #ısıpompası #eldaşmühendislik #klimaservisi",
+ "buffer": [],
+ "durum": "bekliyor",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "eklendi",
+   "t": "2026-12-22T19:30:00Z"
+  },
+  {
+   "not": "Gönderiler güvenli alan içinde mi kontrol et şuan benim gördüğüm güvenli alanda değil",
+   "olay": "revize istendi",
+   "t": "2026-12-22T16:43:06.735Z"
+  },
+  {
+   "not": "Revize yapıldı: başlık, yazılar ve logo şeridi güvenli alanın içine alındı; profil ızgarasında hiçbir şey kesilmez. İlk ve son kareye maskot eklendi.",
+   "olay": "revize uygulandı",
+   "t": "2026-12-22T18:24:55Z"
+  },
+  {
+   "not": "Yeni maskot eklendi",
+   "olay": "güncellendi",
+   "t": "2026-12-24T12:35:00Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-27T14:40:00Z",
+   "not": "Kapaktaki klima çizimi 3D oldu"
+  }
+ ],
+ "guncelleme": "2026-12-24T12:35:00Z",
+ "link": "",
  "medya": [
   {
-   "alt": "Kapak: mağaza etiketi biçiminde kart. \"Klimayı mağazada değil, odanızda seçin.\" \"Almadan önce bakılacak 5 şey.\" KONTROL LİSTESİ, 5 soru, kaydırın. Alev maskot.",
-   "id": "e253a3b1884537500318e8534bdfa8f7",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-01-klima-secimi-1-r3.png",
+   "alt": "Kapak: mağaza etiketi biçiminde kart. \"Klimayı mağazada değil, odanızda seçin.\" \"Almadan önce bakılacak 5 şey.\" KONTROL LİSTESİ, 5 soru, kaydırın. Alev maskot. Markasız 3D klima.",
+   "id": "4fa9950c5dbad06096d85b8f65a06656",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/gorseller/2027-01-01-klima-secimi-1-r4.png",
    "tip": "image"
   },
   {
@@ -43,30 +70,10 @@
    "tip": "image"
   }
  ],
+ "metricool": [],
  "not": "Revize yapıldı: başlık, yazılar ve logo şeridi güvenli alanın içine alındı; profil ızgarasında hiçbir şey kesilmez. İlk ve son kareye maskot eklendi.",
- "id": "2027-01-01-1000",
- "durum": "bekliyor",
- "gecmis": [
-  {
-   "not": "",
-   "olay": "eklendi",
-   "t": "2026-12-22T19:30:00Z"
-  },
-  {
-   "not": "Gönderiler güvenli alan içinde mi kontrol et şuan benim gördüğüm güvenli alanda değil",
-   "olay": "revize istendi",
-   "t": "2026-12-22T16:43:06.735Z"
-  },
-  {
-   "not": "Revize yapıldı: başlık, yazılar ve logo şeridi güvenli alanın içine alındı; profil ızgarasında hiçbir şey kesilmez. İlk ve son kareye maskot eklendi.",
-   "olay": "revize uygulandı",
-   "t": "2026-12-22T18:24:55Z"
-  },
-  {
-   "not": "Yeni maskot eklendi",
-   "olay": "güncellendi",
-   "t": "2026-12-24T12:35:00Z"
-  }
- ],
- "guncelleme": "2026-12-24T12:35:00Z"
+ "saat": "10:00",
+ "seri": "karar-rehberi",
+ "tarih": "2027-01-01",
+ "tur": "KARUSEL"
 }

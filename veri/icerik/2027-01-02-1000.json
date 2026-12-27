@@ -53,9 +53,14 @@
    "t": "2026-12-24T13:00:00Z"
   },
   {
-   "t": "2026-12-27T13:55:00Z",
+   "not": "Petekler beyaz, modern panel petek oldu",
    "olay": "güncellendi",
-   "not": "Petekler beyaz, modern panel petek oldu"
+   "t": "2026-12-27T13:55:00Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-27T14:40:00Z",
+   "not": "Çizimler kurumsal: yüzsüz cihazlar, sade renkler, yeni kapak"
   }
  ],
  "guncelleme": "2026-12-27T13:55:00Z",
@@ -63,15 +68,15 @@
  "link": "",
  "medya": [
   {
-   "alt": "3D animasyon (21 sn, seslendirmeli): kapalı kombi ve soru rozeti; kapak açılır, eşanjör, pompa ve parlayan kırmızı genleşme tankı etiketli. Kapalı tesisat döngüsünde Damla ısınınca büyür, \"Fazla su nereye?\". Tank kesiti: SU / ZAR / HAVA etiketleri; su ısınınca zar sağa kayar, \"DENGE\"; soğuyunca geri döner. Arızada basınç göstergesi kırmızı uçlar arasında oynar, \"!\" ve \"SERVİS\". Kapanış: \"Kombinizin basıncı sabit mi?\" Damla, soru rozeti, logo. Rakam yok. Tam ekran. İlk 3 sn başlık ve kapak: \"Kombinin içinde gizli bir balon var!\"",
-   "id": "b64e80b6532054929eb769525870f2ae",
+   "alt": "3D animasyon (21 sn, seslendirmeli): beyaz kombinin kapağı açılır; eşanjör, pompa ve kırmızı genleşme tankı görünür. Kapalı tesisatta su ısınınca genleşir: \"Fazla su nereye?\" Tank kesiti: su, zar, hava; su ısınınca zar sağa kayar, \"Denge\". Arızada basınç göstergesi oynar, \"Servis\". Kapanış: \"Kombinizin basıncı sabit mi?\", basınç göstergesi, maskot ve logo.",
+   "id": "ddacb01bedd03f552e8deb603d0f4274",
    "kapak": {
-    "alt": "Reels kapağı: KOMBİNİN İÇİNDE BALON NE ARIYOR?",
-    "id": "deea8c365ca51f92a828c79136c031aa",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/teknik-genlesme-kapak.jpg"
+    "alt": "Reels kapağı: Kombinin içinde bu kırmızı parça ne işe yarıyor?",
+    "id": "d843e2b53243f21d31166ff162e593c0",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/teknik-genlesme-kapak2.jpg"
    },
    "kapakMs": 20750,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-genlesme-3d-k3.mp4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/teknik-genlesme-3d-k4.mp4",
    "tip": "video"
   }
  ],

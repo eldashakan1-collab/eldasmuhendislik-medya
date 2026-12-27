@@ -49,9 +49,14 @@
    "t": "2026-12-24T13:00:00Z"
   },
   {
-   "t": "2026-12-27T13:55:00Z",
+   "not": "Petekler beyaz, modern panel petek oldu",
    "olay": "güncellendi",
-   "not": "Petekler beyaz, modern panel petek oldu"
+   "t": "2026-12-27T13:55:00Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-27T14:40:00Z",
+   "not": "Çizimler kurumsal: yüzsüz cihazlar, sade renkler, yeni kapak"
   }
  ],
  "guncelleme": "2026-12-27T13:55:00Z",
@@ -59,15 +64,15 @@
  "link": "",
  "medya": [
   {
-   "alt": "3D animasyon (22 sn, seslendirmeli): iki katlı ev kesiti, çıplak sıva duvarlar. Üst katta boya ve parke süpürülerek gelir (BOYA ✓ PARKE ✓); sonra duvar ve zemin kırılır, parçalar fırlar, toz ve lekeler, Termo şaşırır ve üzülür; borular, kombi ve petek kırık kanallara yerleşir. Alt katta önce borular çizilir, kombi ve petek gelir; sonra boya ve parke üstünü kapatır, Termo gülümser. Sıra kartı: \"1 · Tesisat, 2 · Sıva, boya, 3 · Parke\". Kapanış: \"Siz tadilatta neyi önce yaptırdınız?\" Termo, soru rozeti, logo. Tam ekran. İlk 3 sn başlık ve kapak: \"Boya bitti, şimdi duvar kırılıyor!\"",
-   "id": "637241ed9c7bad2f58d55cdcf001e741",
+   "alt": "3D animasyon (22 sn, seslendirmeli): iki katlı evin kesiti. Üst katta önce boya ve parke yapılır; sonra duvar ve zemin kırılıp borular, kombi ve petek yerleşir. Alt katta önce tesisat döşenir, boya ve parke üstünü kapatır. Sıra kartı: \"1 · Tesisat, 2 · Sıva, boya, 3 · Parke\". Kapanış: \"Siz tadilatta neyi önce yaptırdınız?\", termostat, maskot ve logo.",
+   "id": "5cbc0674f73d1bcccaf0961ab3d672c2",
    "kapak": {
-    "alt": "Reels kapağı: YENİ BOYANDI, NEDEN KIRDILAR?",
-    "id": "23e14262d30b9b3de1c9e4bee35ea063",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/hikaye-tadilat-kapak.jpg"
+    "alt": "Reels kapağı: Duvar yeni boyandı. Peki neden kırdılar?",
+    "id": "99ce726f6f33fb93a41af5e8ca09ea78",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/hikaye-tadilat-kapak2.jpg"
    },
    "kapakMs": 21716,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-tadilat-3d-k3.mp4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-tadilat-3d-k4.mp4",
    "tip": "video"
   }
  ],
