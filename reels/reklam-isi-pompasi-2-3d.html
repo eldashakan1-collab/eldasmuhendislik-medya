@@ -18,8 +18,8 @@
   #kart { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
   #c { width: 1080px; height: 1920px; display: block; }
   #etk { position: absolute; left: 0; top: 430px; width: 992px; height: 1000px; transform: scale(1.08871); transform-origin: 0 0; pointer-events: none; }
-  .pill { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: #fff; border-radius: 999px;
-          font-family: 'JetBrains Mono', monospace; font-weight: 500; letter-spacing: 2px; padding: 8px 20px; box-shadow: 0 4px 10px rgba(30,41,59,.18); }
+  .pill { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: #fff; border-radius: 14px;
+          font-family: 'Outfit', sans-serif; font-weight: 700; letter-spacing: 0; padding: 7px 20px 9px; box-shadow: 0 4px 10px rgba(30,41,59,.18); }
 </style>
 </head>
 <body>
@@ -29,7 +29,7 @@
     <filter id="golge2" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E293B" flood-opacity=".16"/></filter>
     <filter id="golgeK" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1E293B" flood-opacity=".2"/></filter>
   </defs>
-  <g id="kartSon" opacity="0"><rect x="0" y="0" width="1080" height="1920" fill="#0B0F19"/><text class="lg" x="540" y="830" font-size="210" fill="#FFFFFF" text-anchor="middle" letter-spacing="6">ISI POMPASI</text><text class="n9" x="540" y="930" font-size="52" fill="#F97316" text-anchor="middle">Isı pompası, eldaş mühendislik ile.</text><g id="kartCagri" filter="url(#golgeK)"><rect x="150" y="990" width="780" height="150" rx="30" fill="#F97316"/><text class="n9" x="540" y="1084" font-size="54" fill="#FFFFFF" text-anchor="middle">Ücretsiz keşif için arayın</text></g><image href="../marka/logo-beyaz.svg" x="440" y="1330" width="200" height="105"/></g>
+  <g id="kartSon" opacity="0"><rect x="0" y="0" width="1080" height="1920" fill="#0A2F6B"/><text class="o9" x="540" y="830" font-size="138" fill="#FFFFFF" text-anchor="middle">Isı pompası</text><text class="n9" x="540" y="930" font-size="52" fill="#F97316" text-anchor="middle">Isı pompası, eldaş mühendislik ile.</text><g id="kartCagri" filter="url(#golgeK)"><rect x="150" y="990" width="780" height="150" rx="30" fill="#F97316"/><text class="n9" x="540" y="1084" font-size="54" fill="#FFFFFF" text-anchor="middle">Ücretsiz keşif için arayın</text></g><image href="../marka/logo-beyaz.svg" x="440" y="1330" width="200" height="105"/></g>
   <g id="sonRozet" opacity="0" filter="url(#golgeK)"><circle r="54" fill="#F7B32B"/><text class="n9" x="0" y="26" font-size="76" fill="#1E293B" text-anchor="middle">?</text></g>
   
   
@@ -67,8 +67,8 @@ import { kur3 } from './3d/reklam-isi-pompasi-2.js';
 const $ = id => document.getElementById(id);
 const { seg, ease, zipla } = K;
 const S = K.kur($('c'), { bg: "#EEF2F6", tam: 430 });
-const HAP = [[0, 2.6, "Reklam arası!", "#1E293B"], [2.6, 4.2, "Bugünün konuğu", "#F97316"], [4.2, 6.4, "Havadaki ısıyı evinize taşır", "#3C8BD9"], [6.4, 9.3, "Isıtır; birçok modeli soğutur", "#0A2F6B"], [10.6, 12.9, "Nakit ödemede %10 net indirim", "#E30613"], [12.9, 15.0, "Üstelik ücretsiz keşif", "#E30613"], [15.1, 20, "Ücretsiz keşif için arayın", "#F97316"]];
-const KART = {"tip": "reklam", "t0": 15.0, "t1": 99, "s1": "ISI POMPASI", "s2": "Is\u0131 pompas\u0131, elda\u015f m\u00fchendislik ile.", "cagri": "\u00dccretsiz ke\u015fif i\u00e7in aray\u0131n", "cagriT": 17.7};
+const HAP = [[0, 2.6, "Reklam arası!", "#1E293B"], [2.6, 4.2, "Bugünün konuğu", "#F97316"], [4.2, 6.4, "Havadaki ısıyı evinize taşır", "#3C8BD9"], [6.4, 9.3, "Isıtır; birçok modeli soğutur", "#0A2F6B"], [10.6, 12.9, "Nakit ödemede %10 net indirim", "#0A2F6B"], [12.9, 15.0, "Üstelik ücretsiz keşif", "#0A2F6B"], [15.1, 20, "Ücretsiz keşif için arayın", "#F97316"]];
+const KART = {"tip": "reklam", "t0": 15.0, "t1": 99, "s1": "Is\u0131 pompas\u0131", "s2": "Is\u0131 pompas\u0131, elda\u015f m\u00fchendislik ile.", "cagri": "\u00dccretsiz ke\u015fif i\u00e7in aray\u0131n", "cagriT": 17.7};
 const KANCA_T = 3, KANCA_Y = 1120;
 const SORU_T = 15.09, SON_T = 15.0, ROZET = null;
 const etk = $('etk'), pills = new Map();
@@ -78,6 +78,7 @@ const E = {
     if (op <= .01 || !p) return;
     let d = pills.get(k); if (!d) { d = document.createElement('div'); d.className = 'pill'; etk.append(d); pills.set(k, d); }
     const q = p.isVector3 ? S.ekran(p) : p;
+    if (!o.font && metin.length > 1 && metin === metin.toLocaleUpperCase('tr')) metin = metin[0] + metin.slice(1).toLocaleLowerCase('tr');
     d.textContent = metin; d.style.background = renk; d.style.fontSize = px + 'px'; d.style.color = o.yazi || '#fff';
     d.style.fontFamily = o.font === 'lg' ? "'League Gothic', sans-serif" : o.font === 'n9' ? "'Nunito', sans-serif" : o.font === 'o9' ? "'Outfit', sans-serif" : ''; d.style.fontWeight = (o.font === 'n9' || o.font === 'o9') ? 900 : ''; d.style.letterSpacing = o.font ? (o.font === 'lg' ? '3px' : o.font === 'o9' ? '-2px' : '0') : '';
     d.style.borderRadius = o.kose != null ? o.kose + 'px' : ''; d.style.padding = o.dolgu || ''; d.style.transform = `translate(-50%, -50%) scale(${o.olcek ?? 1}) rotate(${o.don || 0}deg)`; if (o.css) Object.assign(d.style, o.css);

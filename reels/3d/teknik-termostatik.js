@@ -4,7 +4,7 @@ export function kur3(K, S) {
   const odaKur = (x0, duvarRenk = R.krem) => {
     const d = kutu(18, 30, .3, duvarRenk, { r: .02 }); d.position.set(x0, 12, -1.4); sc.add(d);
     const z = kutu(18, .2, 18, R.parke, { r: .02 }); z.position.set(x0, -.1, 7.4); sc.add(z);
-    const s = kutu(12, .22, .1, '#E2D6C2', { r: .02 }); s.position.set(x0, .11, -1.2); sc.add(s); return d;
+    const s = kutu(12, .22, .1, '#FFFFFF', { r: .02 }); s.position.set(x0, .11, -1.2); sc.add(s); return d;
   };
   const petekVana = (x0) => {
     const p = K.petek(9, { yuk: 1.5, ar: .24 }); p.position.set(x0 + .6, 1.05, -.9); p.sicak(.85); sc.add(p);
@@ -24,7 +24,7 @@ export function kur3(K, S) {
   const cam = M('#E8F1F8', { transparent: true, opacity: .25, roughness: .1, depthWrite: false });
   const govde = K.silindir(.95, .95, 2.4, null, { mat: cam }); govde.position.set(X2 - 1.6, 3.0, 0); govde.castShadow = false; sc.add(govde);
   const kapak = K.silindir(.98, .98, .12, '#F8FAFC'); kapak.position.set(X2 - 1.6, 4.25, 0); sc.add(kapak);
-  const dolgu = K.kure(.62, R.sari, { o: { roughness: .35 } }); dolgu.position.set(X2 - 1.6, 3.55, 0); sc.add(dolgu);
+  const dolgu = K.silindir(.5, .5, 1.24, R.sari, { seg: 64, o: { roughness: .35 } }); dolgu.position.set(X2 - 1.6, 3.55, 0); sc.add(dolgu);
   const mil = K.silindir(.07, .07, 1, '#64748B', { o: { metalness: .5, roughness: .3 } }); mil.position.set(X2 - 1.6, 2, 0); sc.add(mil);
   const tikac = K.silindir(.34, .34, .16, R.koyu); tikac.position.set(X2 - 1.6, 1.55, 0); sc.add(tikac);
   const govdeAlt = K.silindir(.5, .5, 1.3, null, { mat: cam }); govdeAlt.position.set(X2 - 1.6, 1.2, 0); govdeAlt.castShadow = false; sc.add(govdeAlt);
@@ -44,8 +44,8 @@ export function kur3(K, S) {
   const X3 = 80;
   odaKur(X3);
   const C = petekVana(X3);
-  const perde = K.perde(2.6, 3.2, '#9B4D5A'); perde.position.set(X3 - .4, 3.55, -.35); sc.add(perde);
-  const ray = kutu(3.2, .08, .08, '#5A4630', { r: .02 }); ray.position.set(X3 - .4, 3.6, -.4); sc.add(ray);
+  const perde = K.perde(2.6, 3.2); perde.position.set(X3 - .4, 3.55, -.35); sc.add(perde);
+  const ray = kutu(3.2, .08, .08, '#C6CFD7', { r: .02 }); ray.position.set(X3 - .4, 3.6, -.4); sc.add(ray);
   const hapis = K.dalga(R.tur, 3, .3, .8); hapis.position.set(X3 - 1.0, 2.2, -.6); sc.add(hapis);
   // --- kapanış ---
   const X4 = 120;
@@ -58,7 +58,7 @@ export function kur3(K, S) {
     if (t < 4.6) {
       const z = ease(seg(t, 0, 4.6));
       S.cam.position.set(lerp(-.2, -.6, z), 2.6, lerp(7.2, 6.2, z)); S.cam.lookAt(-.4, 1.8, -.7); S.cam.updateMatrixWorld();
-      A.v.rotation.z = Math.sin(t * 3) * .05; A.v.scale.setScalar(.42 * (1 + .04 * Math.sin(t * 6)));
+      A.v.rotation.z = Math.sin(t * 2) * .015; A.v.scale.setScalar(.42 * (1 + .04 * Math.sin(t * 6)));
       halkalar.forEach((h, i) => { const f = (t * .8 + i / 3) % 1; h.scale.setScalar(.3 + f * 2.0); h.material.opacity = (1 - f) * .7 * seg(t, .2, .5); h.lookAt(S.cam.position); });
       const ve = zipla(seg(t, 3.1, 3.5));
       E.etiket('ve', 'TERMOSTATİK VANA', R.lac, v.set(-1.0, 2.75, -.7), ve, 30, { olcek: Math.max(.001, ve) });
@@ -89,7 +89,7 @@ export function kur3(K, S) {
       const pd = ease(seg(t, 18.2, 19.0)); perde.boy(Math.max(.001, pd * 3.0));
       const hk = seg(t, 19.1, 19.5) * (.6 + .4 * Math.sin(t * 6)); hapis.faz(t, hk);
       const yz = zipla(seg(t, 19.8, 20.2));
-      E.etiket('yanlis', 'YANLIŞ ÖLÇER', '#E30613', v.set(X3 + .9, 2.6, 0), yz > 0 ? 1 : 0, 44, { font: 'lg', kose: 10, dolgu: '12px 30px 6px', olcek: Math.max(.001, 1.6 - .6 * yz), don: -6 });
+      E.etiket('yanlis', 'YANLIŞ ÖLÇER', '#E30613', { x: 640, y: 330 }, yz > 0 ? 1 : 0, 44, { olcek: Math.max(.001, 1.6 - .6 * yz), don: 0 });
     } else {
       S.cam.position.set(X4, 2.1, 8.4); S.cam.lookAt(X4, 1.75, 0); S.cam.updateMatrixWorld();
       sb.position.y = 1.75 + Math.sin(t * 5) * .09; sb.rotation.z = Math.sin(t * 6) * .06; sb.rotation.y = Math.sin(t * 1.5) * .15;

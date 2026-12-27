@@ -17,6 +17,7 @@ export function torna(prof, mat, n = 72) { return golge(new THREE.Mesh(new THREE
 
 // --- yüz ---  .bak(x, y) .goz('acik'|'kapali'|'iri') .kas(k: -1 kızgın … 0 düz … 1 üzgün) .agiz('gulen'|'uzgun'|'titrek'|'saskin'|'duz')
 export function yuzEkle(g, { y = 0, z = 0, goz = .2, ayr = .27, kasY = .36, agizY = -.36, agizR = .17 } = {}) {
+  { const gizli = new THREE.Group(); gizli.visible = false; g.add(gizli); g = gizli; } // 27.12 kurumsal: cihazların yüzü yok
   const ak = P('#FFFFFF', { roughness: .12, clearcoat: 1 }), kara = P(R.koyu, { roughness: .2, clearcoat: 1 }), koyu = M(R.koyu, { roughness: .5 });
   const gozler = [-1, 1].map(s => { const b = new THREE.Group(); b.position.set(s * ayr, y, z); const w = golge(new THREE.Mesh(new THREE.SphereGeometry(goz, 36, 28), ak)); w.scale.set(1, 1.12, .5); b.add(w);
     const ir = new THREE.Group(); const p = new THREE.Mesh(new THREE.SphereGeometry(goz * .58, 28, 20), kara); p.scale.set(1, 1.1, .4); p.position.z = goz * .36; const h = new THREE.Mesh(new THREE.SphereGeometry(goz * .17, 14, 10), new THREE.MeshBasicMaterial({ color: '#fff' })); h.position.set(-goz * .18, goz * .24, goz * .58); ir.add(p, h); b.add(ir);

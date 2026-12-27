@@ -10,7 +10,7 @@ export function kur3(K, S) {
   const ic = kutu(2.1, 3.3, .1, '#334155', { r: .08 }); ic.position.z = .02; g1.add(ic);
   const es = kutu(1.6, .7, .3, '#B8733E', { r: .08 }); es.position.set(0, 1.1, .2); g1.add(es);
   for (let i = 0; i < 4; i++) { const b = K.silindir(.04, .04, 1.5, '#E2A06A'); b.rotation.z = Math.PI / 2; b.position.set(0, .88 + i * .15, .37); g1.add(b); }
-  const al = new THREE.Mesh(new THREE.ConeGeometry(.16, .45, 20), M(R.tur, { emissive: R.tur, emissiveIntensity: .9 })); al.position.set(0, .45, .2); g1.add(al);
+  const al = kutu(1.3, .07, .1, R.tur, { r: .03, o: { emissive: R.tur, emissiveIntensity: .9 } }); al.position.set(0, .45, .2); g1.add(al);
   const pm = K.silindir(.28, .28, .3, '#64748B'); pm.rotation.x = Math.PI / 2; pm.position.set(-.6, -1.2, .2); g1.add(pm);
   const tank = K.silindir(.62, .62, .28, '#E30613', { o: { emissive: '#F97316', emissiveIntensity: 0, roughness: .35 } }); tank.rotation.x = Math.PI / 2; tank.position.set(.25, -.4, .25); g1.add(tank);
   const tankH = new THREE.Mesh(new THREE.TorusGeometry(.5, .04, 10, 40), M('#B3000F')); tankH.position.set(.25, -.4, .4); g1.add(tankH);
@@ -22,38 +22,35 @@ export function kur3(K, S) {
   const X2 = 40; zemin(X2);
   const yol = new THREE.CatmullRomCurve3([[-2.6, .4, 1.4], [-2.6, .4, -1.4], [2.6, .4, -1.4], [2.6, .4, 1.4]].map(p => new THREE.Vector3(X2 + p[0], p[1], p[2])), true, 'catmullrom', .15);
   const dongu = new THREE.Mesh(new THREE.TubeGeometry(yol, 200, .22, 20, true), M(R.mavi, { roughness: .35 })); dongu.castShadow = true; sc.add(dongu);
-  const kb2 = K.kombi(); kb2.scale.setScalar(.75); kb2.position.set(X2 - 3.4, 1.2, 0); kb2.rotation.y = Math.PI / 2; sc.add(kb2);
-  const pt2 = K.petek(6, { yuk: 1, ar: .2 }); pt2.position.set(X2 + 3.3, .95, 0); pt2.rotation.y = -Math.PI / 2; pt2.sicak(1); sc.add(pt2);
-  const d2 = K.damla(R.mavi, .9); d2.position.set(X2, 0, 0); sc.add(d2);
+  const kb2 = K.kombi(); kb2.scale.setScalar(.75); kb2.position.set(X2 - 2.7, 1.5, -2.1); kb2.rotation.y = .18; sc.add(kb2);
+  const pt2 = K.petek(6, { yuk: 1, ar: .2 }); pt2.position.set(X2 + 2.5, 1.15, -2.1); pt2.rotation.y = -.18; pt2.sicak(1); sc.add(pt2);
+  const d2 = K.damla(R.mavi, .6); d2.position.set(X2, 0, 0); sc.add(d2);
   const oklar = new THREE.Group(); sc.add(oklar);
   for (const [x, z, ry] of [[0, -1.85, 0], [0, 1.85, Math.PI], [-3.05, -.2, Math.PI / 2]]) { const o = new THREE.Mesh(new THREE.ConeGeometry(.18, .4, 16), M('#E30613')); o.rotation.x = ry === 0 ? -Math.PI / 2 : ry === Math.PI ? Math.PI / 2 : 0; if (ry === Math.PI / 2) o.rotation.z = Math.PI / 2; o.position.set(X2 + x, .4, z); oklar.add(o); }
   // --- S3: tank kesiti ---
   const X3 = 80; zemin(X3);
   const g3 = new THREE.Group(); g3.position.set(X3, 1.6, 0); sc.add(g3);
-  const kabuk = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 4, 48, 1, true), M('#E30613', { side: THREE.BackSide, roughness: .4 }));
+  const kabuk = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 4, 48, 1, true), M('#D5DDE6', { side: THREE.BackSide, roughness: .4 }));
   kabuk.rotation.z = Math.PI / 2; kabuk.receiveShadow = true; g3.add(kabuk);
-  for (const sx of [-1, 1]) { const k = new THREE.Mesh(new THREE.SphereGeometry(1.1, 32, 16, 0, Math.PI, 0, Math.PI), M('#E30613', { side: THREE.BackSide, roughness: .4 })); k.rotation.y = sx > 0 ? Math.PI / 2 : -Math.PI / 2; k.rotation.z = 0; k.position.x = sx * 2; k.scale.set(1, 1, .35); g3.add(k); }
+  for (const sx of [-1, 1]) { const k = new THREE.Mesh(new THREE.SphereGeometry(1.1, 32, 16, 0, Math.PI, 0, Math.PI), M('#D5DDE6', { side: THREE.BackSide, roughness: .4 })); k.rotation.y = sx > 0 ? Math.PI / 2 : -Math.PI / 2; k.rotation.z = 0; k.position.x = sx * 2; k.scale.set(1, 1, .35); g3.add(k); }
+  for (const x of [-2.05, 2.05]) { const h = new THREE.Mesh(new THREE.TorusGeometry(1.1, .07, 14, 72), M('#C8202B', { roughness: .35 })); h.rotation.y = Math.PI / 2; h.position.x = x; h.castShadow = true; g3.add(h); }
   const suMat = M(R.mavi, { roughness: .2, transparent: true, opacity: .92 });
   const su = new THREE.Mesh(new THREE.CylinderGeometry(.98, .98, 1, 48), suMat); su.rotation.z = Math.PI / 2; g3.add(su);
   const zar = new THREE.Mesh(new THREE.CylinderGeometry(1.04, 1.04, .1, 48), M(R.koyu, { roughness: .6 })); zar.rotation.z = Math.PI / 2; g3.add(zar);
   const havaN = new THREE.Group(); g3.add(havaN);
-  for (let i = 0; i < 26; i++) { const n = K.kure(.06 + (i % 3) * .025, '#94A3B8'); havaN.add(n); }
+  for (let i = 0; i < 26; i++) { const n = K.kure(.06 + (i % 3) * .025, '#FFFFFF'); havaN.add(n); }
   const giris = K.boru([[-4.2, -.6, -.3], [-2.9, -.6, -.3], [-2.5, -.3, -.3]], R.mavi, .16); g3.add(giris);
   const ok3 = new THREE.Group(); g3.add(ok3);
   for (let i = 0; i < 3; i++) { const o = new THREE.Mesh(new THREE.ConeGeometry(.12, .3, 14), M(R.tur, { emissive: R.tur, emissiveIntensity: .4 })); o.rotation.z = -Math.PI / 2; o.position.set(0, .6 - i * .6, .2); ok3.add(o); }
-  const mano = new THREE.Group(); mano.position.set(X3, .55, 1.6); sc.add(mano);
-  const md = K.silindir(.55, .55, .12, '#FFFFFF'); md.rotation.x = Math.PI / 2; mano.add(md);
-  const yay = (a0, a1, c) => { const m = new THREE.Mesh(new THREE.TorusGeometry(.42, .06, 8, 30, a1 - a0), M(c)); m.rotation.z = a0; m.position.z = .07; mano.add(m); };
-  yay(-.4, .55, '#E30613'); yay(.65, 2.5, R.yes); yay(2.6, 3.55, '#E30613');
-  const ibre = new THREE.Group(); const ib = kutu(.05, .4, .04, R.koyu, { r: .02 }); ib.position.y = .18; ibre.add(ib); ibre.position.z = .1; mano.add(ibre);
+  const mano = K.manometre(); mano.position.set(X3, .92, 1.7); sc.add(mano);
   // --- kapanış ---
   const X4 = 120; zemin(X4, '#FFFFFF');
-  const d4 = K.damla(R.mavi, 1.9); d4.position.set(X4, 1.4, 0); sc.add(d4);
+  const d4 = K.manometre(); d4.scale.setScalar(1.75); d4.position.set(X4 + .25, 1.75, 0); sc.add(d4);
   const v = new THREE.Vector3(), MAVI = R.mavi, TUR = '#EE6E28';
   return (t, E) => {
     if (t < 4.35) {
       const z = ease(seg(t, 2.8, 4.2)); S.cam.position.set(lerp(0, .3, z), lerp(2.6, 2.1, z), lerp(10.5, 7.6, z)); S.cam.lookAt(lerp(0, .2, z), lerp(2.4, 2.0, z), 0); S.cam.updateMatrixWorld();
-      const sar = t < 2.1 ? Math.sin(t * 40) * .02 * seg(t, 1.4, 2.0) : 0; g1.position.x = sar;
+      const sar = t < 2.1 ? Math.sin(t * 40) * .006 * seg(t, 1.4, 2.0) : 0; g1.position.x = sar;
       mente.rotation.y = -ease(seg(t, 2.1, 2.8)) * 1.9;
       tank.material.emissiveIntensity = seg(t, 2.8, 3.1) * (.5 + .35 * Math.sin(t * 8));
       al.scale.y = 1 + .1 * Math.sin(t * 12);
@@ -65,14 +62,14 @@ export function kur3(K, S) {
       S.cam.position.set(X2, 10.4, 12.2); S.cam.lookAt(X2, 0, .3); S.cam.updateMatrixWorld();
       const isin = ease(seg(t, 5.0, 7.0));
       const u = ((t - 4.3) * .14) % 1, p = yol.getPointAt(u);
-      d2.position.set(p.x, p.y + .55 + lerp(0, .25, isin), p.z); d2.scale.setScalar(.9 * lerp(1, 1.55, isin)); d2.renk(renkKar(MAVI, TUR, isin));
+      d2.position.set(p.x, p.y + .55 + lerp(0, .25, isin), p.z); d2.scale.setScalar(.62 * lerp(1, 1.55, isin)); d2.renk(renkKar(MAVI, TUR, isin));
       d2.rotation.y = Math.atan2(yol.getTangentAt(u).x, yol.getTangentAt(u).z);
       dongu.material.color.copy(renkKar(MAVI, TUR, isin));
-      const it = seg(t, 6.6, 6.9); oklar.visible = it > 0; oklar.children.forEach(o => o.scale.setScalar(it * (1 + .25 * Math.sin(t * 14))));
+      const it = seg(t, 6.6, 6.9); oklar.visible = false; oklar.children.forEach(o => o.scale.setScalar(it * (1 + .25 * Math.sin(t * 14))));
       dongu.scale.set(1, 1 + it * .03 * Math.sin(t * 20), 1);
       kb2.alev(1, t);
       E.etiket('kapali', 'KAPALI TESİSAT', R.lac, { x: 496, y: 90 }, 1, 24);
-      E.etiket('soru2', 'Fazla su nereye?', '#D97706', { x: 496, y: 880 }, zipla(seg(t, 7.3, 7.7)), 34);
+      E.etiket('soru2', 'Fazla su nereye?', R.tur, { x: 496, y: 880 }, zipla(seg(t, 7.3, 7.7)), 34);
     } else if (t < 23.3) {
       S.cam.position.set(X3 + .3, 3.4, 11.2); S.cam.lookAt(X3, 1.2, 0); S.cam.updateMatrixWorld();
       const isinma = ease(seg(t, 13.2, 15.2)) * (1 - ease(seg(t, 17.0, 18.6)));
@@ -85,7 +82,7 @@ export function kur3(K, S) {
         n.position.set(lerp(xm + .15, 2.3, fx), lerp(-.85, .85, fy) + Math.sin(t * 2 + i) * .03, -.3 + (i % 3) * .3); });
       const yon = t < 16.9 ? 1 : -1, ao = seg(t, 13.0, 13.3) * (1 - seg(t, 18.4, 18.8));
       ok3.visible = ao > .01; ok3.position.x = xm + (yon > 0 ? -.55 : .55); ok3.children.forEach(o => { o.rotation.z = yon > 0 ? -Math.PI / 2 : Math.PI / 2; o.material.color.set(yon > 0 ? R.tur : R.mavi); o.material.emissive.set(yon > 0 ? R.tur : R.mavi); o.scale.setScalar(ao); });
-      ibre.rotation.z = -(ariza > 0 ? Math.sin(t * 6) * 95 * ariza : Math.sin(t * 2) * 6) * Math.PI / 180;
+      mano.ibre(ariza > 0 ? Math.sin(t * 6) * 95 * ariza : Math.sin(t * 2) * 6);
       E.etiket('su', 'SU', R.lac, v.set(X3 + (-2.0 + xm) / 2, 1.6, .4), seg(t, 9.6, 9.9), 24);
       E.etiket('hava', 'HAVA', '#64748B', v.set(X3 + (xm + 2.0) / 2, 1.6, .4), seg(t, 10.4, 10.7), 24);
       E.etiket('zar', 'ZAR', R.koyu, v.set(X3 + xm, 2.95, 0), zipla(seg(t, 9.3, 9.7)) * (1 - seg(t, 12.8, 13.1)), 24);
@@ -94,7 +91,7 @@ export function kur3(K, S) {
       E.etiket('servis', 'SERVİS', R.lac, v.set(X3 + 1.5, .55, 1.6), zipla(seg(t, 21.2, 21.6)) * (1 - seg(t, 23.0, 23.3)), 26);
     } else {
       S.cam.position.set(X4, 2.1, 7.4); S.cam.lookAt(X4, 1.5, 0); S.cam.updateMatrixWorld();
-      d4.position.y = 1.12 + Math.sin(t * 5) * .08; d4.rotation.z = Math.sin(t * 6) * .07; d4.bak(Math.sin(t * 2.2));
+      d4.ibre(Math.sin(t * 2.4) * 48); d4.rotation.y = Math.sin(t * 1.1) * .16;
     }
   };
   function clamp01(x) { return Math.max(.04, Math.min(.96, x)); }

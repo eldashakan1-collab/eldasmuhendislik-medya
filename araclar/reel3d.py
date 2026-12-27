@@ -52,8 +52,8 @@ def main() -> None:
     kc = cfg.get("kart")
     kart = ""
     if kc and kc.get("tip") == "reklam":
-        kart = (f'<g id="kartSon" opacity="0"><rect x="0" y="0" width="1080" height="1920" fill="#0B0F19"/>'
-                f'<text class="lg" x="540" y="830" font-size="210" fill="#FFFFFF" text-anchor="middle" letter-spacing="6">{e(kc["s1"])}</text>'
+        kart = (f'<g id="kartSon" opacity="0"><rect x="0" y="0" width="1080" height="1920" fill="#0A2F6B"/>'
+                f'<text class="o9" x="540" y="830" font-size="138" fill="#FFFFFF" text-anchor="middle">{e(kc["s1"])}</text>'
                 f'<text class="n9" x="540" y="930" font-size="52" fill="#F97316" text-anchor="middle">{e(kc["s2"])}</text>'
                 f'<g id="kartCagri" filter="url(#golgeK)"><rect x="150" y="990" width="780" height="150" rx="30" fill="#F97316"/>'
                 f'<text class="n9" x="540" y="1084" font-size="54" fill="#FFFFFF" text-anchor="middle">{e(kc["cagri"])}</text></g>'
@@ -86,8 +86,8 @@ def main() -> None:
   #kart {{ position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }}
   #c {{ width: 1080px; height: 1920px; display: block; }}
   #etk {{ position: absolute; left: 0; top: {UST}px; width: 992px; height: 1000px; transform: scale({1080/992:.5f}); transform-origin: 0 0; pointer-events: none; }}
-  .pill {{ position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: #fff; border-radius: 999px;
-          font-family: 'JetBrains Mono', monospace; font-weight: 500; letter-spacing: 2px; padding: 8px 20px; box-shadow: 0 4px 10px rgba(30,41,59,.18); }}
+  .pill {{ position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: #fff; border-radius: 14px;
+          font-family: 'Outfit', sans-serif; font-weight: 700; letter-spacing: 0; padding: 7px 20px 9px; box-shadow: 0 4px 10px rgba(30,41,59,.18); }}
 </style>
 </head>
 <body>
@@ -146,6 +146,7 @@ const E = {{
     if (op <= .01 || !p) return;
     let d = pills.get(k); if (!d) {{ d = document.createElement('div'); d.className = 'pill'; etk.append(d); pills.set(k, d); }}
     const q = p.isVector3 ? S.ekran(p) : p;
+    if (!o.font && metin.length > 1 && metin === metin.toLocaleUpperCase('tr')) metin = metin[0] + metin.slice(1).toLocaleLowerCase('tr');
     d.textContent = metin; d.style.background = renk; d.style.fontSize = px + 'px'; d.style.color = o.yazi || '#fff';
     d.style.fontFamily = o.font === 'lg' ? "'League Gothic', sans-serif" : o.font === 'n9' ? "'Nunito', sans-serif" : o.font === 'o9' ? "'Outfit', sans-serif" : ''; d.style.fontWeight = (o.font === 'n9' || o.font === 'o9') ? 900 : ''; d.style.letterSpacing = o.font ? (o.font === 'lg' ? '3px' : o.font === 'o9' ? '-2px' : '0') : '';
     d.style.borderRadius = o.kose != null ? o.kose + 'px' : ''; d.style.padding = o.dolgu || ''; d.style.transform = `translate(-50%, -50%) scale(${{o.olcek ?? 1}}) rotate(${{o.don || 0}}deg)`; if (o.css) Object.assign(d.style, o.css);

@@ -7,16 +7,16 @@ export function kur3(K, S) {
   S.gunes.position.set(5, 12, 9); Object.assign(S.gunes.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11 }); S.gunes.shadow.camera.updateProjectionMatrix();
   // duvar, lambri, pencere (kar), klima, saat, düğme, Termo, eşyalar
   S.renderer.toneMappingExposure = 1.14;
-  const dv = kutu(30, 26, .3, '#FBE9CC', { r: .02 }); dv.position.set(0, 12.6, ZD - .15); sc.add(dv);
-  const lm = kutu(30, 2.0, .12, '#EBD9BC', { r: .02 }); lm.position.set(0, 1, ZD + .06); sc.add(lm); const lk = kutu(30, .14, .2, '#DFC9A6', { r: .04 }); lk.position.set(0, 2.05, ZD + .1); sc.add(lk);
+  const dv = kutu(30, 26, .3, '#E8EEF4', { r: .02 }); dv.position.set(0, 12.6, ZD - .15); sc.add(dv);
+  const lm = kutu(30, 2.0, .12, '#F6F8FA', { r: .02 }); lm.position.set(0, 1, ZD + .06); sc.add(lm); const lk = kutu(30, .14, .2, '#FFFFFF', { r: .04 }); lk.position.set(0, 2.05, ZD + .1); sc.add(lk);
   const pc = K.pencere(2.7, 3.1); pc.position.set(2.75, 4.75, ZD + .1); sc.add(pc); const camMat = pc.cam.material; camMat.emissiveIntensity = .5;
   const kars = new THREE.Group(); for (let i = 0; i < 30; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(.035 + rs(i, 3) * .035, 10, 8), K.MB('#FFFFFF')); kars.add(f); } sc.add(kars);
   const kl = N.klimaYuz(); kl.scale.setScalar(.82); kl.position.set(-2.1, 6.1, ZD + .5); sc.add(kl); kl.yuz.goz('kapali').kasGor(false).agiz('duz'); kl.led.material.color.set('#94A3B8'); kl.led.material.emissiveIntensity = 0;
   const st = N.saat(); st.scale.setScalar(.72); st.position.set(-.05, 4.05, ZD + .15); sc.add(st);
   const tr = K.termo(); tr.scale.setScalar(.78); tr.position.set(-3.75, 3.75, ZD + .2); sc.add(tr);
-  const kn = K.kanepe('#8FA9C9'); kn.scale.setScalar(1.18); kn.position.set(-3.55, 0, -2.75); kn.rotation.y = .12; sc.add(kn);
-  const sk = kutu(.62, .7, .62, '#C47B4E', { r: .08 }); sk.position.set(4.75, .35, -3.1); sc.add(sk); const bt = new THREE.Group(); for (let i = 0; i < 9; i++) { const y = N.konikBoru([[0, 0, 0], [Math.cos(i * .7) * .3, .7 + (i % 3) * .2, Math.sin(i * .7) * .3], [Math.cos(i * .7) * .95, 1.25 + (i % 3) * .28, Math.sin(i * .7) * .8]], .1, .02, M(i % 2 ? '#5E9A5A' : '#79B071'), 24, 10); bt.add(y); } bt.position.set(4.75, .65, -3.1); sc.add(bt);
-  const lam = new THREE.Group(); const kb = K.silindir(.03, .03, 9, '#1E293B'); kb.position.y = 5.2; lam.add(kb); const ab = new THREE.Mesh(new THREE.CylinderGeometry(.35, 1.0, .8, 48, 1, true), M('#F97316', { side: 2, emissive: '#F97316', emissiveIntensity: .25 })); ab.castShadow = true; ab.position.y = .35; lam.add(ab); const am = K.kure(.27, '#FFF1CF', { o: { emissive: '#FFE3A3', emissiveIntensity: 1.2 } }); lam.add(am); lam.position.set(.4, 8.1, -1.4); lam.traverse(o => { o.castShadow = false; }); sc.add(lam);
+  const kn = K.kanepe(); kn.scale.setScalar(1.18); kn.position.set(-3.55, 0, -2.75); kn.rotation.y = .12; sc.add(kn);
+  const sk = kutu(.62, .7, .62, '#F4F6F8', { r: .08 }); sk.position.set(4.75, .35, -3.1); sc.add(sk); const bt = new THREE.Group(); for (let i = 0; i < 9; i++) { const y = N.konikBoru([[0, 0, 0], [Math.cos(i * .7) * .3, .7 + (i % 3) * .2, Math.sin(i * .7) * .3], [Math.cos(i * .7) * .95, 1.25 + (i % 3) * .28, Math.sin(i * .7) * .8]], .1, .02, M(i % 2 ? '#5E9A5A' : '#79B071'), 24, 10); bt.add(y); } bt.position.set(4.75, .65, -3.1); sc.add(bt);
+  const lam = new THREE.Group(); const kb = K.silindir(.03, .03, 9, '#1E293B'); kb.position.y = 5.2; lam.add(kb); const ab = new THREE.Mesh(new THREE.CylinderGeometry(.35, 1.0, .8, 48, 1, true), M('#23477E', { side: 2 })); ab.castShadow = true; ab.position.y = .35; lam.add(ab); const am = K.kure(.27, '#FFF1CF', { o: { emissive: '#FFE3A3', emissiveIntensity: 1.2 } }); lam.add(am); lam.position.set(.4, 8.1, -1.4); lam.traverse(o => { o.castShadow = false; }); sc.add(lam);
   // hayalet petek ve soba + çarpılar
     const gp = K.petek(8, { yuk: 1.55, ar: .3 }); gp.position.set(2.75, 1.2, ZD + .45); sc.add(gp);
   const gs = N.soba(); gs.position.set(-1.25, 0, -3.0); sc.add(gs);
@@ -24,7 +24,7 @@ export function kur3(K, S) {
   // parkeler (tek tek kalkan)
   const PW = .72, PL = 3.2, satir = 21, sut = 9, geo = kutu(PL - .03, .16, PW - .025, R.parke, { r: .03 }).geometry, pMat = M('#FFFFFF', { roughness: .5, emissive: '#FF7A1F', emissiveIntensity: 0 });
   const pk = new THREE.InstancedMesh(geo, pMat, satir * sut); pk.castShadow = pk.receiveShadow = true; pk.frustumCulled = false; sc.add(pk); const yer = [], O = new THREE.Object3D(), cc = new THREE.Color();
-  for (let s = 0; s < satir; s++) for (let c = 0; c < sut; c++) { const x = (c - 4) * PL + (s % 2 ? PL / 2 : 0) - .7, z = ZD + .2 + s * PW + PW / 2, i = yer.length; const ada = z > -.62 && z < 3.5 && x - PL / 2 < .1 && x + PL / 2 > .25; yer.push({ x, z, ada, g: clamp((Math.hypot(x - .15, (z - 1.5) * .8)) / 12, 0, 1), r: rs(i) }); pk.setColorAt(i, cc.set(['#CF9A64', '#C68E58', '#D6A46F', '#BF8650'][Math.floor(rs(i, 5) * 4)])); }
+  for (let s = 0; s < satir; s++) for (let c = 0; c < sut; c++) { const x = (c - 4) * PL + (s % 2 ? PL / 2 : 0) - .7, z = ZD + .2 + s * PW + PW / 2, i = yer.length; const ada = z > -.62 && z < 3.5 && x - PL / 2 < .1 && x + PL / 2 > .25; yer.push({ x, z, ada, g: clamp((Math.hypot(x - .15, (z - 1.5) * .8)) / 12, 0, 1), r: rs(i) }); pk.setColorAt(i, cc.set(['#D3BA93', '#CDB28A', '#D9C29E', '#C8AC82'][Math.floor(rs(i, 5) * 4)])); }
   const sap = kutu(30, .1, 18, '#7D5230', { r: .01 }); sap.position.set(0, -.23, 4); sc.add(sap);
   // zemin altı: yalıtım levhası + düğmeler
   const yl = kutu(30, .3, 18, '#A9BEDA', { r: .02 }); yl.position.set(0, -.82, 4); sc.add(yl);
@@ -56,8 +56,7 @@ export function kur3(K, S) {
     kars.children.forEach((f, i) => { const u = ((t * (.16 + rs(i, 4) * .12) + rs(i)) % 1); f.position.set(2.75 + (rs(i, 2) - .5) * 2.3 + Math.sin(t * 1.5 + i) * .06, 6.1 - u * 2.75, ZD + .32); });
     st.kur(10.15 + ease(seg(t, 17.4, 20.3)) * 24);
     // kedi
-    kd.nefes(t); kd.kuyruk(t); const ag = seg(t, 7.02, 7.2) * (1 - seg(t, 8.0, 8.2)), sin = seg(t, 18.9, 19.1) * (1 - seg(t, 20.3, 20.5)); kd.goz(0, Math.max(ag, sin * .6)); kd.kulak(Math.max(0, Math.sin(t * 14)) * seg(t, 1.2, 1.3) * (1 - seg(t, 1.7, 1.8)) + ag * .5);
-    for (let i = 0; i < 3; i++) { const u = (t * .45 + i / 3) % 1, z = t < 2.5 || t > 20.85 ? 1 : 0; E.etiket('z' + i, 'Z', 'transparent', v.set(1.15 + u * .9 + Math.sin(u * 6) * .12, 1.75 + u * 1.9, 1.9), z * Math.sin(u * Math.PI), 34 + u * 34, { font: 'o9', yazi: R.lac, css: { padding: '0', boxShadow: 'none' } }); }
+    kd.nefes(t); kd.kuyruk(t); const ag = seg(t, 7.02, 7.2) * (1 - seg(t, 8.0, 8.2)), sin = seg(t, 18.9, 19.1) * (1 - seg(t, 20.3, 20.5)); kd.goz(0, 0); kd.kulak(Math.max(0, Math.sin(t * 14)) * seg(t, 1.2, 1.3) * (1 - seg(t, 1.7, 1.8)) + ag * .5);
     // şüpheliler
     [[2.75, 3.15], [3.75, 4.1], [4.75, 5.05]].forEach(([a, b], i) => { K.goster(crp[i], zipla(seg(t, b, b + .28)) * (1 - seg(t, 5.55, 5.75)) * (i === 2 ? .85 : 1)); });
     K.goster(gp, zipla(seg(t, 2.75, 3.05)) * (1 - seg(t, 5.55, 5.75))); K.goster(gs, zipla(seg(t, 3.7, 4.0)) * (1 - seg(t, 5.55, 5.75)));
@@ -72,7 +71,7 @@ export function kur3(K, S) {
     // su: spiral dolar
     const u = seg(t, 9.3, 13.0) * .999; dolG.setDrawRange(0, Math.floor(u * BS) * 14 * 6); dolB.visible = u > .001 && acik > .01; bosB.visible = yl.visible = dg.visible = acik > .001; isi.forEach((l, i) => l.intensity = 15 * acik * clamp(u * 3 - i * .7 + .35 * seg(t, 7.8, 8.4), 0, 1));
     // Damla dolumun önünde
-    const dv1 = seg(t, 9.2, 9.4) * (1 - seg(t, 12.95, 13.15)), son = zipla(seg(t, 20.75, 21.1)); dm.visible = dv1 > .01 || son > .01;
+    const dv1 = seg(t, 9.2, 9.4) * (1 - seg(t, 12.95, 13.15)), son = 0; dm.visible = dv1 > .01 || son > .01;
     if (son > .01) { dm.position.set(.42, 2.0 + Math.sin(t * 2.3) * .035, -.25); dm.scale.setScalar(Math.max(.001, son * .86)); dm.rotation.set(-.12, .05, -.1 + Math.sin(t * 2.3) * .04); dm.agiz(.9); }
     else if (dv1 > .01) { yol.getPointAt(Math.min(.998, u + .002), v); dm.position.set(v.x, .32 + Math.sin(t * 16) * .06, v.z); dm.scale.setScalar(Math.max(.001, dv1 * 1.05)); dm.rotation.set(-.55, .02, Math.sin(t * 12) * .12); dm.agiz(1); }
     // ısı dalgaları

@@ -4,16 +4,16 @@ export function kur3(K, S) {
   const H = 3.2, D = 4.6, W = 8.2, UST = 3.75;
   // zemin, toprak, çatı
   const gok = K.gokyuzu(sc, { y: -.32, bulutY: 10.2 });
-  const cati = new THREE.Mesh(new THREE.CylinderGeometry(.01, 5.4, 1.7, 4, 1, false, Math.PI / 4), M('#D9604A'));
+  const cati = new THREE.Mesh(new THREE.CylinderGeometry(.01, 5.4, 1.7, 4, 1, false, Math.PI / 4), M('#44546B', { roughness: .6 }));
   cati.scale.set(1.12, 1, .62); cati.position.set(0, UST + H + .55 + .85, -.1); cati.castShadow = true; sc.add(cati);
   const kat = (y0, ust) => {
     const g = new THREE.Group(); g.position.y = y0; sc.add(g);
     const zm = kutu(W, .3, D, R.parke, { r: .02 }); zm.position.set(0, -.15, 0); g.add(zm);
-    for (let i = 1; i < 9; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(W, .004, .02), M('#B67E48')); l.position.set(0, .002, -D / 2 + i * .5); g.add(l); }
+    for (let i = 1; i < 9; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(W, .004, .02), M('#BFA67C')); l.position.set(0, .002, -D / 2 + i * .5); g.add(l); }
     const duvarMat = M(R.krem); const a = kutu(W, H, .25, null, { r: .02, mat: duvarMat }); a.position.set(0, H / 2, -D / 2); g.add(a);
-    for (const sx of [-1, 1]) { const s = kutu(.25, H, D, '#E8DCC6', { r: .02 }); s.position.set(sx * W / 2, H / 2, 0); g.add(s); }
-    const tav = kutu(W + .25, .5, D, '#B9AE9A', { r: .02 }); tav.position.set(0, H + .25, 0); g.add(tav);
-    const sp = kutu(W, .18, .06, '#E9DCC6', { r: .02 }); sp.position.set(0, .09, -D / 2 + .15); g.add(sp);
+    for (const sx of [-1, 1]) { const s = kutu(.25, H, D, '#DDE4EC', { r: .02 }); s.position.set(sx * W / 2, H / 2, 0); g.add(s); }
+    const tav = kutu(W + .25, .5, D, '#CDD5DE', { r: .02 }); tav.position.set(0, H + .25, 0); g.add(tav);
+    const sp = kutu(W, .18, .06, '#FFFFFF', { r: .02 }); sp.position.set(0, .09, -D / 2 + .15); g.add(sp);
     const kb = K.kombi(); kb.scale.setScalar(.62); kb.position.set(-3.1, 2.05, -D / 2 + .32); g.add(kb);
     g.add(K.boru([[-3.25, 1.45, -2.05], [-3.25, .3, -2.05], [1.9, .3, -2.05], [1.95, .35, -2.05], [1.95, .55, -2.05]], R.tur, .05));
     g.add(K.boru([[-2.95, 1.45, -2.15], [-2.95, .2, -2.15], [3.25, .2, -2.15], [3.3, .25, -2.15], [3.3, .55, -2.15]], R.mavi, .05));
@@ -21,16 +21,16 @@ export function kur3(K, S) {
     const pt = K.petek(7, { yuk: .9, ar: .2 }); pt.position.set(2.6, .82, -D / 2 + .3); g.add(pt);
     const dl = K.dalga(R.tur, 3, .35, .8); dl.position.set(2.6, 1.3, -D / 2 + .3); g.add(dl);
     const kn = K.kanepe(); kn.scale.setScalar(.8); kn.position.set(-.2, 0, -.9); g.add(kn);
-    const bat = kutu(.9, .5, .7, '#E8A87C', { r: .12 }); bat.position.set(.5, .6, -.75); kn.add(bat); bat.position.set(.6, .72, .1);
-    const pr = K.perde(1.75, 1, ust ? '#9B4D5A' : '#E6DDF0'); pr.position.set(2.6, 3.0, -D / 2 + .42); g.add(pr);
-    const sx = kutu(.4, .5, .4, '#C47B4E', { r: .06 }); sx.position.set(1.0, .25, -1.5); g.add(sx);
-    const yp = K.kure(.32, '#79B071'); yp.scale.set(1, 1.5, 1); yp.position.set(1.0, .85, -1.5); g.add(yp);
+    const bat = kutu(.9, .5, .7, '#D5DCE5', { r: .12 }); bat.position.set(.5, .6, -.75); kn.add(bat); bat.position.set(.6, .72, .1);
+    const pr = K.perde(1.75, 1, ust ? '#A9BBD2' : '#F1F5F9'); pr.position.set(2.6, 3.0, -D / 2 + .42); g.add(pr);
+    const sx = kutu(.4, .5, .4, '#F4F6F8', { r: .06 }); sx.position.set(1.0, .25, -1.5); g.add(sx);
+    const yp = K.kure(.32, '#6E9B78'); yp.scale.set(1, 1.5, 1); yp.position.set(1.0, .85, -1.5); g.add(yp);
     const tr = K.termo(); tr.scale.setScalar(.5); tr.position.set(-.9, 2.15, -D / 2 + .2); g.add(tr);
-    const tb = kutu(1, .75, .06, '#E4D5B8', { r: .03 }); tb.position.set(.6, 2.3, -D / 2 + .16); g.add(tb);
-    const tbi = kutu(.85, .6, .02, '#8CC084', { r: .02 }); tbi.position.set(.6, 2.3, -D / 2 + .2); g.add(tbi);
+    const tb = kutu(1, .75, .06, '#FFFFFF', { r: .03 }); tb.position.set(.6, 2.3, -D / 2 + .16); g.add(tb);
+    const tbi = kutu(.85, .6, .02, '#A9C1DD', { r: .02 }); tbi.position.set(.6, 2.3, -D / 2 + .2); g.add(tbi);
     // taşınma kolileri
     const koli = new THREE.Group(); g.add(koli);
-    for (const [x, z, s] of [[-1.6, .6, .8], [-.6, 1.1, .6]]) { const k = kutu(s, s * .7, s, '#C9A27E', { r: .03 }); k.position.set(x, s * .35, z); const bnt = kutu(s * .18, s * .72, s + .01, '#E4C9A0', { r: .01 }); k.add(bnt); koli.add(k); }
+    for (const [x, z, s] of [[-1.6, .6, .8], [-.6, 1.1, .6]]) { const k = kutu(s, s * .7, s, '#CDB593', { r: .03 }); k.position.set(x, s * .35, z); const bnt = kutu(s * .18, s * .72, s + .01, '#E2D3BB', { r: .01 }); k.add(bnt); koli.add(k); }
     // kar taneleri
     const kar = new THREE.Group(); g.add(kar);
     for (let i = 0; i < 9; i++) { const f = K.kar(R.mavi, .13); kar.add(f); }
@@ -56,7 +56,7 @@ export function kur3(K, S) {
     [15.2, [.6, 2.5, 7.9], [.5, 1.35, -1]], [20.6, [.6, 2.5, 7.9], [.5, 1.35, -1]], [21.4, [0, 4.6, 17.5], [0, 3.5, 0]], [24, [0, 4.6, 17.5], [0, 3.5, 0]]];
   const tmp = new THREE.Vector3();
   return (t, E) => {
-    gok.faz(t); gok.visible = t < 24.0; sc.background.set(t < 24.0 ? '#BFE0F5' : '#E3EDF6');
+    gok.faz(t); gok.visible = t < 24.0; sc.background.set(t < 24.0 ? '#D3E3F2' : '#E3EDF6');
     if (t >= 24.0) { S.cam.position.set(40, 1.9, 7.2); S.cam.lookAt(40, 1.5, 0); }
     else K.kameraYolu(S.cam, KAM, t);
     bt.position.y = 1.3 + Math.sin(t * 5) * .08; bt.rotation.z = Math.sin(t * 6) * .07;

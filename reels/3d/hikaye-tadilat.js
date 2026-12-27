@@ -3,21 +3,21 @@ export function kur3(K, S) {
   const { THREE, R, M, kutu, seg, ease, zipla, lerp } = K, sc = S.scene;
   const W = 8.2, D = 4.0, H = 2.6, UST = 3.0;
   const gok = K.gokyuzu(sc, { y: -.31, bulutY: 7.6 });
-  const cati = kutu(W + .7, .28, D + .1, '#E07A5F', { r: .04 }); cati.position.set(0, UST + H + .14, 0); sc.add(cati);
+  const cati = kutu(W + .7, .28, D + .1, '#44546B', { r: .04 }); cati.position.set(0, UST + H + .14, 0); sc.add(cati);
   // boru çizimi: TubeGeometry'yi uzunluk boyunca açar
   const borular = (pts, c) => { const b = K.boru(pts, c, .075); b.geometry.setDrawRange(0, 0); sc.add(b); return k => b.geometry.setDrawRange(0, Math.floor(b.geometry.index.count * k / 6) * 6); };
   function kat(y0) {
     const o = {};
-    const zem = kutu(W + .4, .3, D, '#B9B2A7', { r: .03 }); zem.position.set(0, y0 - .15, 0); sc.add(zem);
-    const arka = kutu(W, H, .25, '#D6D0C6', { r: .02 }); arka.position.set(0, y0 + H / 2, -D / 2 + .12); sc.add(arka);
-    for (const sx of [-1, 1]) { const y = kutu(.25, H, D * .45, '#CFC8BD', { r: .02 }); y.position.set(sx * (W / 2 + .07), y0 + H / 2, -D / 2 + D * .225); sc.add(y); }
+    const zem = kutu(W + .4, .3, D, '#C5CBD2', { r: .03 }); zem.position.set(0, y0 - .15, 0); sc.add(zem);
+    const arka = kutu(W, H, .25, '#D9DEE4', { r: .02 }); arka.position.set(0, y0 + H / 2, -D / 2 + .12); sc.add(arka);
+    for (const sx of [-1, 1]) { const y = kutu(.25, H, D * .45, '#CBD2DA', { r: .02 }); y.position.set(sx * (W / 2 + .07), y0 + H / 2, -D / 2 + D * .225); sc.add(y); }
     // boya (soldan sağa) ve parke
-    o.boya = kutu(W - .1, H - .1, .04, '#F6C7A6', { r: .01 }); o.boya.position.set(0, y0 + H / 2, -D / 2 + .27); sc.add(o.boya);
+    o.boya = kutu(W - .1, H - .1, .04, '#C9DCF0', { r: .01 }); o.boya.position.set(0, y0 + H / 2, -D / 2 + .27); sc.add(o.boya);
     o.boyaK = k => { o.boya.visible = k > .002; o.boya.scale.x = Math.max(.001, k); o.boya.position.x = -W / 2 + .05 + (W - .1) * k / 2; };
     o.parke = kutu(W - .1, .06, D - .3, R.parke, { r: .01 }); o.parke.position.set(0, y0 + .03, .05); sc.add(o.parke);
     o.parkeK = k => { o.parke.visible = k > .002; o.parke.scale.x = Math.max(.001, k); o.parke.position.x = -W / 2 + .05 + (W - .1) * k / 2; };
-    for (let i = 1; i < 12; i++) { const c = kutu(.02, .005, D - .3, '#A8754A', { r: 0 }); c.position.set(-W / 2 + i * W / 12, .035, 0); o.parke.add(c); c.position.y = .03; }
-    const isik = new THREE.PointLight('#FFF3E2', 6, 9, 1.6); isik.position.set(0, y0 + 2.2, 1.2); sc.add(isik);
+    for (let i = 1; i < 12; i++) { const c = kutu(.02, .005, D - .3, '#BFA67C', { r: 0 }); c.position.set(-W / 2 + i * W / 12, .035, 0); o.parke.add(c); c.position.y = .03; }
+    const isik = new THREE.PointLight('#FFFFFF', 6, 9, 1.6); isik.position.set(0, y0 + 2.2, 1.2); sc.add(isik);
     o.termo = K.termo(); o.termo.scale.setScalar(.55); o.termo.position.set(.4, y0 + 1.55, -D / 2 + .36); sc.add(o.termo);
     o.kombi = K.kombi(); o.kombi.scale.setScalar(.62); o.kombi.position.set(-2.95, y0 + 1.75, -D / 2 + .5); sc.add(o.kombi);
     o.petek = K.petek(7, { yuk: .9, ar: .2 }); o.petek.position.set(2.65, y0 + .7, -D / 2 + .42); o.petek.sicak(.8); sc.add(o.petek);
