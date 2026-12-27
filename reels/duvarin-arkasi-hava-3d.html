@@ -66,11 +66,11 @@ import * as K from './3d/kit.js';
 import { kur3 } from './3d/duvarin-arkasi-hava.js';
 const $ = id => document.getElementById(id);
 const { seg, ease, zipla } = K;
-const S = K.kur($('c'), { bg: "#EEF2F6", tam: 430 });
+const S = K.kur($('c'), { bg: "#E6ECF3", tam: 430 });
 const HAP = [[0, 2.7, "Altı sıcak, üstü soğuk", "#1E293B"], [2.8, 4.9, "Damla peteğe giriyor", "#E35D3B"], [5.0, 7.0, "Yolu kesen: Hava", "#64748B"], [7.1, 8.8, "Hava üstte toplanır", "#3C8BD9"], [8.9, 10.3, "Peki nasıl çıkar?", "#E30613"], [10.4, 12.7, "Önce kombiyi kapatın", "#1E293B"], [12.8, 15.3, "Petek soğuyunca vanayı açın", "#0A2F6B"], [15.4, 17.7, "Su gelince kapatın", "#3C8BD9"], [17.8, 21.2, "Basınca bakın", "#3E9B57"], [21.3, 23.4, "Emin değilseniz servis", "#F97316"], [23.5, 27, "Yorum yaz ya da gönder", "#F97316"]];
 const KART = null;
 const KANCA_T = 3, KANCA_Y = 1120;
-const SORU_T = 23.3, SON_T = 23.1, ROZET = [700, 930];
+const SORU_T = 23.3, SON_T = 23.1, ROZET = null;
 const etk = $('etk'), pills = new Map();
 const E = {
   _kul: new Set(),

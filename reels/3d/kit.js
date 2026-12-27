@@ -131,6 +131,20 @@ export function kombi() {
   g.led = on => { led.material.color.set(on ? '#3FD07A' : '#94A3B8'); led.material.emissiveIntensity = on ? 1.4 : 0; };
   return g;
 }
+export function kombiKurumsal() { // beyaz, yüzsüz, markasız modern kombi (27.12)
+  const g = new THREE.Group(), by = M('#FCFDFE', { roughness: .22 }), gr = M('#CBD3DB', { roughness: .4 }), krom = M('#C6CFD7', { metalness: .35, roughness: .25 });
+  const ekle = (o, x, y, z) => { o.position.set(x, y, z); g.add(o); return o; };
+  ekle(kutu(1.3, 2.1, .62, null, { r: .07, mat: by }), 0, 0, 0);
+  ekle(kutu(1.302, .012, .5, null, { r: .003, mat: gr }), 0, -.62, .075);
+  ekle(kutu(.62, .2, .03, '#0F1B2D', { r: .03, o: { roughness: .15 } }), 0, -.82, .31);
+  const ek = kutu(.2, .035, .012, '#F97316', { r: .008, o: { emissive: '#F97316', emissiveIntensity: 1.3 } }); ekle(ek, -.12, -.82, .33);
+  const led = kure(.022, '#3FD07A', { o: { emissive: '#3FD07A', emissiveIntensity: 1.4 } }); ekle(led, .2, -.82, .33);
+  const d = silindir(.055, .055, .04, null, { mat: krom }); d.rotation.x = Math.PI / 2; ekle(d, .47, -.82, .32);
+  const bc = silindir(.17, .17, .5, null, { mat: by }); ekle(bc, 0, 1.25, -.05); ekle(silindir(.2, .2, .05, null, { mat: gr }), 0, 1.08, -.05);
+  g.alev = k => { ek.material.color.set(k > .5 ? '#F97316' : '#475569'); ek.material.emissiveIntensity = 1.3 * k; ek.scale.x = Math.max(.25, k); };
+  g.led = on => { led.material.color.set(on ? '#3FD07A' : '#64748B'); led.material.emissiveIntensity = on ? 1.4 : 0; };
+  return g;
+}
 export function petek(n = 7, { yuk = 1.4, ar = .2 } = {}) { // kurumsal: beyaz panel petek (27.12). sicak(k): renk kırmızıya dönmez, yumuşak sıcak ton + ızgarada turuncu ışık
   const g = new THREE.Group(), W = n * ar, b = Math.min(1, yuk / 1.4), der = .3 * b;
   const mat = M('#FAFBFC', { roughness: .32 }), mk = M('#E3E8ED', { roughness: .45 }), ic = M('#AEB8C2', { roughness: .6 }), metal = M('#C3CBD3', { metalness: .75, roughness: .25 }), isik = M('#D3DAE1', { roughness: .5 }), oluk = M('#BFC9D3', { roughness: .5 });
