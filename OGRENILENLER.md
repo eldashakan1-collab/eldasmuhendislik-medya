@@ -375,3 +375,6 @@ Nasıl çalışır:
 - **27.12 Kurumsal çizim (kural 90):** yüz/eldiven/karikatür yok. kit.js nesneleri (termo, damla, hava, vanaBas, kombi, disUnite, manometre) kurumsal; kapaklar `kurum()` düzeniyle; reklam Reels'i açık stüdyo + kaide.
 
 - **28.12 revizeler**: 3D sahnelerde kombi gerçekçi yerinde (petekten yukarıda, duvarda göz hizasında) ve büyük çizilir (hava k5). Hayvan/eşya oranı mobilyaya göre gerçekçi olur (kedi kanepeden çok küçük). Tadilat sırası hikâyesi beğenilmedi → kombi bakımı hikâyesi.
+
+- **28.12 UGC-1 r3**: ağır cihaz indirilirken çaba görünür (yüz, geriye yaslanma, dizden çökme, yavaş iniş). minimax-h3 768p 6 sn = 1.091 kredi. reels/ugc-1-r3.mp4.
+- **28.12 MT-2 r2 (montaj)**: yıkık oda yerine normal boş ev; kombi sağdan gelir, matkapla sabitlenir, borular kombinin altından uzar, petek yerine oturur, sonunda salon. Montaj videolarında kurulum ön planda (kamera kombiye yaklaşır), gerçek ses efektleri (ElevenLabs sfx, tanesi 8 kredi). 4 kare yetti (400 kredi). Araç: araclar/montaj_kombi.py. Montaj serisinde yeni bölümler de normal evden başlar.

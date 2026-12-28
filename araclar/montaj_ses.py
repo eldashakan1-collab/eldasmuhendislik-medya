@@ -23,7 +23,7 @@ girdi += ["-i", sfx, "-i", sessiz]
 filtre.append("".join(f"[v{i}]" for i in range(n)) + f"amix=inputs={n}:normalize=0:duration=longest,"
               f"apad=whole_dur={sure},highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"
               "loudnorm=I=-15:TP=-1.5:LRA=7,aresample=48000,asplit=2[vo][vosc]")
-filtre.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=mono,loudnorm=I=-24:TP=-6,aresample=48000[sf]")
+filtre.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=mono,loudnorm=I={ses.get('efekt', -24)}:TP=-6,aresample=48000[sf]")
 filtre.append("[sf][vosc]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=300[sfd]")
 filtre.append(f"[vo][sfd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,atrim=0:{sure},"
               "aformat=channel_layouts=stereo[a]")

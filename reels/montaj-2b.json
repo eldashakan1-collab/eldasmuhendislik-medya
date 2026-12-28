@@ -1,0 +1,33 @@
+{
+ "not": "28.12 revizesi: normal boş ev, kombi sağdan gelir (araclar/montaj_kombi.py)",
+ "sure": 18.4,
+ "ses": {
+  "klasor": "reels/ses/montaj-2bh",
+  "efekt": -20,
+  "zaman": [
+   0.2,
+   2.35,
+   4.65,
+   7.35,
+   9.85,
+   12.15,
+   14.45
+  ],
+  "metin": [
+   "Boş bir ev. Önce kombi geliyor.",
+   "Duvara asılıyor, sağlamca sabitleniyor.",
+   "Gaz ve su boruları, kombinin altından tek tek iniyor.",
+   "Petek boruları, duvar dibinden peteğe uzanıyor.",
+   "Petek yerine oturuyor, sıcaklık yayılıyor.",
+   "Ve boş oda, sıcacık bir salona dönüşüyor.",
+   "Projeden montaja, Eldaş Mühendislik. Ücretsiz keşif için arayın."
+  ]
+ },
+ "akis": "am6Ak2pQjAOL2vxLH70R",
+ "dugumler": [
+  "w9Bw7puJmHmUUVKHhxQu",
+  "emVk5209dM9ARwe1JLxe",
+  "fuxaJVpiR3v347dr8bAa",
+  "gReQhgg0ZSnZg42YxAHQ"
+ ]
+}

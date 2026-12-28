@@ -5,7 +5,7 @@ F="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:
 D='/home/claude/dbw/'
 def ff(*a): subprocess.run(["ffmpeg","-y","-v","error",*map(str,a)],check=True)
 # sahne: (girdi, bas, sure(kaynak), hiz)
-S=[("s1",["-i",T/"S1.avi"],0,2.2,1.0),("A",["-i",H/"A2.mp4"],1.15,3.85,1.17),("B",["-framerate","24","-i","/tmp/bg/%03d.png"],.75,4.1,1.17),("C",None,0,2.55,1),("D",["-i",H/"D.mp4"],.3,3.5,1)]
+S=[("s1",["-i",T/"S1.avi"],0,2.2,1.0),("A",["-i",H/"A3.mp4"],.95,5.1,1.18),("B",["-framerate","24","-i","/tmp/bg/%03d.png"],.75,4.1,1.17),("C",None,0,2.55,1),("D",["-i",H/"D.mp4"],.3,3.5,1)]
 def yakin(n,src,ad,w0,w1,m0,m1):
     im=cv2.imread(src); vw=cv2.VideoWriter(str(T/ad),cv2.VideoWriter_fourcc(*'MJPG'),30,(1080,1920)); vw.set(cv2.VIDEOWRITER_PROP_QUALITY,97)
     for i in range(n):
@@ -16,7 +16,7 @@ SUR=[];t=0;BAS=[]
 for ad,g,b,s,h in S:
     d=round(s/h*30)/30; BAS.append(t); t+=d; SUR.append(d)
 SURE=t; print('bas',[round(x,2) for x in BAS],'sure',round(SURE,2))
-VO=[.2,BAS[1]+.1,BAS[1]+3.95,0,0]; VO[3]=max(BAS[3]+.35,VO[2]+3.16+.15); VO[4]=max(BAS[4]+.7,VO[3]+2.23+.3); print('ses',VO)
+VO=[.2,BAS[1]+.85,BAS[1]+4.75,0,0]; VO[3]=max(BAS[3]+.35,VO[2]+3.16+.15); VO[4]=max(BAS[4]+.7,VO[3]+2.23+.3); print('ses',VO)
 Y=[("Kombiniz bu kış",VO[0]-.15,VO[0]+.76,0),("sizi üşütüyor mu?",VO[0]+.76,VO[0]+1.9,1),
 ("Eskisini söküyoruz",VO[1],VO[1]+1.24,0),("yenisini takıyoruz",VO[1]+1.24,VO[1]+2.42,0),("1 günde iş teslimi",VO[1]+2.42,VO[1]+3.75,1),
 ("Karta 12 taksit",VO[2]+.85,VO[2]+2.05,1),("Senetli satış",VO[2]+2.05,VO[2]+3.2,1),("+15 yıllık tecrübe",VO[3],VO[3]+2.2,1),("CTA",VO[4]-.1,SURE,2)]
@@ -45,7 +45,7 @@ for q in range(1,6): gir+=["-i",f"/tmp/u{q}.wav"]
 for q in range(5): fc.append(f"[{j+q}:a]aformat=channel_layouts=mono,aresample=48000,adelay={int(VO[q]*1000)}[s{q}]")
 fc.append("[s0][s1][s2][s3][s4]amix=5:normalize=0,loudnorm=I=-16:TP=-2,aresample=48000,aformat=channel_layouts=stereo,"+f"apad=whole_dur={SURE:.3f}[ses]")
 e=j+5
-gir+=["-i",H/'s1.mp4',"-i",H/'A2.mp4',"-i",H/'B2.mp4',"-i",H/'D.mp4']
+gir+=["-i",H/'s1.mp4',"-i",H/'A3.mp4',"-i",H/'B2.mp4',"-i",H/'D.mp4']
 for q,i in enumerate((0,1,2,4)):
     ad,g,b,s,h=S[i]; fc.append(f"[{e+q}:a]atrim={b}:{b+s},asetpts=PTS-STARTPTS,atempo={h},aresample=48000,aformat=channel_layouts=stereo,afade=in:d=0.08,afade=out:st={SUR[i]-.12:.2f}:d=0.12,adelay={int(BAS[i]*1000)}:all=1[e{q}]")
 fc.append(f"[e0][e1][e2][e3]amix=4:normalize=0,volume=0.45,apad=whole_dur={SURE:.3f}[ef];[ses][ef]amix=2:normalize=0,alimiter=limit=0.93,atrim=0:{SURE:.3f}[a]")
