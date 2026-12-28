@@ -373,3 +373,5 @@ Nasıl çalışır:
 - **HK/DA çizim dili (27.12)**: "Çizimler biraz daha kurumsal olsun" (9 Oca, DA-hava). Açık gri-mavi çıtalı duvar, beyaz süpürgelik, açık meşe zemin; yüzsüz Damla ve hava kabarcığı; K.kombiKurumsal (alev penceresi yok, küçük siyah ekran); bakır boru, krom çerçeveli gösterge; etiketler Outfit ve normal harf ("TOK!", "PSSS" gibi çizgi roman sözleri yok). Maskot kalır. Yeni 3D bölümlerde bu dil esas alınır.
 
 - **27.12 Kurumsal çizim (kural 90):** yüz/eldiven/karikatür yok. kit.js nesneleri (termo, damla, hava, vanaBas, kombi, disUnite, manometre) kurumsal; kapaklar `kurum()` düzeniyle; reklam Reels'i açık stüdyo + kaide.
+
+- **28.12 revizeler**: 3D sahnelerde kombi gerçekçi yerinde (petekten yukarıda, duvarda göz hizasında) ve büyük çizilir (hava k5). Hayvan/eşya oranı mobilyaya göre gerçekçi olur (kedi kanepeden çok küçük). Tadilat sırası hikâyesi beğenilmedi → kombi bakımı hikâyesi.

@@ -43,10 +43,10 @@ export function kur3(K, S) {
   const ak2 = kutu(.08, .55, .06, '#94A3B8', { r: .03, o: { metalness: .6, roughness: .3 } }); ak2.position.y = -.3; anahtar.add(ak2);
   const damlacik = K.damla(R.mavi, .18); damlacik.children.slice(1).forEach(o => o.visible = false); sc.add(damlacik);
   // kombi + boru + manometre (sol)
-  const kb = K.kombiKurumsal(); kb.scale.setScalar(.85); kb.position.set(-4.4, 4.1, -.55); sc.add(kb);
-  const bor1 = K.boru([[-4.6, 3.3, -.6], [-4.6, Y0, -.6], [-3.0, Y0, -.3], [-2.9, Y0, 0]], '#D08A58', .055); sc.add(bor1);
-  const bor2 = K.boru([[-4.2, 3.3, -.6], [-4.2, Y0 + H, -.6], [-3.0, Y0 + H, -.3], [-2.9, Y0 + H, 0]], '#D08A58', .055); sc.add(bor2);
-  const mano = new THREE.Group(); mano.position.set(-4.4, 2.4, .1); sc.add(mano);
+  const kb = K.kombiKurumsal({ baca: false }); kb.scale.setScalar(1.5); kb.position.set(-3.75, 6.75, -.45); sc.add(kb);
+  const bor1 = K.boru([[-4.4, 5.2, -.6], [-4.4, Y0, -.6], [-3.0, Y0, -.3], [-2.9, Y0, 0]], '#D08A58', .075); sc.add(bor1);
+  const bor2 = K.boru([[-3.7, 5.2, -.6], [-3.7, Y0 + H, -.6], [-3.0, Y0 + H, -.3], [-2.9, Y0 + H, 0]], '#D08A58', .075); sc.add(bor2);
+  const mano = new THREE.Group(); mano.position.set(-4.15, 3.0, .15); sc.add(mano);
   const cr = K.silindir(.56, .56, .09, '#C6CFD7', { o: { metalness: .35, roughness: .25 } }); cr.rotation.x = Math.PI / 2; cr.position.z = -.01; mano.add(cr);
   const md = K.silindir(.5, .5, .1, '#FFFFFF'); md.rotation.x = Math.PI / 2; mano.add(md);
   const yay = (a0, a1, c) => { const m = new THREE.Mesh(new THREE.TorusGeometry(.4, .03, 8, 40, a1 - a0), M(c)); m.rotation.z = a0; m.position.z = .06; mano.add(m); };
@@ -67,8 +67,8 @@ export function kur3(K, S) {
   const sonDal = K.dalga(R.tur, 4, .5, .7); sonDal.visible = false;
   // 2D dünya px → 3D
   const px = x => (x - 545) / 690 * N * AR, py = y => Y0 + (1260 - y) / 570 * H;
-  const SABIT = [[0, -.7, 2.7, 16.2], [4.8, -.7, 2.7, 16.2], [5.4, .1, 3.3, 11.2], [9.9, .1, 3.3, 11.2], [10.6, -.7, 2.7, 16.2],
-    [12.6, -.7, 2.7, 16.2], [13.3, 2.0, 3.8, 9.8], [17.4, 2.0, 3.8, 9.8], [18.0, -2.6, 3.0, 11.5], [20.9, -2.6, 3.0, 11.5], [21.5, -.7, 2.7, 16.2], [26, -.7, 2.7, 16.2]];
+  const SABIT = [[0, -.7, 2.7, 16.2], [4.8, -.7, 2.7, 16.2], [5.4, .1, 3.3, 11.2], [9.9, .1, 3.3, 11.2], [10.6, -1.7, 4.4, 14.6],
+    [12.6, -1.7, 4.4, 14.6], [13.3, 2.0, 3.8, 9.8], [17.4, 2.0, 3.8, 9.8], [18.0, -2.4, 4.5, 14.2], [20.9, -2.4, 4.5, 14.2], [21.5, -.7, 2.7, 16.2], [26, -.7, 2.7, 16.2]];
   const v = new THREE.Vector3(), OE = { css: { fontFamily: "'Outfit', sans-serif", fontWeight: 800, letterSpacing: '0', borderRadius: '16px', padding: '8px 22px 11px' } };
   return (t, E) => {
     if (t >= 21.9) {
@@ -126,7 +126,7 @@ export function kur3(K, S) {
     E.etiket('cep', 'Hava cebi', '#3C8BD9', v.set(px(300), Y0 + H - .35, .5), seg(t, 7.3, 7.6) * (1 - seg(t, 10.0, 10.3)), 34, OE);
     // kombi
     const kap = seg(t, 10.6, 11.0) * (1 - seg(t, 19.3, 19.6)); kb.alev(1 - kap, t); kb.led(kap < .5);
-    E.etiket('kapali', 'Kapalı', '#0A2F6B', v.set(-4.4, 5.95, 0), kap * (1 - seg(t, 12.6, 13.0)), 34, OE);
+    E.etiket('kapali', 'Kapalı', '#0A2F6B', v.set(-1.35, 6.75, 0), kap * (1 - seg(t, 12.6, 13.0)), 44, OE);
     // vana + anahtar
     const ag = seg(t, 13.1, 13.4) * (1 - seg(t, 17.5, 17.8)), don = ease(seg(t, 13.6, 14.2)) * (1 - ease(seg(t, 16.9, 17.3)));
     anahtar.visible = ag > .01; anahtar.scale.setScalar(Math.max(.001, ag)); anahtar.rotation.x = don * Math.PI / 2; vk.rotation.x = don * Math.PI / 2;
@@ -134,8 +134,8 @@ export function kur3(K, S) {
     const dmk = seg(t, 16.5, 16.7) * (1 - seg(t, 17.3, 17.5));
     damlacik.visible = dmk > .01; damlacik.position.set(N * AR / 2 + .45, Y0 + H - .3 - seg(t, 16.6, 17.4) * .4, .1);
     // manometre
-    const mg = zipla(seg(t, 17.9, 18.3)) * (1 - seg(t, 21.2, 21.5)); K.goster(mano, mg);
+    const mg = zipla(seg(t, 17.9, 18.3)) * (1 - seg(t, 21.2, 21.5)); K.goster(mano, mg * 1.3);
     const ibD = lerp(-120, 0, ease(seg(t, 19.0, 20.0))) + Math.sin(t * 9) * 3 * (1 - seg(t, 19, 20)); ibre.rotation.z = -ibD * Math.PI / 180;
-    E.etiket('tik', '✓', R.yes, v.set(-3.95, 2.85, .2), zipla(seg(t, 20.0, 20.35)) * (1 - seg(t, 21.2, 21.5)), 34);
+    E.etiket('tik', '✓', R.yes, v.set(-3.45, 3.55, .3), zipla(seg(t, 20.0, 20.35)) * (1 - seg(t, 21.2, 21.5)), 34);
   };
 }
