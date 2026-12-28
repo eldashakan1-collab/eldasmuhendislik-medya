@@ -1,6 +1,7 @@
 {
- "aciklama": "Boya bitti, parke döşendi… ve şimdi duvar kırılıyor! 🔨\n\nİki komşu aynı gün tadilata başladı. Üst kat önce boyayı ve parkeyi yaptırdı, tesisatı sona bıraktı: kombi ve petek boruları için duvar kırıldı, parke söküldü, yeni boya tozla doldu. Alt kat önce tesisatı döşetti; sıva, boya ve parke sonra geldi, hiçbir şey kırılmadı.\n\nTadilatta sıra önemli: önce tesisat, sonra boya. Siz tadilatta neyi önce yaptırdınız? Yorumlara yazın 👇\n\nTadilata başlayacak birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#tadilat #tesisat #kombi #mersin #eldaşmühendislik",
- "baslik": "Boya bitti, şimdi duvar kırılıyor!",
+ "aciklama": "En soğuk gecede bu kombi neden durdu? ❄️\n\nAynı binada iki komşu, aynı kombi. Alt kat, bakımını kış gelmeden yaptırdı. Üst kat ise \"nasıl olsa çalışıyor\" dedi, erteledi. İçeride toz ve kireç birikti, su basıncı yavaş yavaş düştü. Kar yağdığı gece kombi durdu.\n\nBakımı soğuklar gelmeden yaptırın, kışı rahat geçirin. Sizin kombinize en son ne zaman bakım yapıldı? Yorumlara yazın 👇\n\nBakımı hep erteleyen birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #kombibakımı #ısıtma #mersin #eldaşmühendislik",
+ "baslik": "En soğuk gecede bu kombi neden durdu?",
+ "buffer": [],
  "durum": "bekliyor",
  "gecmis": [
   {
@@ -54,30 +55,40 @@
    "t": "2026-12-27T13:55:00Z"
   },
   {
+   "not": "Çizimler kurumsal: yüzsüz cihazlar, sade renkler, yeni kapak",
    "olay": "revize uygulandı",
-   "t": "2026-12-27T14:40:00Z",
-   "not": "Çizimler kurumsal: yüzsüz cihazlar, sade renkler, yeni kapak"
+   "t": "2026-12-27T14:40:00Z"
+  },
+  {
+   "not": "Bu reelsi başka yap bu konuyu beğenmedim",
+   "olay": "revize istendi",
+   "t": "2026-12-28T08:31:33.164Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-28T08:58:57Z",
+   "not": "Konu değişti: kombi bakımı hikâyesi"
   }
  ],
- "guncelleme": "2026-12-27T13:55:00Z",
- "kapakMs": 21716,
+ "guncelleme": "2026-12-28T08:58:57Z",
+ "kapakMs": 23583,
  "link": "",
  "medya": [
   {
-   "alt": "3D animasyon (22 sn, seslendirmeli): iki katlı evin kesiti. Üst katta önce boya ve parke yapılır; sonra duvar ve zemin kırılıp borular, kombi ve petek yerleşir. Alt katta önce tesisat döşenir, boya ve parke üstünü kapatır. Sıra kartı: \"1 · Tesisat, 2 · Sıva, boya, 3 · Parke\". Kapanış: \"Siz tadilatta neyi önce yaptırdınız?\", termostat, maskot ve logo.",
-   "id": "5cbc0674f73d1bcccaf0961ab3d672c2",
+   "alt": "3D animasyon (24 sn, seslendirmeli): karlı gecede iki katlı evin kesiti, üst katta kombi durmuş. Alt kat bakımını kış gelmeden yaptırır, maskot usta kombinin başında; üst kat erteler: \"Bakım ertelendi\". Kombinin içi: toz ve kireç birikir, basınç göstergesi düşer. Kar yağar, üst katta petekler soğur; alt kat sıcacık. Sonra üst kata da bakım yapılır. Kapanış: \"Kombinize en son ne zaman bakım yapıldı?\", beyaz kombi, maskot ve logo.",
+   "id": "16cee48f3e64da6c7d3cfb2cfbffe6cf",
    "kapak": {
-    "alt": "Reels kapağı: Duvar yeni boyandı. Peki neden kırdılar?",
-    "id": "99ce726f6f33fb93a41af5e8ca09ea78",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/hikaye-tadilat-kapak2.jpg"
+    "alt": "Reels kapağı: En soğuk gecede bu kombi neden durdu? Karlı pencere yanında kapalı beyaz kombi.",
+    "id": "773e3f2efbda33b19f9d2daddd8cb105",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/hikaye-bakim-kapak.jpg"
    },
-   "kapakMs": 21716,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-tadilat-3d-k4.mp4",
+   "kapakMs": 23583,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/hikaye-bakim-3d-k1.mp4",
    "tip": "video"
   }
  ],
  "metricool": [],
- "not": "Hikâye serisi Bölüm 3. Not: 25 Ara karuseli de tadilat-tesisat sırasını anlatıyor; bu Reels hikâye biçiminde pekiştirir. İsterseniz konuyu değiştiririm. Ses: Speko · Emre.",
+ "not": "",
  "saat": "19:00",
  "seri": "s-mxavzczmwnsq",
  "tarih": "2027-01-13",

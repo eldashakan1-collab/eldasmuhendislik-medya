@@ -1,6 +1,7 @@
 {
  "aciklama": "Peteğin altı sıcak, üstü soğuk mu? 🤔\n\nDamla her zamanki gibi peteğe giriyor ama yukarıda biri yolu kesmiş: Hava. Hava peteğin üstünde toplanır, sıcak su oraya ulaşamaz.\n\nÇözüm hava alma vanası: kombi kapalıyken, petek soğuyunca açılır; hava çıkar, su gelince kapatılır. Sonra kombinin basıncına bakılır, düştüyse tamamlanır. Emin değilseniz servise bırakın.\n\nSizin peteğinizin üstü sıcak mı? Yorumlara yazın 👇\n\nPeteğinin üstü soğuk kalan birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#petek #kombi #ısıtma #mersin #eldaşmühendislik",
  "baslik": "Peteğin altı sıcak, üstü neden soğuk?",
+ "buffer": [],
  "durum": "bekliyor",
  "gecmis": [
   {
@@ -49,43 +50,52 @@
    "t": "2026-12-24T13:00:00Z"
   },
   {
-   "t": "2026-12-27T13:55:00Z",
+   "not": "Petekler beyaz, modern panel petek oldu",
    "olay": "güncellendi",
-   "not": "Petekler beyaz, modern panel petek oldu"
+   "t": "2026-12-27T13:55:00Z"
   },
   {
-   "t": "2026-12-27T13:55:47.509Z",
+   "not": "Çizimler biraz daha kurumsal olsun",
    "olay": "revize istendi",
-   "not": "Çizimler biraz daha kurumsal olsun"
+   "t": "2026-12-27T13:55:47.509Z"
   },
   {
-   "t": "2026-12-27T14:15:00Z",
+   "not": "Çizimler kurumsal: sade oda, yüzsüz damla ve hava, modern kombi, sade etiketler",
    "olay": "revize uygulandı",
-   "not": "Çizimler kurumsal: sade oda, yüzsüz damla ve hava, modern kombi, sade etiketler"
+   "t": "2026-12-27T14:15:00Z"
+  },
+  {
+   "not": "Kombi çok küçük ve aşağıda olmuş",
+   "olay": "revize istendi",
+   "t": "2026-12-28T08:31:00.643Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-28T08:58:57Z",
+   "not": "Kombi büyütüldü, duvarda yukarı alındı"
   }
  ],
- "guncelleme": "2026-12-27T14:15:00Z",
+ "guncelleme": "2026-12-28T08:58:57Z",
  "kapakMs": 21383,
  "link": "",
  "medya": [
   {
    "alt": "3D animasyon (21 sn, seslendirmeli): sade bir odada beyaz panel peteğin kesiti; \"Üstü soğuk / Altı sıcak\" etiketleri. Turuncu su damlası alttan girip yükselir, üstte toplanan mavi hava kabarcığı yolunu keser; \"Hava cebi\" etiketi. Kombi kapanır, petek soğur; anahtar hava alma vanasını açar, hava çıkar, su yükselir, damla gelince vana kapanır. Basınç göstergesi kırmızıdan yeşile döner, petek baştan sona ısınır. Kapanış: \"Emin değilseniz servise bırakın.\", beyaz petek, maskot ve logo; başlık \"Sizin peteğinizin üstü sıcak mı?\" Son yarım saniye kapak.",
-   "id": "168055f4c7e67cf2862aa6248f0242d9",
+   "id": "3cb583ae109b1cb04a5ff4f0c7bde47d",
    "kapak": {
     "alt": "Reels kapağı: Sıcak suyu petekte kim durduruyor? Beyaz panel petek; üstü soğuk (mavi), altı sıcak (turuncu).",
     "id": "ced0399523e2a785ccc48c4bfe86fe0f",
     "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/duvarin-arkasi-hava-kapak2.jpg"
    },
    "kapakMs": 21383,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/duvarin-arkasi-hava-3d-k4.mp4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/duvarin-arkasi-hava-3d-k5.mp4",
    "tip": "video"
   }
  ],
  "metricool": [],
- "not": "Duvarın Arkası. Kurumsal çizimler (k4), 21,6 sn, kapak gömülü.",
+ "not": "",
  "saat": "10:00",
  "seri": "duvarin-arkasi",
  "tarih": "2027-01-09",
- "tur": "REEL",
- "buffer": []
+ "tur": "REEL"
 }

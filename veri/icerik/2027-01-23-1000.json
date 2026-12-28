@@ -2,8 +2,8 @@
  "aciklama": "Kedi yerden neden hiç kalkmıyor? 🐈\n\nOdada petek yok, soba yok, klima da kapalı; ama oda sıcacık. Sır parkenin altında: yerden ısıtma.\n\nSıcak su, bütün zemini dolaşan bir borudan geçer. Bütün zemin ısıttığı için suyun petekteki kadar sıcak olması gerekmez. Geç ısınır, geç soğur; bu yüzden sık sık açıp kapatmak yerine sabit çalıştırmak genellikle daha rahattır.\n\nSizin evde en sıcak köşe neresi? Yorumlara yazın 👇\n\nKedisi olan birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#yerdenısıtma #ısıtma #kedi #mersin #eldaşmühendislik",
  "baslik": "Kedi yerden neden hiç kalkmıyor?",
  "begeni": {
-  "puan": 8,
-  "t": "2026-12-24T16:36:40.401Z"
+  "puan": 6,
+  "t": "2026-12-28T08:32:59.864Z"
  },
  "buffer": [],
  "durum": "bekliyor",
@@ -19,30 +19,40 @@
    "t": "2026-12-27T13:55:00Z"
   },
   {
+   "not": "Çizimler kurumsal: yüzsüz cihazlar, sade renkler, yeni kapak",
    "olay": "revize uygulandı",
-   "t": "2026-12-27T14:40:00Z",
-   "not": "Çizimler kurumsal: yüzsüz cihazlar, sade renkler, yeni kapak"
+   "t": "2026-12-27T14:40:00Z"
+  },
+  {
+   "not": "Kedi çok büyük çizilmiş",
+   "olay": "revize istendi",
+   "t": "2026-12-28T08:32:57.959Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-28T08:58:57Z",
+   "not": "Kedi küçültüldü, eşyalara göre gerçek boyunda"
   }
  ],
- "guncelleme": "2026-12-27T13:55:00Z",
+ "guncelleme": "2026-12-28T08:58:57Z",
  "kapakMs": 21016,
  "link": "",
  "medya": [
   {
    "alt": "3D animasyon (21 sn, seslendirmeli): sade bir salonda parkede uyuyan gri kedi ve maskot. Petek, soba ve klima sırayla elenir; termostat odanın sıcak olduğunu gösterir. Parkeler kalkar, altından bütün zemini dolaşan yerden ısıtma borusu çıkar ve ısınır. İki termometre: petek suyu yüksek, zemin suyu daha düşük. \"Sık sık açıp kapatmayın\". Kapanış: \"Sizin evde en sıcak köşe neresi?\", maskot ve logo.",
-   "id": "d04bf8c7b7eda57e3d115dbe7563ba79",
+   "id": "e7c7fabb3b5ef48c3fde4bb0e50b3238",
    "kapak": {
     "alt": "Reels kapağı: Petek yok, soba yok. Bu ev nasıl ısınıyor?",
     "id": "e1aaa7559a388ea3e411397a698194e7",
     "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/duvarin-arkasi-zemin-kapak2.jpg"
    },
    "kapakMs": 21016,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/duvarin-arkasi-zemin-3d-k3.mp4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/duvarin-arkasi-zemin-3d-k4.mp4",
    "tip": "video"
   }
  ],
  "metricool": [],
- "not": "Yerden ısıtma; kedi, sıcağın ipucu. Bilgiler Schlüter ve Wavin sayfalarından doğrulandı. Ses: Speko · Emre.",
+ "not": "",
  "saat": "10:00",
  "seri": "duvarin-arkasi",
  "tarih": "2027-01-23",
