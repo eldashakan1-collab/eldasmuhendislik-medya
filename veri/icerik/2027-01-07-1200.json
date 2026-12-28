@@ -1,37 +1,47 @@
 {
- "tarih": "2027-01-07",
- "saat": "12:00",
- "tur": "REEL",
- "seri": "s-montaj",
- "durum": "bekliyor",
- "baslik": "Soba gidince bu odaya ne oldu?",
- "yapayZeka": true,
- "link": "",
+ "aciklama": "Boş bir eve kombi nasıl takılır? 👀\n\nÖnce kombi duvara asılıp sabitlenir. Sonra gaz ve su boruları kombinin altından iner, petek boruları duvar dibinden uzanır. Petek yerine oturur ve boş oda sıcacık bir salona dönüşür. 🔥\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\nSizce en önemli adım hangisi? Yorumlara yazın 👇\n\nYeni evine kombi taktıracak birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #petek #kombimontajı #mersin #eldaşmühendislik",
+ "baslik": "Boş bir eve kombi nasıl takılır?",
  "buffer": [],
- "metricool": [],
- "kapakMs": 19750,
- "guncelleme": "2026-12-27T10:20:00Z",
- "aciklama": "Soba gidince bu odaya ne oldu? 👀\n\nSobalı, eski bir oda: önce söküm ve temizlik, sonra kombi ile gaz ve su hatları, duvar dibinden her peteğe uzanan borular… Sıva, boya ve parke bitince borular görünmez olur; petekler yerine asılır ve oda sıcacık bir salona dönüşür.\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\nSizin evde hâlâ soba mı yanıyor? Yorumlara yazın 👇\n\nSobadan kombiye geçmeyi düşünen birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #petek #tadilat #mersin #eldaşmühendislik",
- "not": "Montaj serisi. 20 sn, kapak gömülü (k1). Kareler ElevenLabs Seedream 5.5; temsilî canlandırma, gerçek müşteri işi değil. Ses: Speko · Emre.",
+ "durum": "bekliyor",
  "gecmis": [
   {
-   "t": "2026-12-27T10:20:00Z",
+   "not": "",
    "olay": "eklendi",
-   "not": ""
+   "t": "2026-12-27T10:20:00Z"
+  },
+  {
+   "not": "Eski yok yıkık bri ev yerine biraz daha gerçekçi normal boş bir evde başlasın kombi sağdan efekt ile gelsin takılsın sonra borular altına takılsın montaj kısmı daha ön plana çıkabilir ses efektleri eklene bilir boru görüntüsü kombinin altından oluşmaya başlasın",
+   "olay": "revize istendi",
+   "t": "2026-12-28T08:30:26.975Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-28T09:15:29Z",
+   "not": "Normal boş ev, sağdan gelen kombi, altından uzayan borular ve ses efektleri"
   }
  ],
+ "guncelleme": "2026-12-28T09:15:29Z",
+ "kapakMs": 18650,
+ "link": "",
  "medya": [
   {
-   "tip": "video",
-   "id": "792fc983886a6a4235079bbde2397381",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-2-k1.mp4",
-   "kapakMs": 19750,
+   "alt": "Animasyon (18 sn, seslendirmeli ve ses efektli): normal, boş bir oda ve \"Boş bir eve kombi nasıl takılır?\" başlığı. Markasız beyaz kombi sağdan gelip duvara sabitleniyor; gaz ve su boruları kombinin altından iniyor; petek boruları duvar dibinden uzanıyor; petek yerine oturup ısınıyor; oda akşam ışığında döşenmiş sıcak bir salona dönüşüyor. Kapanışta logo, \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07. Son kare kapak.",
+   "id": "8dbd9a5e6b496691869a0b1bd118603c",
    "kapak": {
-    "id": "86f54fe4fac6493276d3f9a60f5538ef",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/montaj-2-kapak.jpg",
-    "alt": "Reels kapağı: SOBA GİTTİ, NE GELDİ? Aynı oda, bambaşka bir ev!"
+    "id": "350505f251098c47c35d349f4d517401",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/montaj-2b-kapak.jpg",
+    "alt": "Reels kapağı: Boş bir eve kombi nasıl takılır? Altta döşenmiş salon, duvarda kombi."
    },
-   "alt": "Animasyon (20 sn, sabit kamera, seslendirmeli): aynı oda kendi kendine yenileniyor. Başta sobalı, yıkık bir oda ve \"Soba gidince bu odaya ne oldu?\" başlığı. Söküm ve temizlik; markasız beyaz kombi beliriyor, gaz ve su hatları çiziliyor; \"Peki bu borular nereye gidiyor?\" yazısıyla petek boruları duvar dibinden uzanıyor; sıva, boya ve parke; petekler asılıyor; oda karlı bir akşamda koltuklu, çay servisli sıcak bir salona dönüşüyor: \"Soba gitti, kombi geldi.\" Kapanışta logo, \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07. Son yarım saniye kapak."
+   "kapakMs": 18650,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-2-k2.mp4",
+   "tip": "video"
   }
- ]
+ ],
+ "metricool": [],
+ "not": "",
+ "saat": "12:00",
+ "seri": "s-montaj",
+ "tarih": "2027-01-07",
+ "tur": "REEL",
+ "yapayZeka": true
 }
