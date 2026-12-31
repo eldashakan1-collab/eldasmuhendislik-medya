@@ -1,5 +1,6 @@
 """Montaj serisi tesisat parçaları: SVG → saydam PNG (kredi yok). 1 birim = inceleme koordinatı (montaj_kombi.py vx/vy); 8 kat çizilir.
-Kullanım: python3 araclar/montaj_parca.py   → reels/montaj-2b/parca/<ad>.png (merkez = görselin ortası)"""
+Kullanım: python3 araclar/montaj_parca.py   → reels/montaj-2b/parca/<ad>.png (merkez = görselin ortası)
+filtre20/filtre25 metal görünümlüdür, kullanılmaz (kural 92: filtre beyaz PPR, kol yukarı; montaj_kombi.py filtre)."""
 import pathlib
 from playwright.sync_api import sync_playwright
 KOK=pathlib.Path(__file__).resolve().parent.parent; CIK=KOK/'reels/montaj-2b/parca'; CIK.mkdir(exist_ok=True); K=8

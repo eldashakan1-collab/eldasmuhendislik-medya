@@ -92,12 +92,25 @@ def suVana(F, x, y, r, renk, isik):              # küresel vana, kelebek kollu
     g = np.maximum(kutu(x - r - 1, y - 14, x + r + 1, y + 14, 1.5), daire(x, y, r + 4)); q = (vx - x) / (r + 4); F = boya(F, g, (.70 + .22 * q + .32 * np.exp(-((q - .3) / .2) ** 2))[..., None] * np.float32(NIKEL), g, isik)
     D, S, O, RR, L = yol([(x - r - 4.5, y + 2), (x, y - 1), (x + r + 4.5, y + 2)], [6, 4.6, 6]); a = cap(D, RR); F = boya(F, a, silindir(S, D, RR, renk, .3), a, isik); c = daire(x, y, 5.5); return boya(F, c, np.full(F.shape, 1, np.float32) * np.float32([120, 126, 130]), None, isik)
 def suVanaM(x, y, r): return np.maximum(kutu(x - r - 7, y - 27, x + r + 7, y + 27, 1.5), kutu(x - r - 11, y - 7, x + r + 11, y + 10, 1.5))
-def filtre(F, x, y, r, yon, isik):               # pirinç Y filtre (pislik tutucu)
-    D, S, O, RR, L = yol([(x, y - 6), (x + yon * 25, y + 20)], r + .5); a = cap(D, RR) ; F = boya(F, a, silindir(S, D, RR, PIRINC, .35), a, isik)
-    D, S, O, RR, L = yol([(x + yon * 24, y + 19), (x + yon * 32, y + 27.5)], r + 3.5); a = cap(D, RR); F = boya(F, a, silindir(S, D, RR, (78, 128, 156), .35), a, isik)
-    g = kutu(x - r - 2, y - 24, x + r + 2, y + 24, 1.5); q = (vx - x) / (r + 2); F = boya(F, g, (.72 + .2 * q + .3 * np.exp(-((q - .3) / .2) ** 2))[..., None] * np.float32(PIRINC), g, isik)
-    F = somun(F, x, y - 24, r + 5, 7, isik, PIRINC); return somun(F, x, y + 24, r + 5, 7, isik, PIRINC)
-def filtreM(x, y, r, yon): a = yol([(x, y - 6), (x + yon * 32, y + 27.5)], r + 4); return np.maximum(kutu(x - r - 7, y - 32, x + r + 7, y + 32, 1.5), cap(a[0], a[3]))
+def eksen(x, y, dx, dy):                         # (boyunca, dik) koordinat ve ışığın dik yöndeki etkisi
+    l = float(np.hypot(dx, dy)); ux, uy = dx / l, dy / l; k = -uy * .8 - ux * .6; k = k if abs(k) > .55 else -.55
+    return (vx - x) * ux + (vy - y) * uy, -(vx - x) * uy + (vy - y) * ux, k
+def silme(u, n, u0, u1, h, f=1.4): return (np.clip(np.minimum(u - u0, u1 - u) / f + .5, 0, 1) * np.clip((h - np.abs(n)) / f + .5, 0, 1)).astype(np.float32)
+BEYAZ, KOL = (209, 215, 217), (27, -27)          # filtre plastiği; kolun yönü (yatay, dikey): yukarı = akış yönü
+def filtre(F, x, y, r, yon, isik):               # beyaz PPR Y filtre (31.12, 3. revize): kol akış yönünde, kombiye doğru yukarı bakar
+    u, n, k = eksen(x, y + 9, yon * KOL[0], KOL[1]); d = vx - x; l = 27 + r
+    kol, conta, kapak = silme(u, n, 0, l, r + 1.5), silme(u, n, l - 2, l + 1.5, r + 4), silme(u, n, l + 1, l + 14, r + 6, 2.2)
+    gov, uc = kutu(x - r - 4.5, y - 22, x + r + 4.5, y + 22, 1.6), [kutu(x - r - 7, y + m - 9, x + r + 7, y + m + 9, 1.8) for m in (-26, 26)]
+    F = boya(F, np.zeros_like(kol), F, np.maximum.reduce([kol, conta, kapak, gov, *uc]), 1.0)                                   # tek gölge, yalnız duvara
+    F = boya(F, kol, silindir(n * k, np.abs(n), r + 1.5, BEYAZ, .07) * (.90 + .10 * np.clip((u - r - 8) / 12, 0, 1))[..., None], None, isik)
+    F = boya(F, conta, silindir(n * k, np.abs(n), r + 4, (166, 172, 175), .04), None, isik)
+    t_ = (1 + .085 * np.cos(n * 2 * np.pi / 4.4) * np.clip((u - l - 2.5) / 2, 0, 1) * np.clip((l + 12 - u) / 2, 0, 1))[..., None]
+    F = boya(F, kapak, silindir(n * k, np.abs(n), r + 6, BEYAZ, .06) * t_, None, isik)                                         # tırtıklı beyaz kapak
+    F = boya(F, gov, silindir(d, np.abs(d), r + 4.5, BEYAZ, .08) * (1 - .10 * np.exp(-((np.abs(vy - y) - 17) / 2.2) ** 2))[..., None], None, isik)
+    for a in uc: F = boya(F, a, silindir(d, np.abs(d), r + 7, BEYAZ, .08), None, isik)                                         # kaynak ağızları
+    ok = np.maximum(silme(vy - y, d, -6, 11, 1.7, 1), np.clip(((vy - y + 13) * .75 - np.abs(d)) / 1.2 + .5, 0, 1) * np.clip((-4 - (vy - y)) / 1.2 + .5, 0, 1)).astype(np.float32)
+    return boya(F, ok * .62, np.full(F.shape, 1, np.float32) * np.float32([128, 134, 138]), None, isik)                       # akış oku
+def filtreM(x, y, r, yon): u, n, _ = eksen(x, y + 9, yon * KOL[0], KOL[1]); return np.maximum(kutu(x - r - 10, y - 38, x + r + 10, y + 38, 1.5), silme(u, n, 0, r + 44, r + 9.5))
 def petekVana(F, isik, kes=1.0):                 # petek vanaları: sol alt dönüş, sağ alt gidiş
     s_ = lambda F, *a: somun(F, *a)
     F1 = somun(F, 573, 1071, 9, 15, isik, NIKEL); F1 = somun(F1, 590, 1071, 9, 11, isik, NIKEL); F1 = somun(F1, 580, 1052, 8, 8, isik, NIKEL)
@@ -114,7 +127,7 @@ VK = yol([(440, GY - 4), (468, GY - 6), (508, GY)], [6, 7, 8])
 def hortumCiz(F, isik):
     D, S, O, RR, L = PV["hor"]; a = cap(D, RR); k = silindir(S, D, RR, (20, 190, 238), .2) * (.90 + .10 * np.cos(O * L * 2 * np.pi / 7.5))[..., None]
     F = boya(F, a, k, a, isik); F = somun(F, 440, 622, 12, 9, isik); return somun(F, 211, 672, 12, 9, isik)
-VY, FY = 792, 862                                # vana ve filtre yükseklikleri
+VY, FY = 792, 880                                # vana ve filtre yükseklikleri
 SV = {"v_sic": (166, 9.5, KIRMIZI), "v_sog": (257, 9.5, MAVI), "v_gid": (118, 13, KIRMIZI), "v_don": (308, 13, MAVI)}; SF = {"f_sog": (257, 9.5, -1), "f_don": (308, 13, 1)}
 def zincir(F, isik, perde=None, kes=1.0):        # her adımın ayrı karesi: animasyon doğru sırayla açılsın
     I = {}
@@ -140,8 +153,9 @@ px = lambda dx, dy: ((1.294 * dx - 220) * 1.6, (1.294 * dy - 380) * 1.6)
 (cx0, cy0), (cx1, cy1), (cxm, _) = px(343, 214), px(458, 712), px(412, 0)
 mk = np.zeros((H0, W0), np.uint8); a_ = R(176, 598, 232, 620); mk[a_[1]:a_[3], a_[0]:a_[2]] = 255; C = cv2.inpaint(C, mk, 5, cv2.INPAINT_TELEA)
 C0 = C.astype(np.float32); eskiC = np.maximum.reduce([eskiB, kutu(cx0 - 10, cy0 - 20, 1500, 760), kutu(-400, 760, 30, 1300), kutu(960, 500, 1500, 1300), (vy > 1130).astype(np.float32), (vy < -175).astype(np.float32)])
-C, rC = temizle(C, eskiC, silC)
-ac_ = kutu(cx0, cy0 + 4, cxm + 6, cy1, f=8); Cw = np.clip(A.astype(np.float32) * rC, 0, 255); C = C * (1 - ac_[..., None]) + Cw * ac_[..., None]
+silC2 = np.maximum(silC, np.clip((512 - vx) / 110, 0, 1) * np.clip((vx - 88) / 10, 0, 1) * np.clip((vy - 661) / 10, 0, 1) * np.clip((1190 - vy) / 10, 0, 1)).astype(np.float32)   # sağ kenar yumuşak: duvarda ton basamağı kalmaz
+C, rC = temizle(C, eskiC, silC2)
+ac_ = (kutu(cx0, cy0 + 4, cxm + 6, 1200, f=8) * np.clip((922 - vy) / 36, 0, 1)).astype(np.float32); Cw = np.clip(A.astype(np.float32) * rC, 0, 255); C = C * (1 - ac_[..., None]) + Cw * ac_[..., None]
 sx = cx1 - (cx1 - vx) * (cx1 - cx0) / (cx1 - cxm); mpx, mpy = (sx / 1.6 + 220) * Q, (vy / 1.6 + 380) * Q
 Cp = cv2.remap(C0, mpx.astype(np.float32), mpy.astype(np.float32), cv2.INTER_LINEAR); pm = np.clip((vx - cxm) / 3, 0, 1) * (vx < cx1) * np.clip((vy - cy0 - 2) / 4, 0, 1) * np.clip((px(0, 688)[1] - vy) / 5, 0, 1)
 C = C * (1 - pm[..., None]) + Cp * pm[..., None]
