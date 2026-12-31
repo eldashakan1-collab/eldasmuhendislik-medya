@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="sure" content="21.5">
+<meta name="sure" content="25.8">
 <title>Montaj · Bölüm 2 (r2) · Boş eve kombi montajı</title>
 <link rel="stylesheet" href="../fontlar/fontlar.css">
 <style>
@@ -40,7 +40,7 @@
 <div id="sekme">MONTAJ</div>
 <div id="baslik"><div class="s1 o9" id="b1"></div><div class="s2 o9" id="b2"></div></div>
 <div id="hap" class="n9"></div>
-<div id="adim"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="adim"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="son">
   <img src="../marka/logo-beyaz.svg" alt="eldaş mühendislik">
   <div class="e1 o9">Projeden montaja</div>
@@ -53,11 +53,11 @@ const $ = id => document.getElementById(id);
 const cl = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
 // aşama başlangıçları (sn): reels/montaj-2.json plan ile aynı
-const BAS = [0, 1.25, 2.35, 4.7, 6.65, 10.45, 12.9, 15.2];
-const ETIKET = ['Normal, boş bir ev', '1 · Kombi geliyor', '2 · Duvara sabitleniyor', '3 · Su boruları', '4 · Gaz hattı ve vana', '5 · Petek boruları', '6 · Petek yerinde', '7 · Sıcacık salon'];
+const BAS = [0, 1.2, 3.75, 4.85, 7.2, 10.4, 14.2, 17.0, 19.3];
+const ETIKET = ['Normal, boş bir ev', '1 · Baca deliği', '2 · Kombi geliyor', '3 · Duvara sabitleniyor', '4 · Sıcak ve soğuk su', '5 · Gaz hattı ve vana', '6 · Petek boruları', '7 · Petek ve vanaları', '8 · Sıcacık salon'];
 const KANCA = ['Boş bir eve', 'kombi nasıl takılır?'];
 const BITTI = ['Boş evden', 'sıcacık salona.'];
-const SON = 18.2;            // kapanış kartı
+const SON = 22.2;            // kapanış kartı
 const adimlar = [...document.querySelectorAll('#adim i')];
 function setT(t) {
   let aktif = 0;
@@ -65,7 +65,7 @@ function setT(t) {
   // kanca başlık: 0–2.6 sn; bitti mesajı: 15.2–20
   let op = 0, metin = KANCA;
   if (t < 2.3) { op = 1 - ease((t - 1.7) / 0.35); }
-  else if (t >= 16.8) { op = ease((t - 16.8) / 0.35) * (1 - ease((t - SON + 0.2) / 0.3)); metin = BITTI; }
+  else if (t >= 20.9) { op = ease((t - 20.9) / 0.35) * (1 - ease((t - SON + 0.2) / 0.3)); metin = BITTI; }
   $('b1').textContent = metin[0]; $('b2').textContent = metin[1];
   $('b2').style.opacity = metin === KANCA ? ease((t - 0.25) / 0.25) : 1;
   $('baslik').style.opacity = op; $('sekme').style.opacity = op;
@@ -73,7 +73,7 @@ function setT(t) {
   // aşama hapı ve ilerleme
   const hapAc = t >= 0.3 && t < SON;
   const yerel = t - Math.max(0.3, BAS[aktif]);
-  $('hap').textContent = aktif === 5 && t < 11.6 ? 'Peki petek nasıl bağlanıyor?' : ETIKET[aktif];
+  $('hap').textContent = aktif === 6 && t < 15.4 ? 'Peki petek nasıl bağlanıyor?' : ETIKET[aktif];
   const hp = hapAc ? ease(yerel / 0.25) : 0;
   $('hap').style.opacity = hp * (1 - ease((t - SON + 0.3) / 0.3));
   $('hap').style.transform = `translateX(-50%) translateY(${(1 - hp) * 30}px)`;

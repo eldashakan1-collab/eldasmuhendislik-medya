@@ -547,7 +547,7 @@
  },
  {
   "baslik": "92. Kombi tesisatı gerçeğe uygun çizilir (31.12)",
-  "metin": "Kombinin altındaki su ve petek boruları beyaz PPR'dir, bakır değildir. Gaz borusu kapı girişi tarafından üst duvardan gelir, kombinin sağından ya da solundan iner, vana takılır ve ucundaki sarı esnek boruyla kombinin altına bağlanır.",
+  "metin": "Önce duvara baca deliği açılır, sonra kombi asılır. Kombinin altında dıştaki iki boru (en sol, en sağ) 25'lik beyaz PPR'dir ve peteğe gider; peteğe vanalarla bağlanır. Ortadaki iki boru 20'lik beyaz PPR'dir: evin sıcak suyu ve kombiye gelen soğuk su; duvardan çıkabilir. Kombinin 20 cm altında her borunun ayrı vanası vardır; bir 20'lik ve bir 25'lik filtre takılır. Gaz borusu siyahtır, kapı girişi tarafından üst duvardan gelir ve kombinin yanından iner; vanadan sonra yalnızca esnek boru sarıdır.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-31"
  }

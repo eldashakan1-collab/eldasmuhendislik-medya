@@ -1,25 +1,25 @@
 {
- "not": "31.12 revizesi: beyaz PPR borular; gaz kapı tarafından üst duvardan gelir, sağdan iner, vana + sarı esnek boru (araclar/montaj_kombi.py)",
- "sure": 21.5,
+ "not": "31.12 ikinci revize: baca deliği, siyah gaz borusu + sarı esnek boru, dışta 25'lik petek boruları, ortada 20'lik sıcak/soğuk su, 4 vana, 2 filtre, petek vanaları",
+ "sure": 25.8,
  "ses": {
-  "klasor": "reels/ses/montaj-2ch",
+  "klasor": "reels/ses/montaj-2dh",
   "efekt": -20,
   "zaman": [
    0.2,
-   2.3,
-   4.6,
-   6.85,
-   10.75,
-   13.1,
-   15.3,
-   17.55
+   3.75,
+   7.2,
+   10.4,
+   14.3,
+   17.1,
+   19.4,
+   21.8
   ],
   "metin": [
-   "Boş bir ev. Önce kombi geliyor.",
-   "Duvara asılıyor, sağlamca sabitleniyor.",
-   "Beyaz su boruları, kombinin altından iniyor.",
-   "Gaz borusu üst duvardan geliyor. Vana takılıyor, sarı esnek boruyla kombiye bağlanıyor.",
-   "Petek boruları, duvar dibinden peteğe uzanıyor.",
+   "Boş bir ev. Önce baca deliği açılıyor.",
+   "Kombi geliyor, duvara sağlamca sabitleniyor.",
+   "Sıcak ve soğuk su boruları, vanaları ve filtresiyle takılıyor.",
+   "Gaz borusu üst duvardan geliyor. Vana ve sarı esnek boruyla kombiye bağlanıyor.",
+   "Kalın borular, vanalardan geçip peteğe uzanıyor.",
    "Petek yerine oturuyor, sıcaklık yayılıyor.",
    "Ve boş oda, sıcacık bir salona dönüşüyor.",
    "Projeden montaja, Eldaş Mühendislik. Ücretsiz keşif için arayın."
