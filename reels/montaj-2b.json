@@ -1,8 +1,8 @@
 {
- "not": "31.12 ikinci revize: baca deliği, siyah gaz borusu + sarı esnek boru, dışta 25'lik petek boruları, ortada 20'lik sıcak/soğuk su, 4 vana, 2 filtre, petek vanaları. Üçüncü revize (k5): filtreler beyaz PPR, eğik kol yukarı (akış yönü)",
+ "not": "31.12 ikinci revize: baca deliği, siyah gaz borusu + sarı esnek boru, dışta 25'lik petek boruları, ortada 20'lik sıcak/soğuk su, 4 vana, 2 filtre, petek vanaları. Üçüncü revize (k5): filtreler beyaz PPR, eğik kol yukarı (akış yönü). Dördüncü revize (k6): oda salon değil mutfak",
  "sure": 25.8,
  "ses": {
-  "klasor": "reels/ses/montaj-2dh",
+  "klasor": "reels/ses/montaj-2eh",
   "efekt": -20,
   "zaman": [
    0.2,
@@ -21,7 +21,7 @@
    "Gaz borusu üst duvardan geliyor. Vana ve sarı esnek boruyla kombiye bağlanıyor.",
    "Kalın borular, vanalardan geçip peteğe uzanıyor.",
    "Petek yerine oturuyor, sıcaklık yayılıyor.",
-   "Ve boş oda, sıcacık bir salona dönüşüyor.",
+   "Ve boş oda, sıcacık bir mutfağa dönüşüyor.",
    "Projeden montaja, Eldaş Mühendislik. Ücretsiz keşif için arayın."
   ]
  },

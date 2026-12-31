@@ -1,10 +1,10 @@
 """Montaj MT-2 (28.12 revizesi): normal boş ev; kombi sağdan gelir, matkapla sabitlenir, borular kombinin altından
-tek tek uzar, petek yerine oturur, oda salona döner. Kareler: reels/montaj-2b/ham/{0,2,3}-on.jpg (Seedream 5.5).
+tek tek uzar, petek yerine oturur, oda mutfağa döner. Kareler: reels/montaj-2b/ham/{0,2,4}-on.jpg (Seedream 5.5).
 Kullanım: python3 araclar/montaj_kombi.py <cikti.mp4> [önizleme saniyeleri 1,2,3]"""
 import subprocess, sys, cv2, numpy as np
 H0, W0, Q = 2720, 1530, 1530 / 1080
 def ac(n): im = cv2.imread(f"reels/montaj-2b/ham/{n}-on.jpg"); return im[:2720, 3:1533].copy()
-A, B, C = ac(0), ac(2), ac(3)
+A, B, C = ac(0), ac(2), ac(4)      # 4: mutfak (31.12, 4. revize; araclar/montaj_mutfak.py)
 def hizala(m, r):
     g = lambda x: cv2.GaussianBlur(cv2.cvtColor(cv2.resize(x, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), 6), (0, 0), 2).astype(np.float32)
     w = np.eye(2, 3, dtype=np.float32); _, w = cv2.findTransformECC(g(r), g(m), w, cv2.MOTION_AFFINE, (3, 80, 1e-6), None, 5); w[:, 2] *= 2
@@ -15,12 +15,11 @@ def hizaKombi(m, r):                             # eşya farkına takılmadan: k
     e = [q for q in e if np.hypot(*(np.subtract(k1[q.queryIdx].pt, k2[q.trainIdx].pt))) < 90]
     M, i_ = cv2.estimateAffinePartial2D(np.float32([k1[q.queryIdx].pt for q in e]), np.float32([k2[q.trainIdx].pt for q in e]), ransacReprojThreshold=5); print("hiza", len(e), int(i_.sum()), M.round(3).tolist())
     return cv2.warpAffine(m, M, (W0, H0), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-B = hizala(B, A); C = hizaKombi(C, B); KN = 905
+B = hizala(B, A)
 P = lambda x, y: ((x / 1.6 + 220) * Q, (y / 1.6 + 380) * Q)      # inceleme görüntüsü → kare
 def R(x0, y0, x1, y1): a, b = P(x0, y0), P(x1, y1); return [int(round(v)) for v in (*a, *b)]
 # boşta kalan iki beyaz boru ucu silinir
 x0, y0, x1, y1 = R(204, 1118, 280, 1176); B[y0:y1, x0:x1] = A[y0:y1, x0:x1]
-mk = np.zeros((H0, W0), np.uint8); mk[y0:y1, x0:x1] = 255; C = cv2.inpaint(C, mk, 7, cv2.INPAINT_TELEA)
 yy, xx = np.mgrid[0:H0, 0:W0].astype(np.float32)
 vx, vy = (xx / Q - 220) * 1.6, (yy / Q - 380) * 1.6
 def poly(p, f=1.6): m = np.zeros((H0, W0), np.uint8); cv2.fillPoly(m, [np.int32([P(*q) for q in p])], 255, cv2.LINE_AA); return cv2.GaussianBlur(m, (0, 0), f).astype(np.float32) / 255
@@ -144,24 +143,11 @@ def zincir(F, isik, perde=None, kes=1.0):        # her adımın ayrı karesi: an
 def temizle(X, dis, sil): r = oranla(X, dis); return np.clip(X.astype(np.float32) * (1 - sil[..., None]) + A.astype(np.float32) * r * sil[..., None], 0, 255), r
 eskiB = np.maximum.reduce([kutu(90, 600, 410, 1190), kutu(200, 1040, 1130, 1130), kutu(40, 60, 380, 650), kutu(540, 800, 1050, 1120)])
 sil = np.maximum.reduce([kutu(88, 661, 398, 1190, 10), kutu(200, 1040, 562, 1128), kutu(1013, 1048, 1140, 1124, 3), kutu(562, 1048, 594, 1090, 2), kutu(550, 1088, 1140, 1124, 2)])
-silC = sil * np.clip((KN - vx) / 2, 0, 1)
 B, _ = temizle(B, eskiB, sil)
 disG = np.maximum.reduce([cv2.dilate(govde, np.ones((9, 9))), cv2.dilate(baca, np.ones((9, 9))), kutu(530, 780, 1130, 1130), kutu(90, 600, 345, 676), kutu(280, 660, 345, 700), kutu(195, 660, 280, 1130), kutu(100, 660, 190, 1190), kutu(200, 1040, 1130, 1130)])
 GOLGE = np.clip(oranla(B, disG, 14), .6, 1.06)       # duvardaki gerçek kombi gölgesi ve ton farkı
-# salon karesi: sol perde pencereye doğru toplanır, kombinin sağındaki duvar açılır (gaz hattı ve vana görünür kalır)
-px = lambda dx, dy: ((1.294 * dx - 220) * 1.6, (1.294 * dy - 380) * 1.6)
-(cx0, cy0), (cx1, cy1), (cxm, _) = px(343, 214), px(458, 712), px(412, 0)
-mk = np.zeros((H0, W0), np.uint8); a_ = R(176, 598, 232, 620); mk[a_[1]:a_[3], a_[0]:a_[2]] = 255; C = cv2.inpaint(C, mk, 5, cv2.INPAINT_TELEA)
-C0 = C.astype(np.float32); eskiC = np.maximum.reduce([eskiB, kutu(cx0 - 10, cy0 - 20, 1500, 760), kutu(-400, 760, 30, 1300), kutu(960, 500, 1500, 1300), (vy > 1130).astype(np.float32), (vy < -175).astype(np.float32)])
-silC2 = np.maximum(silC, np.clip((512 - vx) / 110, 0, 1) * np.clip((vx - 88) / 10, 0, 1) * np.clip((vy - 661) / 10, 0, 1) * np.clip((1190 - vy) / 10, 0, 1)).astype(np.float32)   # sağ kenar yumuşak: duvarda ton basamağı kalmaz
-C, rC = temizle(C, eskiC, silC2)
-ac_ = (kutu(cx0, cy0 + 4, cxm + 6, 1200, f=8) * np.clip((922 - vy) / 36, 0, 1)).astype(np.float32); Cw = np.clip(A.astype(np.float32) * rC, 0, 255); C = C * (1 - ac_[..., None]) + Cw * ac_[..., None]
-sx = cx1 - (cx1 - vx) * (cx1 - cx0) / (cx1 - cxm); mpx, mpy = (sx / 1.6 + 220) * Q, (vy / 1.6 + 380) * Q
-Cp = cv2.remap(C0, mpx.astype(np.float32), mpy.astype(np.float32), cv2.INTER_LINEAR); pm = np.clip((vx - cxm) / 3, 0, 1) * (vx < cx1) * np.clip((vy - cy0 - 2) / 4, 0, 1) * np.clip((px(0, 688)[1] - vy) / 5, 0, 1)
-C = C * (1 - pm[..., None]) + Cp * pm[..., None]
-perde = np.maximum(pm * .93, kutu(px(618, 0)[0], cy0 - 30, px(726, 0)[0], 800, f=4) * .93).astype(np.float32)
 IM = zincir(B.astype(np.float32), 1.0); B = IM['son']
-kes = np.clip((KN - vx) / 2, 0, 1).astype(np.float32); iC = cv2.GaussianBlur(np.clip(rC, .3, 1.15), (0, 0), 5); C = np.clip(zincir(C, iC, perde, kes)['son'], 0, 255).astype(np.uint8)
+C = hizaKombi(C, np.clip(B, 0, 255).astype(np.uint8))    # mutfak karesi tesisatı bitmiş odadan üretildi: borular zaten yerinde, yeniden çizilmez
 sifir = np.zeros((H0, W0), np.float32)
 def boruMaske(ad):
     if ad in SV: x, r, _ = SV[ad]; return suVanaM(x, VY, r), sifir
@@ -272,5 +258,6 @@ if len(sys.argv) > 2:
     for s in sys.argv[2].split(","): cv2.imwrite(f"/tmp/mk_{float(s):05.2f}.jpg", kare(float(s)))
     sys.exit()
 N = int(25.8 * 30); p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-pix_fmt", "yuv420p", sys.argv[1]], stdin=subprocess.PIPE)
-for i in range(N): p.stdin.write(kare(i / 30)[..., ::-1].tobytes())
+import os; B0 = round(float(os.environ.get('BASLA', 0)) * 30)      # BASLA=19.3: yalnızca bu saniyeden sonrası (değişmeyen baş eski videodan alınır)
+for i in range(B0, N): p.stdin.write(kare(i / 30)[..., ::-1].tobytes())
 p.stdin.close(); p.wait(); print(sys.argv[1], N)
