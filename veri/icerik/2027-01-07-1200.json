@@ -38,22 +38,32 @@
    "olay": "revize uygulandı",
    "t": "2026-12-31T04:52:38Z",
    "not": "Baca deliği, siyah gaz borusu, dışta 25'lik petek boruları, ortada 20'lik su boruları, ayrı vanalar, iki filtre ve petek vanaları eklendi"
+  },
+  {
+   "not": "Filtrelerin yönü ters ve filtreler beyaz plastik aynı şekild krom değil",
+   "olay": "revize istendi",
+   "t": "2026-12-31T05:04:25.499Z"
+  },
+  {
+   "not": "Filtreler beyaz plastik oldu, yönü çevrildi: kol yukarı, kombiye doğru; akış oku eklendi",
+   "olay": "revize uygulandı",
+   "t": "2026-12-31T07:08:00Z"
   }
  ],
- "guncelleme": "2026-12-31T04:52:38Z",
+ "guncelleme": "2026-12-31T07:08:00Z",
  "kapakMs": 26050,
  "link": "",
  "medya": [
   {
-   "alt": "Animasyon (26 sn, seslendirmeli ve ses efektli): boş bir oda ve \"Boş bir eve kombi nasıl takılır?\" başlığı. Duvara baca deliği açılıyor; markasız beyaz kombi sağdan gelip sabitleniyor; ortadaki sıcak ve soğuk su boruları vanaları ve filtresiyle takılıyor; siyah gaz borusu üst duvardan gelip vana ve sarı esnek boruyla kombiye bağlanıyor; dıştaki kalın borular vana ve filtreden geçip peteğe uzanıyor; petek vanalarıyla bağlanıp ısınıyor; oda sıcak bir salona dönüşüyor. Kapanışta logo, \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07. Son kare kapak.",
-   "id": "9c7a0770c6a07c85d3f3400114427c32",
+   "alt": "Animasyon (26 sn, seslendirmeli ve ses efektli): boş bir oda ve \"Boş bir eve kombi nasıl takılır?\" başlığı. Duvara baca deliği açılıyor; markasız beyaz kombi sağdan gelip sabitleniyor; ortadaki sıcak ve soğuk su boruları vanaları ve beyaz plastik filtresiyle takılıyor; siyah gaz borusu üst duvardan gelip vana ve sarı esnek boruyla kombiye bağlanıyor; dıştaki kalın borular vana ve filtreden geçip peteğe uzanıyor; petek vanalarıyla bağlanıp ısınıyor; oda sıcak bir salona dönüşüyor. Kapanışta logo, \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07. Son kare kapak.",
+   "id": "2cd2a4f6a838dd86f8dabdd05d95b92e",
    "kapak": {
     "alt": "Reels kapağı: Boş bir eve kombi nasıl takılır? Altta döşenmiş salon, duvarda kombi.",
-    "id": "6ba74a8dd2123ca4a48d664be944b8dd",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/montaj-2d-kapak.jpg"
+    "id": "c79178649c554388d139afe33e1bd9c0",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/montaj-2e-kapak.jpg"
    },
    "kapakMs": 26050,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-2-k4.mp4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-2-k5.mp4",
    "tip": "video"
   }
  ],
