@@ -1,5 +1,5 @@
 {
- "aciklama": "Boş bir eve kombi nasıl takılır? 👀\n\nÖnce kombi duvara asılıp sabitlenir. Sonra gaz ve su boruları kombinin altından iner, petek boruları duvar dibinden uzanır. Petek yerine oturur ve boş oda sıcacık bir salona dönüşür. 🔥\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\nSizce en önemli adım hangisi? Yorumlara yazın 👇\n\nYeni evine kombi taktıracak birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #petek #kombimontajı #mersin #eldaşmühendislik",
+ "aciklama": "Boş bir eve kombi nasıl takılır? 👀\n\nÖnce kombi duvara asılıp sabitlenir. Beyaz su boruları altından iner. Gaz borusu üst duvardan gelir; vana ve sarı esnek boruyla kombiye bağlanır. Petek boruları duvar dibinden uzanır. Petek yerine oturur ve boş oda sıcacık bir salona dönüşür. 🔥\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\nSizce en önemli adım hangisi? Yorumlara yazın 👇\n\nYeni evine kombi taktıracak birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #petek #kombimontajı #mersin #eldaşmühendislik",
  "baslik": "Boş bir eve kombi nasıl takılır?",
  "buffer": [],
  "durum": "bekliyor",
@@ -15,25 +15,35 @@
    "t": "2026-12-28T08:30:26.975Z"
   },
   {
+   "not": "Normal boş ev, sağdan gelen kombi, altından uzayan borular ve ses efektleri",
    "olay": "revize uygulandı",
-   "t": "2026-12-28T09:15:29Z",
-   "not": "Normal boş ev, sağdan gelen kombi, altından uzayan borular ve ses efektleri"
+   "t": "2026-12-28T09:15:29Z"
+  },
+  {
+   "not": "Kombimin altındaki borular beyaz pprc olur  gaz borusuda kapının girişinden üst duvardan  gelir kombin sağından ya da şokundan iner vana takılır sonra ucunda sarı elastik bir boru ile kombin. Altında baplanır",
+   "olay": "revize istendi",
+   "t": "2026-12-31T03:38:12.676Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-31T03:53:22Z",
+   "not": "Borular beyaz PPR; gaz üst duvardan gelip sağdan iniyor, vana ve sarı esnek boruyla kombiye bağlanıyor"
   }
  ],
- "guncelleme": "2026-12-28T09:15:29Z",
- "kapakMs": 18650,
+ "guncelleme": "2026-12-31T03:53:22Z",
+ "kapakMs": 21750,
  "link": "",
  "medya": [
   {
-   "alt": "Animasyon (18 sn, seslendirmeli ve ses efektli): normal, boş bir oda ve \"Boş bir eve kombi nasıl takılır?\" başlığı. Markasız beyaz kombi sağdan gelip duvara sabitleniyor; gaz ve su boruları kombinin altından iniyor; petek boruları duvar dibinden uzanıyor; petek yerine oturup ısınıyor; oda akşam ışığında döşenmiş sıcak bir salona dönüşüyor. Kapanışta logo, \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07. Son kare kapak.",
-   "id": "8dbd9a5e6b496691869a0b1bd118603c",
+   "alt": "Animasyon (22 sn, seslendirmeli ve ses efektli): normal, boş bir oda ve \"Boş bir eve kombi nasıl takılır?\" başlığı. Markasız beyaz kombi sağdan gelip duvara sabitleniyor; beyaz su boruları altından iniyor; sarı gaz borusu kapı tarafından üst duvardan gelip kombinin sağından iniyor, vana takılıyor, sarı esnek boruyla kombinin altına bağlanıyor; petek boruları uzanıyor, petek ısınıyor; oda döşenmiş sıcak bir salona dönüşüyor. Kapanışta logo, \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07. Son kare kapak.",
+   "id": "262bdb588f80348e8e43f0d3bc255d27",
    "kapak": {
-    "id": "350505f251098c47c35d349f4d517401",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/montaj-2b-kapak.jpg",
-    "alt": "Reels kapağı: Boş bir eve kombi nasıl takılır? Altta döşenmiş salon, duvarda kombi."
+    "alt": "Reels kapağı: Boş bir eve kombi nasıl takılır? Altta döşenmiş salon, duvarda kombi.",
+    "id": "ce09e426c991e4377a91fc4721819236",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/montaj-2c-kapak.jpg"
    },
-   "kapakMs": 18650,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-2-k2.mp4",
+   "kapakMs": 21750,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-2-k3.mp4",
    "tip": "video"
   }
  ],
