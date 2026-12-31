@@ -380,3 +380,5 @@ Nasıl çalışır:
 - **28.12 MT-2 r2 (montaj)**: yıkık oda yerine normal boş ev; kombi sağdan gelir, matkapla sabitlenir, borular kombinin altından uzar, petek yerine oturur, sonunda salon. Montaj videolarında kurulum ön planda (kamera kombiye yaklaşır), gerçek ses efektleri (ElevenLabs sfx, tanesi 8 kredi). 4 kare yetti (400 kredi). Araç: araclar/montaj_kombi.py. Montaj serisinde yeni bölümler de normal evden başlar.
 
 - **31.12 tesisat gerçekliği (kullanıcı kuralı)**: kombinin altındaki su ve petek boruları bakır değil **beyaz PPR**; gaz borusu kapı girişi tarafından **üst duvardan** gelir, kombinin sağından ya da solundan iner, **vana** takılır, ucundaki **sarı esnek boruyla** kombinin altına bağlanır. Yeni görsellerde ve MT-3'te de böyle çizilir. Borular araclar/montaj_kombi.py ile kodla çizilir (kredi harcamaz).
+
+- **31.12 "Revizeleri yap" düğmesi**: panelde Sıradakiler'in yanında; ayar/uretim'e {gun: 0, kapsam: "revize"} yazıp üretim görevini hemen başlatır. O çalışmada yalnızca revizeler yapılır (kural 91).

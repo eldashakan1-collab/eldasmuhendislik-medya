@@ -538,5 +538,17 @@
   "metin": "Kullanıcının sözü: \"Tüm çizimleri incele ve daha kurumsal yap\". Cihazlara, termostata, vanaya, damlaya ve havaya yüz çizilmez; boks eldiveni, ördek, çaydanlık, mikrofon, \"son dakika\" stüdyosu, konfeti ve abartılı el yazısı ses sözleri kullanılmaz. Kombi, dış ünite, klima ve petek markasız ama gerçeğe yakın, beyaz çizilir. Zemin açık gri-mavi, ana renk lacivert, vurgu turuncudur. Kapaklar lacivert başlıklı, normal harfli ve son satırı sarıdır. Karşılaştırmalarda \"raunt\" yerine \"başlık\" denir. Tek karakter maskottur.",
   "kaynak": "kullanıcı",
   "tarih": "2026-12-27"
+ },
+ {
+  "baslik": "91. Revizeleri yap düğmesi (31.12)",
+  "metin": "Kullanıcının sözü: \"Revizeleri anında yapması için bir tuş olsun\". İçerikler'de Sıradakiler'in yanındaki \"Revizeleri yap\" düğmesi bekleyen bütün revizeleri saat beklemeden başlatır (ayar/uretim: kapsam \"revize\"). Bu çalışmada yalnızca revizeler yapılır, yeni içerik üretilmez. Ücretli kredi gereken revize sorulmadan yapılmaz.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-31"
+ },
+ {
+  "baslik": "92. Kombi tesisatı gerçeğe uygun çizilir (31.12)",
+  "metin": "Kombinin altındaki su ve petek boruları beyaz PPR'dir, bakır değildir. Gaz borusu kapı girişi tarafından üst duvardan gelir, kombinin sağından ya da solundan iner, vana takılır ve ucundaki sarı esnek boruyla kombinin altına bağlanır.",
+  "kaynak": "kullanıcı",
+  "tarih": "2026-12-31"
  }
 ]

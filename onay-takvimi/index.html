@@ -158,12 +158,14 @@ textarea{min-height:96px;line-height:1.4}
       <div class="filters" role="group" aria-label="Filtre">
         <button class="chip" id="fNext" aria-pressed="true">Sıradakiler</button>
         <span id="waBar" class="wa-yer"></span>
+        <button class="chip" type="button" id="rvYap" disabled>Revizeleri yap</button>
       </div>
       <span class="fresh" id="fresh">Yükleniyor…</span>
     </div>
+    <div class="rv-durum" id="rvDurum" hidden><span id="rvMsg" role="status"></span><button class="btn dark ur-dur" type="button" hidden>Durdur</button></div>
     <div class="waparca" id="waParca" hidden></div>
     <div id="list"><div class="empty">İçerikler yükleniyor…</div></div>
-    <p class="howto">Sırası gelen içerik saatinde kendiliğinden paylaşılır, onay gerekmez. Bir içeriğin paylaşılmasını istemiyorsanız Revize iste'ye basın: içerik sıradan çıkar, Claude düzeltir ve yeniden sıraya alır.</p>
+    <p class="howto">Sırası gelen içerik saatinde kendiliğinden paylaşılır, onay gerekmez. Bir içeriğin paylaşılmasını istemiyorsanız Revize iste'ye basın: içerik sıradan çıkar. Revizeleri yap'a basınca Claude hemen düzeltir ve yeniden sıraya alır.</p>
   </section>
 
 <style>
@@ -208,6 +210,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
 /* firma alanları: üçü aynı */
 .ayar-kutu .ayar-sol label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}.ayar-kutu .ayar-sol label input{zoom:.8;font:500 16px/1.2 Inter,sans-serif;letter-spacing:0;width:100%;min-width:0;height:38px;padding:4px 9px;box-sizing:border-box;justify-self:stretch;text-align:left;-webkit-appearance:none;appearance:none;color:var(--ink)}.ayar-sol input::-webkit-date-and-time-value{text-align:left}.ayar-iki>div>b{font-size:12px;font-weight:600;color:var(--mute)}
 .ayar-iki .logo-sat img.maskot-on{height:224px}
+#rvYap:disabled{opacity:.6;cursor:default}.rv-durum{display:grid;gap:8px;margin:0 0 14px;font-size:14px}.rv-durum[hidden]{display:none}
 .ur-kutu{margin-top:14px;display:grid;gap:8px}.ur-kutu[hidden],.ur-dur[hidden],.ur-msg[hidden]{display:none}.ur-dur{width:100%}.ur-dug .btn[aria-pressed=true]{background:linear-gradient(180deg,var(--s1),var(--s2));border-color:var(--s2);box-shadow:inset 0 2px 4px #0004,0 1px 0 var(--s3);transform:translateY(3px);opacity:1}.ur-dug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ur-dug .btn{padding:6px 2px;font-size:13px;line-height:1.2;min-height:50px}
 .ayar-kutu .ayar-sol{gap:6px;align-content:start}.ayar-kutu .ayar-sol label,.ayar-kutu .ayar-sol .ayar-tarih{gap:2px;line-height:14px;font-size:11.5px}.ayar-kutu .ayar-sol label input,.ayar-kutu .ayar-sol .ayar-tarih input{height:34px;padding-block:2px}.ayar-iki>div:last-child{gap:2px!important}.ayar-iki>div:last-child>b{font-size:11.5px;line-height:14px;font-weight:600;color:var(--mute)}
 .tek-sira{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:560px}.tek-sira .filters{display:contents}.tek-sira .chip{padding:10px 2px;font-size:14px;white-space:nowrap;width:100%}
@@ -356,16 +359,32 @@ let planGun=iso(new Date());setInterval(()=>{const g=iso(new Date());if(g!==plan
 const ilkGun=k=>{const bg=iso(new Date()),l=items.filter(it=>planAnahtar(it)===k&&it.tarih>=bg&&["bekliyor","onaylandi","revize"].includes(it.durum)).map(it=>it.tarih).concat(((planDoc&&planDoc.bosluk)||[]).filter(b=>b.akis+"/"+b.seri===k).map(b=>b.tarih)).sort();return l[0]||""};
 /* İçerik üret düğmeleri: takvimi günceller, aralıkta boş gün ya da revize varsa Claude'un üretim görevini başlatır; iş yoksa görev başlamaz */
 const URET_GOREV="trig_01PCt2dyDQM6DZUQPVT3jgLV",URET_AD={7:"1 haftalık",14:"2 haftalık",21:"3 haftalık",30:"1 aylık"};
+const rvMod=u=>!!u&&u.kapsam==="revize",urAd=u=>rvMod(u)?"Revize":(URET_AD[u.gun]||"")+" içerik";
+let rvNot="";
 let uretim=null,uretIs=false;
 const urYaz=t=>document.querySelectorAll(".ur-msg").forEach(e=>{e.textContent=t});
 const urKilit=v=>document.querySelectorAll(".ur-dug .btn").forEach(b=>{b.disabled=v});
 const urSaat=t=>{const d=new Date(t);return isNaN(d)?"":pad(d.getDate())+"."+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes())};
 const urSurer=()=>!!uretim&&((uretim.durum==="istendi"&&Date.now()-new Date(uretim.t)<18e5)||(uretim.durum==="calisiyor"&&Date.now()-new Date(uretim.basladi||uretim.t)<216e5)||(uretim.durum==="durdur"&&Date.now()-new Date(uretim.durT||uretim.t)<9e5));
 /* Üretim sürerken yalnızca Durdur görünür; seçilen süre turuncu kalır */
-function urDurum(){const v=urSurer(),d=v&&uretim.durum==="durdur";document.querySelectorAll(".ur-dur").forEach(b=>{b.hidden=!v;b.disabled=d;b.textContent=d?"Durduruluyor…":"Durdur"});document.querySelectorAll(".ur-msg").forEach(e=>{e.hidden=v});document.querySelectorAll(".ur-dug .btn").forEach(b=>{b.disabled=v;b.setAttribute("aria-pressed",String(v&&+b.dataset.gun===uretim.gun))})}
+function urDurum(){const v=urSurer(),d=v&&uretim.durum==="durdur";document.querySelectorAll(".ur-dur").forEach(b=>{b.hidden=!v||(!!b.closest(".rv-durum")&&!rvMod(uretim));b.disabled=d;b.textContent=d?"Durduruluyor…":"Durdur"});document.querySelectorAll(".ur-msg").forEach(e=>{e.hidden=v});document.querySelectorAll(".ur-dug .btn").forEach(b=>{b.disabled=v;b.setAttribute("aria-pressed",String(v&&+b.dataset.gun===uretim.gun))})}
+/* Revizeleri yap: Sıradakiler'in yanındaki düğme; bekleyen bütün revizeler için aynı üretim görevini hemen başlatır */
+const rvList=()=>{const bg=iso(new Date());return items.filter(it=>it.durum==="revize"&&it.tarih>=bg)};
+function rvCiz(){const b=$("rvYap");if(!b)return;const n=rvList().length,v=urSurer(),r=v&&rvMod(uretim);b.disabled=v||uretIs||!n;b.textContent=r?"Revizeler yapılıyor…":n?"Revizeleri yap ("+n+")":"Revize yok";
+  let t=rvNot;if(r)t=uretim.durum==="istendi"?"Claude başlatılıyor…":uretim.durum==="durdur"?"Durduruluyor…":"Claude revizeleri yapıyor. Bitince içerikler burada kendiliğinden yenilenir.";else if(v&&n)t="Şu an içerik üretiliyor; revizeler bittikten sonra başlatılabilir.";else if(!t&&rvMod(uretim)&&Date.now()-new Date(uretim.bitti||uretim.durT||uretim.t)<864e5)t=uretim.durum==="bitti"?"✓ Revizeler tamamlandı ("+urSaat(uretim.bitti||uretim.t)+"). "+(uretim.ozet||""):uretim.durum==="durduruldu"||uretim.durum==="durdur"?"Revizeler durduruldu. "+(uretim.ozet||""):uretim.durum==="hata"?"Revizeler tamamlanamadı. "+(uretim.ozet||""):"Son revize yarım kaldı. Yeniden dokunabilirsiniz.";
+  $("rvMsg").textContent=t;$("rvDurum").hidden=!t}
+async function revizeYap(){
+  if(uretIs||urSurer())return;if(!db||!planHazir.i||!planHazir.a){rvNot="Panel hâlâ yükleniyor, birkaç saniye sonra yeniden dokunun.";rvCiz();return}
+  const n=rvList().length;if(!n)return;uretIs=true;rvNot="Claude başlatılıyor…";rvCiz();
+  try{const v={gun:0,kapsam:"revize",t:nowIso(),durum:"istendi",bos:0,revize:n};await db.collection("ayar").doc("uretim").set(v);uretim=v;
+    if(!mcp){try{mcp=await use("mcp")}catch(x){}}
+    try{if(!mcp)throw{message:"bağlantı yok"};await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:URET_GOREV,text:"Panel düğmesi: Revizeleri yap ("+n+" revize), istek zamanı "+v.t});rvNot=""}
+    catch(x){const h=Object.assign({},v,{durum:"hata",ozet:"Claude'a ulaşılamadı: "+errText(x)});await db.collection("ayar").doc("uretim").set(h);uretim=h;rvNot="Başlatılamadı ("+errText(x)+"). İzin sorusu çıktıysa onaylayıp yeniden dokunun."}
+  }catch(x){rvNot="Başlatılamadı: "+errText(x)}finally{uretIs=false;urIz="";urCiz()}}
+$("rvYap").onclick=revizeYap;
 let urIz="";
-function urCiz(){if(uretIs)return;urDurum();const u=uretim,iz=JSON.stringify(u);if(iz===urIz)return;urIz=iz;if(!u||!u.durum||urSurer()){urYaz("");return}const ad=URET_AD[u.gun]||"";
-  urYaz(u.durum==="bitti"?"✓ "+ad+" içerik tamamlandı ("+urSaat(u.bitti||u.t)+"). "+(u.ozet||""):u.durum==="durduruldu"||u.durum==="durdur"?"Üretim durduruldu. "+(u.ozet||""):u.durum==="hata"?"Üretim tamamlanamadı. "+(u.ozet||""):"Son üretim yarım kaldı. Yeniden dokunabilirsiniz.")}
+function urCiz(){rvCiz();if(uretIs)return;urDurum();const u=uretim,iz=JSON.stringify(u);if(iz===urIz)return;urIz=iz;if(!u||!u.durum||urSurer()){urYaz("");return}const ad=urAd(u);
+  urYaz(u.durum==="bitti"?"✓ "+ad+" tamamlandı ("+urSaat(u.bitti||u.t)+"). "+(u.ozet||""):u.durum==="durduruldu"||u.durum==="durdur"?"Üretim durduruldu. "+(u.ozet||""):u.durum==="hata"?"Üretim tamamlanamadı. "+(u.ozet||""):"Son üretim yarım kaldı. Yeniden dokunabilirsiniz.")}
 async function uretDur(){if(!db||!urSurer()||uretim.durum==="durdur")return;const v=Object.assign({},uretim,{durum:uretim.durum==="istendi"?"durduruldu":"durdur",durT:nowIso(),ozet:""});delete v._id;
   try{await db.collection("ayar").doc("uretim").set(v);uretim=v;urCiz()}catch(x){document.querySelectorAll(".ur-msg").forEach(e=>{e.hidden=false});urYaz("Durdurulamadı: "+errText(x)+". Yeniden dokunun.")}}
 document.querySelectorAll(".ur-dur").forEach(b=>b.onclick=uretDur);
@@ -373,7 +392,7 @@ setInterval(()=>{if(uretim&&!uretIs)urCiz()},6e4);
 async function uret(gun){
   if(uretIs||planIs)return;if(urSurer())return;
   if(!db||!planHazir.i||!planHazir.a||!(planHazir.reels&&planHazir.gonderi&&planHazir.story)||!planDoc||!planDoc.imza){urYaz("Panel hâlâ yükleniyor, birkaç saniye sonra yeniden dokunun.");return}
-  uretIs=true;urKilit(true);document.querySelectorAll(".ur-msg").forEach(e=>{e.hidden=false});urYaz("Takvim kontrol ediliyor…");clearTimeout(planZ);
+  rvNot="";uretIs=true;urKilit(true);document.querySelectorAll(".ur-msg").forEach(e=>{e.hidden=false});urYaz("Takvim kontrol ediliyor…");clearTimeout(planZ);
   try{const S=tumSeri(),y=planImza(S),e=planDoc.imza;
     if([...new Set([...Object.keys(y),...Object.keys(e)])].some(k=>y[k]!==e[k]))await planYurut();else await bosYenile(S,true);
     const bg=iso(new Date()),son=gunYaz(gunNo(bg)+gun),bos=bosGecerli().filter(b=>b.tarih<=son).length,rv=items.filter(it=>it.durum==="revize"&&it.tarih<=son).length;
@@ -800,7 +819,7 @@ function kartAl(p){
   if(eskiTa&&yeniTa&&eskiTa.value.trim()&&p.durum!=="revize"){yeniTa.value=eskiTa.value;yeniTa.parentElement.classList.add("on")}
   kartBellek.set(p._id,{anahtar,dugum:d});return d;
 }
-function render(){
+function render(){rvCiz();
   const kok=document.scrollingElement||document.documentElement,y0=kok.scrollTop,box0=$("list");
   let capa=null;if(y0>0)for(const k of box0.querySelectorAll("[data-kart]")){const r=k.getBoundingClientRect();if(r.bottom>80){capa={id:k.dataset.kart,ust:r.top};break}}
   box0.style.minHeight=box0.offsetHeight+"px";
