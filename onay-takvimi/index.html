@@ -155,7 +155,7 @@ textarea{min-height:96px;line-height:1.4}
   <section id="v-icerikler" aria-labelledby="t-icerikler">
     <div class="ozet" id="iOzet" style="margin-bottom:14px"></div>
     <div class="bar">
-      <div class="filters" role="group" aria-label="Filtre">
+      <div class="filters uc-sira" role="group" aria-label="Filtre">
         <button class="chip" id="fNext" aria-pressed="true">Sıradakiler</button>
         <span id="waBar" class="wa-yer"></span>
         <button class="chip" type="button" id="rvYap" disabled>Revizeleri yap</button>
@@ -210,7 +210,7 @@ select{font-size:16px;width:100%;border-radius:12px;border:1px solid var(--line)
 /* firma alanları: üçü aynı */
 .ayar-kutu .ayar-sol label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}.ayar-kutu .ayar-sol label input{zoom:.8;font:500 16px/1.2 Inter,sans-serif;letter-spacing:0;width:100%;min-width:0;height:38px;padding:4px 9px;box-sizing:border-box;justify-self:stretch;text-align:left;-webkit-appearance:none;appearance:none;color:var(--ink)}.ayar-sol input::-webkit-date-and-time-value{text-align:left}.ayar-iki>div>b{font-size:12px;font-weight:600;color:var(--mute)}
 .ayar-iki .logo-sat img.maskot-on{height:224px}
-#rvYap:disabled{opacity:.6;cursor:default}.rv-durum{display:grid;gap:8px;margin:0 0 14px;font-size:14px}.rv-durum[hidden]{display:none}
+.uc-sira{display:flex;flex-wrap:nowrap;gap:6px;width:100%;max-width:560px}.uc-sira .chip{flex:1 1 auto;padding:10px 8px;font-size:14px;white-space:nowrap;text-align:center;justify-content:center}#rvYap:disabled{opacity:.6;cursor:default}.rv-durum{display:grid;gap:8px;margin:0 0 14px;font-size:14px}.rv-durum[hidden]{display:none}
 .ur-kutu{margin-top:14px;display:grid;gap:8px}.ur-kutu[hidden],.ur-dur[hidden],.ur-msg[hidden]{display:none}.ur-dur{width:100%}.ur-dug .btn[aria-pressed=true]{background:linear-gradient(180deg,var(--s1),var(--s2));border-color:var(--s2);box-shadow:inset 0 2px 4px #0004,0 1px 0 var(--s3);transform:translateY(3px);opacity:1}.ur-dug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ur-dug .btn{padding:6px 2px;font-size:13px;line-height:1.2;min-height:50px}
 .ayar-kutu .ayar-sol{gap:6px;align-content:start}.ayar-kutu .ayar-sol label,.ayar-kutu .ayar-sol .ayar-tarih{gap:2px;line-height:14px;font-size:11.5px}.ayar-kutu .ayar-sol label input,.ayar-kutu .ayar-sol .ayar-tarih input{height:34px;padding-block:2px}.ayar-iki>div:last-child{gap:2px!important}.ayar-iki>div:last-child>b{font-size:11.5px;line-height:14px;font-weight:600;color:var(--mute)}
 .tek-sira{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:560px}.tek-sira .filters{display:contents}.tek-sira .chip{padding:10px 2px;font-size:14px;white-space:nowrap;width:100%}
@@ -370,7 +370,7 @@ const urSurer=()=>!!uretim&&((uretim.durum==="istendi"&&Date.now()-new Date(uret
 function urDurum(){const v=urSurer(),d=v&&uretim.durum==="durdur";document.querySelectorAll(".ur-dur").forEach(b=>{b.hidden=!v||(!!b.closest(".rv-durum")&&!rvMod(uretim));b.disabled=d;b.textContent=d?"Durduruluyor…":"Durdur"});document.querySelectorAll(".ur-msg").forEach(e=>{e.hidden=v});document.querySelectorAll(".ur-dug .btn").forEach(b=>{b.disabled=v;b.setAttribute("aria-pressed",String(v&&+b.dataset.gun===uretim.gun))})}
 /* Revizeleri yap: Sıradakiler'in yanındaki düğme; bekleyen bütün revizeler için aynı üretim görevini hemen başlatır */
 const rvList=()=>{const bg=iso(new Date());return items.filter(it=>it.durum==="revize"&&it.tarih>=bg)};
-function rvCiz(){const b=$("rvYap");if(!b)return;const n=rvList().length,v=urSurer(),r=v&&rvMod(uretim);b.disabled=v||uretIs||!n;b.textContent=r?"Revizeler yapılıyor…":n?"Revizeleri yap ("+n+")":"Revize yok";
+function rvCiz(){const b=$("rvYap");if(!b)return;const n=rvList().length,v=urSurer(),r=v&&rvMod(uretim);b.disabled=v||uretIs||!n;b.textContent=r?"Yapılıyor…":n?"Revizeleri yap ("+n+")":"Revize yok";
   let t=rvNot;if(r)t=uretim.durum==="istendi"?"Claude başlatılıyor…":uretim.durum==="durdur"?"Durduruluyor…":"Claude revizeleri yapıyor. Bitince içerikler burada kendiliğinden yenilenir.";else if(v&&n)t="Şu an içerik üretiliyor; revizeler bittikten sonra başlatılabilir.";else if(!t&&rvMod(uretim)&&Date.now()-new Date(uretim.bitti||uretim.durT||uretim.t)<864e5)t=uretim.durum==="bitti"?"✓ Revizeler tamamlandı ("+urSaat(uretim.bitti||uretim.t)+"). "+(uretim.ozet||""):uretim.durum==="durduruldu"||uretim.durum==="durdur"?"Revizeler durduruldu. "+(uretim.ozet||""):uretim.durum==="hata"?"Revizeler tamamlanamadı. "+(uretim.ozet||""):"Son revize yarım kaldı. Yeniden dokunabilirsiniz.";
   $("rvMsg").textContent=t;$("rvDurum").hidden=!t}
 async function revizeYap(){
