@@ -3,7 +3,7 @@
  "baslik": "Kombiniz bu kış sizi üşütüyor mu?",
  "buffer": [
   {
-   "id": "6b31c5d931208f43e1cd9898"
+   "id": "6b35dcb10ddb17bb3e3beccd"
   }
  ],
  "durum": "onaylandi",
@@ -32,22 +32,37 @@
    "olay": "revize uygulandı",
    "t": "2026-12-28T09:15:29Z",
    "not": "Usta ağır kombiyi zorlanarak indiriyor"
+  },
+  {
+   "not": "Takarken kombiyi tek elde takamaz kolayca çok az zorlansın kaldırırken",
+   "olay": "revize istendi",
+   "t": "2026-12-31T04:04:49.683Z"
+  },
+  {
+   "not": "Usta yeni kombiyi iki eliyle, çömelip biraz zorlanarak kaldırıyor",
+   "olay": "revize uygulandı",
+   "t": "2026-12-31T04:39:38Z"
+  },
+  {
+   "not": "",
+   "olay": "otomatik sıraya alındı",
+   "t": "2026-12-31T04:40:30Z"
   }
  ],
- "guncelleme": "2026-12-28T09:15:29Z",
- "kapakMs": 16316,
+ "guncelleme": "2026-12-31T04:40:30Z",
+ "kapakMs": 17416,
  "link": "",
  "medya": [
   {
-   "alt": "Temsilî canlandırma (16 sn, seslendirmeli): duvarda paslı eski kombi; galoşlu usta ağır eski kombiyi zorlanarak indirip kenara koyuyor, yeni beyaz kombiyi yerden kaldırıp duvara asıyor; kombinin üzerinde Eldaş Mühendislik logosu. Yazılar: 1 günde iş teslimi, Karta 12 taksit, Senetli satış, +15 yıllık tecrübe. Sonda koltukta gülen bir aile, \"Ücretsiz keşif için arayın\" ve 0507 670 14 07. Son yarım saniye kapak.",
-   "id": "72614ca638b10959a73b84a87e6368f3",
+   "alt": "Temsilî canlandırma (17 sn, seslendirmeli): duvarda paslı eski kombi; galoşlu usta ağır eski kombiyi zorlanarak indirip kenara koyuyor, sonra çömelip yeni beyaz kombiyi iki eliyle kavrıyor, ağırlığı hissettirerek kaldırıp duvara asıyor; kombinin üzerinde Eldaş Mühendislik logosu. Yazılar: 1 günde iş teslimi, Karta 12 taksit, Senetli satış, +15 yıllık tecrübe. Sonda koltukta gülen bir aile, \"Ücretsiz keşif için arayın\" ve 0507 670 14 07. Son yarım saniye kapak.",
+   "id": "7d4f9b0ccd0702c9c03854079396267e",
    "kapak": {
     "alt": "Reels kapağı: KOMBİNİZ ÜŞÜTÜYOR MU? 1 günde iş teslimi. Solda paslı eski kombi, sağda yeni kombi.",
     "id": "75fde0e7289f8c8dc6a53e8cfc547a15",
     "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/ugc-1-kapak2.jpg"
    },
-   "kapakMs": 16316,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/ugc-1-r3.mp4",
+   "kapakMs": 17416,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/ugc-1-r4.mp4",
    "tip": "video"
   }
  ],
