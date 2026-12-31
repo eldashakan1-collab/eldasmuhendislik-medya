@@ -12,7 +12,8 @@ def geo(q,o,v=.41):  # logo pikseli -> 1080x1890 kare
     M=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),np.float32(q))
     w=.48*W; h=w*L.shape[0]/L.shape[1]
     return M@np.array([[w/l.shape[1],0,.27*W],[0,h/l.shape[0],v*H-h/2],[0,0,1]])
-G0=geo([[165,455],[474,390],[480,1185],[190,1392]],[230,1120],.47); G1=geo([[175,47],[515,180],[520,1004],[187,1024]],[180,240])
+# baslangic karesi: B2 (varsayilan) ya da ilk cekim B ("B" parametresi)
+G0=geo([[165,262],[472,200],[478,990],[182,1193]],[230,1320]) if len(sys.argv)>3 and sys.argv[3]=='B' else geo([[165,455],[474,390],[480,1185],[190,1392]],[230,1120],.47); G1=geo([[175,47],[515,180],[520,1004],[187,1024]],[180,240])
 kose=np.float32([[[0,0]],[[l.shape[1],0]],[[l.shape[1],l.shape[0]]],[[0,l.shape[0]]]])
 mrk=np.float32([[[l.shape[1]*.5,hs*.5]]])
 def nok(G): 
@@ -72,9 +73,9 @@ def isle(kareler,cikti):
     return P
 if __name__=='__main__':
     os.makedirs(sys.argv[2],exist_ok=True); P=isle(sorted(glob.glob(sys.argv[1]+'/*.png')),sys.argv[2])
-    np.save('/tmp/logoiz.npy',np.array([c for c,_ in P]))
+    np.save(os.path.join(sys.argv[2],'..','logoiz.npy'),np.array([c for c,_ in P]))
     W=np.zeros((1000,1800,3),np.uint8)
-    for i,n in enumerate((30,46,50,56,64,72,78,81,86,120)):
+    for i,n in enumerate((1,14,30,36,44,50,56,64,74,min(len(P),107))):
         c=P[n-1][0].astype(int); a=cv2.imread(f'{sys.argv[2]}/{n:03d}.png')[c[1]-90:c[1]+110,c[0]-72:c[0]+72]
         W[(i//5)*500:(i//5)*500+500,(i%5)*360:(i%5)*360+360]=cv2.resize(a,(360,500),interpolation=cv2.INTER_CUBIC)
-    cv2.imwrite('/tmp/c.png',W)
+    cv2.imwrite(os.path.join(sys.argv[2],'..','logo_kontrol.png'),W)
