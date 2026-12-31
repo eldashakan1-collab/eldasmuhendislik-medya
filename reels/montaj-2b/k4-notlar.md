@@ -1,0 +1,5 @@
+# MT-2 k4 (7 Oca revizesi): 31.12'de kullanıcı durdurdu, video üretilmedi
+Panelde içerik `revize` durumunda; geçerli video hâlâ k3. Buradakiler hazır parçalardır.
+- Parçalar: `araclar/montaj_parca.py` → `parca/*.png` (vana, kol, filtre, gaz vanası, rozet, petek vanaları; henüz sahneye yerleştirilmedi).
+- Seslendirme (Speko Emre, ham, doğrulandı) `reels/ses/montaj-2d/`: 1 Boş bir ev. Önce baca için delik açılıyor. · 2 Kombi duvara asılıyor, bacası deliğe oturuyor. · 3 Ortadaki borular sıcak ve soğuk su. Kenardakiler peteğe gidiyor. · 4 Her boruya ayrı vana, iki boruya da filtre takılıyor. · 5 Gaz, üst duvardan siyah boruyla geliyor. Sarı esnek boruyla kombiye bağlanıyor. · 6 Petek de vanalarla bağlanıyor, sıcaklık yayılıyor. (7 ve 8: `montaj-2ch`)
+- Tasarım (montaj_kombi.py vx/vy): baca deliği merkez 218,117 yarıçap 40. Kombi altı soldan sağa: 116 petek 25'lik, 162 sıcak su 20'lik, 211 gaz (sarı esnek), 257 soğuk su 20'lik, 308 petek 25'lik. Vanalar y 752 (kombinin 20 cm altı), filtreler 257 ve 308'de y 880-905, ortadaki iki boru y 950'de duvara girer. Gaz borusu siyah. Petek: 116'daki hat alttan sağ üste, 308'deki sol alta, ikisi de vanayla.
