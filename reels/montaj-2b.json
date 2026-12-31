@@ -1,22 +1,24 @@
 {
- "not": "28.12 revizesi: normal boş ev, kombi sağdan gelir (araclar/montaj_kombi.py)",
- "sure": 18.4,
+ "not": "31.12 revizesi: beyaz PPR borular; gaz kapı tarafından üst duvardan gelir, sağdan iner, vana + sarı esnek boru (araclar/montaj_kombi.py)",
+ "sure": 21.5,
  "ses": {
-  "klasor": "reels/ses/montaj-2bh",
+  "klasor": "reels/ses/montaj-2ch",
   "efekt": -20,
   "zaman": [
    0.2,
-   2.35,
-   4.65,
-   7.35,
-   9.85,
-   12.15,
-   14.45
+   2.3,
+   4.6,
+   6.85,
+   10.75,
+   13.1,
+   15.3,
+   17.55
   ],
   "metin": [
    "Boş bir ev. Önce kombi geliyor.",
    "Duvara asılıyor, sağlamca sabitleniyor.",
-   "Gaz ve su boruları, kombinin altından tek tek iniyor.",
+   "Beyaz su boruları, kombinin altından iniyor.",
+   "Gaz borusu üst duvardan geliyor. Vana takılıyor, sarı esnek boruyla kombiye bağlanıyor.",
    "Petek boruları, duvar dibinden peteğe uzanıyor.",
    "Petek yerine oturuyor, sıcaklık yayılıyor.",
    "Ve boş oda, sıcacık bir salona dönüşüyor.",
