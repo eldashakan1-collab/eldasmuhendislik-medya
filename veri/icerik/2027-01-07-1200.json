@@ -1,5 +1,5 @@
 {
- "aciklama": "Boş bir eve kombi nasıl takılır? 👀\n\nÖnce baca deliği açılır, kombi duvara asılıp sabitlenir. Ortadan sıcak ve soğuk su boruları, dıştan peteğe giden kalın borular iner; her birinin vanası, filtreleriyle birlikte takılır. Siyah gaz borusu üst duvardan gelir, sarı esnek boruyla kombiye bağlanır. Petek de vanalarına bağlanınca boş oda sıcacık bir salona dönüşür. 🔥\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\nSizce en önemli adım hangisi? Yorumlara yazın 👇\n\nYeni evine kombi taktıracak birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #petek #kombimontajı #mersin #eldaşmühendislik",
+ "aciklama": "Boş bir eve kombi nasıl takılır? 👀\n\nÖnce baca deliği açılır, kombi duvara asılıp sabitlenir. Ortadan sıcak ve soğuk su boruları, dıştan peteğe giden kalın borular iner; her birinin vanası, filtreleriyle birlikte takılır. Siyah gaz borusu üst duvardan gelir, sarı esnek boruyla kombiye bağlanır. Petek de vanalarına bağlanınca boş oda sıcacık bir mutfağa dönüşür. 🔥\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\nSizce en önemli adım hangisi? Yorumlara yazın 👇\n\nYeni evine kombi taktıracak birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #petek #kombimontajı #mersin #eldaşmühendislik",
  "baslik": "Boş bir eve kombi nasıl takılır?",
  "buffer": [],
  "durum": "bekliyor",
@@ -48,22 +48,32 @@
    "not": "Filtreler beyaz plastik oldu, yönü çevrildi: kol yukarı, kombiye doğru; akış oku eklendi",
    "olay": "revize uygulandı",
    "t": "2026-12-31T07:08:00Z"
+  },
+  {
+   "not": "Kombi genelde mutfakta olur burası salondeğil mutfak olsun",
+   "olay": "revize istendi",
+   "t": "2026-12-31T07:08:40.270Z"
+  },
+  {
+   "not": "Son sahne mutfak oldu (tezgâh, ocak, masa); yazı, seslendirme ve kapak da mutfağa göre yenilendi",
+   "olay": "revize uygulandı",
+   "t": "2026-12-31T07:50:00Z"
   }
  ],
- "guncelleme": "2026-12-31T07:08:00Z",
+ "guncelleme": "2026-12-31T07:50:00Z",
  "kapakMs": 26050,
  "link": "",
  "medya": [
   {
-   "alt": "Animasyon (26 sn, seslendirmeli ve ses efektli): boş bir oda ve \"Boş bir eve kombi nasıl takılır?\" başlığı. Duvara baca deliği açılıyor; markasız beyaz kombi sağdan gelip sabitleniyor; ortadaki sıcak ve soğuk su boruları vanaları ve beyaz plastik filtresiyle takılıyor; siyah gaz borusu üst duvardan gelip vana ve sarı esnek boruyla kombiye bağlanıyor; dıştaki kalın borular vana ve filtreden geçip peteğe uzanıyor; petek vanalarıyla bağlanıp ısınıyor; oda sıcak bir salona dönüşüyor. Kapanışta logo, \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07. Son kare kapak.",
-   "id": "2cd2a4f6a838dd86f8dabdd05d95b92e",
+   "alt": "Animasyon (26 sn, seslendirmeli ve ses efektli): boş bir oda ve \"Boş bir eve kombi nasıl takılır?\" başlığı. Duvara baca deliği açılıyor; markasız beyaz kombi sağdan gelip sabitleniyor; ortadaki sıcak ve soğuk su boruları vanaları ve beyaz plastik filtresiyle takılıyor; siyah gaz borusu üst duvardan gelip vana ve sarı esnek boruyla kombiye bağlanıyor; dıştaki kalın borular vana ve filtreden geçip peteğe uzanıyor; petek vanalarıyla bağlanıp ısınıyor; oda, tezgâhı ve masasıyla sıcak bir mutfağa dönüşüyor. Kapanışta logo, \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07. Son kare kapak.",
+   "id": "fa8a098e32fc9d9cf7411bdff2ed295f",
    "kapak": {
-    "alt": "Reels kapağı: Boş bir eve kombi nasıl takılır? Altta döşenmiş salon, duvarda kombi.",
-    "id": "c79178649c554388d139afe33e1bd9c0",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/montaj-2e-kapak.jpg"
+    "alt": "Reels kapağı: Boş bir eve kombi nasıl takılır? Altta döşenmiş mutfak, duvarda kombi.",
+    "id": "66fda13ff0756b6631dd9948eba8a7dc",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/montaj-2f-kapak.jpg"
    },
    "kapakMs": 26050,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-2-k5.mp4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-2-k6.mp4",
    "tip": "video"
   }
  ],
