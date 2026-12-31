@@ -1,14 +1,15 @@
-"""UGC tarzı reklam Reels'i kurar (ugc-1 r4): sahneler + gerçek logolu yakın plan + yazılar + ses.
+"""UGC tarzı reklam Reels'i kurar (ugc-1 r5): sahneler + gerçek logolu yakın plan + yazılar + ses.
 Kullanım: python3 araclar/ugc_kur.py <calisma_klasoru> <cikti.mp4>
 r4 (31.12): takma sahnesi ilk çekimden (B.mp4: iki elle, dizden kaldırma); eski kombi kenarda (ugc_eski_kombi.py),
-zaman eğrisi: hafif kaldırır, bir an ağırlığa yenilir, sonra yüklenir. Hazır klip: reels/ugc/ham/B3.mp4 (sessiz, 30 fps)."""
+hazır klip reels/ugc/ham/B4.mp4 (sessiz, 30 fps).
+r5 (31.12): kaldırma tek yönlü ve akıcı; ağırlık yalnızca yavaş kalkışla verilir, kombi geri inmez ve havada durmaz (araclar/ugc_zaman.py)."""
 import subprocess,cv2,numpy as np,pathlib,sys,wave
 K=pathlib.Path(__file__).resolve().parent.parent; H=K/'reels/ugc/ham'; T=pathlib.Path(sys.argv[1]); T.mkdir(exist_ok=True,parents=True); CIK=sys.argv[2]
 F="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1"
 SR=48000
 def ff(*a): subprocess.run(["ffmpeg","-y","-v","error",*map(str,a)],check=True)
 # sahne: (girdi, bas, sure(kaynak), hiz) — s1 onceki surumden (yazilari gomulu, degismedi)
-S=[("s1",["-i",K/"reels/ugc-1-r3.mp4"],0,2.2,1.0),("A",["-i",H/"A3.mp4"],.95,5.1,1.18),("B",["-i",H/"B3.mp4"],0,4.6,1),("C",None,0,2.55,1),("D",["-i",H/"D.mp4"],.3,3.5,1)]
+S=[("s1",["-i",K/"reels/ugc-1-r3.mp4"],0,2.2,1.0),("A",["-i",H/"A3.mp4"],.95,5.1,1.18),("B",["-i",H/"B4.mp4"],0,4.6,1),("C",None,0,2.55,1),("D",["-i",H/"D.mp4"],.3,3.5,1)]
 def yakin(n,src,ad,w0,w1,m0,m1):
     im=cv2.imread(str(src)); vw=cv2.VideoWriter(str(T/ad),cv2.VideoWriter_fourcc(*'MJPG'),30,(1080,1920)); vw.set(cv2.VIDEOWRITER_PROP_QUALITY,97)
     for i in range(n):
@@ -41,11 +42,11 @@ def bsesi():                           # takma sahnesinin efektleri (hepsi eldek
     n=int(SUR[2]*SR); bus=np.zeros(n+SR,np.float32)
     def koy(x,t,tepe):
         x=x/max(np.abs(x).max(),1e-4)*tepe; i=int(t*SR); x=x[:len(bus)-i]; bus[i:i+len(x)]+=x
-    koy(ham('B.mp4',.80,1.42),.30,.22)          # eller kombiyi kavrar
-    koy(ton(ham('A3.mp4',2.47,2.92),.95),1.40,.30)   # yuklenme sesi
-    koy(ham('A3.mp4',3.08,3.32),2.62,.07)        # nefes
-    koy(ham('B.mp4',3.10,3.58),3.66,.42)        # duvara deger
-    koy(ham('B.mp4',3.84,4.36),4.18,.80)        # askiya oturur
+    koy(ham('B.mp4',.80,1.42),.56,.20)          # eller kombiyi kavrar
+    koy(ton(ham('A3.mp4',2.47,2.92),.95),.84,.24)    # yuklenme sesi: yerden kalkarken
+    koy(ham('A3.mp4',3.08,3.32),2.62,.05)        # nefes
+    koy(ham('B.mp4',3.10,3.58),3.45,.42)        # duvara deger
+    koy(ham('B.mp4',3.84,4.36),4.19,.80)        # askiya oturur
     w=wave.open(str(T/'b.wav'),'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.tanh(bus[:n])*32000).astype('<i2').tobytes()); w.close()
 yazilar(); bsesi(); yakin(round(SUR[3]*30),H/'B1y.jpg','C0.avi',1500,1060,(768,1360),(620,1000))
 gir=[];fc=[]
