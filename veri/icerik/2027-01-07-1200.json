@@ -1,5 +1,5 @@
 {
- "aciklama": "Boş bir eve kombi nasıl takılır? 👀\n\nÖnce kombi duvara asılıp sabitlenir. Beyaz su boruları altından iner. Gaz borusu üst duvardan gelir; vana ve sarı esnek boruyla kombiye bağlanır. Petek boruları duvar dibinden uzanır. Petek yerine oturur ve boş oda sıcacık bir salona dönüşür. 🔥\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\nSizce en önemli adım hangisi? Yorumlara yazın 👇\n\nYeni evine kombi taktıracak birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #petek #kombimontajı #mersin #eldaşmühendislik",
+ "aciklama": "Boş bir eve kombi nasıl takılır? 👀\n\nÖnce baca deliği açılır, kombi duvara asılıp sabitlenir. Ortadan sıcak ve soğuk su boruları, dıştan peteğe giden kalın borular iner; her birinin vanası, filtreleriyle birlikte takılır. Siyah gaz borusu üst duvardan gelir, sarı esnek boruyla kombiye bağlanır. Petek de vanalarına bağlanınca boş oda sıcacık bir salona dönüşür. 🔥\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\nSizce en önemli adım hangisi? Yorumlara yazın 👇\n\nYeni evine kombi taktıracak birine gönderin. 📩\n\n📍 Mersin · Ücretsiz keşif için arayın: 0507 670 14 07 📞\n\n#kombi #petek #kombimontajı #mersin #eldaşmühendislik",
  "baslik": "Boş bir eve kombi nasıl takılır?",
  "buffer": [],
  "durum": "bekliyor",
@@ -25,25 +25,35 @@
    "t": "2026-12-31T03:38:12.676Z"
   },
   {
+   "not": "Borular beyaz PPR; gaz üst duvardan gelip sağdan iniyor, vana ve sarı esnek boruyla kombiye bağlanıyor",
    "olay": "revize uygulandı",
-   "t": "2026-12-31T03:53:22Z",
-   "not": "Borular beyaz PPR; gaz üst duvardan gelip sağdan iniyor, vana ve sarı esnek boruyla kombiye bağlanıyor"
+   "t": "2026-12-31T03:53:22Z"
+  },
+  {
+   "not": "Bir tek esnek boru sarı üstten gelen boru siyah ayrıca baca için önce delik açılsın kombinin altındaki en sağdaki ve en soldaki 25 lik borular peteğe gider ordan vanalar ile peteğe bağlanır ortada iki tane 20 lik boru olsun birisi evini sıcak su borusu diğeri kombiye gelen soğuk su borusu duvardan çıkabilir \nKombinin 20 cm altında hepsinide ayrı ayrı vana var bir 20 lik  bir 25 lik filtre var bunlarda takılır",
+   "olay": "revize istendi",
+   "t": "2026-12-31T04:11:15.958Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-31T04:52:38Z",
+   "not": "Baca deliği, siyah gaz borusu, dışta 25'lik petek boruları, ortada 20'lik su boruları, ayrı vanalar, iki filtre ve petek vanaları eklendi"
   }
  ],
- "guncelleme": "2026-12-31T03:53:22Z",
- "kapakMs": 21750,
+ "guncelleme": "2026-12-31T04:52:38Z",
+ "kapakMs": 26050,
  "link": "",
  "medya": [
   {
-   "alt": "Animasyon (22 sn, seslendirmeli ve ses efektli): normal, boş bir oda ve \"Boş bir eve kombi nasıl takılır?\" başlığı. Markasız beyaz kombi sağdan gelip duvara sabitleniyor; beyaz su boruları altından iniyor; sarı gaz borusu kapı tarafından üst duvardan gelip kombinin sağından iniyor, vana takılıyor, sarı esnek boruyla kombinin altına bağlanıyor; petek boruları uzanıyor, petek ısınıyor; oda döşenmiş sıcak bir salona dönüşüyor. Kapanışta logo, \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07. Son kare kapak.",
-   "id": "262bdb588f80348e8e43f0d3bc255d27",
+   "alt": "Animasyon (26 sn, seslendirmeli ve ses efektli): boş bir oda ve \"Boş bir eve kombi nasıl takılır?\" başlığı. Duvara baca deliği açılıyor; markasız beyaz kombi sağdan gelip sabitleniyor; ortadaki sıcak ve soğuk su boruları vanaları ve filtresiyle takılıyor; siyah gaz borusu üst duvardan gelip vana ve sarı esnek boruyla kombiye bağlanıyor; dıştaki kalın borular vana ve filtreden geçip peteğe uzanıyor; petek vanalarıyla bağlanıp ısınıyor; oda sıcak bir salona dönüşüyor. Kapanışta logo, \"Ücretsiz keşif için arayın.\" ve 0507 670 14 07. Son kare kapak.",
+   "id": "9c7a0770c6a07c85d3f3400114427c32",
    "kapak": {
     "alt": "Reels kapağı: Boş bir eve kombi nasıl takılır? Altta döşenmiş salon, duvarda kombi.",
-    "id": "ce09e426c991e4377a91fc4721819236",
-    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/montaj-2c-kapak.jpg"
+    "id": "6ba74a8dd2123ca4a48d664be944b8dd",
+    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/kapak/montaj-2d-kapak.jpg"
    },
-   "kapakMs": 21750,
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-2-k3.mp4",
+   "kapakMs": 26050,
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/eldasmuhendislik-medya/main/reels/montaj-2-k4.mp4",
    "tip": "video"
   }
  ],
